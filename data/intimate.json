@@ -1,0 +1,250 @@
+{
+ "axes": [
+  {
+   "id": "vulva_shape",
+   "block": "BODY",
+   "section": "intimate",
+   "name_zh": "外阴形态",
+   "gender": "female",
+   "nude_only": true,
+   "options": [
+    {
+     "id": "closed",
+     "name_zh": "闭合型",
+     "prompt_zh": "大阴唇自然贴合，小阴唇完全包覆在内，不外露",
+     "prompt_en": "labia majora naturally closed with the labia minora fully enclosed"
+    },
+    {
+     "id": "natural",
+     "name_zh": "自然型",
+     "prompt_zh": "外阴自然闭合，小阴唇略微可见",
+     "prompt_en": "naturally closed vulva with the labia minora slightly visible"
+    },
+    {
+     "id": "open",
+     "name_zh": "舒展型",
+     "prompt_zh": "小阴唇向外舒展，轮廓清楚",
+     "prompt_en": "labia minora gently spreading outward with a clear contour"
+    },
+    {
+     "id": "protruding",
+     "name_zh": "外露型",
+     "prompt_zh": "小阴唇较大，超出大阴唇外露",
+     "prompt_en": "labia minora extending beyond the labia majora"
+    }
+   ]
+  },
+  {
+   "id": "clitoris",
+   "block": "BODY",
+   "section": "intimate",
+   "name_zh": "阴蒂形态",
+   "gender": "female",
+   "nude_only": true,
+   "options": [
+    {
+     "id": "hidden",
+     "name_zh": "隐藏",
+     "prompt_zh": "阴蒂隐藏于包皮内，不外露",
+     "prompt_en": "clitoris concealed beneath the hood"
+    },
+    {
+     "id": "small",
+     "name_zh": "小巧",
+     "prompt_zh": "阴蒂小巧，略微可见",
+     "prompt_en": "small clitoris subtly visible"
+    },
+    {
+     "id": "natural",
+     "name_zh": "自然",
+     "prompt_zh": "阴蒂大小适中，自然显露",
+     "prompt_en": "moderately sized clitoris naturally visible"
+    },
+    {
+     "id": "prominent",
+     "name_zh": "突出",
+     "prompt_zh": "阴蒂较突出，轮廓清晰",
+     "prompt_en": "prominent clitoris with a clear contour"
+    }
+   ]
+  },
+  {
+   "id": "penis_size",
+   "block": "BODY",
+   "section": "intimate",
+   "name_zh": "阴茎大小",
+   "gender": "male",
+   "nude_only": true,
+   "options": [
+    {
+     "id": "small",
+     "name_zh": "偏小",
+     "prompt_zh": "阴茎偏小，自然垂落",
+     "prompt_en": "small flaccid penis hanging naturally"
+    },
+    {
+     "id": "average",
+     "name_zh": "适中",
+     "prompt_zh": "阴茎大小适中，自然垂落",
+     "prompt_en": "average-sized flaccid penis hanging naturally"
+    },
+    {
+     "id": "large",
+     "name_zh": "偏大",
+     "prompt_zh": "阴茎较粗长，自然垂落",
+     "prompt_en": "large fuller flaccid penis hanging naturally"
+    },
+    {
+     "id": "thick",
+     "name_zh": "粗大",
+     "prompt_zh": "阴茎粗大，轮廓饱满",
+     "prompt_en": "thick large flaccid penis with a full contour"
+    }
+   ]
+  },
+  {
+   "id": "foreskin",
+   "block": "BODY",
+   "section": "intimate",
+   "name_zh": "包皮状态",
+   "gender": "male",
+   "nude_only": true,
+   "options": [
+    {
+     "id": "natural",
+     "name_zh": "自然覆盖",
+     "prompt_zh": "包皮自然覆盖龟头",
+     "prompt_en": "intact foreskin naturally covering the glans"
+    },
+    {
+     "id": "partial",
+     "name_zh": "部分外露",
+     "prompt_zh": "包皮部分退缩，龟头部分外露",
+     "prompt_en": "foreskin partially retracted with the glans partly exposed"
+    },
+    {
+     "id": "retracted",
+     "name_zh": "完全外露",
+     "prompt_zh": "包皮完全退缩，龟头完全外露",
+     "prompt_en": "fully retracted foreskin with the glans fully exposed"
+    },
+    {
+     "id": "circumcised",
+     "name_zh": "环切",
+     "prompt_zh": "包皮已环切，龟头持续外露",
+     "prompt_en": "circumcised with the glans permanently exposed"
+    }
+   ]
+  },
+  {
+   "id": "testicles",
+   "block": "BODY",
+   "section": "intimate",
+   "name_zh": "睾丸形态",
+   "gender": "male",
+   "nude_only": true,
+   "options": [
+    {
+     "id": "tight",
+     "name_zh": "紧致",
+     "prompt_zh": "睾丸紧致上提，贴近身体",
+     "prompt_en": "testicles held close to the body"
+    },
+    {
+     "id": "natural",
+     "name_zh": "自然",
+     "prompt_zh": "睾丸自然垂落",
+     "prompt_en": "testicles hanging naturally"
+    },
+    {
+     "id": "low",
+     "name_zh": "偏低",
+     "prompt_zh": "睾丸位置偏低，松弛下垂",
+     "prompt_en": "low-hanging loose testicles"
+    }
+   ]
+  },
+  {
+   "id": "intimate_color",
+   "block": "BODY",
+   "section": "intimate",
+   "name_zh": "私处颜色",
+   "nude_only": true,
+   "options": [
+    {
+     "id": "match",
+     "name_zh": "与肤色相近",
+     "prompt_zh": "私处颜色与周围肤色相近",
+     "prompt_en": "intimate area skin tone matching the surrounding skin"
+    },
+    {
+     "id": "pink",
+     "name_zh": "淡粉",
+     "prompt_zh": "私处呈淡粉色，色调柔和",
+     "prompt_en": "soft pale pink intimate skin tone"
+    },
+    {
+     "id": "rose",
+     "name_zh": "玫瑰色",
+     "prompt_zh": "私处呈较深的玫瑰粉色",
+     "prompt_en": "deeper rosy pink intimate skin tone"
+    },
+    {
+     "id": "brown",
+     "name_zh": "棕褐",
+     "prompt_zh": "私处呈棕褐色，色素沉着较深",
+     "prompt_en": "brownish pigmented intimate skin tone"
+    }
+   ]
+  },
+  {
+   "id": "pubic_hair",
+   "block": "BODY",
+   "section": "intimate",
+   "name_zh": "阴毛",
+   "nude_only": true,
+   "options": [
+    {
+     "id": "none",
+     "name_zh": "无毛",
+     "prompt_zh": "阴部无毛，皮肤光滑",
+     "prompt_en": "hairless pubic area with smooth skin"
+    },
+    {
+     "id": "sparse",
+     "name_zh": "稀疏",
+     "prompt_zh": "阴毛稀疏，毛发细软",
+     "prompt_en": "sparse fine pubic hair"
+    },
+    {
+     "id": "trimmed",
+     "name_zh": "修整",
+     "prompt_zh": "阴毛修短整齐，覆盖耻骨区",
+     "prompt_en": "neatly trimmed short pubic hair over the pubic mound"
+    },
+    {
+     "id": "natural",
+     "name_zh": "自然",
+     "prompt_zh": "阴毛自然分布，覆盖耻骨区，呈倒三角形",
+     "prompt_en": "natural pubic hair distributed over the pubic mound in a triangular pattern",
+     "male": {
+      "name_zh": "自然",
+      "prompt_zh": "阴毛自然分布，覆盖耻骨区并向下腹下方延伸",
+      "prompt_en": "natural pubic hair distributed over the pubic mound and extending toward the lower abdomen"
+     }
+    },
+    {
+     "id": "dense",
+     "name_zh": "浓密",
+     "prompt_zh": "阴毛浓密，覆盖耻骨区并向腹股沟延伸",
+     "prompt_en": "dense pubic hair covering the pubic mound and extending toward the groin",
+     "male": {
+      "name_zh": "浓密",
+      "prompt_zh": "阴毛浓密，覆盖耻骨区、下腹与大腿内侧",
+      "prompt_en": "dense pubic hair covering the pubic mound, lower abdomen and inner thighs"
+     }
+    }
+   ]
+  }
+ ]
+}

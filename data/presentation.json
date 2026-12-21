@@ -1,0 +1,105 @@
+{
+  "shot_ranges": [
+    {"id": "head", "name_zh": "头部特写", "prompt_zh": "头部特写", "prompt_en": "close-up face portrait"},
+    {"id": "head_shoulders", "name_zh": "头肩像", "prompt_zh": "头肩人像", "prompt_en": "head-and-shoulders portrait"},
+    {"id": "bust", "name_zh": "胸像", "prompt_zh": "胸像", "prompt_en": "bust portrait"},
+    {"id": "three_quarter", "name_zh": "头到腿部", "prompt_zh": "膝上三分身", "prompt_en": "three-quarter body portrait, knees-up"},
+    {"id": "full_body", "name_zh": "全身", "prompt_zh": "全身", "prompt_en": "full-body portrait"}
+  ],
+  "angles": [
+    {"id": "front", "name_zh": "正面", "prompt_zh": "正面", "prompt_en": "front view"},
+    {"id": "three_quarter", "name_zh": "半侧", "prompt_zh": "四分之三侧", "prompt_en": "three-quarter view"},
+    {"id": "profile", "name_zh": "正侧", "prompt_zh": "正侧面", "prompt_en": "true side profile"},
+    {"id": "rear_three_quarter", "name_zh": "后半侧", "prompt_zh": "后四分之三侧", "prompt_en": "rear three-quarter view"},
+    {"id": "back", "name_zh": "背面", "prompt_zh": "背面", "prompt_en": "back view"}
+  ],
+  "lenses": [
+    {"id": "wide", "name_zh": "广角 24–35mm", "prompt_zh": "24–35mm广角镜头，环境透视", "prompt_en": "24-35mm wide-angle lens with environmental perspective"},
+    {"id": "normal", "name_zh": "标准 50mm", "prompt_zh": "50mm标准镜头，自然透视", "prompt_en": "50mm lens with natural perspective"},
+    {"id": "portrait", "name_zh": "人像 85–135mm", "prompt_zh": "85–135mm人像镜头，稳定面部透视", "prompt_en": "85-135mm portrait lens with controlled facial perspective"},
+    {"id": "telephoto", "name_zh": "长焦 135mm+", "prompt_zh": "135mm以上长焦镜头，压缩背景", "prompt_en": "telephoto lens above 135mm with compressed background"},
+    {"id": "macro", "name_zh": "微距 100mm", "prompt_zh": "100mm微距镜头，局部细节清晰", "prompt_en": "100mm macro lens with fine local detail"}
+  ],
+  "depths": [
+    {"id": "shallow", "name_zh": "浅景深", "prompt_zh": "浅景深，背景柔和虚化，眼睛清晰对焦", "prompt_en": "shallow depth of field, softly blurred background, sharp focus on the eyes"},
+    {"id": "moderate", "name_zh": "中景深", "prompt_zh": "中等景深，主体清晰，背景自然分离", "prompt_en": "moderate depth of field, clear subject with restrained background separation"},
+    {"id": "deep", "name_zh": "深景深", "prompt_zh": "深景深，背景结构与全身细节清晰", "prompt_en": "deep depth of field, background structure and full-body details clearly visible"}
+  ],
+  "focuses": [
+    {"id": "eyes", "name_zh": "眼睛对焦", "prompt_zh": "眼睛清晰对焦", "prompt_en": "sharp focus on the eyes"},
+    {"id": "face", "name_zh": "面部对焦", "prompt_zh": "面部清晰对焦", "prompt_en": "sharp focus on the face"},
+    {"id": "full", "name_zh": "全身清晰", "prompt_zh": "全身清晰对焦", "prompt_en": "sharp focus across the full figure"},
+    {"id": "detail", "name_zh": "局部细节", "prompt_zh": "局部细节清晰对焦", "prompt_en": "sharp focus on the selected local detail"},
+    {"id": "foreground", "name_zh": "前景轻虚化", "prompt_zh": "前景轻虚化，面部保持清晰", "prompt_en": "subtle foreground blur with the face remaining sharp"}
+  ],
+  "heights": [
+    {"id": "eye", "name_zh": "平视", "prompt_zh": "平视机位", "prompt_en": "eye-level camera"},
+    {"id": "high", "name_zh": "高机位", "prompt_zh": "轻微高机位俯拍", "prompt_en": "slightly elevated high-angle camera"},
+    {"id": "low", "name_zh": "低机位", "prompt_zh": "低机位仰拍", "prompt_en": "low-angle camera"},
+    {"id": "bird", "name_zh": "鸟瞰", "prompt_zh": "鸟瞰机位", "prompt_en": "bird's-eye view"},
+    {"id": "worm", "name_zh": "虫视", "prompt_zh": "虫视机位", "prompt_en": "worm's-eye view"}
+  ],
+  "compositions": [
+    {"id": "centered", "name_zh": "居中", "prompt_zh": "居中构图", "prompt_en": "centered composition"},
+    {"id": "thirds", "name_zh": "三分法", "prompt_zh": "三分法构图", "prompt_en": "rule-of-thirds composition"},
+    {"id": "symmetry", "name_zh": "受控对称", "prompt_zh": "受控对称构图", "prompt_en": "controlled symmetrical composition"},
+    {"id": "headroom", "name_zh": "完整留白", "prompt_zh": "头顶与下颌完整留白", "prompt_en": "controlled headroom with the full chin and hairline visible"},
+    {"id": "negative_space", "name_zh": "充分留白", "prompt_zh": "头部周围保留充分留白", "prompt_en": "generous negative space around the subject"},
+    {"id": "leading_lines", "name_zh": "柔和引导线", "prompt_zh": "柔和引导线指向面部", "prompt_en": "subtle leading lines toward the face"},
+    {"id": "over_shoulder", "name_zh": "过肩取景", "prompt_zh": "过肩取景", "prompt_en": "over-the-shoulder framing"},
+    {"id": "frame_within", "name_zh": "框中框", "prompt_zh": "框中框构图", "prompt_en": "frame-within-a-frame composition"}
+  ],
+  "aspect_ratios": [
+    {"id": "1:1", "name_zh": "1:1"},
+    {"id": "3:2", "name_zh": "3:2"},
+    {"id": "4:3", "name_zh": "4:3"},
+    {"id": "16:9", "name_zh": "16:9"},
+    {"id": "9:16", "name_zh": "9:16"},
+    {"id": "2:3", "name_zh": "2:3"},
+    {"id": "3:4", "name_zh": "3:4"}
+  ],
+  "light_patterns": [
+    {"id": "front_soft", "name_zh": "正面柔光", "prompt_zh": "大面积正面柔光，主光略高于眼睛，柔和补光", "prompt_en": "large soft frontal key light slightly above eye level with gentle fill", "angles": ["front", "three_quarter", "profile", "rear_three_quarter", "back"]},
+    {"id": "butterfly", "name_zh": "蝴蝶光", "prompt_zh": "蝴蝶光，主光位于正前上方，鼻下形成对称小阴影", "prompt_en": "butterfly lighting, key light centered above the face with a small symmetrical shadow under the nose", "angles": ["front", "three_quarter"]},
+    {"id": "loop", "name_zh": "环形光", "prompt_zh": "环形光，柔和主光位于侧上方约30–45°，鼻侧形成小环形阴影", "prompt_en": "loop lighting, soft key light 30-45 degrees to one side and above eye level, creating a small loop-shaped nose shadow", "angles": ["front", "three_quarter", "profile"]},
+    {"id": "rembrandt", "name_zh": "伦勃朗光", "prompt_zh": "伦勃朗光，侧上方主光，暗侧脸颊形成三角形光斑，暗部保留细节", "prompt_en": "Rembrandt lighting, key light high and to one side, creating a small triangular patch of light on the shadow cheek with detail retained in the shadows", "angles": ["three_quarter", "profile"]},
+    {"id": "split", "name_zh": "分割光", "prompt_zh": "分割光，一侧受光、另一侧处于阴影，暗部保留细节", "prompt_en": "split lighting with one side of the face illuminated and the other in shadow with detail retained", "angles": ["three_quarter", "profile"]},
+    {"id": "broad", "name_zh": "宽面光", "prompt_zh": "宽面光，较宽的一侧面孔受主光", "prompt_en": "broad lighting with the broader visible side of the face receiving the key light", "angles": ["three_quarter"]},
+    {"id": "short", "name_zh": "窄面光", "prompt_zh": "窄面光，较窄的一侧面孔受主光", "prompt_en": "short lighting with the narrower visible side of the face receiving the key light", "angles": ["three_quarter"]},
+    {"id": "clamshell", "name_zh": "贝壳光", "prompt_zh": "贝壳光，上方柔光配合下方轻补光，眼神光清楚", "prompt_en": "clamshell lighting with soft key above the face and gentle fill from below, creating clear catchlights", "angles": ["front", "three_quarter"]},
+    {"id": "rim", "name_zh": "轮廓光", "prompt_zh": "正面柔光配合克制轮廓光，头发和肩部与背景分离", "prompt_en": "soft frontal key light with a restrained rim light separating hair and shoulders from the background", "angles": ["front", "three_quarter", "profile", "rear_three_quarter", "back"]},
+    {"id": "back", "name_zh": "逆光", "prompt_zh": "逆光形成克制轮廓，正面轻补光保留细节", "prompt_en": "backlighting with a controlled rim and soft frontal fill preserving facial detail", "angles": ["three_quarter", "profile", "rear_three_quarter", "back"]},
+    {"id": "window", "name_zh": "窗光", "prompt_zh": "一侧大窗柔光，面部明暗自然过渡", "prompt_en": "large window soft light from one side with natural gradual falloff", "angles": ["front", "three_quarter", "profile"]},
+    {"id": "hard_side", "name_zh": "硬侧光", "prompt_zh": "小光源硬侧光，阴影边缘清楚，纹理和骨相突出", "prompt_en": "small hard side light with clearly defined shadow edges emphasizing texture and bone structure", "angles": ["three_quarter", "profile"]},
+    {"id": "high_key", "name_zh": "高调光", "prompt_zh": "高调照明，整体偏亮，亮部细节与柔和阴影保留", "prompt_en": "high-key lighting with a bright tonal range while retaining highlight detail and soft shadows", "angles": ["front", "three_quarter", "profile", "rear_three_quarter", "back"]},
+    {"id": "low_key", "name_zh": "低调光", "prompt_zh": "低调照明，整体偏暗，面部结构与暗部细节保留", "prompt_en": "low-key lighting with a predominantly dark tonal range while preserving facial structure and shadow detail", "angles": ["front", "three_quarter", "profile", "rear_three_quarter", "back"]}
+  ],
+  "temperatures": [
+    {"id": "neutral_5600", "name_zh": "中性日光", "prompt_zh": "中性日光，肤色与服装颜色自然", "prompt_en": "neutral daylight with natural skin and garment colors"},
+    {"id": "warm_3200", "name_zh": "暖白炽灯", "prompt_zh": "暖白炽灯，克制的暖色光", "prompt_en": "warm tungsten light with a restrained warm cast"},
+    {"id": "golden_4500", "name_zh": "金色暖光", "prompt_zh": "金色暖光，柔和的黄昏色调", "prompt_en": "warm golden light with a gentle golden-hour tone"},
+    {"id": "cool_6500", "name_zh": "阴天冷光", "prompt_zh": "阴天冷光，克制的蓝灰色调", "prompt_en": "cool overcast daylight with a restrained blue-gray tone"},
+    {"id": "shade_8000", "name_zh": "阴影冷蓝", "prompt_zh": "阴影冷蓝光，轻微冷色倾向", "prompt_en": "cool shaded light with a subtle blue cast"},
+    {"id": "mixed", "name_zh": "冷暖混合", "prompt_zh": "暖色主光配合克制冷色补光，肤色保持自然", "prompt_en": "warm key light with restrained cool fill while keeping natural skin color"}
+  ],
+  "layouts": [
+    {"id": "single", "name_zh": "单幅", "view_ids": ["full_front", "full_three_quarter", "full_profile", "full_back", "head_front", "head_three_quarter"]},
+    {"id": "identity_six", "name_zh": "六视图身份卡", "view_ids": ["full_front", "full_three_quarter", "full_profile", "full_back", "head_front", "head_three_quarter"]},
+    {"id": "four_panel", "name_zh": "四幅设定卡", "view_ids": ["head_front", "full_front", "full_profile", "full_back"]},
+    {"id": "expression_six", "name_zh": "六宫格表情", "view_ids": ["expr_neutral", "expr_happy", "expr_sad", "expr_angry", "expr_surprised", "expr_afraid"]}
+  ],
+  "views": [
+    {"id": "full_front", "name_zh": "全身正面", "shot": "full_body", "angle": "front", "prompt_zh": "全身正面", "prompt_en": "full-body front view"},
+    {"id": "full_three_quarter", "name_zh": "全身四分之三侧", "shot": "full_body", "angle": "three_quarter", "prompt_zh": "全身四分之三侧", "prompt_en": "full-body three-quarter view"},
+    {"id": "full_profile", "name_zh": "全身正侧", "shot": "full_body", "angle": "profile", "prompt_zh": "全身正侧面", "prompt_en": "full-body true side profile"},
+    {"id": "full_back", "name_zh": "全身背面", "shot": "full_body", "angle": "back", "prompt_zh": "全身背面", "prompt_en": "full-body back view"},
+    {"id": "head_front", "name_zh": "头部正面", "shot": "head_shoulders", "angle": "front", "prompt_zh": "头肩正面", "prompt_en": "head-and-shoulders front portrait"},
+    {"id": "head_three_quarter", "name_zh": "头部四分之三侧", "shot": "head_shoulders", "angle": "three_quarter", "prompt_zh": "头肩四分之三侧", "prompt_en": "head-and-shoulders three-quarter portrait"},
+    {"id": "expr_neutral", "name_zh": "平和", "shot": "head_shoulders", "angle": "front", "prompt_zh": "头肩正面，表情平和", "prompt_en": "head-and-shoulders front portrait, neutral expression"},
+    {"id": "expr_happy", "name_zh": "开心", "shot": "head_shoulders", "angle": "front", "prompt_zh": "头肩正面，轻微开心，嘴角轻提，嘴唇自然闭合", "prompt_en": "head-and-shoulders front portrait, subtle happiness, mouth corners slightly lifted, lips together"},
+    {"id": "expr_sad", "name_zh": "悲伤", "shot": "head_shoulders", "angle": "front", "prompt_zh": "头肩正面，轻微悲伤，眼眶湿润，嘴唇轻抿，眉毛保持自然", "prompt_en": "head-and-shoulders front portrait, subtle sadness, slightly wet eyes, lips pressed gently, brows remain natural"},
+    {"id": "expr_angry", "name_zh": "生气", "shot": "head_shoulders", "angle": "front", "prompt_zh": "头肩正面，克制怒意，眉内侧轻压，眼睛保持放松", "prompt_en": "head-and-shoulders front portrait, restrained anger, inner brows slightly lowered, eyes remain relaxed"},
+    {"id": "expr_surprised", "name_zh": "惊讶", "shot": "head_shoulders", "angle": "front", "prompt_zh": "头肩正面，轻微惊讶，眉毛微抬，眼睛略睁大，嘴唇闭合", "prompt_en": "head-and-shoulders front portrait, subtle surprise, brows slightly raised, eyes slightly widened, lips together"},
+    {"id": "expr_afraid", "name_zh": "害怕或紧张", "shot": "head_shoulders", "angle": "front", "prompt_zh": "头肩正面，轻微紧张，眼神收敛，肩膀略收，嘴唇闭合", "prompt_en": "head-and-shoulders front portrait, subtle nervousness, guarded gaze, shoulders slightly drawn in, lips together"}
+  ]
+}

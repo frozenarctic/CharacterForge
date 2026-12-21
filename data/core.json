@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "project": "HumanIDAtlas",
+    "schema_version": 1,
+    "purpose": "动物系驱动的长期角色身份与中性多视图文生图指令"
+  },
+  "blocks": [
+    {"id": "BASE", "name_zh": "基底"},
+    {"id": "FACE", "name_zh": "脸部"},
+    {"id": "HAIR", "name_zh": "发型"},
+    {"id": "SKIN", "name_zh": "皮肤"},
+    {"id": "BODY", "name_zh": "体型"}
+  ],
+  "ethnicities": [
+    {"id": "", "name_zh": "不指定", "prompt_en": ""},
+    {"id": "east_asian", "name_zh": "东亚", "prompt_en": "East Asian"},
+    {"id": "southeast_asian", "name_zh": "东南亚", "prompt_en": "Southeast Asian"},
+    {"id": "south_asian", "name_zh": "南亚", "prompt_en": "South Asian"},
+    {"id": "european", "name_zh": "欧洲", "prompt_en": "European"},
+    {"id": "african", "name_zh": "非洲", "prompt_en": "African"},
+    {"id": "latin", "name_zh": "拉丁美洲", "prompt_en": "Latin American"},
+    {"id": "mixed", "name_zh": "混血", "prompt_en": "mixed heritage"}
+  ],
+  "appearance_goals": [
+    {"id": "idealized", "name_zh": "理想化美貌", "prompt_en": "balanced facial proportions, harmonious features, healthy natural skin texture, subtle natural asymmetry"},
+    {"id": "natural", "name_zh": "自然普通", "prompt_en": "average facial proportions, natural unembellished features, realistic skin texture, no exaggerated facial traits"},
+    {"id": "distinctive", "name_zh": "鲜明非典型", "prompt_en": "distinctive facial proportions, natural asymmetry, an unconventional but coherent facial structure"},
+    {"id": "unpolished", "name_zh": "刻意不修饰", "prompt_en": "noticeable facial asymmetry, irregular feature proportions, visible skin texture, uneven facial contours"}
+  ],
+  "axes": [
+    {"id": "face_shape", "block": "FACE", "name_zh": "整体脸型", "options": [
+      {"id": "oval", "name_zh": "椭圆脸", "prompt_en": "oval face"},
+      {"id": "round", "name_zh": "圆脸", "prompt_en": "round face"},
+      {"id": "inverted_triangle", "name_zh": "倒三角脸", "prompt_en": "inverted-triangle facial contour"},
+      {"id": "long_narrow", "name_zh": "窄长脸", "prompt_en": "long narrow face"},
+      {"id": "broad", "name_zh": "阔面", "prompt_en": "broad balanced facial contour"},
+      {"id": "square", "name_zh": "方脸", "prompt_en": "square face"}
+    ]},
+    {"id": "face_ratio", "block": "FACE", "name_zh": "面部比例", "options": [
+      {"id": "short_lower", "name_zh": "下庭偏短", "prompt_en": "short lower facial third"},
+      {"id": "long_midface", "name_zh": "中庭偏长", "prompt_en": "long middle facial third"},
+      {"id": "balanced", "name_zh": "比例均衡", "prompt_en": "balanced facial thirds"}
+    ]},
+    {"id": "eye_shape", "block": "FACE", "name_zh": "眼型", "options": [
+      {"id": "almond", "name_zh": "杏眼", "prompt_en": "almond-shaped eyes"},
+      {"id": "round", "name_zh": "圆眼", "prompt_en": "round eyes"},
+      {"id": "long", "name_zh": "细长眼", "prompt_en": "long narrow eyes"},
+      {"id": "large_round", "name_zh": "大圆眼", "prompt_en": "large round eyes"},
+      {"id": "large_long", "name_zh": "大而长的眼睛", "prompt_en": "large elongated eyes"},
+      {"id": "sharp", "name_zh": "锐利眼形", "prompt_en": "sharp piercing eyes"}
+    ]},
+    {"id": "eye_tilt", "block": "FACE", "name_zh": "眼尾走势", "options": [
+      {"id": "upturned", "name_zh": "上扬", "prompt_en": "upturned outer eye corners"},
+      {"id": "slight_upturned", "name_zh": "轻微上扬", "prompt_en": "subtly upturned outer eye corners"},
+      {"id": "downturned", "name_zh": "下垂", "prompt_en": "downturned outer eye corners"},
+      {"id": "level", "name_zh": "平直", "prompt_en": "level outer eye corners"}
+    ]},
+    {"id": "eye_spacing", "block": "FACE", "name_zh": "眼距", "options": [
+      {"id": "wide", "name_zh": "宽眼距", "prompt_en": "wide-set eyes"},
+      {"id": "close", "name_zh": "近眼距", "prompt_en": "close-set eyes"},
+      {"id": "average", "name_zh": "眼距适中", "prompt_en": "average eye spacing"}
+    ]},
+    {"id": "eye_canthus", "block": "FACE", "name_zh": "内眼角", "options": [
+      {"id": "pointed", "name_zh": "尖锐", "prompt_en": "pointed inner eye corners"},
+      {"id": "pointed_downturned", "name_zh": "尖锐下勾", "prompt_en": "pointed slightly downturned inner eye corners"},
+      {"id": "rounded", "name_zh": "圆钝", "prompt_en": "rounded inner eye corners"}
+    ]},
+    {"id": "eye_lid_coverage", "block": "FACE", "name_zh": "眼睑遮瞳", "options": [
+      {"id": "slight", "name_zh": "轻度遮瞳", "prompt_en": "slight upper eyelid coverage of the irises"},
+      {"id": "natural", "name_zh": "自然遮盖", "prompt_en": "natural upper eyelid coverage"}
+    ]},
+    {"id": "eye_size", "block": "FACE", "name_zh": "眼睛占比", "options": [
+      {"id": "large", "name_zh": "偏大", "prompt_en": "large eyes with slightly protruding eyeballs"},
+      {"id": "medium", "name_zh": "适中", "prompt_en": "medium-sized eyes"},
+      {"id": "small", "name_zh": "偏小", "prompt_en": "small eyes"}
+    ]},
+    {"id": "eye_undereye", "block": "FACE", "name_zh": "下眼睑", "options": [
+      {"id": "curved", "name_zh": "弧度明显", "prompt_en": "pronounced lower eyelid curvature"},
+      {"id": "natural", "name_zh": "自然弧度", "prompt_en": "natural lower eyelid contour"}
+    ]},
+    {"id": "iris_color", "block": "FACE", "name_zh": "虹膜", "options": [
+      {"id": "dark_clear", "name_zh": "深色清亮", "prompt_en": "clearly visible dark irises"},
+      {"id": "dark", "name_zh": "深色", "prompt_en": "dark irises"},
+      {"id": "brown", "name_zh": "棕色", "prompt_en": "brown irises"},
+      {"id": "gray_blue", "name_zh": "灰蓝", "prompt_en": "gray-blue irises"}
+    ]},
+    {"id": "eye_socket", "block": "FACE", "name_zh": "眼窝", "options": [
+      {"id": "deep", "name_zh": "深眼窝", "prompt_en": "deep-set eyes"},
+      {"id": "average", "name_zh": "眼窝适中", "prompt_en": "average eye socket depth"},
+      {"id": "shallow", "name_zh": "浅眼窝", "prompt_en": "shallow eye sockets"}
+    ]},
+    {"id": "nose_bridge_height", "block": "FACE", "name_zh": "鼻梁高度", "options": [
+      {"id": "high", "name_zh": "高挺", "prompt_en": "high nose bridge"},
+      {"id": "average", "name_zh": "适中", "prompt_en": "average nose bridge height"},
+      {"id": "low", "name_zh": "低缓", "prompt_en": "low gentle nose bridge"}
+    ]},
+    {"id": "nose_bridge_width", "block": "FACE", "name_zh": "鼻骨宽度", "options": [
+      {"id": "narrow", "name_zh": "细窄", "prompt_en": "narrow nose bridge"},
+      {"id": "average", "name_zh": "适中", "prompt_en": "average nose bridge width"},
+      {"id": "broad", "name_zh": "较宽", "prompt_en": "broad nose bridge"}
+    ]},
+    {"id": "nose_dorsum", "block": "FACE", "name_zh": "鼻背轮廓", "options": [
+      {"id": "straight", "name_zh": "平直", "prompt_zh": "鼻背线条平直，呈直鼻轮廓", "prompt_en": "a straight nasal dorsum with a clean Greek nose bridge profile", "source": ["wikiHowNose", "fluxFaceFeatures", "midjourneyPromptDataset"]},
+      {"id": "slight_concave", "name_zh": "轻度内凹", "prompt_zh": "鼻背线条轻度向内凹，呈柔和凹弧", "prompt_en": "a slightly concave, softly scooped nasal dorsum", "source": ["wikiHowNose", "midjourneyPromptDataset"]},
+      {"id": "concave", "name_zh": "明显内凹", "prompt_zh": "鼻背线条明显向内凹陷，呈凹弧轮廓", "prompt_en": "a markedly concave, scooped nasal dorsum", "source": ["wikiHowNose", "midjourneyPromptDataset"]},
+      {"id": "slight_convex", "name_zh": "轻度外凸", "prompt_zh": "鼻背线条轻度向外凸", "prompt_en": "a slightly convex nasal dorsum", "source": ["wikiHowNose", "midjourneyPromptDataset"]},
+      {"id": "roman", "name_zh": "罗马鼻", "prompt_zh": "鼻背平直，中部带轻微隆起，呈罗马鼻轮廓", "prompt_en": "a Roman nose with a straight nasal bridge and a subtle dorsal hump", "source": ["wikiHowNose", "fluxFaceFeatures", "vnccsFaceFeatures", "midjourneyPromptDataset"]},
+      {"id": "hump", "name_zh": "明显驼峰", "prompt_zh": "鼻背中部明显隆起形成驼峰", "prompt_en": "a nasal dorsum with a pronounced dorsal hump", "source": ["wikiHowNose", "vnccsFaceFeatures", "midjourneyPromptDataset"]},
+      {"id": "hooked", "name_zh": "下勾（鹰钩）", "prompt_zh": "鼻背呈下勾弧线，向鼻尖方向下弯，呈鹰钩鼻轮廓", "prompt_en": "an aquiline, hooked nose with a hawk-like nasal bridge curving downward toward the tip", "source": ["wikiHowNose", "fluxFaceFeatures", "vnccsFaceFeatures", "midjourneyPromptDataset"]},
+      {"id": "wavy", "name_zh": "波状起伏", "prompt_zh": "鼻背线条呈波浪状起伏", "prompt_en": "an uneven wavy nasal dorsum", "source": ["midjourneyPromptDataset"]}
+    ]},
+    {"id": "nose_tip_definition", "block": "FACE", "name_zh": "鼻头形态", "options": [
+      {"id": "rounded", "name_zh": "圆润", "prompt_en": "rounded nose tip"},
+      {"id": "blunt", "name_zh": "圆钝", "prompt_en": "blunt rounded nose tip"},
+      {"id": "pointed", "name_zh": "尖细", "prompt_en": "pointed nose tip"},
+      {"id": "small_upturned", "name_zh": "小巧微翘", "prompt_en": "small nose with a slightly upturned tip"}
+    ]},
+    {"id": "cheekbone_projection", "block": "FACE", "name_zh": "颧骨前突", "options": [
+      {"id": "prominent", "name_zh": "明显", "prompt_en": "prominent cheekbone projection"},
+      {"id": "average", "name_zh": "适中", "prompt_en": "average cheekbone projection"},
+      {"id": "low", "name_zh": "低平", "prompt_en": "low gently projecting cheekbones"}
+    ]},
+    {"id": "cheekbone_width", "block": "FACE", "name_zh": "颧骨宽度", "options": [
+      {"id": "wide", "name_zh": "较宽平缓", "prompt_en": "wide gently projecting cheekbones"},
+      {"id": "average", "name_zh": "适中", "prompt_en": "average cheekbone width"},
+      {"id": "narrow", "name_zh": "较窄", "prompt_en": "narrow cheekbones"}
+    ]},
+    {"id": "jaw_width", "block": "FACE", "name_zh": "下颌宽度", "options": [
+      {"id": "wide", "name_zh": "宽方有量感", "prompt_en": "wide square jaw"},
+      {"id": "strong", "name_zh": "清楚有力", "prompt_en": "wide strong jaw"},
+      {"id": "narrow", "name_zh": "收窄", "prompt_en": "tapered narrow jaw"},
+      {"id": "average", "name_zh": "适中", "prompt_en": "average jaw width"}
+    ]},
+    {"id": "jaw_angle_definition", "block": "FACE", "name_zh": "下颌线", "options": [
+      {"id": "defined", "name_zh": "清楚但不过度", "prompt_en": "a defined but not overly heavy jawline"},
+      {"id": "soft", "name_zh": "柔和", "prompt_en": "soft jawline"},
+      {"id": "sharp", "name_zh": "锐利", "prompt_en": "sleek sharp jawline"}
+    ]},
+    {"id": "chin_shape", "block": "FACE", "name_zh": "下巴形态", "options": [
+      {"id": "pointed", "name_zh": "尖下巴", "prompt_en": "pointed chin"},
+      {"id": "rounded", "name_zh": "圆下巴", "prompt_en": "rounded chin"},
+      {"id": "short", "name_zh": "短下巴", "prompt_en": "short chin"},
+      {"id": "long", "name_zh": "长方下巴", "prompt_en": "long chin"},
+      {"id": "average", "name_zh": "适中", "prompt_en": "average chin shape"}
+    ]},
+    {"id": "buccal_fullness", "block": "FACE", "name_zh": "面颊饱满度", "options": [
+      {"id": "full", "name_zh": "饱满", "prompt_en": "full cheeks"},
+      {"id": "average", "name_zh": "适中", "prompt_en": "moderate cheek fullness"},
+      {"id": "low", "name_zh": "清瘦", "prompt_en": "lean cheeks"}
+    ]},
+    {"id": "face_volume", "block": "FACE", "name_zh": "面部软组织", "options": [
+      {"id": "balanced", "name_zh": "适度", "prompt_en": "balanced facial soft tissue"},
+      {"id": "thin", "name_zh": "较薄", "prompt_en": "thin facial soft tissue"},
+      {"id": "full", "name_zh": "饱满", "prompt_en": "full facial soft tissue"}
+    ]},
+    {"id": "mouth_corners", "block": "FACE", "name_zh": "嘴角", "options": [
+      {"id": "upturned", "name_zh": "微翘", "prompt_zh": "嘴角自然微微上扬，静态时也带微笑感", "prompt_en": "naturally upturned mouth corners with a faint resting smile"},
+      {"id": "downturned", "name_zh": "微垂", "prompt_zh": "嘴角自然微微下垂，略呈覆舟形", "prompt_en": "slightly downturned mouth corners"},
+      {"id": "level", "name_zh": "平直", "prompt_zh": "嘴角平直，自然放松", "prompt_en": "level relaxed mouth corners"}
+    ]},
+    {"id": "lip_shape", "block": "FACE", "name_zh": "唇形", "options": [
+      {"id": "standard", "name_zh": "标准唇", "summary_zh": "厚薄适中，唇线与唇峰清晰", "prompt_zh": "唇形为标准唇，厚薄适中，上唇略薄于下唇，唇线与唇峰清晰，轮廓端正匀称", "prompt_en": "standard lips with balanced thickness, the upper lip slightly thinner than the lower lip, a crisp lip line and defined cupid's bow, an even and balanced contour", "impression_zh": "端庄、自然平衡、容易驾驭各种妆容", "impression_en": "poised, naturally balanced, versatile across makeup styles", "female_impression_zh": "端庄、自然平衡、容易驾驭各种妆容", "female_impression_en": "poised, naturally balanced, versatile across makeup styles", "male_impression_zh": "端正稳重、自然耐看、干净利落", "male_impression_en": "upright and composed, naturally refined, clean and understated", "source": ["newBeautyPromiseLip", "zhihuLipShapes", "wikiHowLips"]},
+      {"id": "m_shaped", "name_zh": "M型唇", "summary_zh": "上唇明显M字转折，唇峰高于唇珠", "prompt_zh": "唇形为M型唇，上唇缘与上唇内侧有明显M字转折，唇峰高于唇珠，轮廓分明", "prompt_en": "M-shaped lips with a clearly defined M-shaped turn along the upper lip edge and inner line, cupid's bow peaks higher than the central lip bead, crisp contour", "impression_zh": "精致、立体、利落与时尚感", "impression_en": "refined, sculpted, sharp and fashionable", "female_impression_zh": "精致、立体、利落、时尚感", "female_impression_en": "refined, sculpted, sharp and fashionable", "male_impression_zh": "轮廓分明、精干锐利、有冷感", "male_impression_en": "sharply defined, lean and incisive, cool in presence", "source": ["newBeautyPromiseLip", "zhihuLipShapes"]},
+      {"id": "smiling", "name_zh": "微笑唇", "summary_zh": "嘴唇厚薄适中，上唇轮廓清晰", "prompt_zh": "唇形为微笑唇，嘴唇厚薄适中，唇形轮廓紧凑清晰，唇线干净", "prompt_en": "smiling lips with moderate thickness, a compact and clearly defined lip contour and a clean lip line", "impression_zh": "亲和力强、甜美、有精神", "impression_en": "approachable, sweet and lively", "female_impression_zh": "亲和力强、甜美、有精神", "female_impression_en": "approachable, sweet and lively", "male_impression_zh": "温和亲切、有亲和力、精神饱满", "male_impression_en": "warm and approachable, friendly and energetic", "source": ["newBeautyPromiseLip", "zhihuLipShapes"]},
+      {"id": "petal", "name_zh": "花瓣唇", "summary_zh": "上唇M字，下唇饱满中央微凹", "prompt_zh": "唇形为花瓣唇，上唇呈明显M字，下唇饱满且正中央有微微凹陷，形似两片花瓣", "prompt_en": "petal lips with a distinct M-shaped upper lip and full lower lip with a subtle central dip, resembling two petals", "impression_zh": "温柔、少女感十足、带有纯欲氛围", "impression_en": "gentle, girlish and softly alluring", "female_impression_zh": "温柔、少女感十足、带有纯欲氛围", "female_impression_en": "gentle, girlish and softly alluring", "male_impression_zh": "柔和秀气、少年感、干净温润", "male_impression_en": "soft and delicate, youthful and gently refined", "source": ["newBeautyPromiseLip", "zhihuLipShapes"]},
+      {"id": "pouty", "name_zh": "嘟嘟唇（樱桃唇）", "summary_zh": "嘴型小巧圆润，唇珠明显", "prompt_zh": "唇形为嘟嘟唇，嘴型偏小巧，上下唇圆润饱满，上唇中央有立体唇珠，下唇无明显凹沟", "prompt_en": "pouty cherry lips, small and rounded with plump upper and lower lips, a prominent three-dimensional central lip bead and a smooth lower lip without a distinct groove", "impression_zh": "可爱、减龄、无辜感", "impression_en": "cute, youthful and innocent", "female_impression_zh": "可爱、减龄、无辜感", "female_impression_en": "cute, youthful and innocent", "male_impression_zh": "幼态亲和、圆润柔和、少年感", "male_impression_en": "youthful and approachable, softly rounded, boyish charm", "source": ["newBeautyPromiseLip", "zhihuLipShapes"]},
+      {"id": "full", "name_zh": "厚唇（欧美唇）", "summary_zh": "上下唇丰满肥厚，唇线饱满流畅", "prompt_zh": "唇形为厚唇，上下唇丰满肥厚，唇峰与唇谷起伏较平缓，唇线饱满流畅", "prompt_en": "full thick lips, plump upper and lower lips with gently undulating peaks and valleys and smooth full lip contours", "impression_zh": "性感、大气、富有魅力与张力", "impression_en": "sensual, bold, charismatic and striking", "female_impression_zh": "性感、大气、富有魅力与张力", "female_impression_en": "sensual, bold, charismatic and striking", "male_impression_zh": "厚实沉稳、存在感强、有力量感", "male_impression_en": "full and grounded, strong presence, powerful", "source": ["newBeautyPromiseLip", "zhihuLipShapes", "fluxFaceFeatures", "vnccsFaceFeatures", "midjourneyPromptDataset"]},
+      {"id": "thin", "name_zh": "薄唇", "summary_zh": "上下唇偏薄，唇线平直无明显起伏", "prompt_zh": "唇形为薄唇，上下唇偏薄，唇线较平直，无明显起伏", "prompt_en": "thin lips, slim upper and lower lips with a mostly straight lip line and little contour undulation", "impression_zh": "冷静、理智、高冷或随性洒脱", "impression_en": "calm, rational, cool or casually free-spirited", "female_impression_zh": "冷静、理智、高冷或随性洒脱", "female_impression_en": "calm, rational, cool or casually free-spirited", "male_impression_zh": "冷峻克制、利落干练、随性", "male_impression_en": "coolly restrained, crisp and capable, casual", "source": ["newBeautyPromiseLip", "zhihuLipShapes", "fluxFaceFeatures", "vnccsFaceFeatures", "midjourneyPromptDataset"]},
+      {"id": "leaf_shaped", "name_zh": "叶型唇（椭圆唇）", "summary_zh": "上唇几乎无M字，线条圆弧像叶片", "prompt_zh": "唇形为叶型唇，上唇几乎没有M字转折，上下唇线条呈圆弧状，整体像一片叶子或椭圆", "prompt_en": "leaf-shaped oval lips with almost no M-shaped turn on the upper lip, softly rounded upper and lower lip contours and an overall leaf-like oval outline", "impression_zh": "柔和温婉，或带有中性、飒爽感", "impression_en": "gentle and graceful, or neutral and effortlessly cool", "female_impression_zh": "柔和温婉、清秀自然", "female_impression_en": "gentle, graceful and naturally delicate", "male_impression_zh": "温和清俊、中性飒爽", "male_impression_en": "soft-featured and clear, neutral and brisk", "source": ["newBeautyPromiseLip", "zhihuLipShapes"]}
+    ]},
+    {"id": "lip_projection", "block": "FACE", "name_zh": "唇部凹凸", "options": [
+      {"id": "recessed", "name_zh": "明显后缩", "prompt_zh": "嘴唇整体明显向后收，侧面呈内凹轮廓", "prompt_en": "markedly recessed lips with a retruded profile", "source": ["midjourneyPromptDataset"]},
+      {"id": "slightly_recessed", "name_zh": "轻微后缩", "prompt_zh": "嘴唇轻微向后收", "prompt_en": "slightly recessed lips", "source": ["midjourneyPromptDataset"]},
+      {"id": "balanced", "name_zh": "适中", "prompt_zh": "嘴唇前后位置适中，不凸不凹", "prompt_en": "lips with balanced forward projection", "source": ["midjourneyPromptDataset"]},
+      {"id": "slightly_protruding", "name_zh": "轻微前突", "prompt_zh": "嘴唇轻微向前突出", "prompt_en": "slightly protruding lips", "source": ["midjourneyPromptDataset"]},
+      {"id": "protruding", "name_zh": "明显前突", "prompt_zh": "嘴唇明显向前突出，呈前凸轮廓", "prompt_en": "prominently protruding lips with a pronounced forward projection", "source": ["midjourneyPromptDataset"]}
+    ]},
+    {"id": "mouth_width", "block": "FACE", "name_zh": "嘴宽", "options": [
+      {"id": "wide", "name_zh": "偏大", "prompt_zh": "嘴宽偏大", "prompt_en": "wide mouth"},
+      {"id": "small", "name_zh": "偏小", "prompt_zh": "嘴宽偏小，呈樱桃小嘴感", "prompt_en": "small mouth"},
+      {"id": "average", "name_zh": "适中", "prompt_zh": "嘴宽适中", "prompt_en": "average mouth width"}
+    ]},
+    {"id": "ear_protrusion", "block": "FACE", "name_zh": "耳廓外展", "options": [
+      {"id": "prominent", "name_zh": "招风耳", "prompt_en": "prominent ears"},
+      {"id": "average", "name_zh": "自然贴附", "prompt_en": "naturally attached ears"}
+    ]},
+    {"id": "neck", "block": "FACE", "name_zh": "颈部", "options": [
+      {"id": "slender", "name_zh": "修长", "prompt_en": "graceful slender neck"},
+      {"id": "average", "name_zh": "适中", "prompt_en": "average neck proportions"},
+      {"id": "strong", "name_zh": "有力", "prompt_en": "strong neck"}
+    ]},
+    {"id": "skin_tone", "block": "SKIN", "name_zh": "肤色", "options": [
+      {"id": "porcelain", "name_zh": "瓷白", "prompt_zh": "肤色极浅，细腻匀净，呈瓷白色", "prompt_en": "porcelain skin", "group_zh": "自然肤色"},
+      {"id": "fair", "name_zh": "白皙", "prompt_zh": "肤色白皙", "prompt_en": "fair skin", "group_zh": "自然肤色"},
+      {"id": "ivory", "name_zh": "象牙白", "prompt_zh": "肤色白皙，呈柔和象牙色", "prompt_en": "ivory skin", "group_zh": "自然肤色"},
+      {"id": "light_beige", "name_zh": "浅米色", "prompt_zh": "肤色偏浅，呈柔和浅米色", "prompt_en": "light beige skin", "group_zh": "自然肤色"},
+      {"id": "wheat", "name_zh": "小麦色", "prompt_zh": "肤色呈健康小麦色", "prompt_en": "light tan skin", "group_zh": "自然肤色"},
+      {"id": "honey", "name_zh": "蜜色", "prompt_zh": "肤色呈蜂蜜般暖金色", "prompt_en": "honey-golden skin", "group_zh": "自然肤色"},
+      {"id": "bronze", "name_zh": "古铜色", "prompt_zh": "肤色呈古铜色", "prompt_en": "bronzed skin", "group_zh": "自然肤色"},
+      {"id": "olive", "name_zh": "橄榄色", "prompt_zh": "肤色中等，带柔和橄榄绿调", "prompt_en": "medium olive skin", "group_zh": "自然肤色"},
+      {"id": "deep_brown", "name_zh": "深棕", "prompt_zh": "肤色呈深棕色", "prompt_en": "deep brown skin", "group_zh": "自然肤色"},
+      {"id": "ebony", "name_zh": "黝黑", "prompt_zh": "肤色黝黑，呈极深棕色", "prompt_en": "deep ebony skin", "group_zh": "自然肤色"},
+      {"id": "red", "name_zh": "红色", "prompt_zh": "皮肤呈红色", "prompt_en": "crimson skin", "group_zh": "奇幻肤色"},
+      {"id": "blue", "name_zh": "蓝色", "prompt_zh": "皮肤呈蓝色", "prompt_en": "blue skin", "group_zh": "奇幻肤色"},
+      {"id": "green", "name_zh": "绿色", "prompt_zh": "皮肤呈绿色", "prompt_en": "green skin", "group_zh": "奇幻肤色"},
+      {"id": "purple", "name_zh": "紫色", "prompt_zh": "皮肤呈紫色", "prompt_en": "purple skin", "group_zh": "奇幻肤色"},
+      {"id": "gray", "name_zh": "灰色", "prompt_zh": "皮肤呈灰色", "prompt_en": "gray skin", "group_zh": "奇幻肤色"},
+      {"id": "gold", "name_zh": "金色", "prompt_zh": "皮肤呈金色", "prompt_en": "golden skin", "group_zh": "奇幻肤色"},
+      {"id": "silver", "name_zh": "银色", "prompt_zh": "皮肤呈银色", "prompt_en": "silver skin", "group_zh": "奇幻肤色"}
+    ]},
+    {"id": "skin_complexion", "block": "SKIN", "name_zh": "皮肤血色", "options": [
+      {"id": "rosy", "name_zh": "红润", "prompt_zh": "皮肤红润，透着健康血色", "prompt_en": "rosy skin with a healthy flush", "overlay_zh": "透着健康红润", "overlay_en": "a healthy rosy flush"},
+      {"id": "pale", "name_zh": "病态苍白", "prompt_zh": "皮肤苍白，血色匮乏，呈病态苍白", "prompt_en": "sickly pale skin with a bloodless appearance", "overlay_zh": "显得病态苍白，血色匮乏", "overlay_en": "a sickly pale, bloodless look"},
+      {"id": "sallow", "name_zh": "蜡黄", "prompt_zh": "皮肤蜡黄，略显暗沉", "prompt_en": "sallow yellowish skin", "overlay_zh": "泛着蜡黄，略显暗沉", "overlay_en": "a sallow yellowish cast, slightly dull"},
+      {"id": "ashen", "name_zh": "青灰", "prompt_zh": "皮肤泛青灰色，色调晦暗", "prompt_en": "ashen grayish skin", "overlay_zh": "泛着青灰，色调晦暗", "overlay_en": "an ashen grayish cast"},
+      {"id": "cyanotic", "name_zh": "青紫", "prompt_zh": "皮肤泛青紫色，血色不畅", "prompt_en": "cyanotic bluish-purple skin", "overlay_zh": "泛着青紫，血色不畅", "overlay_en": "a cyanotic bluish-purple cast"}
+    ]},
+    {"id": "skin_pores", "block": "SKIN", "name_zh": "毛孔", "options": [
+      {"id": "minimal", "name_zh": "不明显", "prompt_zh": "毛孔几乎不可见", "prompt_en": "barely visible pores"},
+      {"id": "fine", "name_zh": "细小", "prompt_zh": "毛孔细小", "prompt_en": "fine pores"},
+      {"id": "visible", "name_zh": "可见", "prompt_zh": "毛孔清晰可见", "prompt_en": "clearly visible pores"},
+      {"id": "enlarged", "name_zh": "粗大", "prompt_zh": "毛孔粗大，皮肤纹理粗糙", "prompt_en": "enlarged pores with coarse skin texture"}
+    ]},
+    {"id": "vellus_hair", "block": "SKIN", "name_zh": "汗毛", "options": [
+      {"id": "minimal", "name_zh": "不明显", "prompt_zh": "汗毛几乎不可见", "prompt_en": "barely visible vellus hair"},
+      {"id": "fine", "name_zh": "细密", "prompt_zh": "皮肤表面有细密浅色汗毛", "prompt_en": "fine light vellus hair"},
+      {"id": "visible", "name_zh": "可见", "prompt_zh": "皮肤表面可见细汗毛", "prompt_en": "visible fine vellus hair"}
+    ]},
+    {"id": "translucency", "block": "SKIN", "name_zh": "透明度", "options": [
+      {"id": "opaque", "name_zh": "较不透明", "prompt_en": "relatively opaque skin with minimal light transmission"},
+      {"id": "natural", "name_zh": "自然透明度", "prompt_en": "natural subsurface scattering, softly translucent skin"},
+      {"id": "high", "name_zh": "较薄透明", "prompt_zh": "皮肤较薄，透光性较强", "prompt_en": "thin translucent skin with noticeable light transmission"}
+    ]},
+    {"id": "vein_visibility", "block": "SKIN", "name_zh": "皮下血管", "options": [
+      {"id": "none", "name_zh": "不可见", "prompt_zh": "皮肤下看不到青色血管", "prompt_en": "no visible subcutaneous veins"},
+      {"id": "faint", "name_zh": "隐约可见", "prompt_zh": "皮肤较薄处隐约透出淡青色血管", "prompt_en": "faint bluish veins subtly visible under thin skin"},
+      {"id": "visible", "name_zh": "清晰可见", "prompt_zh": "皮下青色血管清晰可见", "prompt_en": "clearly visible bluish veins under translucent skin"}
+    ]},
+    {"id": "roughness", "block": "SKIN", "name_zh": "粗糙度", "options": [
+      {"id": "smooth", "name_zh": "平滑", "prompt_en": "smooth even skin texture"},
+      {"id": "fine", "name_zh": "自然细纹理", "prompt_en": "fine natural skin texture"},
+      {"id": "rough", "name_zh": "局部粗糙", "prompt_en": "localized rough uneven skin texture"},
+      {"id": "flaky", "name_zh": "脱屑不平", "prompt_en": "rough flaky patches on the skin"}
+    ]},
+    {"id": "skin_finish", "block": "SKIN", "name_zh": "表面光泽", "options": [
+      {"id": "matte", "name_zh": "哑光", "prompt_en": "matte skin finish"},
+      {"id": "natural", "name_zh": "自然光泽", "prompt_en": "natural skin sheen"},
+      {"id": "dewy", "name_zh": "水润光泽", "prompt_en": "dewy hydrated skin finish"},
+      {"id": "oily", "name_zh": "油光", "prompt_en": "oily skin sheen"}
+    ]},
+    {"id": "body_shape", "block": "BODY", "name_zh": "身体轮廓", "options": [
+      {"id": "balanced", "name_zh": "均衡", "prompt_en": "balanced human body proportions"},
+      {"id": "lean", "name_zh": "修长", "prompt_en": "lean elongated human figure"},
+      {"id": "rounded", "name_zh": "圆润", "prompt_en": "rounded human body silhouette"},
+      {"id": "inverted_triangle", "name_zh": "倒三角", "prompt_en": "inverted-triangle human body shape with shoulders wider than the hips"},
+      {"id": "rectangle", "name_zh": "矩形", "prompt_en": "rectangular human body shape with a relatively straight silhouette"}
+    ]},
+    {"id": "body_composition", "block": "BODY", "name_zh": "身体组成", "options": [
+      {"id": "slim", "name_zh": "纤细", "prompt_en": "slim build"},
+      {"id": "athletic", "name_zh": "运动型", "prompt_en": "athletic build"},
+      {"id": "soft", "name_zh": "柔软丰满", "prompt_en": "soft full build"},
+      {"id": "average", "name_zh": "普通", "prompt_en": "average build"}
+    ]},
+    {"id": "frame_size", "block": "BODY", "name_zh": "骨架", "options": [
+      {"id": "small", "name_zh": "细窄骨架", "prompt_en": "small narrow skeletal frame"},
+      {"id": "average", "name_zh": "适中骨架", "prompt_en": "average skeletal frame"},
+      {"id": "large", "name_zh": "宽阔骨架", "prompt_en": "broad skeletal frame"}
+    ]}
+  ],
+  "prototypes": [
+    {"id": "cat", "name_zh": "猫系", "label_en": "cat-like eyes", "role_zh": "冷艳、傲娇、神秘人物、危险盟友", "modifier_en": "cool and aloof expression, subtle smirk", "shared": [["eye_shape","almond"],["eye_tilt","upturned"],["eye_canthus","pointed"],["eye_lid_coverage","slight"],["face_ratio","short_lower"],["buccal_fullness","full"],["lip_shape","pouty"],["mouth_corners","upturned"]]},
+    {"id": "dog", "name_zh": "犬系", "label_en": "puppy-like eyes", "role_zh": "亲和、忠诚、邻家人物、治愈者", "modifier_en": "warm and innocent smile, youthful and friendly presence", "shared": [["face_shape","round"],["eye_shape","round"],["eye_tilt","downturned"],["nose_tip_definition","rounded"],["nose_bridge_height","low"],["chin_shape","short"],["lip_shape","full"]]},
+    {"id": "rabbit", "name_zh": "兔系", "label_en": "bunny-like face", "role_zh": "甜美、纯真、少年感、校园人物", "modifier_en": "sweet and youthful appearance", "shared": [["face_shape","round"],["face_volume","balanced"],["buccal_fullness","full"],["eye_shape","round"],["eye_tilt","level"],["nose_tip_definition","small_upturned"],["cheekbone_projection","low"]]},
+    {"id": "fox", "name_zh": "狐系", "label_en": "fox-like eyes", "role_zh": "魅惑、精明、谋略家、复杂魅力型角色", "modifier_en": "alluring and mysterious aura", "shared": [["face_shape","inverted_triangle"],["eye_shape","long"],["eye_tilt","upturned"],["eye_canthus","pointed_downturned"],["nose_bridge_width","narrow"],["chin_shape","pointed"],["lip_shape","pouty"]]},
+    {"id": "deer", "name_zh": "鹿系", "label_en": "deer-like eyes", "role_zh": "清澈、灵气、自然、诗意、文艺型角色", "modifier_en": "pure and ethereal presence", "shared": [["face_shape","oval"],["eye_shape","round"],["eye_size","large"],["eye_undereye","curved"],["iris_color","brown"],["iris_depth","dark"],["nose_tip_definition","blunt"],["nose_bridge_height","low"],["jaw_angle_definition","soft"],["neck","slender"]]},
+    {"id": "snake", "name_zh": "蛇系", "label_en": "snake-like features", "role_zh": "冷艳、危险、克制的反派、神秘专业人士", "modifier_en": "cold and charismatic expression", "shared": [["face_shape","long_narrow"],["eye_shape","long"],["eye_canthus","pointed_downturned"],["nose_bridge_height","high"],["cheekbone_projection","prominent"],["lip_shape","thin"],["mouth_width","small"]]},
+    {"id": "wolf", "name_zh": "狼系", "label_en": "wolf-like features", "role_zh": "强势、领袖、战士、竞争者", "modifier_en": "commanding and self-possessed presence", "shared": [["face_shape","long_narrow"],["eye_spacing","close"],["eye_socket","deep"],["cheekbone_projection","prominent"],["nose_bridge_height","high"],["jaw_width","strong"],["face_volume","thin"]]},
+    {"id": "bird", "name_zh": "鸟系", "label_en": "bird-like features", "role_zh": "机灵、轻盈、精致、敏捷型角色", "modifier_en": "quick-witted and alert presence", "shared": [["face_shape","long_narrow"],["nose_bridge_height","high"],["mouth_width","small"],["lip_projection","slightly_protruding"],["chin_shape","pointed"]]},
+    {"id": "catfish", "name_zh": "鲶鱼系", "label_en": "catfish-like features", "role_zh": "疏离、时尚、非典型主角、艺术家", "modifier_en": "detached and editorial presence", "shared": [["eye_spacing","wide"],["eye_shape","long"],["cheekbone_width","wide"],["nose_bridge_height","low"],["jaw_width","wide"],["mouth_width","wide"],["lip_shape","full"]]},
+    {"id": "pig", "name_zh": "猪系", "label_en": "pig-like features", "role_zh": "幼态、憨实、亲切、生活化角色", "modifier_en": "warm and unpretentious presence", "shared": [["face_shape","round"],["face_ratio","short_lower"],["buccal_fullness","full"],["nose_bridge_height","low"],["nose_tip_definition","blunt"],["lip_shape","full"]]},
+    {"id": "frog", "name_zh": "蛙系", "label_en": "frog-like features", "role_zh": "个性鲜明、幻想人物、喜剧或非常规角色", "modifier_en": "distinctive and animated presence", "shared": [["eye_size","large"],["face_ratio","short_lower"],["buccal_fullness","full"],["lip_shape","full"],["lip_projection","protruding"]]},
+    {"id": "dragon", "name_zh": "龙系", "label_en": "dragon-like eyes", "role_zh": "帝王、领袖、神话人物、威严或复杂主角", "modifier_en": "regal and opulent, poised and authoritative, quiet power", "shared": [["eye_spacing","wide"],["eye_shape","long"],["eye_size","large"],["eye_tilt","slight_upturned"],["face_shape","broad"],["nose_bridge_height","high"],["nose_dorsum","straight"],["nose_tip_definition","rounded"],["jaw_angle_definition","defined"],["mouth_corners","downturned"]], "female_overrides": [["face_volume","balanced"],["jaw_width","average"]], "male_overrides": [["face_volume","thin"],["jaw_width","strong"],["eye_socket","deep"]]},
+    {"id": "horse", "name_zh": "马系", "label_en": "horse-like features", "role_zh": "骑士、贵族、精英职业者、成熟谋士", "modifier_en": "refined, aristocratic and disciplined presence", "shared": [["face_shape","long_narrow"],["face_ratio","long_midface"],["jaw_angle_definition","defined"],["chin_shape","long"],["lip_projection","slightly_protruding"],["nose_bridge_height","high"]]},
+    {"id": "monkey", "name_zh": "猴系", "label_en": "monkey-like features", "role_zh": "反叛少年、机敏行动者、带野性的英雄", "modifier_en": "lively, rebellious and quick-witted presence", "shared": [["face_shape","long_narrow"],["eye_socket","deep"],["eye_shape","round"],["ear_protrusion","prominent"],["lip_projection","slightly_protruding"],["nose_bridge_height","high"]]},
+    {"id": "eagle", "name_zh": "鹰系", "label_en": "eagle-like features", "role_zh": "猎手、战略家、冷峻专业人士、压迫感强的对手", "modifier_en": "focused, austere and intimidating presence", "shared": [["eye_socket","deep"],["eye_canthus","pointed"],["nose_dorsum","hooked"],["buccal_fullness","low"],["jaw_angle_definition","sharp"]]},
+    {"id": "leopard", "name_zh": "豹系", "label_en": "leopard-like features", "role_zh": "刺客、运动员、神秘竞争者、敏捷的反英雄", "modifier_en": "agile, controlled and enigmatic presence", "shared": [["cheekbone_width","wide"],["jaw_width","narrow"],["eye_shape","angular"],["face_volume","thin"],["cheekbone_projection","prominent"]]}
+  ],
+  "presentation": {
+    "views": [
+      {"id": "full_front", "name_zh": "全身正面", "prompt_en": "full-body front view, eye-level camera, centered composition"},
+      {"id": "full_three_quarter", "name_zh": "全身四分之三侧", "prompt_en": "full-body three-quarter view, eye-level camera, centered composition"},
+      {"id": "full_profile", "name_zh": "全身正侧", "prompt_en": "full-body profile view, eye-level camera, centered composition"},
+      {"id": "full_back", "name_zh": "全身背面", "prompt_en": "full-body back view, eye-level camera, centered composition"},
+      {"id": "head_front", "name_zh": "头部正面", "prompt_en": "head-and-shoulders front portrait, eye-level camera, sharp focus on the eyes"},
+      {"id": "head_three_quarter", "name_zh": "头部四分之三侧", "prompt_en": "head-and-shoulders three-quarter portrait, eye-level camera, sharp focus on the eyes"}
+    ],
+    "underwear": "plain mid-gray #808080 seamless background, neutral standing pose with relaxed arms, neutral expression, wearing a simple gray bikini swimsuit",
+    "underwear_zh": "中灰 #808080 无缝背景，自然站姿，双臂放松，中性表情，穿着灰色比基尼泳衣",
+    "nude": "plain mid-gray #808080 seamless background, neutral standing pose with relaxed arms, neutral expression, fully nude with the entire body uncovered, breasts including nipples and genitals fully exposed, with no clothing, underwear, swimwear, or fabric covering any part of the body",
+    "nude_zh": "中灰 #808080 无缝背景，自然站姿，双臂放松，中性表情，全身赤裸，胸部（含乳头）与私处完全裸露，没有任何衣物、内衣、泳衣或布料遮挡身体任何部位"
+  }
+}

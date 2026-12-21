@@ -1,0 +1,120 @@
+{
+  "references": {
+    "samizadeh2018": {"title": "Ideals of Facial Beauty Amongst the Chinese Population", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6280816/"},
+    "lmskin2023": {"title": "Facial Shape Classification", "url": "https://lmskincentre.com/en/skin-blog/body-contouring/facial-shape-classification-2/"},
+    "naini2011": {"title": "Facial Type: frontal and profile analysis", "url": "https://plasticsurgerykey.com/facial-type-3/"},
+    "almeida2010": {"title": "Influence of mandibular sagittal position on facial esthetics", "url": "https://www.scielo.br/j/dpjo/a/XNNSt3zD8v7cX843hmV8fcK/?lang=en"},
+    "park2020": {"title": "Orthognathic Surgery to Improve Facial Profile", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7954391/"},
+    "wikiHowNose": {"title": "12 Different Types of Noses & What They Mean", "url": "https://www.wikihow.com/Different-Types-of-Noses"},
+    "wikiHowLips": {"title": "9 Different Types of Lip Shapes", "url": "https://www.wikihow.com/Lip-Shapes"},
+    "fluxFaceFeatures": {"title": "Flux Prompt Generator - Face Features", "url": "https://github.com/fairy-root/Flux-Prompt-Generator/blob/main/data/face_features.json"},
+    "vnccsFaceFeatures": {"title": "ComfyUI VNCCS - Character Presets", "url": "https://github.com/AHEKOT/ComfyUI_VNCCS/blob/main/character_template/character_presets_v2.json"},
+    "midjourneyPromptDataset": {"title": "Midjourney Prompts Dataset", "url": "https://huggingface.co/datasets/vivym/midjourney-prompts"},
+    "newBeautyPromiseLip": {"title": "常見唇型怎麼看？微笑唇的 3 項比例與設計重點", "url": "https://www.newbeautypromise.com.tw/2026/05/27/lip-shape-variations/"},
+    "zhihuLipShapes": {"title": "现下流行的12种唇形，你属于哪一种？", "url": "https://zhuanlan.zhihu.com/p/351994588"}
+  },
+  "face_shape_axis": {"id": "face_shape", "block": "FACE", "section": "frontal", "name_zh": "整体脸型", "options": [
+    {"id": "oval", "name_zh": "椭圆形脸／鹅蛋脸", "summary_zh": "颧部最宽，下颌圆润渐收", "prompt_zh": "面部呈椭圆轮廓，面长适中大于面宽，颧部最宽，下颌圆润渐收", "prompt_en": "an oval facial silhouette, moderately longer than wide, with the cheekbones as the widest region, a gently tapered jaw and a softly rounded chin", "source": ["samizadeh2018", "lmskin2023"]},
+    {"id": "round", "name_zh": "圆形脸", "summary_zh": "长宽接近，侧缘圆弧，下巴圆", "prompt_zh": "面部呈圆形轮廓，长宽接近，侧缘连续弯曲，面颊与下巴圆润", "prompt_en": "a round facial silhouette, nearly equal face length and width, softly curved sides, rounded cheeks and a rounded chin with minimal angularity", "source": ["samizadeh2018", "lmskin2023"]},
+    {"id": "square", "name_zh": "方形脸", "summary_zh": "三宽接近，侧缘偏直，下颌角清楚", "prompt_zh": "面部呈方形轮廓，额头、颧部和下颌宽度接近，侧缘偏直，下颌角清楚", "prompt_en": "a square facial silhouette, similar forehead cheekbone and jaw widths, straight lateral contours, defined mandibular angles and a broad square chin", "source": ["samizadeh2018", "lmskin2023"]},
+    {"id": "rectangle", "name_zh": "长方形脸", "summary_zh": "长而直，三宽接近，下颌有转角", "prompt_zh": "面部呈长方形轮廓，面长明显大于面宽，三个横向宽度较接近，侧缘直且有下颌转角", "prompt_en": "a rectangular facial silhouette, noticeably longer than wide, similar forehead cheekbone and jaw widths, straight sides and an angular jaw", "source": ["samizadeh2018"]},
+    {"id": "oblong", "name_zh": "长椭圆形脸／长形脸", "summary_zh": "长曲线轮廓，颧部相对宽，下颌渐收", "prompt_zh": "面部呈长椭圆轮廓，面长明显大于面宽，颧部相对最宽，侧缘长而弯曲，下颌渐收", "prompt_en": "an oblong facial silhouette, noticeably longer than wide, moderately wide cheekbones, a long gently curved jawline and minimal angularity", "source": ["samizadeh2018", "lmskin2023"]},
+    {"id": "inverted_triangle", "name_zh": "心形脸／倒三角脸", "summary_zh": "上脸较宽，下颌明显收窄，下巴窄", "prompt_zh": "面部呈心形倒三角轮廓，上半脸较宽，下颌向下明显收窄，下巴窄而尖或尖中带圆", "prompt_en": "a heart-shaped inverted-triangle facial silhouette, a broad upper face, a clearly tapering jaw and a narrow pointed chin", "source": ["samizadeh2018", "lmskin2023"]},
+    {"id": "diamond", "name_zh": "菱形脸／钻石脸", "summary_zh": "颧部最宽，额头与下颌较窄", "prompt_zh": "面部呈菱形轮廓，颧部明显最宽，额头与下颌较窄，下巴尖，轮廓转折清楚", "prompt_en": "a diamond facial silhouette, prominent wide cheekbones, a narrower forehead and jaw, and a tapered pointed chin", "source": ["samizadeh2018", "lmskin2023"]},
+    {"id": "pear", "name_zh": "梨形脸／正三角形脸", "summary_zh": "额头较窄，下颌最宽，下脸体量大", "prompt_zh": "面部呈梨形正三角轮廓，额头较窄，下颌成为最宽区域，下半脸体量较大", "prompt_en": "a pear-shaped triangular facial silhouette, a narrower forehead, a wider jaw and a fuller lower face", "source": ["samizadeh2018", "lmskin2023"]}
+  ]},
+  "new_axes": [
+    {"id": "face_length_width", "block": "FACE", "section": "frontal", "name_zh": "面部长宽比例", "options": [
+      {"id": "very_short_wide", "name_zh": "明显短宽", "prompt_zh": "面部长宽比例明显短宽", "prompt_en": "a markedly short and broad facial proportion", "source": ["naini2011"]},
+      {"id": "short_wide", "name_zh": "略短宽", "prompt_zh": "面部长宽比例略短宽", "prompt_en": "a slightly short and broad facial proportion", "source": ["naini2011"]},
+      {"id": "balanced", "name_zh": "比例均衡", "prompt_zh": "面部长宽比例均衡", "prompt_en": "a balanced facial height-to-width proportion", "source": ["naini2011"]},
+      {"id": "long_narrow", "name_zh": "略长窄", "prompt_zh": "面部长宽比例略长窄", "prompt_en": "a slightly tall and narrow facial proportion", "source": ["naini2011"]},
+      {"id": "very_long_narrow", "name_zh": "明显长窄", "prompt_zh": "面部长宽比例明显长窄", "prompt_en": "a markedly tall and narrow facial proportion", "source": ["naini2011"]}
+    ]},
+    {"id": "contour_transition", "block": "FACE", "section": "frontal", "name_zh": "轮廓线性与转折", "options": [
+      {"id": "curved", "name_zh": "圆弧为主", "prompt_zh": "外轮廓以连续圆弧为主，转折柔和", "prompt_en": "a softly curved facial outline with continuous transitions", "source": ["lmskin2023"]},
+      {"id": "mixed", "name_zh": "圆直结合", "prompt_zh": "外轮廓圆直结合，曲线与直线之间过渡温和", "prompt_en": "mixed curved and straight facial contours with gentle transitions", "source": ["lmskin2023"]},
+      {"id": "straight", "name_zh": "直线为主", "prompt_zh": "外轮廓以直线为主，转角受到控制", "prompt_en": "predominantly straight facial contours with controlled corners", "source": ["lmskin2023"]},
+      {"id": "angular", "name_zh": "棱角与多平面明显", "prompt_zh": "外轮廓棱角清楚，具有明显多平面转折", "prompt_en": "an angular facial outline with distinct planar transitions", "source": ["naini2011"]}
+    ]},
+    {"id": "forehead_width", "block": "FACE", "section": "frontal", "name_zh": "额头宽度", "options": [
+      {"id": "narrow", "name_zh": "较窄", "prompt_zh": "额头横向较窄", "prompt_en": "a narrow forehead width", "source": ["lmskin2023"]},
+      {"id": "average", "name_zh": "适中", "prompt_zh": "额头宽度适中", "prompt_en": "an average forehead width", "source": ["lmskin2023"]},
+      {"id": "wide", "name_zh": "较宽", "prompt_zh": "额头横向较宽", "prompt_en": "a broad forehead width", "source": ["lmskin2023"]}
+    ]},
+    {"id": "profile_convexity", "block": "FACE", "section": "profile", "name_zh": "侧面轮廓凸凹", "options": [
+      {"id": "marked_concave", "name_zh": "明显凹面", "prompt_zh": "侧面轮廓呈明显凹面", "prompt_en": "a markedly concave facial profile", "source": ["naini2011", "almeida2010"]},
+      {"id": "moderate_concave", "name_zh": "中度凹面", "prompt_zh": "侧面轮廓呈中度凹面", "prompt_en": "a moderately concave facial profile", "source": ["naini2011", "almeida2010"]},
+      {"id": "slight_concave", "name_zh": "轻度凹面", "prompt_zh": "侧面轮廓呈轻度凹面", "prompt_en": "a slightly concave facial profile", "source": ["naini2011", "almeida2010"]},
+      {"id": "straight", "name_zh": "近直面", "prompt_zh": "侧面轮廓接近直面", "prompt_en": "a nearly straight facial profile", "source": ["naini2011", "almeida2010"]},
+      {"id": "slight_convex", "name_zh": "轻度凸面", "prompt_zh": "侧面轮廓呈轻度凸面", "prompt_en": "a slightly convex facial profile", "source": ["naini2011", "almeida2010"]},
+      {"id": "moderate_convex", "name_zh": "中度凸面", "prompt_zh": "侧面轮廓呈中度凸面", "prompt_en": "a moderately convex facial profile", "source": ["naini2011", "almeida2010"]},
+      {"id": "marked_convex", "name_zh": "明显凸面", "prompt_zh": "侧面轮廓呈明显凸面", "prompt_en": "a markedly convex facial profile", "source": ["naini2011", "almeida2010"]}
+    ]},
+    {"id": "facial_divergence", "block": "FACE", "section": "profile", "name_zh": "面部矢状倾势", "options": [
+      {"id": "anterior", "name_zh": "前倾", "prompt_zh": "整体侧面参考线向前倾斜", "prompt_en": "an anteriorly divergent facial profile", "source": ["naini2011"]},
+      {"id": "vertical", "name_zh": "近垂直", "prompt_zh": "整体侧面参考线接近垂直", "prompt_en": "a nearly vertical facial profile", "source": ["naini2011"]},
+      {"id": "posterior", "name_zh": "后倾", "prompt_zh": "整体侧面参考线向后倾斜", "prompt_en": "a posteriorly divergent facial profile", "source": ["naini2011"]}
+    ]},
+    {"id": "forehead_profile", "block": "FACE", "section": "profile", "name_zh": "额部侧面轮廓", "options": [
+      {"id": "sloping", "name_zh": "后倾", "prompt_zh": "额部侧面向后倾斜", "prompt_en": "a posteriorly sloping forehead", "source": ["naini2011"]},
+      {"id": "vertical", "name_zh": "近垂直", "prompt_zh": "额部侧面接近垂直", "prompt_en": "a nearly vertical forehead", "source": ["naini2011"]},
+      {"id": "rounded", "name_zh": "圆润适度", "prompt_zh": "额部侧面圆润且投影适度", "prompt_en": "a rounded moderately projecting forehead", "source": ["naini2011"]},
+      {"id": "prominent", "name_zh": "明显前突", "prompt_zh": "额部侧面明显向前突出", "prompt_en": "a prominent protruding forehead", "source": ["naini2011"]}
+    ]},
+    {"id": "midface_projection", "block": "FACE", "section": "profile", "name_zh": "中面／上颌投影", "options": [
+      {"id": "retrusive", "name_zh": "后收", "prompt_zh": "中面部与上颌位置向后收", "prompt_en": "a retrusive midface and maxilla", "source": ["park2020"]},
+      {"id": "balanced", "name_zh": "均衡", "prompt_zh": "中面部与上颌投影均衡", "prompt_en": "balanced midfacial and maxillary projection", "source": ["park2020"]},
+      {"id": "protrusive", "name_zh": "前突", "prompt_zh": "中面部与上颌向前突出", "prompt_en": "a protrusive midface and maxilla", "source": ["park2020"]}
+    ]},
+    {"id": "perioral_projection", "block": "FACE", "section": "profile", "name_zh": "唇颌／牙槽区投影", "options": [
+      {"id": "retrusive", "name_zh": "后收", "prompt_zh": "唇颌与牙槽区向后收", "prompt_en": "a retrusive dentoalveolar and perioral region", "source": ["naini2011"]},
+      {"id": "balanced", "name_zh": "均衡", "prompt_zh": "唇颌与牙槽区投影均衡", "prompt_en": "balanced dentoalveolar and perioral projection", "source": ["naini2011"]},
+      {"id": "protrusive", "name_zh": "前突", "prompt_zh": "唇颌与牙槽区向前突出", "prompt_en": "a protrusive dentoalveolar and perioral region", "source": ["naini2011"]}
+    ]},
+    {"id": "mandible_sagittal", "block": "FACE", "section": "profile", "name_zh": "下颌矢状位置", "options": [
+      {"id": "retrusive", "name_zh": "后缩", "prompt_zh": "下颌整体向后缩", "prompt_en": "a retrusive mandible", "source": ["almeida2010"]},
+      {"id": "balanced", "name_zh": "均衡", "prompt_zh": "下颌矢状位置均衡", "prompt_en": "a sagittally balanced mandible", "source": ["almeida2010"]},
+      {"id": "protrusive", "name_zh": "前突", "prompt_zh": "下颌整体向前突出", "prompt_en": "a protrusive mandible", "source": ["almeida2010"]}
+    ]},
+    {"id": "chin_projection", "block": "FACE", "section": "profile", "name_zh": "颏部投影", "options": [
+      {"id": "recessive", "name_zh": "后收", "prompt_zh": "颏部自身向后收", "prompt_en": "a recessive chin", "source": ["naini2011", "almeida2010"]},
+      {"id": "balanced", "name_zh": "均衡", "prompt_zh": "颏部投影适中", "prompt_en": "balanced chin projection", "source": ["naini2011", "almeida2010"]},
+      {"id": "prominent", "name_zh": "明显前突", "prompt_zh": "颏部明显向前突出", "prompt_en": "a prominent anteriorly projecting chin", "source": ["naini2011", "almeida2010"]}
+    ]},
+    {"id": "occipital_contour", "block": "FACE", "section": "cranial", "name_zh": "枕部轮廓", "options": [
+      {"id": "flat", "name_zh": "较扁平", "prompt_zh": "枕部轮廓较扁平", "prompt_en": "a flattened occipital contour", "source": ["naini2011"]},
+      {"id": "gentle", "name_zh": "缓和圆弧", "prompt_zh": "枕部轮廓呈缓和圆弧", "prompt_en": "a gently curved occipital contour", "source": ["naini2011"]},
+      {"id": "rounded", "name_zh": "圆润", "prompt_zh": "枕部轮廓圆润", "prompt_en": "a rounded occipital contour", "source": ["naini2011"]},
+      {"id": "prominent", "name_zh": "明显后隆", "prompt_zh": "枕部明显向后隆出", "prompt_en": "a prominent posteriorly extended occiput", "source": ["naini2011"]}
+    ]},
+    {"id": "brow_projection", "block": "FACE", "section": "advanced", "name_zh": "眉弓投影", "options": [
+      {"id": "low", "name_zh": "低平", "prompt_zh": "眉弓投影低平", "prompt_en": "low brow ridge projection", "source": ["naini2011"]},
+      {"id": "average", "name_zh": "适中", "prompt_zh": "眉弓投影适中", "prompt_en": "moderate brow ridge projection", "source": ["naini2011"]},
+      {"id": "prominent", "name_zh": "明显", "prompt_zh": "眉弓投影明显", "prompt_en": "prominent brow ridge projection", "source": ["naini2011"]}
+    ]},
+    {"id": "nasal_base_projection", "block": "FACE", "section": "advanced", "name_zh": "鼻基底投影", "options": [
+      {"id": "retrusive", "name_zh": "后陷", "prompt_zh": "鼻基底向后陷", "prompt_en": "a retrusive nasal base", "source": ["park2020"]},
+      {"id": "balanced", "name_zh": "适中", "prompt_zh": "鼻基底投影适中", "prompt_en": "balanced nasal base projection", "source": ["park2020"]},
+      {"id": "protrusive", "name_zh": "前突", "prompt_zh": "鼻基底向前突出", "prompt_en": "a protrusive nasal base", "source": ["park2020"]}
+    ]},
+    {"id": "mandibular_plane", "block": "FACE", "section": "advanced", "name_zh": "下颌平面走势", "options": [
+      {"id": "low", "name_zh": "低角平缓", "prompt_zh": "下颌平面低角，下缘较平缓", "prompt_en": "a low-angle mandibular plane with a relatively flat lower border", "source": ["naini2011"]},
+      {"id": "average", "name_zh": "适中", "prompt_zh": "下颌平面走势适中", "prompt_en": "an average mandibular plane inclination", "source": ["naini2011"]},
+      {"id": "high", "name_zh": "高角陡峭", "prompt_zh": "下颌平面高角，下缘较陡峭", "prompt_en": "a high-angle mandibular plane with a steep lower border", "source": ["naini2011"]}
+    ]},
+    {"id": "head_length_width", "block": "FACE", "section": "advanced", "name_zh": "颅形长宽比", "options": [
+      {"id": "long", "name_zh": "长窄头型", "prompt_zh": "颅形整体长而窄", "prompt_en": "a long narrow head form", "source": ["naini2011"]},
+      {"id": "average", "name_zh": "均衡头型", "prompt_zh": "颅形长宽比例均衡", "prompt_en": "an average head length-to-width proportion", "source": ["naini2011"]},
+      {"id": "short", "name_zh": "短宽头型", "prompt_zh": "颅形整体短而宽", "prompt_en": "a short broad head form", "source": ["naini2011"]}
+    ]}
+  ],
+  "prototype_face_shapes": {
+    "snake": {"shape": "oblong", "proportion": "long_narrow"},
+    "wolf": {"shape": "oblong", "proportion": "long_narrow"},
+    "bird": {"shape": "oblong", "proportion": "long_narrow"},
+    "horse": {"shape": "oblong", "proportion": "long_narrow"},
+    "monkey": {"shape": "oblong", "proportion": "long_narrow"},
+    "dragon": {"shape": "square", "proportion": "short_wide"}
+  }
+}

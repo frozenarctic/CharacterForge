@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HumanIDAtlas · 角色设定指令</title>
+<link rel="stylesheet" href="style.css?v=20261221">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>HumanIDAtlas <span>人物角色核心特征设定工厂</span></h1>
+  </div>
+  <div class="top-actions">
+    <select id="outputMode" aria-label="提示词格式">
+      <option value="natural">自然语言</option>
+      <option value="tags">标签模式</option>
+    </select>
+    <select id="language" aria-label="提示词语言">
+      <option value="en">English</option>
+      <option value="zh">中文</option>
+    </select>
+    <button id="copyAll" class="primary">复制当前面板</button>
+    <button id="download">导出角色 JSON</button>
+    <button id="clear">清空</button>
+  </div>
+</header>
+<div class="workspace">
+  <nav id="blocks" class="blocks" aria-label="角色组成"></nav>
+  <main id="panel" class="panel"></main>
+  <aside class="output">
+    <section class="summary-card">
+      <div class="summary-head"><strong id="summaryAge"></strong></div>
+      <div id="summary"></div>
+    </section>
+    <section id="globalSection">
+      <div class="output-head"><h2>指令预览</h2><button id="copyGlobal">复制锁定段</button></div>
+      <label for="globalPrompt">全局角色锁定段</label>
+      <textarea id="globalPrompt" rows="8" spellcheck="false"></textarea>
+      <div id="promptWarnings" class="prompt-warnings" role="status"></div>
+    </section>
+    <section id="viewPrompts"></section>
+  </aside>
+</div>
+<div id="hairImageModal" class="image-modal" hidden>
+  <div class="image-modal-panel" role="dialog" aria-modal="true" aria-labelledby="hairImageModalTitle">
+    <div class="image-modal-head">
+      <strong id="hairImageModalTitle"></strong>
+      <div class="image-modal-actions">
+        <a id="hairImageDownload" class="hair-download" download>下载原图</a>
+        <button id="hairImageCopy" type="button">复制图片</button>
+        <button id="hairImageClose" type="button">关闭</button>
+      </div>
+    </div>
+    <div class="image-modal-body"><img id="hairImageModalImg" alt=""></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="data/core.js?v=20261221"></script>
+<script src="app.js?v=20261221"></script>
+</body>
+</html>

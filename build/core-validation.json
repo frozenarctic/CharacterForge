@@ -1,0 +1,19 @@
+{
+  "errors": [],
+  "counts": {
+    "blocks": 7,
+    "prototypes": 23,
+    "axes": 118,
+    "values": 510,
+    "hair_modern": 203,
+    "views": 6,
+    "appearance_goals": 90,
+    "alignment_goals": 80,
+    "layouts": 4,
+    "semantic_groups": 13,
+    "mapped_axes": 118,
+    "brow_presets": 8,
+    "eye_presets": 11,
+    "eye_axes": 30
+  }
+}

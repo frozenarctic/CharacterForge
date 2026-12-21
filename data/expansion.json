@@ -1,0 +1,1085 @@
+{
+  "references": {
+    "facialThirds": {
+      "title": "Facial thirds and anatomical landmarks",
+      "url": "https://www.intechopen.com/chapters/1201940"
+    },
+    "bodyShapeGuide": {
+      "title": "Body shapes and proportional relationships",
+      "url": "https://www.oneofastyle.com/one-of-a-style/how-to-know-your-body-shape"
+    },
+    "chibiGuide": {
+      "title": "General guide to drawing chibis",
+      "url": "https://tips.clip-studio.com/en-us/articles/4863"
+    },
+    "achondroplasiaGuide": {
+      "title": "Achondroplasia clinical features",
+      "url": "https://ghr.nlm.nih.gov/condition/achondroplasia"
+    }
+  },
+  "prototype_i18n": {
+    "cat": {
+      "name_en": "Cat",
+      "role_en": "Cool, proud and mysterious characters, dangerous allies"
+    },
+    "dog": {
+      "name_en": "Dog",
+      "role_en": "Friendly, loyal and wholesome characters, healers"
+    },
+    "rabbit": {
+      "name_en": "Rabbit",
+      "role_en": "Sweet, innocent and youthful characters"
+    },
+    "fox": {
+      "name_en": "Fox",
+      "role_en": "Alluring, intelligent strategists and complex charms"
+    },
+    "deer": {
+      "name_en": "Deer",
+      "role_en": "Gentle, ethereal, natural and poetic characters"
+    },
+    "snake": {
+      "name_en": "Snake",
+      "role_en": "Cold, restrained villains and mysterious professionals"
+    },
+    "wolf": {
+      "name_en": "Wolf",
+      "role_en": "Strong leaders, warriors and competitors"
+    },
+    "bird": {
+      "name_en": "Bird",
+      "role_en": "Alert, agile and refined quick-witted characters"
+    },
+    "catfish": {
+      "name_en": "Catfish",
+      "role_en": "Detached editorial characters, artists and unconventional leads"
+    },
+    "pig": {
+      "name_en": "Pig",
+      "role_en": "Warm, unpretentious and down-to-earth characters"
+    },
+    "frog": {
+      "name_en": "Frog",
+      "role_en": "Animated fantasy, comic and unconventional characters"
+    },
+    "dragon": {
+      "name_en": "Dragon",
+      "role_en": "Emperors, leaders, mythic and authoritative characters"
+    },
+    "horse": {
+      "name_en": "Horse",
+      "role_en": "Knights, aristocrats, professionals and mature strategists"
+    },
+    "monkey": {
+      "name_en": "Monkey",
+      "role_en": "Rebellious youths, agile heroes and quick-witted rebels"
+    },
+    "eagle": {
+      "name_en": "Eagle",
+      "role_en": "Hunters, strategists and intimidating austere professionals"
+    },
+    "leopard": {
+      "name_en": "Leopard",
+      "role_en": "Assassins, athletes and agile enigmatic antiheroes"
+    }
+  },
+  "extra_prototypes": [
+    {
+      "id": "swan",
+      "name_zh": "天鹅系",
+      "name_en": "Swan",
+      "label_en": "swan-like features",
+      "role_zh": "舞者、贵族、端庄主角、优雅而宁静的人物",
+      "role_en": "Dancers, nobles, graceful leads and serene elegant characters",
+      "modifier_en": "serene and noble, graceful and quietly confident",
+      "shared": [
+        [
+          "face_shape",
+          "oval"
+        ],
+        [
+          "face_length_width",
+          "balanced"
+        ],
+        [
+          "eye_shape",
+          "almond"
+        ],
+        [
+          "eye_tilt",
+          "level"
+        ],
+        [
+          "nose_bridge_height",
+          "average"
+        ],
+        [
+          "jaw_angle_definition",
+          "soft"
+        ],
+        [
+          "face_volume",
+          "balanced"
+        ],
+        [
+          "neck",
+          "slender"
+        ]
+      ]
+    },
+    {
+      "id": "rat",
+      "name_zh": "鼠系",
+      "name_en": "Rat",
+      "label_en": "rat-like features",
+      "role_zh": "机灵、敏捷、警觉的侦察者、谋士、市井人物",
+      "role_en": "Alert scouts, strategists, agile and streetwise characters",
+      "modifier_en": "quick-witted, alert and delicately sharp",
+      "shared": [
+        [
+          "face_shape",
+          "inverted_triangle"
+        ],
+        [
+          "eye_shape",
+          "almond"
+        ],
+        [
+          "eye_size",
+          "small"
+        ],
+        [
+          "eye_tilt",
+          "slight_upturned"
+        ],
+        [
+          "eye_canthus",
+          "pointed"
+        ],
+        [
+          "nose_tip_definition",
+          "pointed"
+        ],
+        [
+          "chin_shape",
+          "pointed"
+        ],
+        [
+          "mouth_width",
+          "small"
+        ]
+      ]
+    },
+    {
+      "id": "ox",
+      "name_zh": "牛系",
+      "name_en": "Ox",
+      "label_en": "ox-like features",
+      "role_zh": "沉稳坚韧的守护者、劳动者、将领、可靠人物",
+      "role_en": "Dependable guardians, workers, commanders and steadfast characters",
+      "modifier_en": "calm, steadfast, resilient and dependable",
+      "shared": [
+        [
+          "face_shape",
+          "square"
+        ],
+        [
+          "nose_bridge_width",
+          "broad"
+        ],
+        [
+          "jaw_width",
+          "strong"
+        ],
+        [
+          "face_volume",
+          "balanced"
+        ],
+        [
+          "neck",
+          "strong"
+        ],
+        [
+          "eye_tilt",
+          "level"
+        ],
+        [
+          "mouth_width",
+          "average"
+        ]
+      ],
+      "female_overrides": [
+        [
+          "jaw_width",
+          "average"
+        ],
+        [
+          "neck",
+          "average"
+        ]
+      ]
+    },
+    {
+      "id": "tiger",
+      "name_zh": "虎系",
+      "name_en": "Tiger",
+      "label_en": "tiger-like features",
+      "role_zh": "战士、强势行动者、威严而富攻击性的人物",
+      "role_en": "Warriors, forceful action leads and commanding fierce characters",
+      "modifier_en": "fierce, commanding and vigorously self-assured",
+      "shared": [
+        [
+          "face_shape",
+          "square"
+        ],
+        [
+          "eye_shape",
+          "angular"
+        ],
+        [
+          "eye_tilt",
+          "slight_upturned"
+        ],
+        [
+          "brow_projection",
+          "prominent"
+        ],
+        [
+          "cheekbone_width",
+          "wide"
+        ],
+        [
+          "jaw_width",
+          "strong"
+        ],
+        [
+          "nose_bridge_height",
+          "high"
+        ],
+        [
+          "face_volume",
+          "thin"
+        ]
+      ],
+      "female_overrides": [
+        [
+          "jaw_width",
+          "average"
+        ],
+        [
+          "face_volume",
+          "balanced"
+        ]
+      ]
+    },
+    {
+      "id": "lion",
+      "name_zh": "狮系",
+      "name_en": "Lion",
+      "label_en": "lion-like features",
+      "role_zh": "君主、领袖、勇毅成熟的保护者",
+      "role_en": "Sovereigns, leaders, courageous and mature protectors",
+      "modifier_en": "majestic, courageous and generously authoritative",
+      "shared": [
+        [
+          "face_shape",
+          "square"
+        ],
+        [
+          "eye_spacing",
+          "wide"
+        ],
+        [
+          "eye_socket",
+          "deep"
+        ],
+        [
+          "nose_bridge_width",
+          "broad"
+        ],
+        [
+          "nose_bridge_height",
+          "high"
+        ],
+        [
+          "jaw_width",
+          "strong"
+        ],
+        [
+          "face_volume",
+          "full"
+        ]
+      ],
+      "female_overrides": [
+        [
+          "jaw_width",
+          "average"
+        ],
+        [
+          "face_volume",
+          "balanced"
+        ]
+      ]
+    },
+    {
+      "id": "bear",
+      "name_zh": "熊系",
+      "name_en": "Bear",
+      "label_en": "bear-like features",
+      "role_zh": "敦厚守护者、可靠伙伴、温和而有力量的人物",
+      "role_en": "Warm protectors, dependable companions and gentle strong characters",
+      "modifier_en": "warm, sturdy, protective and reassuring",
+      "shared": [
+        [
+          "face_shape",
+          "round"
+        ],
+        [
+          "face_volume",
+          "full"
+        ],
+        [
+          "buccal_fullness",
+          "full"
+        ],
+        [
+          "nose_tip_definition",
+          "rounded"
+        ],
+        [
+          "jaw_width",
+          "wide"
+        ],
+        [
+          "eye_size",
+          "medium"
+        ],
+        [
+          "neck",
+          "strong"
+        ]
+      ],
+      "female_overrides": [
+        [
+          "neck",
+          "average"
+        ]
+      ]
+    },
+    {
+      "id": "sheep",
+      "name_zh": "羊系",
+      "name_en": "Sheep",
+      "label_en": "sheep-like features",
+      "role_zh": "温顺亲切的治愈者、柔和配角、纯真人物",
+      "role_en": "Gentle healers, warm supporting characters and innocent souls",
+      "modifier_en": "gentle, docile, warm and soothing",
+      "shared": [
+        [
+          "face_shape",
+          "oval"
+        ],
+        [
+          "eye_shape",
+          "round"
+        ],
+        [
+          "eye_tilt",
+          "downturned"
+        ],
+        [
+          "nose_tip_definition",
+          "rounded"
+        ],
+        [
+          "jaw_angle_definition",
+          "soft"
+        ],
+        [
+          "face_volume",
+          "full"
+        ],
+        [
+          "buccal_fullness",
+          "full"
+        ]
+      ]
+    }
+  ],
+  "extra_modifiers_zh": {
+    "swan": "宁静高贵，优雅而自信",
+    "rat": "机灵警觉，小巧而锐利",
+    "ox": "沉稳坚韧，可靠而有耐力",
+    "tiger": "威猛自信，强势而有行动力",
+    "lion": "雄健勇毅，宽宏而有权威",
+    "bear": "敦厚温暖，守护而有安全感",
+    "sheep": "温顺亲切，柔和而治愈"
+  },
+  "extra_appearance_goals": [
+    {
+      "id": "fragile_soft",
+      "family": "mood",
+      "group_zh": "柔弱与忧郁",
+      "name_zh": "柔弱",
+      "prompt_zh": "柔弱而需要保护，眼神柔软谨慎，表情收敛",
+      "prompt_en": "a delicate vulnerable presence, soft cautious eyes and a restrained expression"
+    },
+    {
+      "id": "sorrowful_hardship",
+      "family": "mood",
+      "group_zh": "柔弱与忧郁",
+      "name_zh": "凄苦",
+      "prompt_zh": "凄苦而久经磨难，目光疲惫，嘴角轻微下垂",
+      "prompt_en": "a sorrowful long-suffering expression, a weary gaze and subtly downturned mouth corners"
+    },
+    {
+      "id": "melancholic",
+      "family": "mood",
+      "group_zh": "柔弱与忧郁",
+      "name_zh": "忧郁",
+      "prompt_zh": "忧郁沉思，目光安静而遥远",
+      "prompt_en": "a melancholic contemplative presence with a quiet distant gaze"
+    },
+    {
+      "id": "wistful",
+      "family": "mood",
+      "group_zh": "柔弱与忧郁",
+      "name_zh": "哀愁",
+      "prompt_zh": "哀愁婉静，眉眼轻敛，神情带淡淡悲伤",
+      "prompt_en": "a wistful sorrowful expression with softly drawn brows"
+    },
+    {
+      "id": "sickly_frail",
+      "family": "mood",
+      "group_zh": "柔弱与忧郁",
+      "name_zh": "病弱",
+      "prompt_zh": "病弱疲惫，精神低缓，面容缺少活力",
+      "prompt_en": "a frail sickly appearance with low energy and a tired expression"
+    },
+    {
+      "id": "broken_fragile",
+      "family": "mood",
+      "group_zh": "柔弱与忧郁",
+      "name_zh": "破碎感",
+      "prompt_zh": "带有破碎感，神情脆弱而防备，像藏着未愈合的伤口",
+      "prompt_en": "an emotionally fragile, quietly wounded presence with a guarded vulnerable gaze"
+    },
+    {
+      "id": "enduring",
+      "family": "mood",
+      "group_zh": "柔弱与忧郁",
+      "name_zh": "隐忍",
+      "prompt_zh": "隐忍克制，表情平静却带压抑的痛楚",
+      "prompt_en": "quiet endurance, restrained suffering and a composed but strained expression"
+    },
+    {
+      "id": "pitiful",
+      "family": "mood",
+      "group_zh": "柔弱与忧郁",
+      "name_zh": "楚楚可怜",
+      "prompt_zh": "楚楚可怜，眼神脆弱，神态小心而无助",
+      "prompt_en": "a delicate pitiful appearance with vulnerable eyes and a cautious helpless expression"
+    },
+    {
+      "id": "solitary",
+      "family": "mood",
+      "group_zh": "柔弱与忧郁",
+      "name_zh": "孤独",
+      "prompt_zh": "孤独而退缩，目光遥远，神态与外界保持距离",
+      "prompt_en": "a solitary withdrawn presence with a distant inward-looking gaze"
+    },
+    {
+      "id": "weary",
+      "family": "mood",
+      "group_zh": "柔弱与忧郁",
+      "name_zh": "疲惫",
+      "prompt_zh": "疲惫倦怠，目光乏力，面部张力减弱",
+      "prompt_en": "a weary drained expression with reduced facial tension and tired eyes"
+    }
+  ],
+  "face_ratio_axis": {
+    "id": "face_ratio",
+    "block": "FORM",
+    "section": "frontal",
+    "name_zh": "三庭分布",
+    "options": [
+      {
+        "id": "balanced",
+        "name_zh": "三庭均衡",
+        "prompt_zh": "上中下三庭比例均衡",
+        "prompt_en": "balanced upper, middle and lower facial thirds",
+        "source": [
+          "facialThirds"
+        ]
+      },
+      {
+        "id": "long_upper",
+        "name_zh": "上庭偏长／高额头",
+        "prompt_zh": "上庭偏长，发际线至眉间距离较大，额头较高",
+        "prompt_en": "a tall forehead with an elongated upper facial third",
+        "source": [
+          "facialThirds"
+        ]
+      },
+      {
+        "id": "short_upper",
+        "name_zh": "上庭偏短／低额头",
+        "prompt_zh": "上庭偏短，发际线至眉间距离较小，额头较低",
+        "prompt_en": "a low forehead with a shortened upper facial third",
+        "source": [
+          "facialThirds"
+        ]
+      },
+      {
+        "id": "long_midface",
+        "name_zh": "中庭偏长",
+        "prompt_zh": "中庭偏长，眉间至鼻底距离较大",
+        "prompt_en": "an elongated middle facial third from the brow region to the base of the nose",
+        "source": [
+          "facialThirds"
+        ]
+      },
+      {
+        "id": "short_midface",
+        "name_zh": "中庭偏短",
+        "prompt_zh": "中庭偏短，眉间至鼻底距离较小",
+        "prompt_en": "a shortened middle facial third with a compact midface",
+        "source": [
+          "facialThirds"
+        ]
+      },
+      {
+        "id": "long_lower",
+        "name_zh": "下庭偏长",
+        "prompt_zh": "下庭偏长，鼻底至下巴底端距离较大",
+        "prompt_en": "an elongated lower facial third from the nose base to the bottom of the chin",
+        "source": [
+          "facialThirds"
+        ]
+      },
+      {
+        "id": "short_lower",
+        "name_zh": "下庭偏短",
+        "prompt_zh": "下庭偏短，鼻底至下巴底端距离较小",
+        "prompt_en": "a short lower facial third from the nose base to the bottom of the chin",
+        "source": [
+          "facialThirds"
+        ]
+      },
+      {
+        "id": "long_upper_short_lower",
+        "name_zh": "上庭长、下庭短",
+        "prompt_zh": "上庭偏长而下庭偏短，高额头配较短下脸",
+        "prompt_en": "a long upper facial third with a tall forehead and a comparatively short lower face",
+        "source": [
+          "facialThirds"
+        ]
+      },
+      {
+        "id": "short_upper_long_lower",
+        "name_zh": "上庭短、下庭长",
+        "prompt_zh": "上庭偏短而下庭偏长，低额头配较长下脸",
+        "prompt_en": "a short upper facial third with a low forehead and a comparatively long lower face",
+        "source": [
+          "facialThirds"
+        ]
+      },
+      {
+        "id": "long_middle_short_outer",
+        "name_zh": "中庭长、上下庭短",
+        "prompt_zh": "中庭偏长，上庭与下庭相对较短，中面占主导",
+        "prompt_en": "a dominant long middle facial third with comparatively short upper and lower thirds",
+        "source": [
+          "facialThirds"
+        ]
+      },
+      {
+        "id": "short_middle_long_outer",
+        "name_zh": "中庭短、上下庭长",
+        "prompt_zh": "中庭偏短，上庭与下庭相对较长",
+        "prompt_en": "a short middle facial third with comparatively long forehead and lower-face regions",
+        "source": [
+          "facialThirds"
+        ]
+      }
+    ]
+  },
+  "third_axes": [
+    {
+      "id": "upper_third_height",
+      "block": "FORM",
+      "section": "advanced",
+      "name_zh": "上庭／额头高度",
+      "options": [
+        {
+          "id": "very_short",
+          "name_zh": "明显偏短",
+          "prompt_zh": "上庭明显偏短，额头很低",
+          "prompt_en": "a markedly short upper facial third with a very low forehead",
+          "source": [
+            "facialThirds"
+          ]
+        },
+        {
+          "id": "short",
+          "name_zh": "略短",
+          "prompt_zh": "上庭略短，额头略低",
+          "prompt_en": "a slightly short upper facial third with a low forehead",
+          "source": [
+            "facialThirds"
+          ]
+        },
+        {
+          "id": "average",
+          "name_zh": "适中",
+          "prompt_zh": "上庭与额头高度适中",
+          "prompt_en": "an average upper facial third and forehead height",
+          "source": [
+            "facialThirds"
+          ]
+        },
+        {
+          "id": "long",
+          "name_zh": "略长",
+          "prompt_zh": "上庭略长，额头略高",
+          "prompt_en": "a slightly long upper facial third with a tall forehead",
+          "source": [
+            "facialThirds"
+          ]
+        },
+        {
+          "id": "very_long",
+          "name_zh": "明显偏长",
+          "prompt_zh": "上庭明显偏长，额头很高",
+          "prompt_en": "a markedly long upper facial third with a very tall forehead",
+          "source": [
+            "facialThirds"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "middle_third_height",
+      "block": "FORM",
+      "section": "advanced",
+      "name_zh": "中庭高度",
+      "options": [
+        {
+          "id": "very_short",
+          "name_zh": "明显偏短",
+          "prompt_zh": "中庭明显偏短，中面纵向紧凑",
+          "prompt_en": "a markedly short middle facial third with a compact midface",
+          "source": [
+            "facialThirds"
+          ]
+        },
+        {
+          "id": "short",
+          "name_zh": "略短",
+          "prompt_zh": "中庭略短",
+          "prompt_en": "a slightly short middle facial third",
+          "source": [
+            "facialThirds"
+          ]
+        },
+        {
+          "id": "average",
+          "name_zh": "适中",
+          "prompt_zh": "中庭高度适中",
+          "prompt_en": "an average middle facial third",
+          "source": [
+            "facialThirds"
+          ]
+        },
+        {
+          "id": "long",
+          "name_zh": "略长",
+          "prompt_zh": "中庭略长",
+          "prompt_en": "a slightly long middle facial third",
+          "source": [
+            "facialThirds"
+          ]
+        },
+        {
+          "id": "very_long",
+          "name_zh": "明显偏长",
+          "prompt_zh": "中庭明显偏长，眉间至鼻底距离很大",
+          "prompt_en": "a markedly long middle facial third from the brow region to the nose base",
+          "source": [
+            "facialThirds"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lower_third_height",
+      "block": "FORM",
+      "section": "advanced",
+      "name_zh": "下庭高度",
+      "options": [
+        {
+          "id": "very_short",
+          "name_zh": "明显偏短",
+          "prompt_zh": "下庭明显偏短，下脸很短",
+          "prompt_en": "a markedly short lower facial third",
+          "source": [
+            "facialThirds"
+          ]
+        },
+        {
+          "id": "short",
+          "name_zh": "略短",
+          "prompt_zh": "下庭略短",
+          "prompt_en": "a slightly short lower facial third",
+          "source": [
+            "facialThirds"
+          ]
+        },
+        {
+          "id": "average",
+          "name_zh": "适中",
+          "prompt_zh": "下庭高度适中",
+          "prompt_en": "an average lower facial third",
+          "source": [
+            "facialThirds"
+          ]
+        },
+        {
+          "id": "long",
+          "name_zh": "略长",
+          "prompt_zh": "下庭略长",
+          "prompt_en": "a slightly long lower facial third",
+          "source": [
+            "facialThirds"
+          ]
+        },
+        {
+          "id": "very_long",
+          "name_zh": "明显偏长",
+          "prompt_zh": "下庭明显偏长，鼻底至下巴距离很大",
+          "prompt_en": "a markedly long lower facial third from the nose base to the chin bottom",
+          "source": [
+            "facialThirds"
+          ]
+        }
+      ]
+    }
+  ],
+  "body_shape_axis": {
+    "id": "body_shape",
+    "block": "BODY",
+    "name_zh": "身体外轮廓",
+    "options": [
+      {
+        "id": "rectangle",
+        "name_zh": "直筒型",
+        "prompt_zh": "肩、腰、臀宽度接近，腰线内收很少，躯干侧线较直",
+        "prompt_en": "a straight rectangular body silhouette with similar shoulder waist and hip widths and minimal waist indentation",
+        "source": [
+          "bodyShapeGuide"
+        ]
+      },
+      {
+        "id": "hourglass",
+        "name_zh": "沙漏型",
+        "prompt_zh": "胸部与臀部较均衡，腰部很窄，上下曲线协调",
+        "prompt_en": "balanced bust and hip proportions with a clearly defined narrow waist and coordinated upper and lower curves",
+        "source": [
+          "bodyShapeGuide"
+        ]
+      },
+      {
+        "id": "pear",
+        "name_zh": "梨形",
+        "prompt_zh": "上半身相对窄，臀部与大腿更宽，下半身体量占主导",
+        "prompt_en": "a lower-body-dominant triangular silhouette with narrower shoulders and wider hips and thighs",
+        "source": [
+          "bodyShapeGuide"
+        ]
+      },
+      {
+        "id": "oval",
+        "name_zh": "苹果型",
+        "prompt_zh": "腰腹部中段体量较大，腰线较淡，轮廓重心集中在躯干中段",
+        "prompt_en": "a midsection-dominant oval silhouette with a fuller waist and abdomen and subdued waist definition",
+        "source": [
+          "bodyShapeGuide"
+        ]
+      },
+      {
+        "id": "inverted_triangle",
+        "name_zh": "草莓型",
+        "prompt_zh": "肩部与上躯干较宽，向下逐渐收窄，臀部相对较窄",
+        "prompt_en": "an inverted-triangle body silhouette with broader shoulders and upper torso tapering to narrower hips",
+        "source": [
+          "bodyShapeGuide"
+        ]
+      }
+    ]
+  },
+  "leg_proportions": [
+    {
+      "id": "very_short",
+      "name_zh": "腿很短、躯干长",
+      "prompt_zh": "双腿很短，躯干较长",
+      "prompt_en": "short legs with a relatively long torso"
+    },
+    {
+      "id": "short",
+      "name_zh": "腿偏短、躯干略长",
+      "prompt_zh": "双腿略短，躯干略长",
+      "prompt_en": "slightly short legs with a moderately long torso"
+    },
+    {
+      "id": "balanced",
+      "name_zh": "腿躯均衡",
+      "prompt_zh": "双腿长度适中，上下身比例匀称",
+      "prompt_en": "balanced leg length with a well-proportioned upper and lower body"
+    },
+    {
+      "id": "long",
+      "name_zh": "腿偏长、躯干较短",
+      "prompt_zh": "双腿修长，躯干相对紧凑",
+      "prompt_en": "long legs with a relatively compact torso"
+    },
+    {
+      "id": "very_long",
+      "name_zh": "腿很长、短躯干",
+      "prompt_zh": "双腿非常修长，躯干紧凑",
+      "prompt_en": "very long legs with a compact torso"
+    }
+  ],
+  "body_axes": [
+    {
+      "id": "waist_definition",
+      "block": "BODY",
+      "name_zh": "腰线弧度",
+      "options": [
+        {
+          "id": "straight",
+          "name_zh": "直腰",
+          "prompt_zh": "腰侧线条平顺，收腰弧度很少",
+          "prompt_en": "straight waist sides with minimal inward curve",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "gentle",
+          "name_zh": "微收腰",
+          "prompt_zh": "腰侧线条轻微向内收，弧度柔和",
+          "prompt_en": "a slightly indented waist with a gentle curve",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "defined",
+          "name_zh": "收腰",
+          "prompt_zh": "腰侧线条向内收拢，腰臀曲线清楚",
+          "prompt_en": "a clearly indented waist and defined waist-to-hip curve",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "strong",
+          "name_zh": "蜂腰",
+          "prompt_zh": "腰侧线条深深内收，腰臀弧线强烈",
+          "prompt_en": "a deeply indented waist with a strong hourglass curve",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hip_volume",
+      "block": "BODY",
+      "name_zh": "臀腿体量",
+      "options": [
+        {
+          "id": "narrow",
+          "name_zh": "较窄",
+          "prompt_zh": "臀腿体量较窄",
+          "prompt_en": "relatively narrow hips and thighs",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "average",
+          "name_zh": "适中",
+          "prompt_zh": "臀腿体量适中",
+          "prompt_en": "moderate hip and thigh fullness",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "full",
+          "name_zh": "饱满",
+          "prompt_zh": "臀腿体量饱满",
+          "prompt_en": "full rounded hips and thighs",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "wide",
+          "name_zh": "宽阔",
+          "prompt_zh": "臀腿体量宽阔",
+          "prompt_en": "broad hips and fuller thighs",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bust_hip_relation",
+      "block": "BODY",
+      "name_zh": "胸臀体量关系",
+      "options": [
+        {
+          "id": "bust_smaller",
+          "name_zh": "胸部小于臀部",
+          "prompt_zh": "胸部体量小于臀部",
+          "prompt_en": "a smaller bust volume relative to the hips",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "balanced",
+          "name_zh": "胸臀均衡",
+          "prompt_zh": "胸臀体量较为均衡",
+          "prompt_en": "balanced bust and hip volume",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "bust_larger",
+          "name_zh": "胸部大于臀部",
+          "prompt_zh": "胸部体量大于臀部",
+          "prompt_en": "a fuller bust volume relative to the hips",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abdomen_projection",
+      "block": "BODY",
+      "name_zh": "腹部形态",
+      "options": [
+        {
+          "id": "retracted",
+          "name_zh": "内收",
+          "prompt_zh": "腹部微微向内收，腰腹线条紧致",
+          "prompt_en": "a gently drawn-in abdomen",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "natural",
+          "name_zh": "自然",
+          "prompt_zh": "腹部自然平缓",
+          "prompt_en": "a naturally smooth gently curved abdomen",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "full",
+          "name_zh": "饱满",
+          "prompt_zh": "腹部柔和饱满",
+          "prompt_en": "a softly full abdomen",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hip_projection",
+      "block": "BODY",
+      "name_zh": "臀部形态",
+      "options": [
+        {
+          "id": "sagging",
+          "name_zh": "下垂",
+          "prompt_zh": "臀部下垂松弛，臀形向下坠",
+          "prompt_en": "sagging buttocks with loose drooping contours",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "flat",
+          "name_zh": "较平",
+          "prompt_zh": "臀部较平，丰满度低，几乎没有上翘",
+          "prompt_en": "flat buttocks with little fullness and minimal lift",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "average",
+          "name_zh": "自然",
+          "prompt_zh": "臀部圆润自然，略微上翘",
+          "prompt_en": "naturally rounded buttocks with a slight lift",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "prominent",
+          "name_zh": "上翘",
+          "prompt_zh": "臀部饱满紧实，非常挺翘",
+          "prompt_en": "firm lifted buttocks with a pronounced upturned contour",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "torso_curve",
+      "block": "BODY",
+      "name_zh": "躯干曲线强度",
+      "options": [
+        {
+          "id": "straight",
+          "name_zh": "平直",
+          "prompt_zh": "躯干整体曲线较平直",
+          "prompt_en": "a relatively straight torso contour",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "gentle",
+          "name_zh": "柔和",
+          "prompt_zh": "躯干整体曲线柔和",
+          "prompt_en": "soft gently curved torso contours",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        },
+        {
+          "id": "pronounced",
+          "name_zh": "很强",
+          "prompt_zh": "躯干整体曲线很强",
+          "prompt_en": "pronounced continuous torso curves",
+          "source": [
+            "bodyShapeGuide"
+          ]
+        }
+      ]
+    }
+  ]
+}

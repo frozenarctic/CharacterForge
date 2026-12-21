@@ -1,0 +1,2252 @@
+{
+  "groups": {
+    "face_contour": {
+      "order": 20
+    },
+    "profile": {
+      "order": 25
+    },
+    "brows": {
+      "order": 28
+    },
+    "eyes": {
+      "order": 30
+    },
+    "nose": {
+      "order": 40
+    },
+    "lips": {
+      "order": 50
+    },
+    "ears_neck": {
+      "order": 60
+    },
+    "neck": {
+      "order": 62
+    },
+    "cranial": {
+      "order": 65
+    },
+    "hair": {
+      "order": 70
+    },
+    "skin": {
+      "order": 80
+    },
+    "body": {
+      "order": 90
+    },
+    "intimate": {
+      "order": 95
+    }
+  },
+  "axis_map": {
+    "face_shape": {
+      "group": "face_contour",
+      "slot": "face_shape",
+      "order": 10
+    },
+    "face_length_width": {
+      "group": "face_contour",
+      "slot": "length_width",
+      "order": 15
+    },
+    "contour_transition": {
+      "group": "face_contour",
+      "slot": "transition",
+      "order": 17
+    },
+    "face_ratio": {
+      "group": "face_contour",
+      "slot": "face_ratio",
+      "order": 20
+    },
+    "upper_third_height": {
+      "group": "face_contour",
+      "slot": "upper_third",
+      "order": 21
+    },
+    "middle_third_height": {
+      "group": "face_contour",
+      "slot": "middle_third",
+      "order": 22
+    },
+    "lower_third_height": {
+      "group": "face_contour",
+      "slot": "lower_third",
+      "order": 24
+    },
+    "forehead_width": {
+      "group": "face_contour",
+      "slot": "forehead_width",
+      "order": 25
+    },
+    "cheekbone_projection": {
+      "group": "face_contour",
+      "slot": "cheekbone_projection",
+      "order": 30
+    },
+    "cheekbone_width": {
+      "group": "face_contour",
+      "slot": "cheekbone_width",
+      "order": 40
+    },
+    "jaw_width": {
+      "group": "face_contour",
+      "slot": "jaw_width",
+      "order": 50
+    },
+    "jaw_angle_definition": {
+      "group": "face_contour",
+      "slot": "jaw_angle",
+      "order": 60
+    },
+    "chin_shape": {
+      "group": "face_contour",
+      "slot": "chin",
+      "order": 70
+    },
+    "buccal_fullness": {
+      "group": "face_contour",
+      "slot": "cheeks",
+      "order": 80
+    },
+    "face_volume": {
+      "group": "face_contour",
+      "slot": "soft_tissue",
+      "order": 90
+    },
+    "profile_convexity": {
+      "group": "profile",
+      "slot": "convexity",
+      "order": 10
+    },
+    "facial_divergence": {
+      "group": "profile",
+      "slot": "divergence",
+      "order": 20
+    },
+    "forehead_profile": {
+      "group": "profile",
+      "slot": "forehead",
+      "order": 30
+    },
+    "midface_projection": {
+      "group": "profile",
+      "slot": "midface",
+      "order": 40
+    },
+    "perioral_projection": {
+      "group": "profile",
+      "slot": "perioral",
+      "order": 50
+    },
+    "mandible_sagittal": {
+      "group": "profile",
+      "slot": "mandible",
+      "order": 60
+    },
+    "chin_projection": {
+      "group": "profile",
+      "slot": "chin_projection",
+      "order": 70
+    },
+    "brow_projection": {
+      "group": "profile",
+      "slot": "brow",
+      "order": 80
+    },
+    "nasal_base_projection": {
+      "group": "profile",
+      "slot": "nasal_base",
+      "order": 90
+    },
+    "mandibular_plane": {
+      "group": "profile",
+      "slot": "mandibular_plane",
+      "order": 100
+    },
+    "occipital_contour": {
+      "group": "cranial",
+      "slot": "occipital",
+      "order": 10
+    },
+    "head_length_width": {
+      "group": "cranial",
+      "slot": "head_ratio",
+      "order": 20
+    },
+    "brow_shape": {
+      "group": "brows",
+      "slot": "shape",
+      "order": 10
+    },
+    "brow_arch_height": {
+      "group": "brows",
+      "slot": "arch_height",
+      "order": 20
+    },
+    "brow_arch_position": {
+      "group": "brows",
+      "slot": "arch_position",
+      "order": 30
+    },
+    "brow_head": {
+      "group": "brows",
+      "slot": "head",
+      "order": 40
+    },
+    "brow_tail_direction": {
+      "group": "brows",
+      "slot": "tail_direction",
+      "order": 50
+    },
+    "brow_tail_shape": {
+      "group": "brows",
+      "slot": "tail_shape",
+      "order": 60
+    },
+    "brow_length": {
+      "group": "brows",
+      "slot": "length",
+      "order": 70
+    },
+    "brow_thickness": {
+      "group": "brows",
+      "slot": "thickness",
+      "order": 80
+    },
+    "brow_density": {
+      "group": "brows",
+      "slot": "density",
+      "order": 90
+    },
+    "brow_texture": {
+      "group": "brows",
+      "slot": "texture",
+      "order": 100
+    },
+    "brow_color": {
+      "group": "brows",
+      "slot": "color",
+      "order": 110
+    },
+    "brow_spacing": {
+      "group": "brows",
+      "slot": "spacing",
+      "order": 120
+    },
+    "brow_eye_distance": {
+      "group": "brows",
+      "slot": "eye_distance",
+      "order": 130
+    },
+    "brow_symmetry": {
+      "group": "brows",
+      "slot": "symmetry",
+      "order": 140
+    },
+    "eye_shape": {
+      "group": "eyes",
+      "slot": "shape",
+      "order": 10
+    },
+    "eye_size": {
+      "group": "eyes",
+      "slot": "size",
+      "order": 15
+    },
+    "eye_tilt": {
+      "group": "eyes",
+      "slot": "tilt",
+      "order": 20
+    },
+    "eye_opening_height": {
+      "group": "eyes",
+      "slot": "opening",
+      "order": 25
+    },
+    "eye_spacing": {
+      "group": "eyes",
+      "slot": "spacing",
+      "order": 30
+    },
+    "eye_canthus": {
+      "group": "eyes",
+      "slot": "canthus",
+      "order": 40
+    },
+    "outer_canthus": {
+      "group": "eyes",
+      "slot": "outer_canthus",
+      "order": 42
+    },
+    "epicanthal_fold": {
+      "group": "eyes",
+      "slot": "epicanthus",
+      "order": 45
+    },
+    "eye_lid_coverage": {
+      "group": "eyes",
+      "slot": "lid_coverage",
+      "order": 50
+    },
+    "eyelid_fullness": {
+      "group": "eyes",
+      "slot": "lid_fullness",
+      "order": 52
+    },
+    "eyelid_crease": {
+      "group": "eyes",
+      "slot": "crease",
+      "order": 55
+    },
+    "upper_iris_coverage": {
+      "group": "eyes",
+      "slot": "upper_iris",
+      "order": 57
+    },
+    "iris_color": {
+      "group": "eyes",
+      "slot": "iris",
+      "order": 80
+    },
+    "iris_depth": {
+      "group": "eyes",
+      "slot": "iris_depth",
+      "order": 81
+    },
+    "iris_heterochromia": {
+      "group": "eyes",
+      "slot": "heterochromia",
+      "order": 82
+    },
+    "iris_color_alt": {
+      "group": "eyes",
+      "slot": "iris_color_alt",
+      "order": 83
+    },
+    "iris_white_ratio": {
+      "group": "eyes",
+      "slot": "iris_white_ratio",
+      "order": 84
+    },
+    "scleral_show": {
+      "group": "eyes",
+      "slot": "sclera_show",
+      "order": 85
+    },
+    "sclera_base": {
+      "group": "eyes",
+      "slot": "sclera_base",
+      "order": 86
+    },
+    "sclera_redness": {
+      "group": "eyes",
+      "slot": "sclera_redness",
+      "order": 88
+    },
+    "sclera_vessels": {
+      "group": "eyes",
+      "slot": "sclera_vessels",
+      "order": 90
+    },
+    "sclera_vessel_distribution": {
+      "group": "eyes",
+      "slot": "sclera_distribution",
+      "order": 92
+    },
+    "limbal_ring": {
+      "group": "eyes",
+      "slot": "limbal",
+      "order": 94
+    },
+    "iris_pattern": {
+      "group": "eyes",
+      "slot": "iris_pattern",
+      "order": 96
+    },
+    "eye_socket": {
+      "group": "eyes",
+      "slot": "socket",
+      "order": 100
+    },
+    "eye_undereye": {
+      "group": "eyes",
+      "slot": "undereye",
+      "order": 105
+    },
+    "lower_lid_fullness": {
+      "group": "eyes",
+      "slot": "lower_fullness",
+      "order": 110
+    },
+    "eye_bags": {
+      "group": "eyes",
+      "slot": "eye_bags",
+      "order": 112
+    },
+    "eyelash_style": {
+      "group": "eyes",
+      "slot": "lashes",
+      "order": 75
+    },
+    "eye_symmetry": {
+      "group": "eyes",
+      "slot": "symmetry",
+      "order": 120
+    },
+    "nose_bridge_height": {
+      "group": "nose",
+      "slot": "bridge_height",
+      "order": 10
+    },
+    "nose_bridge_width": {
+      "group": "nose",
+      "slot": "bridge_width",
+      "order": 20
+    },
+    "nose_dorsum": {
+      "group": "nose",
+      "slot": "dorsum",
+      "order": 30
+    },
+    "nose_tip_definition": {
+      "group": "nose",
+      "slot": "tip",
+      "order": 40
+    },
+    "lip_shape": {
+      "group": "lips",
+      "slot": "shape",
+      "order": 10
+    },
+    "mouth_corners": {
+      "group": "lips",
+      "slot": "corners",
+      "order": 20
+    },
+    "mouth_width": {
+      "group": "lips",
+      "slot": "width",
+      "order": 30
+    },
+    "lip_projection": {
+      "group": "lips",
+      "slot": "projection",
+      "order": 40
+    },
+    "ear_protrusion": {
+      "group": "ears_neck",
+      "slot": "ears",
+      "order": 10
+    },
+    "neck": {
+      "group": "neck",
+      "slot": "profile",
+      "order": 10
+    },
+    "neck_length": {
+      "group": "neck",
+      "slot": "length",
+      "order": 20
+    },
+    "neck_thickness": {
+      "group": "neck",
+      "slot": "thickness",
+      "order": 30
+    },
+    "neck_shoulder_transition": {
+      "group": "neck",
+      "slot": "shoulder",
+      "order": 40
+    },
+    "neck_scm_definition": {
+      "group": "neck",
+      "slot": "scm",
+      "order": 50
+    },
+    "laryngeal_prominence": {
+      "group": "neck",
+      "slot": "larynx",
+      "order": 60
+    },
+    "cervicomental_contour": {
+      "group": "neck",
+      "slot": "cervicomental",
+      "order": 70
+    },
+    "skin_pores": {
+      "group": "skin",
+      "slot": "pores",
+      "order": 30
+    },
+    "vellus_hair": {
+      "group": "skin",
+      "slot": "vellus",
+      "order": 40
+    },
+    "translucency": {
+      "group": "skin",
+      "slot": "translucency",
+      "order": 50
+    },
+    "roughness": {
+      "group": "skin",
+      "slot": "roughness",
+      "order": 60
+    },
+    "skin_finish": {
+      "group": "skin",
+      "slot": "finish",
+      "order": 70
+    },
+    "body_shape": {
+      "group": "body",
+      "slot": "silhouette",
+      "order": 10
+    },
+    "body_composition": {
+      "group": "body",
+      "slot": "composition",
+      "order": 20
+    },
+    "bust_volume": {
+      "group": "body",
+      "slot": "bust",
+      "order": 30
+    },
+    "waist_volume": {
+      "group": "body",
+      "slot": "waist_volume",
+      "order": 40
+    },
+    "hip_volume": {
+      "group": "body",
+      "slot": "hip_volume",
+      "order": 50
+    },
+    "abdomen_projection": {
+      "group": "body",
+      "slot": "abdomen",
+      "order": 60
+    },
+    "abdomen_definition": {
+      "group": "body",
+      "slot": "abdomen_definition",
+      "order": 65
+    },
+    "waist_definition": {
+      "group": "body",
+      "slot": "waist",
+      "order": 70
+    },
+    "shoulder_width": {
+      "group": "body",
+      "slot": "shoulder",
+      "order": 80
+    },
+    "hip_projection": {
+      "group": "body",
+      "slot": "hip_lift",
+      "order": 90
+    },
+    "back_posture": {
+      "group": "body",
+      "slot": "back_posture",
+      "order": 95
+    },
+    "arm_build": {
+      "group": "body",
+      "slot": "arms",
+      "order": 110
+    },
+    "leg_build": {
+      "group": "body",
+      "slot": "legs",
+      "order": 120
+    },
+    "muscle_definition": {
+      "group": "body",
+      "slot": "muscle",
+      "order": 130
+    },
+    "breast_shape": {
+      "group": "body",
+      "slot": "breast_shape",
+      "order": 35
+    },
+    "breast_firmness": {
+      "group": "body",
+      "slot": "breast_firmness",
+      "order": 38
+    },
+    "skin_tone": {
+      "group": "skin",
+      "slot": "tone",
+      "order": 10
+    },
+    "skin_complexion": {
+      "group": "skin",
+      "slot": "complexion",
+      "order": 20
+    },
+    "vein_visibility": {
+      "group": "skin",
+      "slot": "veins",
+      "order": 55
+    },
+    "vulva_shape": {
+      "group": "intimate",
+      "slot": "vulva_shape",
+      "order": 10
+    },
+    "clitoris": {
+      "group": "intimate",
+      "slot": "clitoris",
+      "order": 20
+    },
+    "penis_size": {
+      "group": "intimate",
+      "slot": "penis_size",
+      "order": 10
+    },
+    "foreskin": {
+      "group": "intimate",
+      "slot": "foreskin",
+      "order": 20
+    },
+    "testicles": {
+      "group": "intimate",
+      "slot": "testicles",
+      "order": 30
+    },
+    "intimate_color": {
+      "group": "intimate",
+      "slot": "intimate_color",
+      "order": 40
+    },
+    "pubic_hair": {
+      "group": "intimate",
+      "slot": "pubic_hair",
+      "order": 50
+    }
+  },
+  "appearance": {
+    "qingxiu": {
+      "descriptors": [
+        {
+          "concept": "delicate",
+          "zh": "清秀",
+          "en": "delicate and pretty"
+        },
+        {
+          "concept": "understated",
+          "zh": "干净不俗",
+          "en": "fresh and understated"
+        }
+      ]
+    },
+    "meiqingmuxiu": {
+      "descriptors": [
+        {
+          "concept": "delicate",
+          "zh": "眉清目秀",
+          "en": "delicate-featured"
+        },
+        {
+          "concept": "clear_eyes",
+          "zh": "眼神明净",
+          "en": "clear-eyed"
+        }
+      ]
+    },
+    "xiuli": {
+      "descriptors": [
+        {
+          "concept": "graceful",
+          "zh": "秀丽雅致",
+          "en": "graceful and beautiful"
+        },
+        {
+          "concept": "harmonious",
+          "zh": "协调有精神",
+          "en": "harmonious"
+        }
+      ]
+    },
+    "qingli": {
+      "descriptors": [
+        {
+          "concept": "fresh",
+          "zh": "清丽淡雅",
+          "en": "fresh and graceful"
+        },
+        {
+          "concept": "refined",
+          "zh": "干净脱俗",
+          "en": "refined"
+        }
+      ]
+    },
+    "qingyan": {
+      "descriptors": [
+        {
+          "concept": "fresh",
+          "zh": "清丽",
+          "en": "fresh"
+        },
+        {
+          "concept": "vivid",
+          "zh": "明艳",
+          "en": "vividly beautiful"
+        }
+      ]
+    },
+    "junxiu": {
+      "descriptors": [
+        {
+          "concept": "handsome",
+          "zh": "俊秀",
+          "en": "delicate and handsome"
+        },
+        {
+          "concept": "youthful",
+          "zh": "清爽年轻",
+          "en": "youthful"
+        }
+      ]
+    },
+    "juanxiu": {
+      "descriptors": [
+        {
+          "concept": "delicate",
+          "zh": "娟秀精致",
+          "en": "delicately beautiful"
+        },
+        {
+          "concept": "gentle",
+          "zh": "温柔含蓄",
+          "en": "gentle and restrained"
+        }
+      ]
+    },
+    "lingxiu": {
+      "descriptors": [
+        {
+          "concept": "delicate",
+          "zh": "灵秀",
+          "en": "delicate and intelligent-looking"
+        },
+        {
+          "concept": "lively",
+          "zh": "灵动有生气",
+          "en": "lively"
+        }
+      ]
+    },
+    "mingli": {
+      "descriptors": [
+        {
+          "concept": "bright",
+          "zh": "明丽开朗",
+          "en": "bright and beautiful"
+        },
+        {
+          "concept": "lively",
+          "zh": "鲜活",
+          "en": "lively"
+        }
+      ]
+    },
+    "mingyan": {
+      "descriptors": [
+        {
+          "concept": "vivid",
+          "zh": "明艳夺目",
+          "en": "vividly beautiful"
+        },
+        {
+          "concept": "striking",
+          "zh": "富有吸引力",
+          "en": "striking"
+        }
+      ]
+    },
+    "yanli": {
+      "descriptors": [
+        {
+          "concept": "gorgeous",
+          "zh": "艳丽华美",
+          "en": "gorgeous and vivid"
+        },
+        {
+          "concept": "mature",
+          "zh": "成熟有魅力",
+          "en": "mature and alluring"
+        }
+      ]
+    },
+    "jiaomei": {
+      "descriptors": [
+        {
+          "concept": "coquettish",
+          "zh": "娇媚可人",
+          "en": "delicately coquettish"
+        },
+        {
+          "concept": "inviting",
+          "zh": "亲昵",
+          "en": "warm and inviting"
+        }
+      ]
+    },
+    "yaorao": {
+      "descriptors": [
+        {
+          "concept": "sultry",
+          "zh": "妖娆艳丽",
+          "en": "sultry and beguiling"
+        },
+        {
+          "concept": "seductive",
+          "zh": "妩媚",
+          "en": "seductive"
+        }
+      ]
+    },
+    "duanli": {
+      "descriptors": [
+        {
+          "concept": "elegant",
+          "zh": "端丽大方",
+          "en": "elegant and beautiful"
+        },
+        {
+          "concept": "dignified",
+          "zh": "端庄稳重",
+          "en": "dignified"
+        }
+      ]
+    },
+    "duanzhuang": {
+      "descriptors": [
+        {
+          "concept": "dignified",
+          "zh": "端庄持重",
+          "en": "dignified and graceful"
+        },
+        {
+          "concept": "composed",
+          "zh": "克制端正",
+          "en": "composed"
+        }
+      ]
+    },
+    "juese": {
+      "descriptors": [
+        {
+          "concept": "exceptional_beauty",
+          "zh": "绝色出众",
+          "en": "exceptionally beautiful"
+        },
+        {
+          "concept": "harmonious",
+          "zh": "精致协调",
+          "en": "exquisitely harmonious"
+        }
+      ]
+    },
+    "jingyan": {
+      "descriptors": [
+        {
+          "concept": "stunning",
+          "zh": "惊艳醒目",
+          "en": "stunning"
+        },
+        {
+          "concept": "memorable",
+          "zh": "记忆点鲜明",
+          "en": "memorable"
+        }
+      ]
+    },
+    "junmei": {
+      "descriptors": [
+        {
+          "concept": "handsome",
+          "zh": "俊美秀逸",
+          "en": "beautifully handsome"
+        },
+        {
+          "concept": "refined",
+          "zh": "精致协调",
+          "en": "refined and harmonious"
+        }
+      ]
+    },
+    "yingqi": {
+      "descriptors": [
+        {
+          "concept": "heroic",
+          "zh": "英气鲜明",
+          "en": "heroically handsome"
+        },
+        {
+          "concept": "confident",
+          "zh": "利落自信",
+          "en": "confident"
+        }
+      ]
+    },
+    "xiaosa": {
+      "descriptors": [
+        {
+          "concept": "dashing",
+          "zh": "潇洒俊逸",
+          "en": "dashing"
+        },
+        {
+          "concept": "relaxed",
+          "zh": "松弛自然",
+          "en": "relaxed and effortless"
+        }
+      ]
+    },
+    "yanggang": {
+      "descriptors": [
+        {
+          "concept": "masculine",
+          "zh": "阳刚健朗",
+          "en": "masculine and vigorous"
+        },
+        {
+          "concept": "resolute",
+          "zh": "挺拔坚定",
+          "en": "resolute"
+        }
+      ]
+    },
+    "wild": {
+      "descriptors": [
+        {
+          "concept": "wild",
+          "zh": "野性不羁",
+          "en": "wild and untamed"
+        },
+        {
+          "concept": "rugged",
+          "zh": "粗犷有生命力",
+          "en": "rugged and energetic"
+        }
+      ]
+    },
+    "weathered": {
+      "descriptors": [
+        {
+          "concept": "weathered",
+          "zh": "沧桑成熟",
+          "en": "weathered and experienced-looking"
+        },
+        {
+          "concept": "steady",
+          "zh": "沉稳有故事感",
+          "en": "steady and reflective"
+        }
+      ]
+    },
+    "wenwan": {
+      "descriptors": [
+        {
+          "concept": "gentle",
+          "zh": "温婉柔和",
+          "en": "gentle and graceful"
+        },
+        {
+          "concept": "warm",
+          "zh": "温暖含蓄",
+          "en": "warm and restrained"
+        }
+      ]
+    },
+    "roumei": {
+      "descriptors": [
+        {
+          "concept": "soft",
+          "zh": "柔美轻盈",
+          "en": "soft and graceful"
+        },
+        {
+          "concept": "feminine",
+          "zh": "女性化",
+          "en": "feminine"
+        }
+      ]
+    },
+    "tianmei": {
+      "descriptors": [
+        {
+          "concept": "sweet",
+          "zh": "甜美亲切",
+          "en": "sweet and lovely"
+        },
+        {
+          "concept": "friendly",
+          "zh": "自然友善",
+          "en": "friendly"
+        }
+      ]
+    },
+    "jiaoqiao": {
+      "descriptors": [
+        {
+          "concept": "cute",
+          "zh": "娇俏活泼",
+          "en": "cute and lively"
+        },
+        {
+          "concept": "playful",
+          "zh": "轻盈俏皮",
+          "en": "playful"
+        }
+      ]
+    },
+    "qingchun": {
+      "descriptors": [
+        {
+          "concept": "pure",
+          "zh": "清纯自然",
+          "en": "fresh and innocent-looking"
+        },
+        {
+          "concept": "youthful",
+          "zh": "干净年轻",
+          "en": "youthful"
+        }
+      ]
+    },
+    "lingdong": {
+      "descriptors": [
+        {
+          "concept": "lively",
+          "zh": "灵动鲜活",
+          "en": "lively"
+        },
+        {
+          "concept": "expressive",
+          "zh": "富有表现力",
+          "en": "expressive"
+        }
+      ]
+    },
+    "beautiful": {
+      "descriptors": [
+        {
+          "concept": "beautiful",
+          "zh": "美丽",
+          "en": "beautiful"
+        },
+        {
+          "concept": "harmonious",
+          "zh": "协调有吸引力",
+          "en": "harmonious and attractive"
+        }
+      ]
+    },
+    "pretty": {
+      "descriptors": [
+        {
+          "concept": "pretty",
+          "zh": "漂亮悦目",
+          "en": "pretty and attractive"
+        },
+        {
+          "concept": "delicate",
+          "zh": "轻巧精致",
+          "en": "delicate"
+        }
+      ]
+    },
+    "biaozhi": {
+      "descriptors": [
+        {
+          "concept": "well_proportioned",
+          "zh": "标致周正",
+          "en": "good-looking and well-proportioned"
+        },
+        {
+          "concept": "neat",
+          "zh": "清爽耐看",
+          "en": "neat and pleasing"
+        }
+      ]
+    },
+    "unremarkable": {
+      "statement_zh": "整体其貌不扬，五官与比例较普通，缺乏强烈记忆点，但保持自然协调",
+      "statement_en": "Her appearance is unremarkable, with ordinary facial proportions, few strong memorable traits and a natural coherent structure"
+    },
+    "coarse_features": {
+      "statement_zh": "整体五官粗陋，轮廓厚重，细节不够精细，比例略显生硬",
+      "statement_en": "Her features are coarse and roughly formed, with heavy contours, limited refinement and somewhat awkward proportions"
+    },
+    "unattractive": {
+      "statement_zh": "整体外貌难看，五官比例不协调，轮廓失衡，整体不悦目",
+      "statement_en": "Her appearance is unattractive, with unpleasing facial proportions, awkward feature balance and visibly discordant contours"
+    },
+    "ugly": {
+      "statement_zh": "整体外貌丑陋，五官比例明显失衡，轮廓不规则，整体缺乏协调美感",
+      "statement_en": "Her appearance is ugly, with poorly balanced features, irregular proportions and a visually discordant facial structure"
+    },
+    "grotesque": {
+      "statement_zh": "整体外貌怪诞，比例刻意夸张，不对称明显，形态扭曲但保持角色逻辑",
+      "statement_en": "Her appearance is grotesque, with deliberately exaggerated proportions, pronounced asymmetry and distorted but coherent features"
+    },
+    "weisuo": {
+      "statement_zh": "整体神态猥琐，目光游移，表情局促，举止显得不大方",
+      "statement_en": "Her demeanor is furtive and vulgar, with shifty eyes, an uneasy expression and socially awkward bearing"
+    },
+    "zhangtou": {
+      "statement_zh": "整体呈现獐头鼠目的观感，头脸窄小，眼神躲闪，神态鬼祟",
+      "statement_en": "Her appearance suggests a narrow small head, darting evasive eyes and a furtive suspicious expression"
+    },
+    "jianzui": {
+      "statement_zh": "整体呈现尖嘴猴腮的观感，面颊清瘦，嘴部轻微前突，下巴尖细",
+      "statement_en": "Her face has a pointed protruding mouth, lean hollow cheeks, a narrow midface and a sharp chin"
+    },
+    "haggard": {
+      "statement_zh": "整体显得憔悴疲惫，面颊清瘦，眼周暗沉，皮肤缺少光泽",
+      "statement_en": "Her appearance is haggard and tired, with lean cheeks, darkened eye areas and dull dehydrated-looking skin"
+    },
+    "emaciated": {
+      "statement_zh": "整体形容枯槁，面部软组织单薄，骨骼轮廓显露，皮肤干燥缺少生气",
+      "statement_en": "Her face is gaunt and emaciated, with thin soft tissue, exposed bony contours and dry lifeless-looking skin"
+    },
+    "xiumei": {
+      "descriptors": [
+        {
+          "concept": "graceful",
+          "zh": "秀美",
+          "en": "graceful and pretty"
+        },
+        {
+          "concept": "delicate",
+          "zh": "细致柔和",
+          "en": "finely balanced"
+        }
+      ]
+    },
+    "xiuya": {
+      "descriptors": [
+        {
+          "concept": "graceful",
+          "zh": "秀雅文静",
+          "en": "refined and graceful"
+        },
+        {
+          "concept": "scholarly",
+          "zh": "含蓄有书卷气",
+          "en": "quietly literary"
+        }
+      ]
+    },
+    "junqiao": {
+      "descriptors": [
+        {
+          "concept": "pretty",
+          "zh": "俊俏",
+          "en": "good-looking"
+        },
+        {
+          "concept": "lively",
+          "zh": "清爽有活力",
+          "en": "lively"
+        }
+      ]
+    },
+    "junyi": {
+      "descriptors": [
+        {
+          "concept": "handsome",
+          "zh": "俊逸",
+          "en": "elegantly handsome"
+        },
+        {
+          "concept": "relaxed",
+          "zh": "洒脱超然",
+          "en": "relaxed and unconstrained"
+        }
+      ]
+    },
+    "jiaomei_beauty": {
+      "descriptors": [
+        {
+          "concept": "delicate",
+          "zh": "娇美",
+          "en": "delicate and charming"
+        },
+        {
+          "concept": "endearing",
+          "zh": "亲切柔嫩",
+          "en": "endearing"
+        }
+      ]
+    },
+    "jiaohao": {
+      "descriptors": [
+        {
+          "concept": "well_proportioned",
+          "zh": "容貌姣好",
+          "en": "comely"
+        },
+        {
+          "concept": "healthy",
+          "zh": "健康悦目",
+          "en": "healthy-looking and pleasing"
+        }
+      ]
+    },
+    "qiaoli": {
+      "descriptors": [
+        {
+          "concept": "pretty",
+          "zh": "俏丽明快",
+          "en": "pretty and sprightly"
+        },
+        {
+          "concept": "lively",
+          "zh": "轻盈有精神",
+          "en": "energetic"
+        }
+      ]
+    },
+    "liangli": {
+      "descriptors": [
+        {
+          "concept": "bright",
+          "zh": "靓丽清爽",
+          "en": "bright and attractive"
+        },
+        {
+          "concept": "modern",
+          "zh": "现代有活力",
+          "en": "modern and energetic"
+        }
+      ]
+    },
+    "meiyan": {
+      "descriptors": [
+        {
+          "concept": "gorgeous",
+          "zh": "美艳夺目",
+          "en": "beautiful and glamorous"
+        },
+        {
+          "concept": "striking",
+          "zh": "吸引力强烈",
+          "en": "striking"
+        }
+      ]
+    },
+    "jiaoyan": {
+      "descriptors": [
+        {
+          "concept": "vivid",
+          "zh": "娇艳鲜丽",
+          "en": "vivid and delicate"
+        },
+        {
+          "concept": "healthy",
+          "zh": "面色健康",
+          "en": "radiant"
+        }
+      ]
+    },
+    "nongli": {
+      "descriptors": [
+        {
+          "concept": "gorgeous",
+          "zh": "秾丽华艳",
+          "en": "richly glamorous"
+        },
+        {
+          "concept": "opulent",
+          "zh": "富丽成熟",
+          "en": "opulent and mature"
+        }
+      ]
+    },
+    "dianya": {
+      "descriptors": [
+        {
+          "concept": "elegant",
+          "zh": "典雅端秀",
+          "en": "classic and elegant"
+        },
+        {
+          "concept": "timeless",
+          "zh": "具有经典美感",
+          "en": "timeless"
+        }
+      ]
+    },
+    "gaoya": {
+      "descriptors": [
+        {
+          "concept": "elegant",
+          "zh": "高雅",
+          "en": "refined and elegant"
+        },
+        {
+          "concept": "restrained",
+          "zh": "克制不浮夸",
+          "en": "restrained"
+        }
+      ]
+    },
+    "huagui": {
+      "descriptors": [
+        {
+          "concept": "opulent",
+          "zh": "华贵富丽",
+          "en": "opulent and magnificent"
+        },
+        {
+          "concept": "poised",
+          "zh": "仪态从容",
+          "en": "poised"
+        }
+      ]
+    },
+    "guiqi": {
+      "descriptors": [
+        {
+          "concept": "aristocratic",
+          "zh": "贵气从容",
+          "en": "aristocratic and poised"
+        },
+        {
+          "concept": "confident",
+          "zh": "自信有教养",
+          "en": "confident and well-bred"
+        }
+      ]
+    },
+    "yingzi": {
+      "descriptors": [
+        {
+          "concept": "heroic",
+          "zh": "英姿飒爽",
+          "en": "heroic and dashing"
+        },
+        {
+          "concept": "energetic",
+          "zh": "挺拔利落",
+          "en": "upright and energetic"
+        }
+      ]
+    },
+    "cute": {
+      "descriptors": [
+        {
+          "concept": "cute",
+          "zh": "可爱亲切",
+          "en": "cute and approachable"
+        },
+        {
+          "concept": "endearing",
+          "zh": "自然讨喜",
+          "en": "endearing"
+        }
+      ]
+    },
+    "youthful_soft": {
+      "descriptors": [
+        {
+          "concept": "youthful",
+          "zh": "幼态年轻",
+          "en": "youthful"
+        },
+        {
+          "concept": "soft",
+          "zh": "饱满圆润",
+          "en": "soft and rounded"
+        }
+      ]
+    },
+    "gudian": {
+      "descriptors": [
+        {
+          "concept": "classical",
+          "zh": "古典端秀",
+          "en": "classical and refined"
+        },
+        {
+          "concept": "traditional",
+          "zh": "具有传统韵味",
+          "en": "traditional"
+        }
+      ]
+    },
+    "modeng": {
+      "descriptors": [
+        {
+          "concept": "modern",
+          "zh": "摩登时尚",
+          "en": "modern and fashionable"
+        },
+        {
+          "concept": "urban",
+          "zh": "具有都市感",
+          "en": "urban"
+        }
+      ]
+    },
+    "fugu": {
+      "descriptors": [
+        {
+          "concept": "vintage",
+          "zh": "复古端庄",
+          "en": "vintage and elegant"
+        },
+        {
+          "concept": "period",
+          "zh": "具有旧时代气息",
+          "en": "period-inspired"
+        }
+      ]
+    },
+    "wenyi": {
+      "descriptors": [
+        {
+          "concept": "artistic",
+          "zh": "文艺自然",
+          "en": "artistic and natural"
+        },
+        {
+          "concept": "scholarly",
+          "zh": "安静有书卷气",
+          "en": "quiet and literary"
+        }
+      ]
+    },
+    "zhixing": {
+      "descriptors": [
+        {
+          "concept": "intellectual",
+          "zh": "知性睿智",
+          "en": "intellectual"
+        },
+        {
+          "concept": "composed",
+          "zh": "专注从容",
+          "en": "attentive and composed"
+        }
+      ]
+    },
+    "ganlian": {
+      "descriptors": [
+        {
+          "concept": "capable",
+          "zh": "干练利落",
+          "en": "capable and efficient-looking"
+        },
+        {
+          "concept": "focused",
+          "zh": "专注简洁",
+          "en": "focused and crisp"
+        }
+      ]
+    },
+    "fragile_soft": {
+      "statement_zh": "整体容貌气质柔弱，眼神柔软谨慎，表情收敛",
+      "statement_en": "Her appearance is delicate and vulnerable, with soft cautious eyes and a restrained expression"
+    },
+    "sorrowful_hardship": {
+      "statement_zh": "整体容貌气质凄苦，目光疲惫，嘴角轻微下垂",
+      "statement_en": "Her appearance is sorrowful and long-suffering, with a weary gaze and subtly downturned mouth corners"
+    },
+    "melancholic": {
+      "statement_zh": "整体容貌气质忧郁沉思，目光安静而遥远",
+      "statement_en": "Her presence is melancholic and contemplative, with a quiet distant gaze"
+    },
+    "wistful": {
+      "statement_zh": "整体容貌气质哀愁婉静，眉眼轻敛，带淡淡悲伤",
+      "statement_en": "Her expression is wistful and sorrowful, with softly drawn brows and quiet sadness"
+    },
+    "sickly_frail": {
+      "statement_zh": "整体显得病弱疲惫，精神低缓，面容缺少活力",
+      "statement_en": "Her appearance is frail and sickly, with low energy and a tired expression"
+    },
+    "broken_fragile": {
+      "statement_zh": "整体带有破碎感，神情脆弱而防备，像藏着未愈合的伤口",
+      "statement_en": "Her presence is emotionally fragile and quietly wounded, with a guarded vulnerable gaze"
+    },
+    "enduring": {
+      "statement_zh": "整体容貌气质隐忍克制，表情平静却带压抑的痛楚",
+      "statement_en": "Her expression suggests quiet endurance and restrained suffering, composed but strained"
+    },
+    "pitiful": {
+      "statement_zh": "整体显得楚楚可怜，眼神脆弱，神态小心而无助",
+      "statement_en": "Her appearance is delicate and pitiful, with vulnerable eyes and a cautious helpless expression"
+    },
+    "solitary": {
+      "statement_zh": "整体容貌气质孤独而退缩，目光遥远，与外界保持距离",
+      "statement_en": "Her presence is solitary and withdrawn, with a distant inward-looking gaze"
+    },
+    "weary": {
+      "statement_zh": "整体显得疲惫倦怠，目光乏力，面部张力减弱",
+      "statement_en": "Her expression is weary and drained, with reduced facial tension and tired eyes"
+    },
+    "idealized": {
+      "descriptors": [
+        {
+          "concept": "harmonious",
+          "zh": "比例协调",
+          "en": "harmonious"
+        },
+        {
+          "concept": "idealized",
+          "zh": "理想化",
+          "en": "idealized"
+        },
+        {
+          "concept": "natural",
+          "zh": "自然",
+          "en": "natural"
+        }
+      ]
+    },
+    "handsome": {
+      "descriptors": [
+        {
+          "concept": "handsome",
+          "zh": "英俊",
+          "en": "handsome"
+        },
+        {
+          "concept": "well_proportioned",
+          "zh": "端正",
+          "en": "well-proportioned"
+        },
+        {
+          "concept": "refined",
+          "zh": "精致",
+          "en": "refined"
+        },
+        {
+          "concept": "confident",
+          "zh": "自信",
+          "en": "confident"
+        }
+      ]
+    },
+    "cold_handsome": {
+      "descriptors": [
+        {
+          "concept": "handsome",
+          "zh": "英俊",
+          "en": "handsome"
+        },
+        {
+          "concept": "aloof",
+          "zh": "疏离",
+          "en": "aloof"
+        },
+        {
+          "concept": "cold",
+          "zh": "冷峻",
+          "en": "cold"
+        },
+        {
+          "concept": "restrained",
+          "zh": "克制",
+          "en": "restrained"
+        }
+      ]
+    },
+    "cold_beauty": {
+      "descriptors": [
+        {
+          "concept": "cold",
+          "zh": "冷艳",
+          "en": "coldly charismatic"
+        },
+        {
+          "concept": "delicate",
+          "zh": "精致",
+          "en": "elegant"
+        },
+        {
+          "concept": "aloof",
+          "zh": "有距离感",
+          "en": "aloof"
+        }
+      ]
+    },
+    "refined_scholarly": {
+      "descriptors": [
+        {
+          "concept": "refined",
+          "zh": "儒雅",
+          "en": "refined"
+        },
+        {
+          "concept": "scholarly",
+          "zh": "有书卷气",
+          "en": "scholarly"
+        },
+        {
+          "concept": "gentle",
+          "zh": "温和",
+          "en": "gentle"
+        },
+        {
+          "concept": "composed",
+          "zh": "从容",
+          "en": "composed"
+        }
+      ]
+    },
+    "clean_cut": {
+      "descriptors": [
+        {
+          "concept": "clean_cut",
+          "zh": "清俊干净",
+          "en": "clean-cut"
+        },
+        {
+          "concept": "refined",
+          "zh": "精致",
+          "en": "refined"
+        },
+        {
+          "concept": "youthful",
+          "zh": "轻盈年轻",
+          "en": "youthful"
+        }
+      ]
+    },
+    "striking": {
+      "descriptors": [
+        {
+          "concept": "striking",
+          "zh": "俊朗明亮",
+          "en": "striking"
+        },
+        {
+          "concept": "defined",
+          "zh": "轮廓清晰",
+          "en": "well-defined"
+        },
+        {
+          "concept": "charismatic",
+          "zh": "有英气",
+          "en": "charismatic"
+        }
+      ]
+    },
+    "roguish": {
+      "descriptors": [
+        {
+          "concept": "handsome",
+          "zh": "英俊",
+          "en": "handsome"
+        },
+        {
+          "concept": "roguish",
+          "zh": "带点痞气",
+          "en": "roguish"
+        },
+        {
+          "concept": "relaxed",
+          "zh": "松弛",
+          "en": "relaxed"
+        },
+        {
+          "concept": "rebellious",
+          "zh": "叛逆",
+          "en": "rebellious"
+        }
+      ]
+    },
+    "rugged": {
+      "descriptors": [
+        {
+          "concept": "rugged",
+          "zh": "刚毅",
+          "en": "rugged"
+        },
+        {
+          "concept": "resolute",
+          "zh": "坚定",
+          "en": "resolute"
+        },
+        {
+          "concept": "strong",
+          "zh": "有力量感",
+          "en": "strong"
+        }
+      ]
+    },
+    "alluring": {
+      "descriptors": [
+        {
+          "concept": "alluring",
+          "zh": "妩媚",
+          "en": "alluring"
+        },
+        {
+          "concept": "delicate",
+          "zh": "精致",
+          "en": "delicate"
+        },
+        {
+          "concept": "seductive",
+          "zh": "富有魅惑感",
+          "en": "seductive"
+        }
+      ]
+    },
+    "regal": {
+      "descriptors": [
+        {
+          "concept": "regal",
+          "zh": "雍容华贵",
+          "en": "regal"
+        },
+        {
+          "concept": "opulent",
+          "zh": "华美",
+          "en": "opulent"
+        },
+        {
+          "concept": "poised",
+          "zh": "从容",
+          "en": "poised"
+        },
+        {
+          "concept": "authoritative",
+          "zh": "有权威感",
+          "en": "authoritative"
+        }
+      ]
+    },
+    "natural": {
+      "statement_zh": "容貌气质自然普通，面部比例常见，五官不加夸张修饰，保留真实皮肤纹理",
+      "statement_en": "Her appearance and demeanor are natural and ordinary, with average facial proportions, unexaggerated features and realistic skin texture"
+    },
+    "plain": {
+      "statement_zh": "整体朴素自然，耐看而有亲和力，不刻意强化五官",
+      "statement_en": "Her overall appearance is plain, approachable and easy on the eyes, with natural, unembellished features"
+    },
+    "distinctive": {
+      "statement_zh": "整体具有鲜明而非典型的辨识度，保留自然不对称和独特但协调的面部结构",
+      "statement_en": "Her appearance is distinctive and unconventional, with natural asymmetry and a unique but coherent facial structure"
+    },
+    "unpolished": {
+      "statement_zh": "整体刻意不加修饰，保留明显不对称、不规则比例和不平整轮廓",
+      "statement_en": "Her appearance is deliberately unpolished, with pronounced asymmetry, irregular feature proportions and visibly uneven contours"
+    }
+  },
+  "prototype_aura": {
+    "cat": [
+      {
+        "concept": "cold",
+        "zh": "清冷",
+        "en": "cool"
+      },
+      {
+        "concept": "aloof",
+        "zh": "疏离",
+        "en": "aloof"
+      },
+      {
+        "concept": "smirk",
+        "zh": "带轻微抿笑",
+        "en": "with a subtle smirk"
+      }
+    ],
+    "dog": [
+      {
+        "concept": "warm",
+        "zh": "温暖无辜",
+        "en": "warm and innocent"
+      },
+      {
+        "concept": "youthful",
+        "zh": "年轻亲和",
+        "en": "youthful and friendly"
+      }
+    ],
+    "rabbit": [
+      {
+        "concept": "sweet",
+        "zh": "甜美",
+        "en": "sweet"
+      },
+      {
+        "concept": "youthful",
+        "zh": "幼态清纯",
+        "en": "youthful and pure"
+      }
+    ],
+    "fox": [
+      {
+        "concept": "seductive",
+        "zh": "魅惑",
+        "en": "alluring"
+      },
+      {
+        "concept": "mysterious",
+        "zh": "神秘迷人",
+        "en": "mysterious"
+      }
+    ],
+    "deer": [
+      {
+        "concept": "clear",
+        "zh": "清澈灵动",
+        "en": "clear and lively"
+      },
+      {
+        "concept": "pure",
+        "zh": "纯净自然",
+        "en": "pure and ethereal"
+      }
+    ],
+    "snake": [
+      {
+        "concept": "cold",
+        "zh": "冷艳危险",
+        "en": "cold and dangerous"
+      },
+      {
+        "concept": "restrained",
+        "zh": "克制",
+        "en": "restrained"
+      },
+      {
+        "concept": "intimidating",
+        "zh": "有压迫感",
+        "en": "intimidating"
+      }
+    ],
+    "wolf": [
+      {
+        "concept": "commanding",
+        "zh": "强势冷静",
+        "en": "commanding and calm"
+      },
+      {
+        "concept": "leader",
+        "zh": "有领袖感",
+        "en": "self-possessed"
+      }
+    ],
+    "bird": [
+      {
+        "concept": "quick",
+        "zh": "机灵活跃",
+        "en": "quick-witted"
+      },
+      {
+        "concept": "light",
+        "zh": "轻盈警觉",
+        "en": "light and alert"
+      }
+    ],
+    "catfish": [
+      {
+        "concept": "aloof",
+        "zh": "疏离",
+        "en": "detached"
+      },
+      {
+        "concept": "editorial",
+        "zh": "有时装编辑感",
+        "en": "editorial"
+      }
+    ],
+    "pig": [
+      {
+        "concept": "warm",
+        "zh": "亲切朴实",
+        "en": "warm and unpretentious"
+      },
+      {
+        "concept": "honest",
+        "zh": "憨厚自然",
+        "en": "good-natured"
+      }
+    ],
+    "frog": [
+      {
+        "concept": "distinctive",
+        "zh": "鲜明生动",
+        "en": "distinctive and animated"
+      },
+      {
+        "concept": "individual",
+        "zh": "个性突出",
+        "en": "individualistic"
+      }
+    ],
+    "dragon": [
+      {
+        "concept": "regal",
+        "zh": "雍容华贵",
+        "en": "regal"
+      },
+      {
+        "concept": "opulent",
+        "zh": "华美",
+        "en": "opulent"
+      },
+      {
+        "concept": "poised",
+        "zh": "从容",
+        "en": "poised"
+      },
+      {
+        "concept": "authoritative",
+        "zh": "有权威感",
+        "en": "authoritative"
+      },
+      {
+        "concept": "quiet_power",
+        "zh": "安静而有力量",
+        "en": "quietly powerful"
+      }
+    ],
+    "horse": [
+      {
+        "concept": "aristocratic",
+        "zh": "有贵族精英感",
+        "en": "aristocratic"
+      },
+      {
+        "concept": "disciplined",
+        "zh": "克制自律",
+        "en": "refined and disciplined"
+      }
+    ],
+    "monkey": [
+      {
+        "concept": "quick",
+        "zh": "机灵",
+        "en": "quick-witted"
+      },
+      {
+        "concept": "rebellious",
+        "zh": "叛逆活泼",
+        "en": "lively and rebellious"
+      }
+    ],
+    "eagle": [
+      {
+        "concept": "focused",
+        "zh": "专注冷峻",
+        "en": "focused and austere"
+      },
+      {
+        "concept": "intimidating",
+        "zh": "有压迫感",
+        "en": "intimidating"
+      }
+    ],
+    "leopard": [
+      {
+        "concept": "agile",
+        "zh": "敏捷克制",
+        "en": "agile and controlled"
+      },
+      {
+        "concept": "mysterious",
+        "zh": "神秘",
+        "en": "enigmatic"
+      },
+      {
+        "concept": "strong",
+        "zh": "有力量感",
+        "en": "powerful"
+      }
+    ],
+    "swan": [
+      {
+        "concept": "serene",
+        "zh": "宁静",
+        "en": "serene"
+      },
+      {
+        "concept": "noble",
+        "zh": "高贵优雅",
+        "en": "noble and graceful"
+      },
+      {
+        "concept": "confident",
+        "zh": "安静自信",
+        "en": "quietly confident"
+      }
+    ],
+    "rat": [
+      {
+        "concept": "quick",
+        "zh": "机灵警觉",
+        "en": "quick-witted and alert"
+      },
+      {
+        "concept": "sharp",
+        "zh": "小巧而锐利",
+        "en": "delicately sharp"
+      }
+    ],
+    "ox": [
+      {
+        "concept": "calm",
+        "zh": "沉稳",
+        "en": "calm"
+      },
+      {
+        "concept": "resolute",
+        "zh": "坚韧可靠",
+        "en": "steadfast and dependable"
+      }
+    ],
+    "tiger": [
+      {
+        "concept": "fierce",
+        "zh": "威猛",
+        "en": "fierce"
+      },
+      {
+        "concept": "commanding",
+        "zh": "强势自信",
+        "en": "commanding and self-assured"
+      }
+    ],
+    "lion": [
+      {
+        "concept": "majestic",
+        "zh": "雄健勇毅",
+        "en": "majestic and courageous"
+      },
+      {
+        "concept": "authoritative",
+        "zh": "宽宏而有权威",
+        "en": "generously authoritative"
+      }
+    ],
+    "bear": [
+      {
+        "concept": "warm",
+        "zh": "敦厚温暖",
+        "en": "warm and sturdy"
+      },
+      {
+        "concept": "protective",
+        "zh": "有守护感",
+        "en": "protective and reassuring"
+      }
+    ],
+    "sheep": [
+      {
+        "concept": "gentle",
+        "zh": "温顺柔和",
+        "en": "gentle and docile"
+      },
+      {
+        "concept": "warm",
+        "zh": "亲切治愈",
+        "en": "warm and soothing"
+      }
+    ]
+  },
+  "value_phrases": {
+    "eye_shape": {
+      "almond": {
+        "zh": "杏核状轮廓"
+      },
+      "round": {
+        "zh": "圆形轮廓"
+      },
+      "long": {
+        "zh": "细长轮廓"
+      },
+      "wide": {
+        "zh": "宽长轮廓"
+      },
+      "angular": {
+        "zh": "折角清楚的轮廓"
+      }
+    },
+    "cheekbone_projection": {
+      "prominent": {
+        "zh": "颧骨前突明显"
+      },
+      "average": {
+        "zh": "颧骨前突适中"
+      },
+      "low": {
+        "zh": "颧骨低平"
+      }
+    },
+    "ear_protrusion": {
+      "prominent": {
+        "zh": "耳廓明显外展"
+      },
+      "average": {
+        "zh": "耳廓自然贴附"
+      }
+    },
+    "skin_pores": {
+      "minimal": {
+        "zh": "毛孔几乎不可见"
+      },
+      "fine": {
+        "zh": "毛孔细小"
+      },
+      "visible": {
+        "zh": "毛孔清晰可见"
+      },
+      "enlarged": {
+        "zh": "毛孔粗大，皮肤纹理粗糙"
+      }
+    },
+    "vellus_hair": {
+      "minimal": {
+        "zh": "汗毛几乎不可见"
+      },
+      "fine": {
+        "zh": "皮肤表面有细密浅色汗毛"
+      },
+      "visible": {
+        "zh": "皮肤表面可见细汗毛"
+      }
+    },
+    "translucency": {
+      "opaque": {
+        "zh": "皮肤较不透明，透光较少"
+      },
+      "natural": {
+        "zh": "皮肤自然透光"
+      },
+      "high": {
+        "zh": "皮肤较薄，透光性较强"
+      }
+    },
+    "roughness": {
+      "smooth": {
+        "zh": "皮肤表面平滑均匀"
+      },
+      "fine": {
+        "zh": "皮肤保留自然细纹理"
+      },
+      "rough": {
+        "zh": "局部皮肤粗糙不平"
+      },
+      "flaky": {
+        "zh": "局部皮肤粗糙脱屑"
+      }
+    },
+    "skin_finish": {
+      "matte": {
+        "zh": "表面呈哑光质感"
+      },
+      "natural": {
+        "zh": "表面带自然光泽"
+      },
+      "dewy": {
+        "zh": "表面水润有光泽"
+      },
+      "oily": {
+        "zh": "表面带油光"
+      }
+    },
+    "skin_tone": {
+      "porcelain": {
+        "zh": "肤色极浅，细腻匀净，呈瓷白色"
+      },
+      "fair": {
+        "zh": "肤色白皙"
+      },
+      "ivory": {
+        "zh": "肤色白皙，呈柔和象牙色"
+      },
+      "light_beige": {
+        "zh": "肤色偏浅，呈柔和浅米色"
+      },
+      "wheat": {
+        "zh": "肤色呈健康小麦色"
+      },
+      "honey": {
+        "zh": "肤色呈蜂蜜般暖金色"
+      },
+      "bronze": {
+        "zh": "肤色呈古铜色"
+      },
+      "olive": {
+        "zh": "肤色中等，带柔和橄榄绿调"
+      },
+      "deep_brown": {
+        "zh": "肤色呈深棕色"
+      },
+      "ebony": {
+        "zh": "肤色黝黑，呈极深棕色"
+      },
+      "red": {
+        "zh": "皮肤呈红色"
+      },
+      "blue": {
+        "zh": "皮肤呈蓝色"
+      },
+      "green": {
+        "zh": "皮肤呈绿色"
+      },
+      "purple": {
+        "zh": "皮肤呈紫色"
+      },
+      "gray": {
+        "zh": "皮肤呈灰色"
+      },
+      "gold": {
+        "zh": "皮肤呈金色"
+      },
+      "silver": {
+        "zh": "皮肤呈银色"
+      }
+    },
+    "skin_complexion": {
+      "rosy": {
+        "zh": "皮肤红润，透着健康血色",
+        "overlay_zh": "透着健康红润"
+      },
+      "pale": {
+        "zh": "皮肤苍白，血色匮乏，呈病态苍白",
+        "overlay_zh": "显得病态苍白，血色匮乏"
+      },
+      "sallow": {
+        "zh": "皮肤蜡黄，略显暗沉",
+        "overlay_zh": "泛着蜡黄，略显暗沉"
+      },
+      "ashen": {
+        "zh": "皮肤泛青灰色，色调晦暗",
+        "overlay_zh": "泛着青灰，色调晦暗"
+      },
+      "cyanotic": {
+        "zh": "皮肤泛青紫色，血色不畅",
+        "overlay_zh": "泛着青紫，血色不畅"
+      }
+    },
+    "vein_visibility": {
+      "none": {
+        "zh": "皮肤下看不到青色血管"
+      },
+      "faint": {
+        "zh": "皮肤较薄处隐约透出淡青色血管"
+      },
+      "visible": {
+        "zh": "皮下青色血管清晰可见"
+      }
+    }
+  }
+}

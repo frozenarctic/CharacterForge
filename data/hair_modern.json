@@ -1,0 +1,7512 @@
+{
+ "groups": [
+  {
+   "id": "bangs",
+   "name_zh": "刘海",
+   "tags": [
+    "齐刘海",
+    "八字刘海",
+    "空气刘海",
+    "法式刘海",
+    "碎刘海",
+    "卷刘海",
+    "短刘海",
+    "微厚刘海",
+    "无刘海",
+    "露额"
+   ]
+  },
+  {
+   "id": "parting",
+   "name_zh": "分缝",
+   "tags": [
+    "中分",
+    "侧分",
+    "微分",
+    "无明显分缝"
+   ]
+  },
+  {
+   "id": "curl",
+   "name_zh": "卷度",
+   "tags": [
+    "直发",
+    "内扣",
+    "外翘",
+    "微卷",
+    "大波浪",
+    "水波纹",
+    "连续波纹",
+    "法式卷",
+    "慵懒卷",
+    "木马卷",
+    "羊毛卷",
+    "芭比卷",
+    "螺旋卷",
+    "密集小卷",
+    "蓬松"
+   ]
+  },
+  {
+   "id": "cut",
+   "name_zh": "剪裁",
+   "tags": [
+    "低层次",
+    "层次",
+    "高层次",
+    "碎剪",
+    "齐切",
+    "渐变",
+    "波波头",
+    "狼尾",
+    "碎盖",
+    "微分碎盖",
+    "短碎发",
+    "栗子头",
+    "圆寸",
+    "板寸",
+    "平顶",
+    "精灵短发"
+   ]
+  },
+  {
+   "id": "style",
+   "name_zh": "风格与其他",
+   "tags": [
+    "日系",
+    "中性",
+    "男孩风",
+    "黑发",
+    "披发",
+    "露耳"
+   ]
+  },
+  {
+   "id": "other",
+   "name_zh": "其他",
+   "tags": [
+    "姬发式",
+    "羽毛剪",
+    "卷发",
+    "好莱坞卷",
+    "复古",
+    "高马尾",
+    "扎发",
+    "麻花辫",
+    "三股辫",
+    "侧编发",
+    "编发",
+    "双子星编发",
+    "双马尾",
+    "低马尾",
+    "双丸子头",
+    "低丸子头",
+    "盘发",
+    "小精灵编发",
+    "细辫",
+    "耳廓双C",
+    "扭转",
+    "水母头",
+    "双层",
+    "拳击辫",
+    "贴头编发",
+    "双辫",
+    "灯笼辫",
+    "分段扎发",
+    "低发髻",
+    "交结",
+    "轻薄刘海",
+    "手推波纹",
+    "长刘海",
+    "长鬓发",
+    "遮眼刘海",
+    "前长后短",
+    "半扎发",
+    "马尾",
+    "鱼骨辫",
+    "单辫",
+    "抓夹",
+    "高丸子头",
+    "小卷",
+    "眉上刘海",
+    "耳侧推短",
+    "隐藏推短",
+    "后梳",
+    "翻结",
+    "双层拢发",
+    "扇形发尾",
+    "横八字髻",
+    "发簪",
+    "交叠",
+    "港风"
+   ]
+  }
+ ],
+ "lengths": [
+  "短发",
+  "中长发",
+  "长发"
+ ],
+ "styles": [
+  {
+   "id": 1,
+   "name_zh": "八字刘海锁骨内扣发",
+   "name_en": "Collarbone-length cut with curtain bangs and curled-under ends",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "八字刘海",
+    "中分",
+    "内扣",
+    "低层次",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "八字刘海"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "内扣"
+    ],
+    "cut": [
+     "低层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色锁骨发，中分八字刘海向两侧展开，与修饰脸颊的侧边层次自然衔接；主体顺直、低层次，发尾柔和内扣，发量适中，发丝质感真实自然。",
+   "prompt_en": "Natural dark brown collarbone-length hair, center-parted curtain bangs opening into an inverted V and blending into cheek-framing side layers, smooth mostly straight lengths with subtle low layers and softly inward-curled ends, moderate natural volume and realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/1.webp",
+   "original": "images/hair/modern/originals/1.png"
+  },
+  {
+   "id": 2,
+   "name_zh": "轻薄齐刘海齐颈波波头",
+   "name_en": "Neck-length bob with wispy straight-across bangs",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "波波头",
+    "齐刘海",
+    "内扣",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "内扣"
+    ],
+    "cut": [
+     "波波头"
+    ],
+    "other": [],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色齐颈波波头，长度在下巴至上颈部之间；轻薄齐刘海落在眉眼之间，发束间留有自然缝隙，两侧略长并衔接修饰脸颊的侧发；头顶柔和蓬松，基本遮住耳朵，主体顺直、低层次，发尾轻微内扣，轮廓圆润紧凑，发梢轻盈有纹理，发丝质感真实自然。",
+   "prompt_en": "Natural black chin-to-upper-neck-length bob, wispy straight-across bangs grazing the eyebrows with small gaps between strands and slightly longer corners blending into cheek-framing side pieces, softly rounded crown and ears mostly covered, smooth mostly straight lengths with subtle low layers and gently inward-curved ends, a compact rounded silhouette with airy textured tips and realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/2.webp",
+   "original": "images/hair/modern/originals/2.png"
+  },
+  {
+   "id": 3,
+   "name_zh": "微厚齐刘海齐颈波波头",
+   "name_en": "Neck-length bob with fuller straight-across bangs",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "波波头",
+    "齐刘海",
+    "微厚刘海",
+    "内扣",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海",
+     "微厚刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "内扣"
+    ],
+    "cut": [
+     "波波头"
+    ],
+    "other": [],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色齐颈波波头，长度在下巴至上颈部之间；齐刘海落在眉眼之间，厚度适中，较轻薄款略厚，柔和覆盖额头，仅保留少量细窄发束缝隙，末端自然轻盈；两侧略长并衔接修饰脸颊的侧发，头顶柔和蓬松，基本遮住耳朵，主体顺直、低层次，发尾轻微内扣，轮廓圆润紧凑，发梢轻盈有纹理，发丝质感真实自然。",
+   "prompt_en": "Natural black chin-to-upper-neck-length bob, moderately dense straight-across bangs grazing the eyebrows, softly covering the forehead with only a few narrow strand separations and lightly textured tips, slightly longer corners blending into cheek-framing side pieces, softly rounded crown and ears mostly covered, smooth mostly straight lengths with subtle low layers and gently inward-curved ends, a compact rounded silhouette with airy textured tips and realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/3.webp",
+   "original": "images/hair/modern/originals/3.png"
+  },
+  {
+   "id": 4,
+   "name_zh": "齐耳短发",
+   "name_en": "Earlobe-length bob",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "侧分",
+    "低层次",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [],
+    "cut": [
+     "低层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，耳垂长度短波波头，自然侧分长刘海，顶部圆润，后颈短净，发梢轻微内弯。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Earlobe-length short bob, natural side part and long swept fringe, rounded crown, neat short nape and subtly inward-bent tips. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/4.webp",
+   "original": "images/hair/modern/originals/4.png"
+  },
+  {
+   "id": 5,
+   "name_zh": "下巴短发",
+   "name_en": "Chin-length blunt bob",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "中分",
+    "齐切",
+    "直发",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "齐切"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，下巴长度齐切波波头，中分无刘海，发尾平直厚实，轮廓利落，低层次。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Chin-length blunt bob, center part without bangs, straight dense ends and a crisp level perimeter with minimal layering. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/5.webp",
+   "original": "images/hair/modern/originals/5.png"
+  },
+  {
+   "id": 6,
+   "name_zh": "层次短发",
+   "name_en": "Short layered cut",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "层次",
+    "侧分",
+    "碎剪",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [],
+    "cut": [
+     "层次",
+     "碎剪"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，下巴长度层次短发，顶部轻盈蓬松，侧分碎刘海，侧面与后颈逐层收短，发尾有清晰碎剪纹理。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Chin-length layered short haircut with an airy lifted crown, side-parted piecey fringe, graduated shorter sides and nape, visibly feathered textured ends. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/6.webp",
+   "original": "images/hair/modern/originals/6.png"
+  },
+  {
+   "id": 7,
+   "name_zh": "内扣短发",
+   "name_en": "Short bob with curled-under ends",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "内扣",
+    "齐刘海",
+    "低层次",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "内扣"
+    ],
+    "cut": [
+     "低层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，下巴至上颈部短波波头，轻薄齐刘海，顺滑低层次，整圈发尾明显向内扣成C形，圆润包裹下颌。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Upper-neck-length short bob with wispy straight bangs, smooth low layers and distinct C-shaped inward-curled ends wrapping around the jaw. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/7.webp",
+   "original": "images/hair/modern/originals/7.png"
+  },
+  {
+   "id": 8,
+   "name_zh": "短狼尾",
+   "name_en": "Short wolf cut",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "狼尾",
+    "高层次",
+    "碎剪",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "狼尾",
+     "高层次",
+     "碎剪"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，短狼尾发型，顶部蓬松碎层次，短碎刘海，两侧露耳，后颈保留明显较长的轻薄尾发至颈根，轮廓前短后长。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Short wolf-cut mullet with choppy voluminous crown layers, short piecey bangs, exposed ears and a visibly longer feathered nape tail reaching the neck base. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/8.webp",
+   "original": "images/hair/modern/originals/8.png"
+  },
+  {
+   "id": 9,
+   "name_zh": "齐肩直发",
+   "name_en": "Shoulder-length straight hair",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "直发",
+    "中分",
+    "齐切",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "齐切"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，齐肩直发，中分无刘海，发尾刚好触及肩线，整体顺直低层次，齐切平直发尾。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Shoulder-length straight hair, center part without bangs, tips just touching the shoulders, smooth low layers and a flat blunt perimeter. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/9.webp",
+   "original": "images/hair/modern/originals/9.png"
+  },
+  {
+   "id": 10,
+   "name_zh": "锁骨直发",
+   "name_en": "Collarbone-length straight hair",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "直发",
+    "中分",
+    "低层次",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "低层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，锁骨长度直发，中分无刘海，长度明显低于肩线，发尾平直，低层次，发量适中。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Collarbone-length straight hair clearly extending below the shoulders, center part without bangs, straight ends, low layers and moderate density. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/10.webp",
+   "original": "images/hair/modern/originals/10.png"
+  },
+  {
+   "id": 11,
+   "name_zh": "空气刘海锁骨发",
+   "name_en": "Collarbone-length cut with see-through bangs",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "空气刘海",
+    "内扣",
+    "低层次",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "内扣"
+    ],
+    "cut": [
+     "低层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，锁骨长度顺直发，眉间轻薄空气刘海，刘海发束间透出额头，两侧自然衔接脸旁长发，发尾轻微内扣。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Collarbone-length smooth hair with airy eyebrow-length see-through bangs, fine separated fringe strands and longer face-framing sides, subtly inward-bent ends. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/11.webp",
+   "original": "images/hair/modern/originals/11.png"
+  },
+  {
+   "id": 12,
+   "name_zh": "侧分锁骨发",
+   "name_en": "Side-parted collarbone-length cut",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "侧分",
+    "低层次",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [],
+    "cut": [
+     "低层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，锁骨长度直发，明显三七侧分，无齐刘海，长侧发沿脸颊斜落，一侧露耳，发根自然蓬松，发尾轻微内弯。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Collarbone-length hair with a pronounced 70/30 side part and no blunt bangs, long diagonal face-framing sweep, one exposed ear, lifted roots and gently inward-bent tips. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/12.webp",
+   "original": "images/hair/modern/originals/12.png"
+  },
+  {
+   "id": 13,
+   "name_zh": "日系层次锁骨发",
+   "name_en": "Japanese-style collarbone-length layers",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "层次",
+    "碎刘海",
+    "外翘",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "外翘"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，锁骨长度日系层次发，轻薄碎刘海，脸旁有颧骨至下颌的阶梯层次，顶部轻盈，外层碎发自然外翘，下层发尾略内弯。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Japanese-style collarbone-length layered haircut with wispy piecey bangs, stepped cheekbone-to-jaw face-framing layers, airy crown, feathered outward flicks over softly inward-bent lower ends. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/13.webp",
+   "original": "images/hair/modern/originals/13.png"
+  },
+  {
+   "id": 14,
+   "name_zh": "中分长直发",
+   "name_en": "Center-parted long straight hair",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "直发",
+    "中分",
+    "低层次",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "低层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，中分长直发，无刘海，发长至胸部，整体顺滑直垂，低层次，发尾呈轻微U形，适中发量。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Long straight chest-length hair with a clean center part and no bangs, sleek vertical lengths, minimal layering and a gently U-shaped perimeter. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/14.webp",
+   "original": "images/hair/modern/originals/14.png"
+  },
+  {
+   "id": 15,
+   "name_zh": "侧分长直发",
+   "name_en": "Side-parted long straight hair",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "直发",
+    "侧分",
+    "低层次",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "低层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，侧分长直发，无齐刘海，明显三七分缝，长侧发斜掠额侧，发长至胸部，顺滑直垂，低层次。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Long straight chest-length hair with a pronounced 70/30 side part, no blunt bangs, long fringe sweeping diagonally past one temple, sleek low-layer lengths. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/15.webp",
+   "original": "images/hair/modern/originals/15.png"
+  },
+  {
+   "id": 16,
+   "name_zh": "齐刘海长直发",
+   "name_en": "Long straight hair with straight-across bangs",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "直发",
+    "齐刘海",
+    "低层次",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "低层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，长直发至胸部，齐刘海平齐落在眉毛处，厚度适中、末端轻微碎剪，两侧与长直发衔接，主体顺直低层次。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Chest-length straight hair with moderately dense eyebrow-length straight-across bangs, a precise fringe line with lightly textured tips and smooth low-layer lengths. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/16.webp",
+   "original": "images/hair/modern/originals/16.png"
+  },
+  {
+   "id": 17,
+   "name_zh": "法式卷",
+   "name_en": "French waves",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "法式卷",
+    "法式刘海",
+    "大波浪",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "法式刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "法式卷",
+     "大波浪"
+    ],
+    "cut": [],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，胸部长度法式卷发，轻薄法式刘海，颧骨以下松散不规则S卷，卷束方向交错，发根自然蓬松，复古随性。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Chest-length French waves with wispy parted French bangs, loose irregular S-curls starting below the cheekbones, alternating curl directions and naturally airy roots. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/17.webp",
+   "original": "images/hair/modern/originals/17.png"
+  },
+  {
+   "id": 18,
+   "name_zh": "慵懒卷",
+   "name_en": "Relaxed waves",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "慵懒卷",
+    "中分",
+    "微卷",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "慵懒卷",
+     "微卷"
+    ],
+    "cut": [],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，胸部长度慵懒卷，中分无刘海，发根到下颌基本顺直，下颌以下稀疏柔和松卷，卷度松散自然，整体蓬松适中。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Chest-length relaxed loose waves, center part without bangs, mostly straight from roots to jaw, a few soft widely spaced curls below the jaw and moderate natural volume. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/18.webp",
+   "original": "images/hair/modern/originals/18.png"
+  },
+  {
+   "id": 19,
+   "name_zh": "自然大弧度卷",
+   "name_en": "Natural, broad waves",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "大波浪",
+    "侧分",
+    "低层次",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "大波浪"
+    ],
+    "cut": [
+     "低层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，胸部长度自然大弧度卷，侧分，发根平顺，从肩部开始形成少量宽大柔和C形和S形弧度，发尾向外松散卷曲，光泽自然。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Chest-length natural large-bend hair with a side part, smooth roots and a few broad soft C and S bends beginning at the shoulders, gently rolled-out ends. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/19.webp",
+   "original": "images/hair/modern/originals/19.png"
+  },
+  {
+   "id": 20,
+   "name_zh": "高层次卷发",
+   "name_en": "Curly cut with high layers",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "高层次",
+    "八字刘海",
+    "大波浪",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "八字刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "大波浪"
+    ],
+    "cut": [
+     "高层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，胸部长度高层次卷发，中分长八字刘海，颧骨到下颌有明显短层次，卷曲层叠向外翻，顶部蓬松，长发底部较轻薄，蝶形轮廓。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Chest-length high-layered curly haircut with center-parted long curtain bangs, distinct short cheekbone-to-jaw layers, stacked outward curls, lifted crown and a light tapered butterfly silhouette. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/20.webp",
+   "original": "images/hair/modern/originals/20.png"
+  },
+  {
+   "id": 21,
+   "name_zh": "水波纹",
+   "name_en": "Water waves",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "水波纹",
+    "连续波纹",
+    "中分",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "水波纹",
+     "连续波纹"
+    ],
+    "cut": [],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，胸部长度水波纹长发，中分无刘海，从耳旁至发尾排列整齐连续的中等S形波纹，波峰间距均匀，光滑有光泽，贴顺的波浪轮廓。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Chest-length water-wave hair, center part without bangs, regular continuous medium S-shaped waves from ear level to the ends, evenly spaced glossy wave ridges and a smooth coherent silhouette. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/21.webp",
+   "original": "images/hair/modern/originals/21.png"
+  },
+  {
+   "id": 22,
+   "name_zh": "木马卷",
+   "name_en": "Voluminous carousel curls",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "木马卷",
+    "八字刘海",
+    "蓬松",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "八字刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "木马卷",
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，胸部长度木马卷，中分长八字刘海，颅顶抬高，从颧骨附近起卷，立体蓬松的中大卷交错堆叠，卷束清晰，发尾饱满，横向轮廓有体积。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Chest-length voluminous carousel curls with center-parted long curtain bangs, lifted crown, clearly defined medium-large interlocking curls starting near the cheekbones, full ends and rounded three-dimensional volume. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/22.webp",
+   "original": "images/hair/modern/originals/22.png"
+  },
+  {
+   "id": 23,
+   "name_zh": "羊毛卷",
+   "name_en": "Fluffy tight ringlets",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "羊毛卷",
+    "密集小卷",
+    "卷刘海",
+    "蓬松",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "卷刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "羊毛卷",
+     "密集小卷",
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，胸部长度羊毛卷，发根附近即起密集细小螺旋卷，额前也有细卷刘海，整头卷度细密均匀，横向蓬松发量感强，发尾保留小卷。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Chest-length wool curls with dense small tight spiral ringlets beginning near the roots, small curly bangs, uniform fine coils throughout and a wide fluffy high-volume silhouette. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/23.webp",
+   "original": "images/hair/modern/originals/23.png"
+  },
+  {
+   "id": 24,
+   "name_zh": "芭比卷",
+   "name_en": "Barbie curls",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "芭比卷",
+    "螺旋卷",
+    "卷刘海",
+    "蓬松",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "卷刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "芭比卷",
+     "螺旋卷",
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，胸部长度芭比卷，轻薄卷刘海，从头部上半段开始排列柔和中小螺旋卷，卷束圆润、规整而有弹性，比羊毛卷更大更松，蓬松甜美。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Chest-length Barbie curls with light curled bangs, soft bouncy medium-small spiral ringlets starting in the upper lengths, rounded orderly curl clumps visibly larger and looser than tight wool curls. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/24.webp",
+   "original": "images/hair/modern/originals/24.png"
+  },
+  {
+   "id": 25,
+   "name_zh": "圆寸",
+   "name_en": "Uniform buzz cut",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "圆寸",
+    "无刘海",
+    "露额"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "无刘海",
+     "露额"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "圆寸"
+    ],
+    "other": [],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色，男士圆寸，整头均匀约6毫米极短发，顺着自然头型呈圆弧，发际线清晰，露出额头与双耳，无长刘海，无平顶。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Men's uniform buzz cut about 6 mm long over the whole head, following the rounded skull, clean natural hairline, exposed forehead and ears, no fringe and no flat top. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/25.webp",
+   "original": "images/hair/modern/originals/25.png"
+  },
+  {
+   "id": 26,
+   "name_zh": "板寸",
+   "name_en": "Flat-top crew cut",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "板寸",
+    "平顶",
+    "渐变",
+    "露额"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "板寸",
+     "平顶",
+     "渐变"
+    ],
+    "other": [],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色，男士板寸，顶部短发约1.5厘米，直立修成明显水平平面，方正利落的顶部轮廓，两侧和后颈推短渐变，额头完全露出。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Men's short flat-top crew cut with upright hair about 1.5 cm on top trimmed into a distinct horizontal plane, squared upper silhouette, tightly tapered sides and nape, fully exposed forehead. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/26.webp",
+   "original": "images/hair/modern/originals/26.png"
+  },
+  {
+   "id": 27,
+   "name_zh": "栗子头",
+   "name_en": "Chestnut crop",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "栗子头",
+    "短刘海",
+    "碎剪",
+    "渐变"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "短刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "栗子头",
+     "碎剪",
+     "渐变"
+    ],
+    "other": [],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色，男士栗子头，顶部短而圆润，约2至3厘米细碎纹理，额前短齐刘海在额头上方形成轻圆弧，两侧渐变推短，整体紧凑。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Men's chestnut crop, compact rounded 2–3 cm textured crown, very short blunt fringe high on the forehead with a gently curved edge, faded short sides and neat nape. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/27.webp",
+   "original": "images/hair/modern/originals/27.png"
+  },
+  {
+   "id": 28,
+   "name_zh": "短碎发",
+   "name_en": "Short textured crop",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "短碎发",
+    "碎剪",
+    "短刘海",
+    "渐变"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "短刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "短碎发",
+     "碎剪",
+     "渐变"
+    ],
+    "other": [],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色，男士短碎发，顶部约3至4厘米，发束参差碎剪并轻微上提，额前刘海短而不齐、露出部分额头，两侧与后颈干净收短，发型轻盈。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Men's short textured crop with 3–4 cm choppy lifted top, short irregular separated fringe exposing part of the forehead, neat tapered sides and nape, airy piecey texture. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/28.webp",
+   "original": "images/hair/modern/originals/28.png"
+  },
+  {
+   "id": 29,
+   "name_zh": "碎盖",
+   "name_en": "Textured mop top",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "碎盖",
+    "碎刘海",
+    "无明显分缝",
+    "碎剪"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [
+     "无明显分缝"
+    ],
+    "curl": [],
+    "cut": [
+     "碎盖",
+     "碎剪"
+    ],
+    "other": [],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色，男士碎盖，头顶至额前约6至8厘米自然前落，碎刘海接近眉毛、基本覆盖额头，无明显分缝，顶部圆润，耳周两侧和后颈收短，发梢碎剪轻盈。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Men's textured covered crop with 6–8 cm forward-falling top, piecey eyebrow-grazing fringe covering most of the forehead, no defined part, rounded crown and trimmed ears and nape. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/29.webp",
+   "original": "images/hair/modern/originals/29.png"
+  },
+  {
+   "id": 30,
+   "name_zh": "微分碎盖",
+   "name_en": "Softly parted textured mop top",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "微分碎盖",
+    "微分",
+    "碎刘海",
+    "碎剪"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [
+     "微分"
+    ],
+    "curl": [],
+    "cut": [
+     "微分碎盖",
+     "碎剪"
+    ],
+    "other": [],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色，男士微分碎盖，头顶约7至9厘米，额前近中分但只露出一条窄小三角额头，刘海向两侧自然弯曲散落，其余额头仍被覆盖，蓬松碎剪、两侧与后颈收短。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Men's softly parted textured crop with 7–9 cm airy top, a subtle near-center split exposing only a narrow small forehead triangle, curved fringe falling to both sides and covering the rest of the forehead, trimmed sides and nape. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/30.webp",
+   "original": "images/hair/modern/originals/30.png"
+  },
+  {
+   "id": 31,
+   "name_zh": "精灵短发",
+   "name_en": "Pixie cut",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "精灵短发",
+    "侧分",
+    "碎剪",
+    "露耳"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [],
+    "cut": [
+     "精灵短发",
+     "碎剪"
+    ],
+    "other": [],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "自然深棕色，女性精灵短发，侧面与后颈贴头剪短，双耳完整露出，头顶3至5厘米轻盈碎层次，额前短侧扫刘海，后颈干净，不留狼尾。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Feminine pixie haircut with closely cropped sides and nape, fully exposed ears, airy choppy 3–5 cm crown layers and a short side-swept fringe, neat nape without a mullet tail. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/31.webp",
+   "original": "images/hair/modern/originals/31.png"
+  },
+  {
+   "id": 32,
+   "name_zh": "男孩风短发",
+   "name_en": "Boyish short cut",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "男孩风",
+    "中性",
+    "碎刘海",
+    "层次"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "层次"
+    ],
+    "other": [],
+    "style": [
+     "男孩风",
+     "中性"
+    ]
+   },
+   "prompt_zh": "自然深棕色，女性男孩风短发，中性柔和圆形轮廓，顶部约6至8厘米柔软碎层次，长短不齐的前落刘海，耳周柔和修剪，后颈自然渐短，明显长于精灵短发。发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair. Androgynous boyish short haircut with a soft rounded silhouette, 6–8 cm gently layered crown, piecey forward-falling fringe, soft scissor-cut sides around the ears and a tapered nape, visibly longer than a pixie. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/32.webp",
+   "original": "images/hair/modern/originals/32.png"
+  },
+  {
+   "id": 33,
+   "name_zh": "日系中长层次狼尾",
+   "name_en": "Japanese-style mid-length layered wolf cut",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中性",
+    "中长发",
+    "日系",
+    "狼尾",
+    "高层次",
+    "碎刘海"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "狼尾",
+     "高层次"
+    ],
+    "other": [],
+    "style": [
+     "中性",
+     "日系"
+    ]
+   },
+   "prompt_zh": "自然深棕色，日系中长层次狼尾，中性偏少年感轮廓；轻盈偏分窗帘刘海，颧骨至下颌有明显修饰层次，顶部蓬松、两侧与后颈做高层次碎剪，后颈保留更长的羽毛状发束至肩部，形成前短后长的狼尾轮廓，发丝自然轻盈。",
+   "prompt_en": "Natural dark brown hair. Medium-length Japanese layered wolf cut with an androgynous, slightly boyish character; airy off-center curtain fringe, cheekbone-to-jaw face-framing layers, a lifted crown, visibly feathered high layers around the sides, and a longer wispy nape reaching the shoulders for a soft short-to-long wolf silhouette. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/33.webp",
+   "original": "images/hair/modern/originals/33.png"
+  },
+  {
+   "id": 59,
+   "name_zh": "姬发式长直发",
+   "name_en": "Long straight hime cut",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "直发",
+    "姬发式",
+    "齐刘海",
+    "齐切",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "齐切"
+    ],
+    "other": [
+     "姬发式"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，胸部长度姬发式长直发；齐刘海平齐落在眉上，两侧保留下颌附近长度的宽幅齐切鬓发，与后方长发形成清晰阶梯；主体顺直、低层次，发尾厚度适中、近乎平齐，发丝质感真实自然。",
+   "prompt_en": "Natural dark brown chest-length hime cut with straight-across bangs just above the brows. Broad, blunt-cut side panels end near the jaw and form clearly disconnected steps against the long hair behind them. Sleek straight low-layered lengths, moderately full nearly level ends, and realistic individual hair strands.",
+   "preview": "images/hair/modern/thumbs/59.webp",
+   "original": "images/hair/modern/originals/59.png"
+  },
+  {
+   "id": 60,
+   "name_zh": "羽毛层次长直发",
+   "name_en": "Long straight hair with feathered layers",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "直发",
+    "中分",
+    "层次",
+    "羽毛剪",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [
+     "羽毛剪"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，胸部长度羽毛层次长直发，中分、无短刘海；脸侧层次从颧骨附近经下颌逐渐延伸至胸前，主体顺直，层次末端轻盈弯曲，形成柔和羽毛状边缘；后方发尾呈柔和V形，发根自然微蓬，发丝质感真实自然。",
+   "prompt_en": "Natural dark brown chest-length feathered layered straight hair with a center part and no short bangs. Graduated face-framing layers flow from near the cheekbones through the jaw down to the chest. Predominantly straight lengths with light softly curved feathered tips, a gentle V-shaped back perimeter, subtly lifted roots, and realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/60.webp",
+   "original": "images/hair/modern/originals/60.png"
+  },
+  {
+   "id": 61,
+   "name_zh": "侧分好莱坞长卷发",
+   "name_en": "Long side-parted Hollywood waves",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "卷发",
+    "侧分",
+    "好莱坞卷",
+    "复古",
+    "大波浪",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "大波浪"
+    ],
+    "cut": [],
+    "other": [
+     "卷发",
+     "好莱坞卷",
+     "复古"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，胸部长度好莱坞复古长卷发，深侧分、无短刘海，一侧头发收于耳后；长侧发顺势掠过额侧，宽大整齐的同向S形波浪连续衔接，卷面顺滑有光泽，发尾饱满并柔和回卷，发丝质感真实自然。",
+   "prompt_en": "Natural dark brown chest-length classic Hollywood waves with a deep side part and no short bangs, one side tucked behind the ear. A long sweeping front section flows into broad, polished, orderly S-waves set in the same direction. Smooth glossy wave surfaces, full softly rolled ends, and realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/61.webp",
+   "original": "images/hair/modern/originals/61.png"
+  },
+  {
+   "id": 62,
+   "name_zh": "高马尾长直发",
+   "name_en": "High ponytail with long straight hair",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "直发",
+    "高马尾",
+    "扎发",
+    "无刘海",
+    "露额"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "无刘海",
+     "露额"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "高马尾",
+     "扎发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色，高马尾长直发；头发从额前、两侧和后颈顺势梳拢，在后脑上方扎成单束高马尾，露出额头和双耳，无刘海；扎点用细发束包裹，马尾顺直垂落至肩胛骨以下，发尾自然收细，发丝质感真实自然。",
+   "prompt_en": "Natural dark brown long straight hair gathered into a single high ponytail at the upper rear crown. Hair is smoothly brushed back from the forehead, temples and nape, exposing the forehead and both ears with no bangs. A narrow wrap of hair conceals the tie. The straight ponytail falls below the shoulder blades with naturally tapered ends and realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/62.webp",
+   "original": "images/hair/modern/originals/62.png"
+  },
+  {
+   "id": 63,
+   "name_zh": "侧编麻花辫",
+   "name_en": "Three-strand side braid",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "麻花辫",
+    "三股辫",
+    "侧编发",
+    "编发",
+    "侧分"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "麻花辫",
+     "三股辫",
+     "侧编发",
+     "编发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色，单侧三股麻花辫；头发自然侧分，拢向右侧，从耳下开始编成细长、紧凑的三股辫，垂在右肩前方至胸部；辫身发量自然适中，交叠编节清晰、不刻意拉蓬，从上到下逐渐收细，用细深色皮筋固定，留少量轻薄发尾和脸侧碎发，发丝质感真实自然。",
+   "prompt_en": "Natural dark brown hair with a gentle side part, gathered into one slender three-strand braid starting below the right ear and draping over the front of the right shoulder to the chest. Modest natural hair volume, compact clearly interwoven sections without pulled-out loops, and a gradual taper toward a small dark elastic. A short wispy loose tail, a few face-framing wisps, and realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/63.webp",
+   "original": "images/hair/modern/originals/63.png"
+  },
+  {
+   "id": 64,
+   "name_zh": "双子星编发",
+   "name_en": "Twin-star braided pigtails",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "双子星编发",
+    "编发",
+    "双马尾",
+    "低马尾",
+    "中分"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "双子星编发",
+     "编发",
+     "双马尾",
+     "低马尾"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色，双子星编发；头发自然中分，两侧从头顶向耳后斜向编织，编节柔和松散，分别收拢为耳下的低双马尾；马尾垂至锁骨下方，主体顺直、发尾轻薄微弯，发量适中，脸侧保留轻薄碎发，发丝质感真实自然。",
+   "prompt_en": "Natural dark brown twin-star braided pigtails with a soft center part. Relaxed braids run diagonally from the upper sides of the head toward behind each ear and gather into low pigtails below the ears. Mostly straight tails fall just below the collarbones with light softly curved ends, moderate natural volume, delicate face-framing wisps, and realistic individual hair strands.",
+   "preview": "images/hair/modern/thumbs/64.webp",
+   "original": "images/hair/modern/originals/64.png"
+  },
+  {
+   "id": 65,
+   "name_zh": "低位编发双丸子头",
+   "name_en": "Low braided twin buns",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "双丸子头",
+    "低丸子头",
+    "编发",
+    "盘发",
+    "中分"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "双丸子头",
+     "低丸子头",
+     "编发",
+     "盘发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色，低位编发双丸子头；自然中分，两侧头发沿头型向耳后斜向编织，在后颈两侧分别折叠盘成小巧低丸子；发量适中，编节和盘绕纹理柔和清晰，丸子略有自然松紧变化，露出颈部，脸侧及后颈留少量碎发，发丝质感真实自然。",
+   "prompt_en": "Natural dark brown low braided twin buns with a soft center part. Relaxed diagonal side braids follow the head toward behind the ears and fold into two small low buns on either side of the nape. Moderate hair volume, softly defined weaving and wrapping, slight natural irregularities, an exposed neck, fine wisps at the temples and nape, and realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/65.webp",
+   "original": "images/hair/modern/originals/65.png"
+  },
+  {
+   "id": 66,
+   "name_zh": "微卷小精灵编发",
+   "name_en": "Soft waves with elfin side braids",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "微卷",
+    "小精灵编发",
+    "侧编发",
+    "细辫",
+    "中分",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "微卷"
+    ],
+    "cut": [],
+    "other": [
+     "小精灵编发",
+     "侧编发",
+     "细辫"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色，胸部长度微卷小精灵编发；自然中分，脸侧长发柔和垂落，两侧鬓角上方沿头型斜向编织至耳后，各接两根细三股辫；其余长发自然披散，下颌以下呈松散轻柔波浪，发尾轻薄，细辫融入披发，发量适中并保留少量碎发，发丝质感真实自然。",
+   "prompt_en": "Natural dark brown chest-length softly wavy hair with delicate elf-inspired side braids and a gentle center part. Loose braids follow each upper temple toward behind the ear and continue into two fine three-strand braids on each side. Most hair remains loose, with relaxed soft waves below the jaw, light tapered ends, moderate volume, face-framing strands, subtle flyaways, and realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/66.webp",
+   "original": "images/hair/modern/originals/66.png"
+  },
+  {
+   "id": 67,
+   "name_zh": "耳廓双C双马尾",
+   "name_en": "Twin ponytails with C-shaped twists around the ears",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "双马尾",
+    "低马尾",
+    "耳廓双C",
+    "扭转",
+    "中分",
+    "扎发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "双马尾",
+     "低马尾",
+     "耳廓双C",
+     "扭转",
+     "扎发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色，胸部长度耳廓双C双马尾；自然中分，两侧头发沿耳廓轻柔扭转，形成贴近头型的柔和C形弧度，收拢为耳下偏后的低双马尾；马尾自然垂落，主体顺直、发梢轻微弯曲并逐渐收细，脸旁保留长碎发，发量适中，发丝质感真实自然。",
+   "prompt_en": "Natural dark brown chest-length low twin ponytails with a soft center part. Gently twisted side sections trace subtle C-shaped curves around the ears and flow into low ties just behind and below them. Naturally falling, mostly straight tails have lightly curved tapered ends, moderate hair volume, long delicate face-framing wisps, and realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/67.webp",
+   "original": "images/hair/modern/originals/67.webp"
+  },
+  {
+   "id": 68,
+   "name_zh": "双层水母头",
+   "name_en": "Two-tier jellyfish cut",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "水母头",
+    "双层",
+    "齐刘海",
+    "齐切",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "齐切"
+    ],
+    "other": [
+     "水母头",
+     "双层"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色双层水母头，上层为齐颈长度的圆弧波波轮廓，发尾整齐并轻微内扣；下层保留至胸部的较薄长直发束，上下层长度明显断开，形成短而饱满的伞形外层与细长尾束。正面搭配轻薄眉上齐刘海，发丝质感真实自然。",
+   "prompt_en": "Natural dark brown jellyfish haircut. A rounded neck-length bob forms a full upper cap with a blunt, subtly inward-curved edge. A thinner underlayer continues into chest-length straight strands, creating a clearly disconnected short-over-long silhouette. Pair it with light straight-across bangs just above the eyebrows. Realistic individual hair strands.",
+   "preview": "images/hair/modern/thumbs/68.webp",
+   "original": "images/hair/modern/originals/68.png"
+  },
+  {
+   "id": 69,
+   "name_zh": "贴头双拳击辫",
+   "name_en": "Twin boxer braids close to the scalp",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "拳击辫",
+    "贴头编发",
+    "双辫",
+    "露额"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "拳击辫",
+     "贴头编发",
+     "双辫"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色中分双拳击辫，额前至后颈分成左右两区，两条反向加股辫从前额发际线沿头顶两侧贴头向后编织，辫节立体凸起、分区清晰，过后颈后延伸为两条独立三股长辫。无刘海、露额露耳，鬓角仅保留少量贴肤碎发，发丝质感真实自然。",
+   "prompt_en": "Natural dark brown center-parted double Dutch boxer braids. Divide the hair into two clean sections from the front hairline to the nape. Two raised Dutch braids follow the sides of the scalp from the forehead backward, then continue beyond the nape as separate long three-strand braids. No bangs, exposed forehead and ears, with a few fine laid temple hairs. Realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/69.webp",
+   "original": "images/hair/modern/originals/69.png"
+  },
+  {
+   "id": 70,
+   "name_zh": "低马尾灯笼辫",
+   "name_en": "Low bubble ponytail",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "低马尾",
+    "灯笼辫",
+    "分段扎发",
+    "蓬松",
+    "露额"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "低马尾",
+     "灯笼辫",
+     "分段扎发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色低马尾灯笼辫，头发顺滑向后拢至后颈低位束起，无短刘海，头顶自然微蓬。马尾用深棕细发圈分为四节，各节轻轻拉松成圆润饱满的泡泡状，体积由上至下渐小，末端保留短而自然的散发尾。耳侧留少量细碎发丝。",
+   "prompt_en": "Natural dark brown low bubble ponytail. Sweep the hair smoothly back into a low tie at the nape, with no short bangs and gentle crown volume. Use thin dark brown elastics to divide the tail into four rounded, softly expanded bubble sections that gradually decrease in size. Leave a short loose tip and a few fine strands near the ears.",
+   "preview": "images/hair/modern/thumbs/70.webp",
+   "original": "images/hair/modern/originals/70.png"
+  },
+  {
+   "id": 71,
+   "name_zh": "双辫交结低盘发",
+   "name_en": "Low updo with two knotted braids",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "盘发",
+    "编发",
+    "低发髻",
+    "交结",
+    "轻薄刘海",
+    "蓬松"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "盘发",
+     "编发",
+     "低发髻",
+     "交结",
+     "轻薄刘海"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色双辫交结低盘发，两侧头发从头顶向后编成加股辫，辫节轻轻拉松，沿头侧汇至后颈。两条辫子在后颈中央交结，发尾向内折藏，形成一个带清晰编织纹理的宽而低的发髻。正面搭配轻薄齐刘海和少量脸侧细发，顶部自然蓬松，无装饰发饰。",
+   "prompt_en": "Natural dark brown braided low updo. Two softly loosened scalp braids run from the crown along the sides toward the nape. Knot the braids together at the center of the nape and tuck their ends inward to form one broad low bun with visible woven texture. Light wispy bangs and a few fine face-framing strands, natural crown volume, no decorative accessories.",
+   "preview": "images/hair/modern/thumbs/71.webp",
+   "original": "images/hair/modern/originals/71.png"
+  },
+  {
+   "id": 72,
+   "name_zh": "复古手推波纹盘发",
+   "name_en": "Vintage finger-wave updo",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "盘发",
+    "复古",
+    "手推波纹",
+    "中分",
+    "低发髻",
+    "露额"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "盘发",
+     "复古",
+     "手推波纹",
+     "低发髻"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色复古手推波纹盘发，近中分、无短刘海，额侧长发梳成光洁的宽S形波纹，沿太阳穴与耳侧连续起伏，波峰整齐、贴近头型但保留柔和体积。两侧发尾向内收卷，后方收成紧凑的后颈低盘髻，整体轮廓停在颈部，无装饰发夹。",
+   "prompt_en": "Natural dark brown vintage finger-wave updo with a near-center part and no short bangs. Smooth broad S-shaped waves flow from the front sections over the temples and around the ears, with orderly ridges following the head while retaining soft volume. Roll the side ends inward and gather the back into a compact low nape bun. Keep the silhouette at neck level, without decorative clips.",
+   "preview": "images/hair/modern/thumbs/72.webp",
+   "original": "images/hair/modern/originals/72.png"
+  },
+  {
+   "id": 73,
+   "name_zh": "中分弧形短波波",
+   "name_en": "Center-parted rounded short bob",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "中分",
+    "波波头",
+    "内扣",
+    "蓬松"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "内扣",
+     "蓬松"
+    ],
+    "cut": [
+     "波波头"
+    ],
+    "other": [],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色中分短波波头，额前倒 V 形分线，无齐刘海，两侧厚实弧形长刘海包覆脸颊，圆润蓬松的头顶，下巴长度，发尾轻微内扣并带少量碎层次，后颈整洁。",
+   "prompt_en": "Natural dark brown center-parted jaw-length bob, inverted-V forehead opening, long curved cheek-framing curtain sections, rounded airy crown, subtly feathered inward-curving tips and a clean short nape.",
+   "preview": "images/hair/modern/thumbs/73.webp",
+   "original": "images/hair/modern/originals/73.png"
+  },
+  {
+   "id": 74,
+   "name_zh": "长侧刘海低马尾",
+   "name_en": "Low ponytail with long side-swept bangs",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "侧分",
+    "长刘海",
+    "低马尾",
+    "直发",
+    "露耳"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "长刘海",
+     "低马尾"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "自然深棕色深侧分低马尾，发根微微抬高，人物右侧保留一束垂至下颌下方的宽长刘海，末端收尖，另一侧向后梳并露耳，其余头发在后颈中央扎成短而收尖的低马尾，发尾落至颈根与肩胛上部之间。",
+   "prompt_en": "Natural dark brown deep-side-parted low ponytail, lightly lifted roots, one broad tapered forelock on the wearer's right reaching below the jaw, the opposite side swept behind the ear, remaining hair gathered at the center nape into a short tapered ponytail.",
+   "preview": "images/hair/modern/thumbs/74.webp",
+   "original": "images/hair/modern/originals/74.png"
+  },
+  {
+   "id": 75,
+   "name_zh": "蓬松卷翘短波波",
+   "name_en": "Voluminous wavy bob with flipped-out ends",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "卷刘海",
+    "波波头",
+    "外翘",
+    "层次",
+    "蓬松"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "卷刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "外翘",
+     "蓬松"
+    ],
+    "cut": [
+     "波波头",
+     "层次"
+    ],
+    "other": [],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色蓬松短卷波波头，下巴长度，圆润丰盈头顶，眉上厚实分束弧形刘海，额前柔和 C 形卷，脸侧弧形发束向外翻翘，短层次发尾自然外翘，后颈蓬松轻盈。",
+   "prompt_en": "Natural dark brown fluffy jaw-length wavy bob, rounded voluminous crown, short scalloped piece-separated bangs with soft C-curves, curved cheek-framing locks flipping outward, airy short layers and softly ruffled nape tips.",
+   "preview": "images/hair/modern/thumbs/75.webp",
+   "original": "images/hair/modern/originals/75.png"
+  },
+  {
+   "id": 76,
+   "name_zh": "外翘短发配双长鬓束",
+   "name_en": "Flipped-out short cut with two long tied sidelocks",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "齐刘海",
+    "外翘",
+    "层次",
+    "长鬓发",
+    "扎发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "外翘"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [
+     "长鬓发",
+     "扎发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色短发，齐眉刘海较平整，头顶圆润顺滑。双耳上方至耳后的短发厚实连续，分成两至三层柔和外翻弧线，上层稍宽，下层逐渐向上颈部收拢，避免细碎散乱或过长的横向翘发。两束耳前长鬓发平直垂落于肩前，宽度约二至二点五厘米，在上胸位置以细深色发圈束起，下方保留五至六厘米平顺短尾。后脑主体止于上颈部，不留长底发，发丝真实自然。",
+   "prompt_en": "Natural dark brown short hair with even eyebrow-length blunt bangs and a smooth rounded crown. Dense continuous short hair around each ear forms two or three overlapping curved layers, slightly wider above and tapering toward the upper nape below. Two flat straight temple panels, about two to two and a half centimeters wide, fall in front of the shoulders, tied at the upper chest with small dark elastics and straight short tassels. The rear remains short with no long underlayer.",
+   "preview": "images/hair/modern/thumbs/76.webp",
+   "original": "images/hair/modern/originals/76.png"
+  },
+  {
+   "id": 77,
+   "name_zh": "短刘海长鬓低挽髻",
+   "name_en": "Low chignon with short bangs and long sidelocks",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "盘发",
+    "低发髻",
+    "短刘海",
+    "长鬓发",
+    "外翘",
+    "露耳"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "短刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "外翘"
+    ],
+    "cut": [],
+    "other": [
+     "盘发",
+     "低发髻",
+     "长鬓发"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "自然深棕色低挽髻，眉上碎短刘海呈柔和分束弧线，耳前有脸颊长度的外翻短层次，两侧各保留一束垂至锁骨的细长鬓发，末端柔和弯曲。其余头发向后梳拢，在后颈中央折叠收成单个小巧椭圆低发髻，发尾藏入，用隐形发卡固定，无编辫和双发髻，头顶自然微蓬，耳侧与后颈保留少量碎发，发丝真实自然。",
+   "prompt_en": "Natural dark brown hair with softly broken above-brow bangs, short outward-flicking cheek-length side layers and two narrow loose face-framing locks reaching the collarbones. All remaining hair gathers down into one small centered folded chignon at the nape with tucked ends and hidden pins. No braids or twin buns; lightly relaxed crown and a few fine flyaways.",
+   "preview": "images/hair/modern/thumbs/77.webp",
+   "original": "images/hair/modern/originals/77.png"
+  },
+  {
+   "id": 78,
+   "name_zh": "侧垂遮眼长刘海齐颈发",
+   "name_en": "Neck-length cut with long bangs swept over one eye",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "侧分",
+    "长刘海",
+    "遮眼刘海",
+    "直发",
+    "低层次",
+    "露耳",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "低层次"
+    ],
+    "other": [
+     "长刘海",
+     "遮眼刘海"
+    ],
+    "style": [
+     "露耳",
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色顺直齐颈发，发根贴顺、蓬松度低，分缝偏人物左侧。宽厚的右侧长前片从头顶连续垂落，遮住右侧眼颊区域，内缘呈长弧线，在下颈部柔和收尖。左侧头发别至耳后，耳后保留完整下颈部长度，后方为厚度适中的低层次齐颈轮廓，发尾轻微内弯，前片仅略长于主体，不做明显左右长度差或短削后颈，发丝质感真实自然。",
+   "prompt_en": "Natural dark brown straight neck-length hair with low root volume and an offset part on the wearer's left. A broad continuous right front panel drapes over the right eye and cheek region, with a long curved inner edge and a softly tapered lower-neck tip. The left side tucks behind the ear while retaining a full neck-length section behind it. The rear has a complete low-layer neck-length perimeter with subtly inward-bevelled ends; no exaggerated asymmetric cut or cropped nape.",
+   "preview": "images/hair/modern/thumbs/78.webp",
+   "original": "images/hair/modern/originals/78.png"
+  },
+  {
+   "id": 79,
+   "name_zh": "前长后短波波头",
+   "name_en": "A-line bob with a short nape",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "侧分",
+    "波波头",
+    "前长后短",
+    "直发",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "波波头"
+    ],
+    "other": [
+     "前长后短"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色前长后短波波头，轻侧分、无短刘海，两侧由后颈向下颌下方缓缓留长，发梢平顺，后脑圆润、后颈利落。",
+   "prompt_en": "Natural dark brown graduated A-line bob, slightly side-parted without short bangs; both sides slope from a short neat nape to smooth ends just below the jaw, with a softly rounded back.",
+   "preview": "images/hair/modern/thumbs/79.webp",
+   "original": "images/hair/modern/originals/79.png"
+  },
+  {
+   "id": 80,
+   "name_zh": "短发半扎小马尾",
+   "name_en": "Short hair with a half-up mini ponytail",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "碎刘海",
+    "半扎发",
+    "马尾",
+    "直发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "马尾"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色齐颈短发配轻薄齐眉碎刘海，耳线上方的头发拢到后脑偏高处扎成短小马尾，下层齐颈发保持披散，耳前留细碎侧发。",
+   "prompt_en": "Natural dark brown neck-length hair with wispy brow-length bangs; only the section above the ears forms a small high-back ponytail, over a separate loose curtain of short hair at the nape.",
+   "preview": "images/hair/modern/thumbs/80.webp",
+   "original": "images/hair/modern/originals/80.png"
+  },
+  {
+   "id": 81,
+   "name_zh": "耳下双麻花",
+   "name_en": "Twin braids starting below the ears",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "麻花辫",
+    "三股辫",
+    "双辫",
+    "编发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "麻花辫",
+     "三股辫",
+     "双辫",
+     "编发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色中分长发，从两侧耳下开始各编一条松紧自然的三股麻花辫，两条辫子垂在肩前至胸部，用深色细发圈收尾，额侧保留轻柔碎发。",
+   "prompt_en": "Natural dark brown center-parted hair in two relaxed three-strand braids beginning below the ears, hanging over the front of both shoulders to chest level; slim dark elastics, soft face-framing wisps.",
+   "preview": "images/hair/modern/thumbs/81.webp",
+   "original": "images/hair/modern/originals/81.png"
+  },
+  {
+   "id": 82,
+   "name_zh": "单束鱼骨辫",
+   "name_en": "Single fishtail braid",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "鱼骨辫",
+    "单辫",
+    "编发",
+    "中分"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "鱼骨辫",
+     "单辫",
+     "编发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色长发从两侧拢向后脑，在后颈汇成一条扁长的鱼骨辫；两边细股交错向中央叠出密集人字纹，辫尾渐细，垂在背部中央。",
+   "prompt_en": "Natural dark brown hair gathered into one long flat fishtail behind the nape, narrow alternating strands creating dense herringbone chevrons along the center, tapering down the middle of the back.",
+   "preview": "images/hair/modern/thumbs/82.webp",
+   "original": "images/hair/modern/originals/82.png"
+  },
+  {
+   "id": 83,
+   "name_zh": "抓夹扭转盘发",
+   "name_en": "Twisted updo with a claw clip",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "盘发",
+    "扭转",
+    "抓夹",
+    "露耳"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "盘发",
+     "扭转",
+     "抓夹"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "自然深棕色头发从后颈向上扭成竖卷，发尾在卷顶折回，由一枚朴素深棕抓夹在后脑固定；发根自然蓬松，耳前留几根细发，后颈露出。",
+   "prompt_en": "Natural dark brown hair twisted upward from the nape into one vertical roll, ends folded back and secured at the rear with one plain dark brown claw clip, soft roots and a few ear wisps, exposed nape.",
+   "preview": "images/hair/modern/thumbs/83.webp",
+   "original": "images/hair/modern/originals/83.png"
+  },
+  {
+   "id": 84,
+   "name_zh": "蓬松高丸子头",
+   "name_en": "Fluffy high bun",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "盘发",
+    "高丸子头",
+    "蓬松",
+    "露耳"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "盘发",
+     "高丸子头"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "自然深棕色长发全部向上拢，在头顶稍靠后自然盘成一个紧凑高丸子；发根松软、盘绕纹理可见，鬓边保留少量细发，后颈清爽。",
+   "prompt_en": "Natural dark brown hair swept up into a single compact loosely coiled bun high on the rear crown, with gently lifted roots, a few fine temple wisps and a clear nape.",
+   "preview": "images/hair/modern/thumbs/84.webp",
+   "original": "images/hair/modern/originals/84.png"
+  },
+  {
+   "id": 85,
+   "name_zh": "碎卷精灵短发",
+   "name_en": "Pixie cut with tousled curls",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "精灵短发",
+    "小卷",
+    "卷刘海"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "卷刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "精灵短发"
+    ],
+    "other": [
+     "小卷"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色碎卷精灵短发，眉上短刘海由不规则小卷组成，头顶和耳周延续相同卷束，后颈剪短，整体贴合头形。",
+   "prompt_en": "Natural dark brown curly pixie with small irregular curls in the short fringe, crown and temples, a compact silhouette around the ears and a closely cropped nape.",
+   "preview": "images/hair/modern/thumbs/85.webp",
+   "original": "images/hair/modern/originals/85.png"
+  },
+  {
+   "id": 86,
+   "name_zh": "眉上碎刘海长发",
+   "name_en": "Long hair with choppy above-brow bangs",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "眉上刘海",
+    "碎刘海",
+    "层次",
+    "直发",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [
+     "眉上刘海"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色胸长直发，眉上碎短刘海分成几束高低不一的细尖发束，束间透出额头；脸侧层次由颊边渐长至胸前，发尾柔和内弯。",
+   "prompt_en": "Natural dark brown chest-length straight hair with a short, uneven micro fringe in separate pointed wisps. Graduated face-framing layers lengthen from cheek to chest with lightly curved-in ends.",
+   "preview": "images/hair/modern/thumbs/86.webp",
+   "original": "images/hair/modern/originals/86.png"
+  },
+  {
+   "id": 87,
+   "name_zh": "耳侧隐藏推短",
+   "name_en": "Hidden undercut above one ear",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "耳侧推短",
+    "隐藏推短",
+    "直发",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "耳侧推短",
+     "隐藏推短"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色及肩发，仅一侧耳朵上方的小片内层推短，深色短茬可见；同侧外层轻拨开作展示，另一侧与后颈保留完整长发。",
+   "prompt_en": "Natural dark brown shoulder-length hair with a small hidden patch of clippered stubble just above one ear. The outer layer is swept aside to reveal it, while the opposite side and nape retain their length.",
+   "preview": "images/hair/modern/thumbs/87.webp",
+   "original": "images/hair/modern/originals/87.png"
+  },
+  {
+   "id": 88,
+   "name_zh": "露额后梳披发",
+   "name_en": "Loose hair brushed back off the forehead",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "后梳",
+    "露额",
+    "露耳",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "后梳"
+    ],
+    "style": [
+     "露耳",
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色及肩披发，额前和两鬓整体向后梳，额头与双耳露出，顶部微微抬起；后发不扎束，发尾自然散落。",
+   "prompt_en": "Natural dark brown shoulder-length hair brushed back from the forehead and temples, exposing both ears with a little lift at the crown. The lengths stay loose and untied across the back.",
+   "preview": "images/hair/modern/thumbs/88.webp",
+   "original": "images/hair/modern/originals/88.png"
+  },
+  {
+   "id": 89,
+   "name_zh": "单侧贴耳编发",
+   "name_en": "Single side braid along the ear",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "侧编发",
+    "贴头编发",
+    "细辫",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "侧编发",
+     "贴头编发",
+     "细辫"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然深棕色齐锁骨披发，脸旁保留长侧发，仅一侧太阳穴上方编一条细小贴头辫，沿耳朵上缘向后收在披发下，其余头发散落。",
+   "prompt_en": "Natural dark brown collarbone-length loose hair with long face-framing pieces. A single slender scalp braid runs back from one temple over the ear and disappears beneath the loose lengths.",
+   "preview": "images/hair/modern/thumbs/89.webp",
+   "original": "images/hair/modern/originals/89.png"
+  },
+  {
+   "id": 90,
+   "name_zh": "翻结低马尾",
+   "name_en": "Low topsy-tail ponytail",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "低马尾",
+    "翻结",
+    "扭转",
+    "直发",
+    "扎发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "低马尾",
+     "翻结",
+     "扭转",
+     "扎发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色长发在后颈扎成一束低直马尾，上半发束在正中向内扭转，下半发束穿过翻结后顺直垂在背后，固定点藏于发束内。",
+   "prompt_en": "Natural dark brown long hair gathered low at the nape. The upper section twists into a central opening, with the lower length threaded through it and falling as one unbraided straight ponytail down the back.",
+   "preview": "images/hair/modern/thumbs/90.webp",
+   "original": "images/hair/modern/originals/90.png"
+  },
+  {
+   "id": 91,
+   "name_zh": "运动双直马尾",
+   "name_en": "Sporty straight twin ponytails",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "双马尾",
+    "直发",
+    "扎发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "双马尾",
+     "扎发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色中分长直发，左右等分，在两侧耳后分别用细深色发圈扎起；两束马尾不编不扭，独立垂在双肩后方。",
+   "prompt_en": "Natural dark brown long straight hair divided evenly down the center. Each half is secured with a narrow dark elastic just behind an ear; both unbraided tails hang separately behind the shoulders.",
+   "preview": "images/hair/modern/thumbs/91.webp",
+   "original": "images/hair/modern/originals/91.png"
+  },
+  {
+   "id": 92,
+   "name_zh": "双层拢发麻花辫",
+   "name_en": "Single braid with two swept-back tiers",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "编发",
+    "三股辫",
+    "麻花辫",
+    "双层拢发",
+    "单辫"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "编发",
+     "三股辫",
+     "麻花辫",
+     "双层拢发",
+     "单辫"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然深棕色长发从耳上两侧取束，先后两层向后脑中央收拢，形成两道宽斜纹；后颈以下合为一条三股麻花辫，辫尾略细并用深色发圈收住。",
+   "prompt_en": "Natural dark brown hair gathered in two successive pairs of broad side sections at the center back. Below these two swept tiers, the remaining hair forms a single three-strand plait down the back.",
+   "preview": "images/hair/modern/thumbs/92.webp",
+   "original": "images/hair/modern/originals/92.png"
+  },
+  {
+   "id": 93,
+   "name_zh": "扇尾低盘发",
+   "name_en": "Low updo with fanned-out ends",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "盘发",
+    "低发髻",
+    "扇形发尾",
+    "侧分",
+    "露耳"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "盘发",
+     "低发髻",
+     "扇形发尾"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "自然深棕色长发斜分向后贴顺梳起，在后颈折成小巧低髻；留出一撮短直发尾，从髻侧呈扇形向外散开，耳周和颈部利落。",
+   "prompt_en": "Natural dark brown side-parted hair swept neatly back into a compact low nape knot. One small set of straight ends remains exposed, splaying sideways in a short fan.",
+   "preview": "images/hair/modern/thumbs/93.webp",
+   "original": "images/hair/modern/originals/93.png"
+  },
+  {
+   "id": 94,
+   "name_zh": "横八字低髻",
+   "name_en": "Low horizontal figure-eight bun",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "盘发",
+    "低发髻",
+    "横八字髻",
+    "发簪",
+    "交叠",
+    "露耳"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "盘发",
+     "低发髻",
+     "横八字髻",
+     "发簪",
+     "交叠"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "自然深棕色长发在后颈收拢，一束发横向盘成相连的左右两环，中心交叉成八字形，以一支细素木簪横向固定，发髻低而贴颈。",
+   "prompt_en": "Natural dark brown long hair gathered at the nape in one continuous horizontal figure-eight coil. Its two connected lobes cross at the center and are secured by a single slender plain wooden hair stick.",
+   "preview": "images/hair/modern/thumbs/94.webp",
+   "original": "images/hair/modern/originals/94.png"
+  },
+  {
+   "id": 95,
+   "name_zh": "薄齐刘海贴颊长卷发",
+   "name_en": "Long face-framing waves with wispy straight-across bangs",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "齐刘海",
+    "空气刘海",
+    "微卷",
+    "层次",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海",
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "微卷"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "近黑的自然深棕色长发披至胸前，发根微蓬。轻薄齐刘海落在眉眼之间，细发束间透出窄缝，不从中间分开；两侧刘海渐长，沿颧骨绕出弧线，发梢向内轻贴脸颊。上段较顺，肩部往下分成几束松散的宽 S 弯，层次错落，尾端带柔和的 C 形回弯。",
+   "prompt_en": "Near-black espresso-brown hair worn loose to the chest, with a little lift at the roots. A wispy full fringe skims just below the brows, with narrow gaps between strands but no center split. At each temple the fringe grows longer, curving around the cheekbone and flicking inward against the cheek. The upper lengths lie fairly smooth; from the shoulders down, staggered layers fall in a few broad, relaxed S-bends with softly curved C-shaped tips.",
+   "preview": "images/hair/modern/thumbs/95.webp",
+   "original": "images/hair/modern/originals/95.png"
+  },
+  {
+   "id": 96,
+   "name_zh": "偏分外翻短发",
+   "name_en": "Side-parted short cut with flipped-out ends",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "侧分",
+    "外翘",
+    "层次"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "外翘"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [],
+    "style": []
+   },
+   "prompt_zh": "深棕色短发自然偏分，厚侧刘海从发根抬起，斜弯向眉侧。耳周层次轻薄，耳后往下的发束比下颌略长，延至颈侧；末端散成几束，保留轻巧的外翻。",
+   "prompt_en": "Dark brown short hair with a soft side part and a lifted forelock sweeping toward the outer brow. Light layers frame the ears; the nape extends just below the jaw onto the sides of the neck, ending in a few airy, outward-flicking tips.",
+   "preview": "images/hair/modern/thumbs/96.webp",
+   "original": "images/hair/modern/originals/96.png"
+  },
+  {
+   "id": 97,
+   "name_zh": "露额后梳短发",
+   "name_en": "Short hair brushed back off the forehead",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "露额",
+    "后梳",
+    "露耳",
+    "层次",
+    "日系"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "层次"
+    ],
+    "other": [
+     "后梳"
+    ],
+    "style": [
+     "露耳",
+     "日系"
+    ]
+   },
+   "prompt_zh": "深棕色日系短发，前发向两侧自然拨开，露出额心。鬓侧发片顺着耳廓向后梳，露出耳朵，耳前只垂几缕细发。后脑轮廓饱满，发尾逐层收短，轻贴后颈。",
+   "prompt_en": "A dark brown Japanese short cut with softly parted forelocks leaving the center of the forehead open. The sides sweep back over and behind the ears, leaving a few fine wisps in front. A rounded occipital silhouette tapers into short, feathered ends close to the nape.",
+   "preview": "images/hair/modern/thumbs/97.webp",
+   "original": "images/hair/modern/originals/97.png"
+  },
+  {
+   "id": 98,
+   "name_zh": "中分狼尾鲻鱼头",
+   "name_en": "Center-parted wolf mullet",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "中分",
+    "狼尾",
+    "层次",
+    "碎剪"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [
+     "狼尾",
+     "层次",
+     "碎剪"
+    ],
+    "other": [],
+    "style": []
+   },
+   "prompt_zh": "近黑深棕色中分狼尾，两侧长刘海沿脸颊分开，额前落下一两缕细发。耳后到后颈明显留长，细而尖的发束顺颈线垂向颈根，末端自然收拢，不向外翻起。",
+   "prompt_en": "An espresso-brown center-parted wolf cut with long cheek-framing curtains and a few fine strands falling forward. The nape is distinctly longer, with slim pointed locks falling down the neck toward its base; the tips gather close rather than flaring outward.",
+   "preview": "images/hair/modern/thumbs/98.webp",
+   "original": "images/hair/modern/originals/98.png"
+  },
+  {
+   "id": 99,
+   "name_zh": "长碎刘海层次鲻鱼头",
+   "name_en": "Layered mullet with long, piecey bangs",
+   "gender": "any",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "碎刘海",
+    "蓬松",
+    "高层次",
+    "狼尾",
+    "日系",
+    "中性"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [
+     "高层次",
+     "狼尾"
+    ],
+    "other": [],
+    "style": [
+     "日系",
+     "中性"
+    ]
+   },
+   "prompt_zh": "自然深棕色的日系层次鲻鱼头，发根自然抬起，分缝松散。长碎刘海垂到眉眼间，几缕细发弯向鼻梁；鬓侧较宽的发束绕过颧骨，半遮耳廓，耳前细束垂向下颌。后颈保留略低于下颌的轻薄尾层，只有部分发梢轻轻外翻。",
+   "prompt_en": "A natural dark-brown Japanese shag mullet with lifted roots and a loose part. Long wispy fringe falls to eye level, a few strands curving toward the nose bridge. Broad temple layers turn around the cheekbones and partly cover the ears; finer pieces fall toward the jaw. A light layered nape extends below the jaw with a few gentle outward flips.",
+   "preview": "images/hair/modern/thumbs/99.webp",
+   "original": "images/hair/modern/originals/99.png"
+  },
+  {
+   "id": 100,
+   "name_zh": "耳侧蓬松外翻短卷发",
+   "name_en": "Short waves with full sides and flipped-out ends",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "卷刘海",
+    "外翘",
+    "蓬松",
+    "层次"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "卷刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "外翘",
+     "蓬松"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [],
+    "style": []
+   },
+   "prompt_zh": "深棕色短卷发，弯刘海轻覆眉侧，最蓬处在双耳两旁。耳下的松卷沿颊侧落过下颌，再分成几束向外翻起；后颈底层随两侧一同留长，发尾不到肩，不单独拖出细尾。",
+   "prompt_en": "A dark brown short wavy bob with a curved, brow-skimming fringe and the most volume around the ears. Loose side layers fall past the jaw before flicking outward in separate tips. The nape grows out with the sides, staying above the shoulders rather than trailing into a narrow tail.",
+   "preview": "images/hair/modern/thumbs/100.webp",
+   "original": "images/hair/modern/originals/100.png"
+  },
+  {
+   "id": 101,
+   "name_zh": "露额偏分港风松卷",
+   "name_en": "Side-parted Hong Kong-style waves swept off the forehead",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "露额",
+    "侧分",
+    "慵懒卷",
+    "蓬松",
+    "港风"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "慵懒卷",
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "港风"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深棕色偏分短卷发，前发从发根抬起，露出额心，一侧轻掖耳后，另一侧长刘海沿眼尾弯向颊边。宽松的 S 波从头顶连到两侧和后脑，发量饱满，发尾散落在下颌以下、肩线上方。",
+   "prompt_en": "Full dark brown, side-parted short curls with lifted roots and an open forehead. One side sweeps behind the ear; the longer forelock on the other side arcs past the outer eye toward the cheek. Loose S-waves carry volume from the crown through the sides and back, ending below the jaw and above the shoulders.",
+   "preview": "images/hair/modern/thumbs/101.webp",
+   "original": "images/hair/modern/originals/101.png"
+  },
+  {
+   "id": 102,
+   "name_zh": "中分微弯日系鲻鱼头",
+   "name_en": "Center-parted Japanese-style mullet with soft bends",
+   "gender": "any",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "中分",
+    "微卷",
+    "高层次",
+    "狼尾",
+    "日系",
+    "中性"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "微卷"
+    ],
+    "cut": [
+     "高层次",
+     "狼尾"
+    ],
+    "other": [],
+    "style": [
+     "日系",
+     "中性"
+    ]
+   },
+   "prompt_zh": "近黑深棕色的中性鲻鱼头，中分发根轻抬，长碎刘海从额心向颧侧分开，只有轻微弧度。耳周层次短而薄，后颈另留一层明显更长的碎发，沿颈侧收细垂向颈根。",
+   "prompt_en": "An androgynous, near-black dark brown mullet with a softly lifted center part. Long, piecey curtains bend gently from the middle of the forehead toward the cheekbones. Shorter feathered ear layers give way to a distinctly longer, fine nape that follows the sides of the neck toward its base.",
+   "preview": "images/hair/modern/thumbs/102.webp",
+   "original": "images/hair/modern/originals/102.png"
+  },
+  {
+   "id": 103,
+   "name_zh": "八字刘海羽毛层次锁骨发",
+   "name_en": "Feathered Collarbone Layers with Curtain Bangs",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "八字刘海",
+    "羽毛剪",
+    "层次",
+    "外翘",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "八字刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "外翘"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [
+     "羽毛剪"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深棕色锁骨发，蓬松的发顶下，眉眼处的长刘海向两侧弯开，露出一小片额头。颧骨到下颌的羽毛层次依次向后翻，后发呈松散的 S 弯，轻盈的发梢在锁骨附近微微外翘。",
+   "prompt_en": "Dark espresso-brown hair falls to the collarbones. A lifted crown flows into long curtain bangs that sweep apart at brow level, leaving a small opening over the forehead. Feathered layers turn back from the cheekbones to the jaw; the back falls in loose S-waves, with lightly flicked ends at the collarbones.",
+   "preview": "images/hair/modern/thumbs/103.webp",
+   "original": "images/hair/modern/originals/103.png"
+  },
+  {
+   "id": 104,
+   "name_zh": "圆弧侧扫刘海锁骨发",
+   "name_en": "Rounded Collarbone Cut with Full Side-Swept Bangs",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "微厚刘海",
+    "蓬松",
+    "层次",
+    "外翘",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "微厚刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "蓬松",
+     "外翘"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深棕色锁骨层次发，饱满的侧扫刘海横向弯过眉眼，额前几乎看不到分缝。太阳穴两侧蓬起形成圆弧，到耳下轻收，后颈接较长的波浪层次，发尾在肩头柔和外翻。",
+   "prompt_en": "Espresso-brown collarbone-length layers with a full fringe that arcs sideways across the brows, almost concealing the part. Volume sits high at the temples to give the front a rounded outline that draws in below the ears. Loose waves lengthen through the nape and softly turn out at the shoulders.",
+   "preview": "images/hair/modern/thumbs/104.webp",
+   "original": "images/hair/modern/originals/104.png"
+  },
+  {
+   "id": 105,
+   "name_zh": "轻薄侧扫刘海锁骨发",
+   "name_en": "Collarbone Layers with Wispy Side-Swept Bangs",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "空气刘海",
+    "微卷",
+    "层次",
+    "外翘",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "微卷",
+     "外翘"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深棕色锁骨层次发，薄刘海分成几缕轻扫眉眼，发束之间透出额头。发顶轮廓圆润，鬓侧的发丝贴着颧骨轻弯，侧面微露耳廓。后发带舒展的浅波纹，错落的发梢在锁骨处轻轻外翘。",
+   "prompt_en": "Dark espresso-brown collarbone layers with fine side-swept bangs separated into wisps, revealing slivers of forehead. The crown stays softly rounded, with light pieces skimming the cheekbones and partly revealing the ear in profile. Shallow waves soften the back; tapered ends flick out lightly at the collarbones.",
+   "preview": "images/hair/modern/thumbs/105.webp",
+   "original": "images/hair/modern/originals/105.png"
+  },
+  {
+   "id": 106,
+   "name_zh": "侧分露耳短发",
+   "name_en": "Side-Parted Ear-Tucked Short Hair",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "侧分",
+    "长刘海",
+    "露耳",
+    "直发",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "长刘海"
+    ],
+    "style": [
+     "露耳",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然乌黑短发，约七三侧分，头顶和后脑圆润饱满；顶部保留较长发束，长侧刘海沿额角斜扫至外眼角与颧骨上部，露出大部分额头。较少发量的一侧顺着头型梳向耳后，露出耳廓；耳周短而服帖，后颈逐渐收短，发尾轻薄收尖。整体顺直，仅有柔和自然弧度，不剃鬓角，不留狼尾。",
+   "prompt_en": "Natural black short hair with a pronounced 70/30 side part and a softly rounded, full crown and back. Longer top sections flow into a long side-swept fringe reaching the outer eye and upper cheekbone, leaving most of the forehead open. The lighter side sweeps behind the ear, exposing its outline. The sides lie close around the ears and the nape gradually tapers to short, fine ends. Mostly straight strands with gentle natural curvature, no shaved sides and no mullet tail.",
+   "preview": "images/hair/modern/thumbs/106.webp",
+   "original": "images/hair/modern/originals/106.png"
+  },
+  {
+   "id": 107,
+   "name_zh": "黑色碎刘海外翘短发",
+   "name_en": "Black Feathered Shag with Wispy Bangs",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "碎刘海",
+    "外翘",
+    "层次",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "外翘"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色的层次短发。发顶微微蓬起，轻薄的碎刘海顺着额头垂至眉际，没有明显分缝。鬓发沿颧骨收向耳侧，耳后到后颈的发束逐层留长，细碎的末端在颈侧轻轻外翘。",
+   "prompt_en": "Natural black layered short hair with a softly rounded crown. A wispy, brow-length fringe falls forward without a visible part. Tapered side pieces skim the cheekbones toward the ears; the layers lengthen behind the ears and down the nape, with feathered tips flicking gently outward.",
+   "preview": "images/hair/modern/thumbs/107.webp",
+   "original": "images/hair/modern/originals/107.png"
+  },
+  {
+   "id": 108,
+   "name_zh": "薄刘海前长后短波波头",
+   "name_en": "Graduated Bob with Wispy Bangs",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "空气刘海",
+    "波波头",
+    "直发",
+    "层次",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "波波头",
+     "层次"
+    ],
+    "other": [],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色的顺直波波头，细薄刘海垂在前额，发束间留有窄隙。两侧发片沿脸颊向下巴前方收尖，侧面的发尾从前向后逐渐升高。后脑圆润，后颈收短，露出颈部。",
+   "prompt_en": "A straight, soft-black graduated bob with a fine, airy fringe. Broad panels curve along the cheeks and taper to points just below the chin. The side outline rises toward the back, where a rounded crown meets a short nape and leaves the neck exposed.",
+   "preview": "images/hair/modern/thumbs/108.webp",
+   "original": "images/hair/modern/originals/108.png"
+  },
+  {
+   "id": 109,
+   "name_zh": "齐发尾波波头",
+   "name_en": "Blunt Chin-Length Bob",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "侧分",
+    "波波头",
+    "齐切",
+    "直发",
+    "内扣"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "直发",
+     "内扣"
+    ],
+    "cut": [
+     "波波头",
+     "齐切"
+    ],
+    "other": [],
+    "style": []
+   },
+   "prompt_zh": "冷调蓝黑色的下巴长度直发，头顶自然贴顺，前额略偏分，刘海沿眉际轻轻扫向一侧。两侧盖住耳朵，发尾以近乎水平的齐切线绕过后颈，末端轻微内扣，形成饱满连贯的轮廓。",
+   "prompt_en": "A chin-length straight bob in cool blue-black. A subtle off-center part lets the fringe sweep gently across the brow. Smooth sides cover the ears, and the dense ends form a nearly level blunt line around the nape, with a slight inward bevel.",
+   "preview": "images/hair/modern/thumbs/109.webp",
+   "original": "images/hair/modern/originals/109.png"
+  },
+  {
+   "id": 110,
+   "name_zh": "薄刘海贴颊层次短发",
+   "name_en": "Cheek-Framing Layered Bob with Wispy Bangs",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "齐刘海",
+    "空气刘海",
+    "直发",
+    "层次",
+    "波波头"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海",
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "层次",
+     "波波头"
+    ],
+    "other": [],
+    "style": []
+   },
+   "prompt_zh": "近黑的深棕色短直发，头顶到后脑呈自然的圆弧。轻薄齐刘海落在眉间，细束间微微透出额头；两侧逐渐变长，遮住耳朵，发梢贴着脸颊收尖。耳后的头发略长，在后颈上段收成柔和的碎发边缘。",
+   "prompt_en": "A rounded, near-black espresso bob with fine, straight layers. A wispy brow-length fringe falls forward in narrow, slightly separated strands. The sides gradually lengthen to cover the ears and taper close to the cheeks. Behind the ears, the hair runs slightly longer and ends in a soft, feathered line at the upper nape.",
+   "preview": "images/hair/modern/thumbs/110.webp",
+   "original": "images/hair/modern/originals/110.png"
+  },
+  {
+   "id": 111,
+   "name_zh": "贴颊外翘短狼尾",
+   "name_en": "Cheek-Framing Short Wolf Cut with Flicked Ends",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "狼尾",
+    "碎刘海",
+    "外翘",
+    "层次",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "外翘"
+    ],
+    "cut": [
+     "狼尾",
+     "层次"
+    ],
+    "other": [],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色的短狼尾，头顶顺直微蓬，轮廓圆润。长碎刘海落到眼际，略偏中间留一道窄缝。耳前两束头发顺着脸颊向内弯，在嘴角至下颌处收尖；耳后的短层向外翻，后颈留得稍长，细碎发梢在颈侧轻轻翘起，不及肩。",
+   "prompt_en": "A soft-black short wolf cut with a smooth, gently rounded crown. Long, piecey bangs skim the eyes with a narrow opening just off center. In front of each ear, tapered locks curve inward along the cheek and end between the corner of the mouth and the jaw. Short layers flick outward behind the ears; the slightly longer, feathered nape flares softly at the sides and ends above the shoulders.",
+   "preview": "images/hair/modern/thumbs/111.webp",
+   "original": "images/hair/modern/originals/111.png"
+  },
+  {
+   "id": 112,
+   "name_zh": "单侧发髻长马尾",
+   "name_en": "Side Bun with a Long Ponytail",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "空气刘海",
+    "低发髻",
+    "低马尾",
+    "直发",
+    "扎发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "低发髻",
+     "低马尾",
+     "扎发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深栗棕色长直发，头顶自然蓬起，轻薄的空气刘海垂至眉际，耳前留少许弯向脸颊的碎发。后脑的头发从左向右斜拢，在右耳后取一束头发绕成饱满的低发髻。其余头发从髻下束成一条长马尾，越过右肩垂至胸前，发尾自然收细，露出后颈。",
+   "prompt_en": "Long, straight, dark chestnut hair with a softly lifted crown, wispy brow-length bangs and a few fine strands curving along the cheeks. The hair sweeps diagonally across the back of the head from left to right. A section loops into a rounded low bun just behind the right ear. The remaining hair falls from beneath the bun in a single long, smooth ponytail draped over the right shoulder, tapering at mid-chest and leaving the nape bare.",
+   "preview": "images/hair/modern/thumbs/112.webp",
+   "original": "images/hair/modern/originals/112.png"
+  },
+  {
+   "id": 113,
+   "name_zh": "湿感短碎发",
+   "name_en": "Wet-Look Choppy Crop",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "短碎发",
+    "碎刘海",
+    "高层次",
+    "碎剪",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "短碎发",
+     "高层次",
+     "碎剪"
+    ],
+    "other": [],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑短碎发，头顶剪出轻薄的高层次，湿润有光泽的细发束向不同方向散开。长短不一的碎刘海斜斜交叠，几缕垂到颧骨附近。耳侧发梢向外挑，后颈逐渐收短，保留细尖的发尾。",
+   "prompt_en": "Short, naturally black hair with choppy layers at the crown. Glossy, damp-looking strands separate into fine points. The uneven fringe crisscrosses the forehead, with a few longer pieces brushing the cheekbones. Wisps flick out around the ears and taper to a soft, narrow nape.",
+   "preview": "images/hair/modern/thumbs/113.webp",
+   "original": "images/hair/modern/originals/113.png"
+  },
+  {
+   "id": 114,
+   "name_zh": "眉上刘海短波波",
+   "name_en": "Tousled Bob with Micro Bangs",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "眉上刘海",
+    "短刘海",
+    "波波头",
+    "碎剪",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "短刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "波波头",
+     "碎剪"
+    ],
+    "other": [
+     "眉上刘海"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑短波波头，刘海在眉毛上方剪成参差的小束，额前留出细小空隙。两侧盖住耳朵，发尾落在下颌附近，略微向外散开。后脑轮廓圆润，后颈的发梢轻薄。",
+   "prompt_en": "A naturally black short bob with piecey micro bangs cut well above the brows. Small gaps break up the fringe. The sides cover the ears and end near the jaw in lightly tousled tips. The back curves softly over the head and thins out at the nape.",
+   "preview": "images/hair/modern/thumbs/114.webp",
+   "original": "images/hair/modern/originals/114.png"
+  },
+  {
+   "id": 115,
+   "name_zh": "双侧公主切短直发",
+   "name_en": "Blunt Hime Bob",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "姬发式",
+    "中分",
+    "无刘海",
+    "直发",
+    "齐切",
+    "波波头",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "无刘海"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "齐切",
+     "波波头"
+    ],
+    "other": [
+     "姬发式"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑的中分短直发，额头露出，脸颊两侧各留一片平直的宽发束，在嘴角附近水平齐切。其余头发垂至下颌下方，发尾剪成平直的一线，与两侧短发片形成清晰的高低差。",
+   "prompt_en": "Naturally black, sleek hair parted down the middle with an open forehead. Two wide side panels end in straight horizontal lines near the corners of the mouth. The rest of the bob falls just below the jaw with a blunt edge, creating a distinct step on each side.",
+   "preview": "images/hair/modern/thumbs/115.webp",
+   "original": "images/hair/modern/originals/115.png"
+  },
+  {
+   "id": 116,
+   "name_zh": "齐腮小卷短发",
+   "name_en": "Cheek-Length Curly Bob",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "卷刘海",
+    "密集小卷",
+    "蓬松",
+    "波波头",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "卷刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "密集小卷",
+     "蓬松"
+    ],
+    "cut": [
+     "波波头"
+    ],
+    "other": [],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑短发从发根附近就卷成密集的小卷，细小的卷刘海松散地落在额头。两侧的卷发在脸颊旁蓬起，发尾收在下颌线附近，后脑和耳侧连成圆润饱满的轮廓。",
+   "prompt_en": "Naturally black hair in small, springy ringlets that start close to the roots. A loose curly fringe falls across the forehead. The curls build volume beside the cheeks and end near the jaw, rounding out the sides and back of the bob.",
+   "preview": "images/hair/modern/thumbs/116.webp",
+   "original": "images/hair/modern/originals/116.png"
+  },
+  {
+   "id": 117,
+   "name_zh": "齐肩蛋卷发",
+   "name_en": "Shoulder-Length S-Waves",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "空气刘海",
+    "连续波纹",
+    "水波纹",
+    "披发",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "连续波纹",
+     "水波纹"
+    ],
+    "cut": [],
+    "other": [],
+    "style": [
+     "披发",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑齐肩发，轻薄的空气刘海垂到眉际，耳前留出几缕细发。发丝从太阳穴附近开始呈连续的 S 形波纹，弧度均匀，一侧轻轻别到耳后，发尾沿肩头自然散开。",
+   "prompt_en": "Shoulder-length, naturally black hair with wispy bangs grazing the brows. Soft, even S-waves run from the temples down to the shoulders. One side is tucked loosely behind the ear, with a few fine strands left in front and the ends resting lightly on the shoulders.",
+   "preview": "images/hair/modern/thumbs/117.webp",
+   "original": "images/hair/modern/originals/117.png"
+  },
+  {
+   "id": 118,
+   "name_zh": "长发大弯内扣",
+   "name_en": "Long Layers with Inward C-Curls",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "八字刘海",
+    "中分",
+    "内扣",
+    "层次",
+    "披发",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "八字刘海"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "内扣"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [],
+    "style": [
+     "披发",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑长发从中间分开，八字刘海沿颧骨向外舒展。发根微微蓬起，中段顺直贴服，胸前的层次发尾向内弯成宽大的 C 形。后背的发尾由两侧向中央逐渐加长，形成圆润的弧线。",
+   "prompt_en": "Long, naturally black hair with center-parted curtain bangs sweeping away from the cheekbones. The roots have a slight lift and the mid-lengths fall straight. The layers turn inward in broad C-shaped bends at the chest, with a rounded U-shaped outline down the back.",
+   "preview": "images/hair/modern/thumbs/118.webp",
+   "original": "images/hair/modern/originals/118.png"
+  },
+  {
+   "id": 119,
+   "name_zh": "抓夹翘尾半扎发",
+   "name_en": "Claw Clip Half-Up with Flipped Ends",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "半扎发",
+    "抓夹",
+    "中分",
+    "直发",
+    "层次",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [
+     "半扎发",
+     "抓夹"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑长发中分，脸颊两侧各留一缕细长的碎发。把耳朵上方的头发拢到后脑偏高处，用棕色小抓夹固定，短短的发尾在夹子上方翘起散开。下层长发顺直垂到胸口，末端略向内弯。",
+   "prompt_en": "Long, naturally black hair with a center part and slender face-framing strands. Gather the upper section high at the back in a small brown claw clip, leaving the short tips fanned upward above it. The lower section falls straight to the chest with a slight inward bend at the ends.",
+   "preview": "images/hair/modern/thumbs/119.webp",
+   "original": "images/hair/modern/originals/119.png"
+  },
+  {
+   "id": 120,
+   "name_zh": "双辫环绕半扎",
+   "name_en": "Half-Up Waves with a Braided Crown",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "半扎发",
+    "中分",
+    "侧编发",
+    "三股辫",
+    "编发",
+    "水波纹",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "水波纹"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "侧编发",
+     "三股辫",
+     "编发"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑长发中分，从两侧太阳穴各取一束头发编成三股辫，沿耳朵上方向后绕，在后脑中央交叠固定，藏好辫尾。两鬓留少量弯曲的细发，其余长发披在背后，呈柔和连贯的波浪。",
+   "prompt_en": "Long, naturally black waves with a center part. Make a three-strand braid at each temple, curve both braids above the ears and overlap them across the back, tucking the ends underneath. Leave fine tendrils at the temples and let the rest of the hair fall in soft, continuous waves.",
+   "preview": "images/hair/modern/thumbs/120.webp",
+   "original": "images/hair/modern/originals/120.png"
+  },
+  {
+   "id": 121,
+   "name_zh": "交叉扭结半扎",
+   "name_en": "Half-Up Curls with a Crossed Twist",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "半扎发",
+    "扭转",
+    "交结",
+    "中分",
+    "大波浪",
+    "卷发",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "大波浪"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "扭转",
+     "交结",
+     "卷发"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑长卷发中分，从两侧耳朵上方各取一束宽发片，向后松松地扭转，在后脑中央交叉穿叠成一个扁宽的发结。脸旁留出弯曲的长发束，下层头发从耳下开始卷成蓬松的大卷，一直垂到胸前。",
+   "prompt_en": "Long, naturally black curls parted in the middle. Loosely twist a broad section from above each ear and weave the two twists into a wide, flat knot at the back. Leave curved strands beside the face. Full, loose curls fall from below the ears to the chest.",
+   "preview": "images/hair/modern/thumbs/121.webp",
+   "original": "images/hair/modern/originals/121.png"
+  },
+  {
+   "id": 122,
+   "name_zh": "双侧扭束半扎",
+   "name_en": "Twin Half-Up Twists with Ribbons",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "半扎发",
+    "中分",
+    "扭转",
+    "内扣",
+    "直发",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "内扣",
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "扭转"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑长直发中分，两侧各取一束头发沿耳朵上方向后扭转，在左右耳后分别用米白色细丝带系成小蝴蝶结，带尾垂在黑发上。额角留几缕碎发，其余长发顺滑披下，发尾向内卷出饱满的弧度。",
+   "prompt_en": "Long, naturally black hair parted in the middle. Twist a section back above each ear and tie the two sections separately behind the ears with narrow ivory ribbon bows. Let the ribbon tails hang over the hair. Leave wisps at the temples and turn the smooth lengths inward in a full curve at the ends.",
+   "preview": "images/hair/modern/thumbs/122.webp",
+   "original": "images/hair/modern/originals/122.png"
+  },
+  {
+   "id": 123,
+   "name_zh": "单侧低扎卷马尾",
+   "name_en": "Low Side Ponytail with Loose Waves",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "低马尾",
+    "侧分",
+    "大波浪",
+    "扎发",
+    "蓬松",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "大波浪",
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "低马尾",
+     "扎发"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑长发微微偏分，头顶和后脑保留柔和的蓬松感。把头发斜拢到左耳后，在颈侧低低扎成一束，用细发束绕住发圈。马尾搭在左肩前，发尾呈松散的大波浪，脸颊和后颈留几缕弯曲的碎发。",
+   "prompt_en": "Long, naturally black hair with a slight side part and soft volume at the crown. Gather it low behind the left ear, wrapping a fine strand around the elastic. Drape the single ponytail over the left shoulder in loose waves. Let a few wisps curl along the cheeks and nape.",
+   "preview": "images/hair/modern/thumbs/123.webp",
+   "original": "images/hair/modern/originals/123.png"
+  },
+  {
+   "id": 124,
+   "name_zh": "八字刘海高卷马尾",
+   "name_en": "Curly High Ponytail with Curtain Bangs",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "高马尾",
+    "八字刘海",
+    "中分",
+    "卷发",
+    "蓬松",
+    "扎发",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "八字刘海"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "高马尾",
+     "卷发",
+     "扎发"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑长发高高扎在后脑上方，取一小束头发缠住马尾根部。中分的八字刘海在额前蓬起，沿两侧脸颊向外弯。马尾上半段平滑，下半段卷成几束饱满的大卷，发尾向两侧翻翘。",
+   "prompt_en": "Naturally black hair tied high at the back with a strand wrapped around the base. Center-parted curtain bangs lift above the forehead and sweep out along the cheeks. The ponytail starts smooth, then opens into full, bouncy curls with the tips flicking out on both sides.",
+   "preview": "images/hair/modern/thumbs/124.webp",
+   "original": "images/hair/modern/originals/124.png"
+  },
+  {
+   "id": 125,
+   "name_zh": "抓夹短高马尾",
+   "name_en": "Short High Ponytail with a Claw Clip",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "高马尾",
+    "抓夹",
+    "露额",
+    "后梳",
+    "露耳",
+    "扎发",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "高马尾",
+     "抓夹",
+     "后梳",
+     "扎发"
+    ],
+    "style": [
+     "露耳",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑短发向后梳起，露出额头和耳朵，在头顶偏后的位置扎成短高马尾，用小号棕色抓夹固定。发尾从抓夹上方向左右散开，短短的发束向上翘起，耳边和后颈留细软的碎发。",
+   "prompt_en": "Sweep naturally black short hair back from the forehead and ears into a high ponytail near the crown. Secure it with a small brown claw clip. The short ends spring upward and fan out to both sides, with a few fine flyaways around the ears and nape.",
+   "preview": "images/hair/modern/thumbs/125.webp",
+   "original": "images/hair/modern/originals/125.png"
+  },
+  {
+   "id": 126,
+   "name_zh": "双侧泡泡辫",
+   "name_en": "Twin Bubble Pigtails",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "双马尾",
+    "灯笼辫",
+    "低马尾",
+    "分段扎发",
+    "扭转",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "双马尾",
+     "灯笼辫",
+     "低马尾",
+     "分段扎发",
+     "扭转"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑长发从额头到后颈居中分开，左右两侧向内扭转，分别在耳后低扎。每条马尾用细黑发圈等距扎出两节，将每节中间轻轻拉松成圆润的泡泡状，最下方留一小截顺直的发尾。",
+   "prompt_en": "Part naturally black long hair down the center from forehead to nape. Twist each side inward and tie it low behind the ear. Space thin black elastics down each pigtail to form two sections. Gently pull each section into a rounded bubble and leave a short straight tail below it.",
+   "preview": "images/hair/modern/thumbs/126.webp",
+   "original": "images/hair/modern/originals/126.png"
+  },
+  {
+   "id": 127,
+   "name_zh": "高马尾双股拧绳辫",
+   "name_en": "High Rope-Braid Ponytail",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "高马尾",
+    "扭转",
+    "单辫",
+    "编发",
+    "露额",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "高马尾",
+     "扭转",
+     "单辫",
+     "编发"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑长发向后梳起，露出额头，在后脑高处扎成一束。把马尾均分为两股，分别拧紧再反向缠绕，形成一条粗细均匀、纹路清晰的绳辫。辫子逐渐收细，用黑色细发圈扎住末端，鬓角留几根碎发。",
+   "prompt_en": "Brush naturally black long hair back into a high ponytail, leaving the forehead clear and a few wisps near the temples. Divide the ponytail in two, twist each section and wind them around each other in the opposite direction. The single rope braid tapers to a narrow end secured with a thin black elastic.",
+   "preview": "images/hair/modern/thumbs/127.webp",
+   "original": "images/hair/modern/originals/127.png"
+  },
+  {
+   "id": 128,
+   "name_zh": "单条法式蜈蚣辫",
+   "name_en": "Classic Single French Braid",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "贴头编发",
+    "三股辫",
+    "单辫",
+    "编发",
+    "露额",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "贴头编发",
+     "三股辫",
+     "单辫",
+     "编发"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑长发向后梳，从头顶取三束头发，左右交替加入两侧的发束，沿后脑中央贴头编成宽松的法式蜈蚣辫。到后颈后接成紧实的三股辫，垂在背部中央，末端以细黑发圈收住，留一小段直发尾。",
+   "prompt_en": "Sweep naturally black long hair back and begin a French braid at the crown. Fold broad sections over the center, adding hair from alternating sides down the back of the head. Continue from the nape in a tighter three-strand braid down the middle of the back. Tie with a black elastic and leave a short straight tip.",
+   "preview": "images/hair/modern/thumbs/128.webp",
+   "original": "images/hair/modern/originals/128.png"
+  },
+  {
+   "id": 129,
+   "name_zh": "木簪半盘直发",
+   "name_en": "Half-Up Bun with a Wooden Hair Stick",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "半扎发",
+    "发簪",
+    "中分",
+    "直发",
+    "露耳",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "发簪"
+    ],
+    "style": [
+     "露耳",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑长直发中分，耳上两侧的头发向后梳拢，在后脑偏高处盘成紧凑的圆髻，横向穿入一支深棕色木簪。下层头发平顺披到胸前和背部，发尾厚实整齐，略微向内收。",
+   "prompt_en": "Part naturally black long straight hair in the middle. Sweep the upper sections back above the ears into a compact round bun high at the back. Slide a dark brown wooden hair stick horizontally through the bun. Leave the lower hair loose and smooth to the chest, with a full, even edge that turns in slightly.",
+   "preview": "images/hair/modern/thumbs/129.webp",
+   "original": "images/hair/modern/originals/129.png"
+  },
+  {
+   "id": 130,
+   "name_zh": "法式竖卷盘发",
+   "name_en": "Classic French Twist",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "盘发",
+    "扭转",
+    "后梳",
+    "露额",
+    "露耳",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "盘发",
+     "扭转",
+     "后梳"
+    ],
+    "style": [
+     "露耳",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色中长发从前额向后梳起，头顶略蓬，双耳露出。将后发拢至一侧，从后颈向上翻卷成修长的竖卷，发尾全部藏入卷内。后脑留一道流畅的纵向弧线，两侧发丝平顺贴服。",
+   "prompt_en": "Sweep naturally black medium-length hair away from the forehead and ears, keeping a little height at the crown. Gather it to one side and roll it inward from nape to crown into a tall French twist. Tuck the ends inside, leaving a smooth vertical seam and sleek sides.",
+   "preview": "images/hair/modern/thumbs/130.webp",
+   "original": "images/hair/modern/originals/130.png"
+  },
+  {
+   "id": 131,
+   "name_zh": "偏侧扭转低髻",
+   "name_en": "Off-Center Twisted Low Bun",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "盘发",
+    "低发髻",
+    "扭转",
+    "侧分",
+    "露耳",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "盘发",
+     "低发髻",
+     "扭转"
+    ],
+    "style": [
+     "露耳",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑长发偏分，头顶松松地蓬起，两侧沿耳后向右下方拢，在右耳后靠近后颈的位置扭绕成一个饱满的低发髻。盘绕的发束层层交叠，脸旁和后颈各留几缕细长、微弯的碎发。",
+   "prompt_en": "Part naturally black long hair to one side and lift it softly at the crown. Sweep the sides behind the ears and gather the hair low on the right. Twist overlapping sections into a rounded bun just behind the right ear at the nape. Leave long, gently curved wisps at the cheeks and neck.",
+   "preview": "images/hair/modern/thumbs/131.webp",
+   "original": "images/hair/modern/originals/131.png"
+  },
+  {
+   "id": 132,
+   "name_zh": "双环低丸子头",
+   "name_en": "Double-Loop Low Bun",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "低丸子头",
+    "盘发",
+    "侧分",
+    "长刘海",
+    "蓬松",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "低丸子头",
+     "盘发",
+     "长刘海"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色中长发，长刘海斜扫过额头，脸颊两侧垂下轻弯的细发。后脑的头发松松拢到后颈中央，发束上下对折成两个竖向排列的圆环，用细发圈束住两环交接处。上环略大，下环轻蓬，边缘散出少许发梢。",
+   "prompt_en": "Naturally black medium-length hair with long side-swept bangs and fine tendrils curving along the cheeks. Gather the hair loosely at the center of the nape and fold it into two rounded loops stacked vertically. Cinch the middle with a thin elastic. Keep the upper loop slightly larger and the lower one airy, with a few tips peeking out.",
+   "preview": "images/hair/modern/thumbs/132.webp",
+   "original": "images/hair/modern/originals/132.png"
+  },
+  {
+   "id": 140,
+   "name_zh": "蓬松卷狼尾",
+   "name_en": "Tousled Wavy Wolf Cut",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "狼尾",
+    "八字刘海",
+    "卷发",
+    "蓬松",
+    "高层次",
+    "外翘"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "八字刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "蓬松",
+     "外翘"
+    ],
+    "cut": [
+     "狼尾",
+     "高层次"
+    ],
+    "other": [
+     "卷发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "近黑的深棕色狼尾，发根蓬松，长刘海从中间松松分开，几缕弯曲的发丝垂到眼前。两侧剪出高层次，大弧度的卷发从颧骨向耳侧翻出。下颌以下逐渐收窄，后颈留长至肩头，发梢向外翘起。",
+   "prompt_en": "A deep espresso wolf cut with lift at the roots. Long, wavy bangs part loosely in the middle, with a few wisps falling to eye level. Short layers sweep out from the cheekbones into full waves over the ears. The silhouette narrows below the jaw, leaving a longer, feathered section that flicks out at the shoulders.",
+   "preview": "images/hair/modern/thumbs/140.webp",
+   "original": "images/hair/modern/originals/140.png"
+  },
+  {
+   "id": 141,
+   "name_zh": "齐肩外翘直发",
+   "name_en": "Shoulder-Length Flip-Out Lob",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "中分",
+    "无刘海",
+    "直发",
+    "外翘",
+    "齐切",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "无刘海"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发",
+     "外翘"
+    ],
+    "cut": [
+     "齐切"
+    ],
+    "other": [],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色齐肩直发，正中分缝，露出额头。两侧与后方的头发等长，发身顺直贴服，发尾保留厚度。最下方三四厘米沿肩线向外翻，后颈一圈也微微翘起。",
+   "prompt_en": "Naturally black, shoulder-length hair with a center part and an open forehead. Keep the sides and back smooth, straight and all one length, with a dense, even edge. Flip just the last three to four centimeters outward along the shoulders and across the nape.",
+   "preview": "images/hair/modern/thumbs/141.webp",
+   "original": "images/hair/modern/originals/141.png"
+  },
+  {
+   "id": 142,
+   "name_zh": "双层内扣梨花头",
+   "name_en": "Two-Tier C-Curl Blowout",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "齐刘海",
+    "空气刘海",
+    "双层",
+    "内扣",
+    "层次"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海",
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "内扣"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [
+     "双层"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深栗棕色中长发，轻薄的齐刘海微弯至眉毛，头顶圆润。上层头发沿脸颊包到下颌，发尾向内弯成圆弧。下层垂到锁骨，再向内扣出第二道饱满的弧线。两层在脑后自然衔接。",
+   "prompt_en": "Medium-length chestnut brown hair with a rounded crown and airy, brow-skimming bangs. The upper layer follows the cheeks and curves under the jaw in a soft C. The longer layer turns inward again at the collarbones. Blend the two rounded tiers smoothly at the back.",
+   "preview": "images/hair/modern/thumbs/142.webp",
+   "original": "images/hair/modern/originals/142.png"
+  },
+  {
+   "id": 143,
+   "name_zh": "及腰一刀切长直发",
+   "name_en": "Blunt-Cut Waist-Length Hair",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "无刘海",
+    "直发",
+    "齐切",
+    "披发",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "无刘海"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "齐切"
+    ],
+    "other": [],
+    "style": [
+     "披发",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色及腰长直发，正中分缝，额头两侧的长发与后发等长。发丝从发根顺直垂下，全长不打层次。发尾在腰线稍下方水平齐切，边缘平直厚实，左右两端与中间一样长。",
+   "prompt_en": "Naturally black, waist-length hair with a precise center part and an open forehead. The front sections are as long as the back. Keep the hair straight and unlayered from root to tip. Cut the ends in a dense horizontal line just below the waist, level from edge to edge.",
+   "preview": "images/hair/modern/thumbs/143.webp",
+   "original": "images/hair/modern/originals/143.png"
+  },
+  {
+   "id": 144,
+   "name_zh": "双股发箍辫披发",
+   "name_en": "Double Rope-Braid Headband with Waves",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "空气刘海",
+    "扭转",
+    "编发",
+    "卷发",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "扭转",
+     "编发",
+     "卷发"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深栗棕色长卷发，眉前留一层轻薄的齐刘海，脸侧垂下几缕长碎发。从两边耳后各取一束头发，分别拧成双股辫。两条辫子紧挨着横过刘海后方的头顶，辫尾藏入对侧耳后。其余头发自然披散，松软的波浪垂到胸前和背中。",
+   "prompt_en": "Long chestnut waves with wispy brow-length bangs and a few longer strands framing the cheeks. Make a two-strand rope braid behind each ear. Lay the two braids side by side across the crown just behind the fringe and pin each end behind the opposite ear. Let the remaining hair fall in loose waves to the chest and mid-back.",
+   "preview": "images/hair/modern/thumbs/144.webp",
+   "original": "images/hair/modern/originals/144.png"
+  },
+  {
+   "id": 145,
+   "name_zh": "短狼尾半丸子头",
+   "name_en": "Half-Up Topknot on a Short Wolf Cut",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "狼尾",
+    "半扎发",
+    "高丸子头",
+    "八字刘海",
+    "外翘",
+    "层次",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "八字刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "外翘"
+    ],
+    "cut": [
+     "狼尾",
+     "层次"
+    ],
+    "other": [
+     "半扎发",
+     "高丸子头"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色短狼尾，长刘海从中间分开，松散的发束弯向颧骨。把耳朵上方约三分之一的头发向后拢，在后脑上方对折成小丸子，留出一小撮弯曲的发梢。下层头发披在后颈，轻薄的层次沿颈侧向外翘起。",
+   "prompt_en": "A short black wolf cut with long, parted bangs that curve around the cheekbones. Gather the top third of the hair into a small looped bun high at the back, leaving a curved tip loose. Keep the lower layers down over the nape, with feathered ends flicking out on both sides of the neck.",
+   "preview": "images/hair/modern/thumbs/145.webp",
+   "original": "images/hair/modern/originals/145.png"
+  },
+  {
+   "id": 146,
+   "name_zh": "瀑布半扎高马尾",
+   "name_en": "Cascading Half-Up High Ponytail",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "半扎发",
+    "高马尾",
+    "八字刘海",
+    "大波浪",
+    "蓬松"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "八字刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "大波浪",
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "高马尾"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深可可棕色长卷发，轻薄的八字刘海略偏分，脸侧留细长的弯发。耳上头发向后高扎，用一缕头发绕住发圈。马尾根部向上拱起，再以大波浪垂到肩胛骨。下层长发自然披至背中，上下两层卷发错落相叠。",
+   "prompt_en": "Long cocoa brown waves with slightly off-center curtain bangs and fine tendrils at the cheeks. Tie the hair above the ears into a high ponytail and wrap a strand around the elastic. Lift the ponytail into an arch at the base and let large waves cascade to the shoulder blades over a longer, loose layer reaching mid-back.",
+   "preview": "images/hair/modern/thumbs/146.webp",
+   "original": "images/hair/modern/originals/146.png"
+  },
+  {
+   "id": 147,
+   "name_zh": "高位双半马尾",
+   "name_en": "High Half-Up Twin Ponytails",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "半扎发",
+    "双马尾",
+    "高马尾",
+    "空气刘海",
+    "大波浪",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "大波浪"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "双马尾",
+     "高马尾"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色长卷发，弧形空气刘海轻扫眉毛。只把头顶和耳侧的上层头发分成左右两束，在两耳上方靠后的位置对称扎起。两束小马尾向外扬起后呈波浪垂落，后脑下层的头发保持完整，连续的大波浪披至背中。",
+   "prompt_en": "Long black waves with wispy, curved bangs brushing the brows. Divide only the upper hair into two small ponytails set high and slightly behind the ears. Let each tail lift outward and fall in loose waves. Leave the lower hair undivided so it flows in one full, wavy sheet down to mid-back.",
+   "preview": "images/hair/modern/thumbs/147.webp",
+   "original": "images/hair/modern/originals/147.png"
+  },
+  {
+   "id": 148,
+   "name_zh": "蝎子辫半扎发",
+   "name_en": "Half-Up French Braid",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "半扎发",
+    "贴头编发",
+    "三股辫",
+    "单辫",
+    "露额",
+    "微卷",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [
+     "微卷"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "贴头编发",
+     "三股辫",
+     "单辫"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "近黑色长发向后梳，额前发根微微隆起，鬓角留少量细发。从头顶开始，交替加入两侧耳朵上方的发束，沿后脑正中编出三四节宽松的三股辫。编到与耳朵齐平处固定，辫尾散开融入下层微卷的长发，一起披至背中。",
+   "prompt_en": "Brush near-black hair back with a little lift at the hairline and fine wisps at the temples. Start a wide French braid at the crown, adding hair from above each ear for three or four loose crossings. Secure it at ear level. Let the tail merge into the softly waved lengths falling to mid-back.",
+   "preview": "images/hair/modern/thumbs/148.webp",
+   "original": "images/hair/modern/originals/148.png"
+  },
+  {
+   "id": 149,
+   "name_zh": "齐颈短低马尾",
+   "name_en": "Mini Low Ponytail for a Short Bob",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "低马尾",
+    "波波头",
+    "露额",
+    "露耳",
+    "直发",
+    "扎发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "波波头"
+    ],
+    "other": [
+     "低马尾",
+     "扎发"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "深巧克力棕色齐颈短发，分缝略偏向一侧，头发顺着耳后拢起，后脑保留自然的圆弧。用细深色发圈在后颈中央低低扎住，发圈下只留五六厘米的直发，短短的齐发尾向下微微散开。",
+   "prompt_en": "A neck-length chocolate brown bob parted just off center and swept behind the ears. Keep a soft round contour at the back. Gather all the hair with a thin dark elastic at the center of the nape. Leave just five to six centimeters of straight hair below the tie, with blunt tips fanning slightly downward.",
+   "preview": "images/hair/modern/thumbs/149.webp",
+   "original": "images/hair/modern/originals/149.png"
+  },
+  {
+   "id": 150,
+   "name_zh": "中分贴头低马尾",
+   "name_en": "Sleek Center-Parted Low Ponytail",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "低马尾",
+    "中分",
+    "无刘海",
+    "直发",
+    "露耳",
+    "扎发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "无刘海"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "低马尾",
+     "扎发"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "冷调深棕色长直发，正中分缝清晰，额头和双耳完全露出。两侧头发平顺贴着头形梳至耳后，在后颈正中用细黑发圈扎成一束。马尾从根部笔直垂至背中，发尾自然收细。",
+   "prompt_en": "Long, cool dark brown hair with a clean center part and an open forehead. Smooth both sides close to the head and behind the ears. Secure one ponytail at the center of the nape with a thin black elastic. The tail falls straight down to mid-back and tapers softly at the ends.",
+   "preview": "images/hair/modern/thumbs/150.webp",
+   "original": "images/hair/modern/originals/150.png"
+  },
+  {
+   "id": 151,
+   "name_zh": "双侧编辫低马尾",
+   "name_en": "Low Ponytail with Braided Sides",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "低马尾",
+    "中分",
+    "侧编发",
+    "编发",
+    "交叠",
+    "大波浪"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "大波浪"
+    ],
+    "cut": [],
+    "other": [
+     "低马尾",
+     "侧编发",
+     "编发",
+     "交叠"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深红棕色长发自然中分，头顶微蓬，两颊各垂下一缕弯曲的长碎发。两侧从耳朵上方各编一条细辫，斜向后下方汇合，在后颈中央交叉绕住低马尾的根部。马尾以下的头发散成一束饱满的大波浪，垂至背中。",
+   "prompt_en": "Long mahogany brown hair with a soft center part, a little volume at the crown and a curled tendril at each cheek. Braid a narrow section above each ear diagonally toward the nape. Cross the braids around the base of a single low ponytail to hide the tie. Let the full tail fall in a loose S-wave to mid-back.",
+   "preview": "images/hair/modern/thumbs/151.webp",
+   "original": "images/hair/modern/originals/151.png"
+  },
+  {
+   "id": 152,
+   "name_zh": "齐刘海短双麻花",
+   "name_en": "Short Twin Braids with Straight Bangs",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "齐刘海",
+    "麻花辫",
+    "三股辫",
+    "双辫",
+    "编发",
+    "蓬松"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "麻花辫",
+     "三股辫",
+     "双辫",
+     "编发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "暖栗棕色中长发，齐眉的薄刘海分成细束，鬓边留短碎发。后脑从正中分线，两侧从耳朵上方开始编成蓬松的三股麻花辫，沿下颌垂落。在锁骨上方用细发圈扎住，短短的直发尾刚好扫到锁骨。",
+   "prompt_en": "Warm chestnut hair with piecey, straight-across bangs grazing the brows and short wisps at the temples. Part the back down the middle. Start a loose three-strand braid just above each ear and fan out the loops along the jaw. Tie each braid above the collarbone, leaving short, straight tips that just brush it.",
+   "preview": "images/hair/modern/thumbs/152.webp",
+   "original": "images/hair/modern/originals/152.png"
+  },
+  {
+   "id": 153,
+   "name_zh": "双侧内卷低盘发",
+   "name_en": "Twin Inward Rolls at the Nape",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "盘发",
+    "扭转",
+    "中分",
+    "无刘海",
+    "露额"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "无刘海",
+     "露额"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "盘发",
+     "扭转"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深栗棕色头发松松中分，头顶圆润，两侧顺着耳廓向后梳。从左右耳后各向内卷出一条饱满的发卷，贴着下方发际线向后颈中央收拢。两卷的末端在正中相接，形成浅浅的 V 形接缝，发梢全部藏入卷内。",
+   "prompt_en": "Deep chestnut hair with a soft center part and a gently rounded crown. Sweep the sides back over the ears. Roll each side inward from behind the ear, following the lower hairline toward the nape. Bring the two rounded rolls together in a shallow V at the center and tuck all the ends inside.",
+   "preview": "images/hair/modern/thumbs/153.webp",
+   "original": "images/hair/modern/originals/153.png"
+  },
+  {
+   "id": 154,
+   "name_zh": "交叠花苞低髻",
+   "name_en": "Cross-Wrapped Low Chignon",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "低发髻",
+    "盘发",
+    "交叠",
+    "侧分",
+    "露额",
+    "后梳"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "低发髻",
+     "盘发",
+     "交叠",
+     "后梳"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深栗棕色长发偏分后梳，额前和头顶微微隆起，耳边留几缕细发。头发在后颈中央挽成一个紧凑的圆髻。两束宽而平滑的头发斜向交叠，在髻面形成清晰的交叉纹路，再绕到底部收好发尾，轮廓像合拢的花苞。",
+   "prompt_en": "Long chestnut brown hair swept back from a soft side part, with a slight lift at the crown and wisps by the ears. Form one compact, rounded chignon at the center of the nape. Cross two broad, smooth sections diagonally over the bun in an X, then wrap the ends underneath to create the overlapping petals of a closed bud.",
+   "preview": "images/hair/modern/thumbs/154.webp",
+   "original": "images/hair/modern/originals/154.png"
+  },
+  {
+   "id": 155,
+   "name_zh": "翘尾高丸子头",
+   "name_en": "High Looped Bun with Spiky Ends",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "高丸子头",
+    "盘发",
+    "后梳",
+    "露额",
+    "露耳"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "高丸子头",
+     "盘发",
+     "后梳"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "近黑的深棕色长发从额头、耳侧和后颈向上梳拢，在头顶偏后处对折成高高的圆环发髻，另取一束缠住根部。留两三绺细尖的直发尾，从发髻一侧斜向上翘起，另一侧散出一小撮弯曲的短发梢。",
+   "prompt_en": "Brush dark espresso hair up from the forehead, ears and nape. Fold it into a high looped bun just behind the crown and wrap a smaller section around the base. Leave two or three slim, pointed ends sticking diagonally upward on one side, with a shorter curved wisp escaping on the other.",
+   "preview": "images/hair/modern/thumbs/155.webp",
+   "original": "images/hair/modern/originals/155.png"
+  },
+  {
+   "id": 156,
+   "name_zh": "耳上双花苞头",
+   "name_en": "Twin Blossom Buns Above the Ears",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "双丸子头",
+    "盘发",
+    "中分",
+    "八字刘海",
+    "蓬松"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "八字刘海"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "双丸子头",
+     "盘发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深巧克力棕色头发从头顶到后颈居中分开，弧形刘海向两侧展开，脸颊旁留卷曲的细长发丝。左右两束头发分别在耳朵正上方松松盘起，形成两个对称的花苞状圆髻。髻边挑松几缕头发，让细碎的发梢自然散开，后颈清爽。",
+   "prompt_en": "Part dark chocolate brown hair down the center from crown to nape. Sweep the curved fringe to either side and leave fine, curled tendrils along the cheeks. Coil each half into a soft, rounded bun just above the ear. Keep the buns symmetrical, with small loops and wispy ends peeking out around the edges and the nape clear.",
+   "preview": "images/hair/modern/thumbs/156.webp",
+   "original": "images/hair/modern/originals/156.png"
+  },
+  {
+   "id": 157,
+   "name_zh": "不对称短波波",
+   "name_en": "Asymmetrical Short Bob",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "波波头",
+    "侧分",
+    "露耳",
+    "直发",
+    "齐切"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "波波头",
+     "齐切"
+    ],
+    "other": [],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "深棕色不对称短波波，分缝略偏一侧。右侧头发别到耳后，发尾齐剪至耳垂下方。左侧的长发片顺着脸颊斜落，尖端略过下巴。后脑圆润，后颈的底线向长侧倾斜。",
+   "prompt_en": "A dark espresso bob with a slightly off-center part. The right side tucks behind the ear and ends just below the lobe. The longer left panel skims the cheek and tapers past the chin. The rounded back slopes down toward the longer side.",
+   "preview": "images/hair/modern/thumbs/157.webp",
+   "original": "images/hair/modern/originals/157.png"
+  },
+  {
+   "id": 158,
+   "name_zh": "偏分齐颈松卷",
+   "name_en": "Side-Parted Wavy Bob",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "波波头",
+    "侧分",
+    "卷发",
+    "蓬松",
+    "长刘海"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [
+     "波波头"
+    ],
+    "other": [
+     "卷发",
+     "长刘海"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深栗棕色齐颈短卷发，三七侧分，发根蓬松。长刘海从额角弯向脸侧，耳边开始出现方向交错的松散 S 卷。两侧在下颌处蓬起，发尾散落在肩线上方。",
+   "prompt_en": "A neck-length dark chestnut bob with a deep side part and lifted roots. A long front lock curves toward the cheek. Loose, irregular S waves start near the ears, building volume at the jaw and breaking into soft curls just above the shoulders.",
+   "preview": "images/hair/modern/thumbs/158.webp",
+   "original": "images/hair/modern/originals/158.png"
+  },
+  {
+   "id": 159,
+   "name_zh": "齐肩多层公主切",
+   "name_en": "Shoulder-Length Stepped Hime Cut",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "姬发式",
+    "齐刘海",
+    "黑发",
+    "直发",
+    "层次",
+    "齐切"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "层次",
+     "齐切"
+    ],
+    "other": [
+     "姬发式"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑的齐肩直发，轻薄的齐刘海垂至眉际。两侧各剪出两层宽发片，分别在颧骨和下颌处水平齐切，形成清楚的台阶。后发顺直垂到肩头，发尾平整。",
+   "prompt_en": "Straight black shoulder-length hair with light, brow-skimming bangs. Two broad panels on each side form blunt horizontal steps at cheekbone and jaw level. The longer back section falls smoothly to an even line at the shoulders.",
+   "preview": "images/hair/modern/thumbs/159.webp",
+   "original": "images/hair/modern/originals/159.png"
+  },
+  {
+   "id": 160,
+   "name_zh": "锁骨鱼尾烫",
+   "name_en": "Collarbone-Length Fishtail Flip",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "侧分",
+    "八字刘海",
+    "外翘",
+    "蓬松",
+    "卷发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "八字刘海"
+    ],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "外翘",
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "卷发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "可可棕色锁骨发，偏分的长刘海从颧骨向外翻开。耳侧饱满，发束沿下颌向颈侧收紧，再贴着锁骨向两边翘起。后颈一圈的发尾也向外翻，形成连贯的 S 弯。",
+   "prompt_en": "Cocoa-brown collarbone-length hair with long, off-center bangs sweeping away from the cheekbones. Full sides curve inward below the jaw, then flick outward along the collarbones. The upturned ends continue around the nape in a smooth S curve.",
+   "preview": "images/hair/modern/thumbs/160.webp",
+   "original": "images/hair/modern/originals/160.png"
+  },
+  {
+   "id": 161,
+   "name_zh": "法式刘海层次长直发",
+   "name_en": "Layered Straight Hair with French Bangs",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "法式刘海",
+    "轻薄刘海",
+    "层次",
+    "直发",
+    "内扣"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "法式刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发",
+     "内扣"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [
+     "轻薄刘海"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深巧克力棕色长直发，法式薄刘海轻扫眉眼，中间留出细缝。两侧刘海逐渐变长，沿脸颊衔接下颌以下的层次。胸前的发尾轻轻内扣，背后呈饱满的 U 形。",
+   "prompt_en": "Long dark chocolate hair with a wispy French fringe that parts slightly at the brows. The longer sides of the fringe blend into face-framing layers below the jaw. Straight lengths curve inward at chest level and form a full U-shaped hem at the back.",
+   "preview": "images/hair/modern/thumbs/161.webp",
+   "original": "images/hair/modern/originals/161.png"
+  },
+  {
+   "id": 162,
+   "name_zh": "公主切长卷发",
+   "name_en": "Long Waves with Hime Bangs",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "姬发式",
+    "轻薄刘海",
+    "内扣",
+    "大波浪",
+    "卷发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "内扣",
+     "大波浪"
+    ],
+    "cut": [],
+    "other": [
+     "姬发式",
+     "轻薄刘海",
+     "卷发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深栗棕色长卷发，额前是轻薄的弧形刘海。脸侧各留一片齐切短发，末端在脸颊下方明显向内弯。其余长发从下颌以下卷成宽松的大波浪，垂到胸前，背后发尾圆润。",
+   "prompt_en": "Deep chestnut waves with light curved bangs. A blunt, short panel on each side curls inward at the lower cheek, creating a distinct step above the longer hair. Broad, soft waves cascade from the jaw to the chest, with a rounded hem in back.",
+   "preview": "images/hair/modern/thumbs/162.webp",
+   "original": "images/hair/modern/originals/162.png"
+  },
+  {
+   "id": 163,
+   "name_zh": "宽发带露耳长披发",
+   "name_en": "Long Hair with a Wide Headband",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "披发",
+    "直发",
+    "露耳",
+    "露额",
+    "后梳",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "后梳"
+    ],
+    "style": [
+     "披发",
+     "露耳",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "近黑色长直发，发际线后方戴一条灰棕色宽布发带，压住两侧的头发，露出额头和双耳。耳前留几缕细发，发带后方的头顶微微隆起，后发自然披到背中。",
+   "prompt_en": "Long near-black hair held back by a wide taupe fabric band just behind the hairline. Both ears and the forehead are exposed, with fine wisps at the temples. A softly lifted crown rises behind the band, and straight lengths fall freely to mid-back.",
+   "preview": "images/hair/modern/thumbs/163.webp",
+   "original": "images/hair/modern/originals/163.png"
+  },
+  {
+   "id": 164,
+   "name_zh": "侧编刘海长卷发",
+   "name_en": "Side-Braided Fringe with Long Waves",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "侧分",
+    "侧编发",
+    "贴头编发",
+    "大波浪",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "大波浪"
+    ],
+    "cut": [],
+    "other": [
+     "侧编发",
+     "贴头编发"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深棕色长卷发，在一侧分缝处取出前额的头发，沿发际线斜编成一条贴额的三股辫，在另一侧耳朵上方收进披发里。其余头发从耳下开始起伏，宽大的波浪垂到胸前。",
+   "prompt_en": "Long deep brown hair with a side part. The fringe forms one flat three-strand braid that crosses the forehead diagonally and disappears into the loose hair above the opposite ear. Broad waves start below the ears and fall to the chest.",
+   "preview": "images/hair/modern/thumbs/164.webp",
+   "original": "images/hair/modern/originals/164.png"
+  },
+  {
+   "id": 165,
+   "name_zh": "斜向瀑布辫半披发",
+   "name_en": "Diagonal Waterfall Braid",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "细辫",
+    "编发",
+    "直发",
+    "半扎发",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "细辫",
+     "编发",
+     "半扎发"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "暖棕色长直发，从一侧太阳穴上方取细发束，沿耳上向后编，在后脑斜向另一侧逐渐降低。每编一节便放下一缕直发，与下层披发一起垂到背中，辫尾藏入发间。",
+   "prompt_en": "Warm brown straight hair with a slender waterfall braid starting above one temple and slanting down across the back of the head. Each stitch releases a fine vertical lock into the loose mid-back lengths. The end of the braid is tucked away.",
+   "preview": "images/hair/modern/thumbs/165.webp",
+   "original": "images/hair/modern/originals/165.png"
+  },
+  {
+   "id": 166,
+   "name_zh": "蝴蝶结半扎发",
+   "name_en": "Hair Bow Half-Up Style",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "半扎发",
+    "直发",
+    "中分",
+    "披发",
+    "扎发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "扎发"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深巧克力棕色长直发，中分，耳前留细长的碎发。将两侧上层头发拢到后脑中央，用发束本身对折出左右对称的两个小环，再用一缕头发竖向绕紧中间，形成蝴蝶结。下层直发披到背中。",
+   "prompt_en": "Long dark chocolate hair parted in the middle with fine tendrils by the ears. The upper sections meet at the back, folded into two matching loops. A narrow lock wraps vertically around the center to make a bow entirely of hair. The lower layer falls straight to mid-back.",
+   "preview": "images/hair/modern/thumbs/166.webp",
+   "original": "images/hair/modern/originals/166.png"
+  },
+  {
+   "id": 167,
+   "name_zh": "双丸子半披卷发",
+   "name_en": "Half-Up Twin Buns with Waves",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "双丸子头",
+    "半扎发",
+    "卷发",
+    "空气刘海",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "双丸子头",
+     "半扎发",
+     "卷发"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "栗棕色长卷发，空气刘海薄薄垂到眉际，两颊留弯曲的细发束。上层头发从中间分开，分别在两耳上方偏后的位置拧成小丸子，下层卷发自然披过肩头，形成松散的 S 弯。",
+   "prompt_en": "Chestnut waves with airy brow-length bangs and curled tendrils at the cheeks. The upper layer parts in the middle and twists into two small buns just above and behind the ears. The lower layer hangs loose in relaxed S waves past the shoulders.",
+   "preview": "images/hair/modern/thumbs/167.webp",
+   "original": "images/hair/modern/originals/167.png"
+  },
+  {
+   "id": 168,
+   "name_zh": "竖夹蓬松卷马尾",
+   "name_en": "Voluminous Wavy Banana Clip Ponytail",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "高马尾",
+    "马尾",
+    "蓬松",
+    "卷发",
+    "露额",
+    "后梳"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "高马尾",
+     "马尾",
+     "卷发",
+     "后梳"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深栗棕色卷发向后梳拢，露出额头和双耳，发顶微微蓬起。用一枚带椭圆镂空的棕色香蕉夹沿后脑竖向夹住全部头发。马尾从夹子上端蓬松扬起，卷成大波浪垂到肩胛骨。",
+   "prompt_en": "Deep chestnut hair swept back with a lifted crown and exposed forehead and ears. A brown banana clip with oval cutouts holds all the hair vertically at the back. A full ponytail arches over the top of the clip and cascades in loose waves to the shoulder blades.",
+   "preview": "images/hair/modern/thumbs/168.webp",
+   "original": "images/hair/modern/originals/168.png"
+  },
+  {
+   "id": 169,
+   "name_zh": "高马尾单麻花辫",
+   "name_en": "High Ponytail Braid",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "高马尾",
+    "麻花辫",
+    "三股辫",
+    "单辫",
+    "露额"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "高马尾",
+     "麻花辫",
+     "三股辫",
+     "单辫"
+    ],
+    "style": []
+   },
+   "prompt_zh": "近黑色长发从两侧和后颈向上梳，在头顶偏后用深灰色发圈扎成高马尾。扎点以下编成一条宽松饱满的三股辫，沿背部中央逐渐收细，用黑色细皮筋扎住，末端留一小段微卷散发。",
+   "prompt_en": "Near-black hair swept up into a high ponytail at the crown with a charcoal scrunchie. One loose, full three-strand braid tapers down the center of the back, secured with a slim black elastic. A short wavy tassel remains free at the end.",
+   "preview": "images/hair/modern/thumbs/169.webp",
+   "original": "images/hair/modern/originals/169.png"
+  },
+  {
+   "id": 170,
+   "name_zh": "双鱼骨辫",
+   "name_en": "Twin Fishtail Braids",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "鱼骨辫",
+    "双辫",
+    "编发",
+    "中分"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "鱼骨辫",
+     "双辫",
+     "编发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深棕色长发中分，脸侧留几缕轻弯的长碎发。左右两束头发分别从耳后开始编成鱼骨辫，细股交替向中间交叠，形成密集的人字纹。两条辫子沿颈侧垂到胸前，末端用细黑皮筋扎住。",
+   "prompt_en": "Center-parted espresso hair with soft wisps at the cheeks. Two low fishtail braids begin behind the ears, with fine alternating strands forming tight herringbone patterns. Both braids fall forward over the shoulders to the chest, ending in narrow black elastics.",
+   "preview": "images/hair/modern/thumbs/170.webp",
+   "original": "images/hair/modern/originals/170.png"
+  },
+  {
+   "id": 171,
+   "name_zh": "丝巾侧麻花辫",
+   "name_en": "Scarf-Woven Side Braid",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "侧编发",
+    "麻花辫",
+    "三股辫",
+    "单辫",
+    "侧分"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "侧编发",
+     "麻花辫",
+     "三股辫",
+     "单辫"
+    ],
+    "style": []
+   },
+   "prompt_zh": "自然黑长发微微侧分，向右耳下方松松拢起。把一条带米白小花纹的肉桂棕色丝巾当作一股，与两束头发一起编成粗麻花辫。辫子搭在右肩前，丝巾花纹交替露出，辫尾留两个短尖角。",
+   "prompt_en": "Softly side-parted black hair gathered below the right ear. A cinnamon-brown silk scarf with a tiny cream floral print forms one strand of a loose three-strand braid. The braid falls over the right shoulder, with flashes of fabric throughout and two short scarf points at the end.",
+   "preview": "images/hair/modern/thumbs/171.webp",
+   "original": "images/hair/modern/originals/171.png"
+  },
+  {
+   "id": 172,
+   "name_zh": "双环麻花辫",
+   "name_en": "Twin Looped Braids",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "双辫",
+    "麻花辫",
+    "三股辫",
+    "编发",
+    "露耳"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "双辫",
+     "麻花辫",
+     "三股辫",
+     "编发"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "深栗棕色长发从头顶到后颈居中分开，鬓角留少许碎发。在两侧耳后各编一条三股辫，将辫尾向上折回各自的扎点固定。两个椭圆形的辫环左右对称，中间留空，下缘垂到颈侧。",
+   "prompt_en": "Deep chestnut hair parted down the middle to the nape with fine temple wisps. A three-strand braid starts behind each ear and folds back up to its own base. Two matching open oval loops hang along the sides of the neck, leaving the nape clear.",
+   "preview": "images/hair/modern/thumbs/172.webp",
+   "original": "images/hair/modern/originals/172.png"
+  },
+  {
+   "id": 173,
+   "name_zh": "半盘留尾低马尾",
+   "name_en": "Low Knotted Ponytail with Loose Ends",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "低马尾",
+    "低发髻",
+    "扎发",
+    "扭转"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "低马尾",
+     "低发髻",
+     "扎发",
+     "扭转"
+    ],
+    "style": []
+   },
+   "prompt_zh": "近黑色直发向后松拢，额前自然分开，耳前留细长的碎发。在后颈中央将马尾根部绕一圈，形成紧凑的小发结。余下的直发从结的左侧垂出，发梢顺着肩头轻弯。",
+   "prompt_en": "Near-black straight hair loosely swept back with a soft part and fine strands by the ears. The base of a low ponytail wraps once around itself to form a small knot at the nape. The remaining straight tail drops from the left side of the knot and curves over the shoulder.",
+   "preview": "images/hair/modern/thumbs/173.webp",
+   "original": "images/hair/modern/originals/173.png"
+  },
+  {
+   "id": 174,
+   "name_zh": "单簪圆髻盘发",
+   "name_en": "Round Chignon with a Single Hair Stick",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "发簪",
+    "低发髻",
+    "盘发",
+    "露耳",
+    "侧分"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "发簪",
+     "低发髻",
+     "盘发"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "自然黑长发略偏分，顺着双耳向后梳，鬓角留几缕碎发。将全部头发在后脑下方正中盘成一个圆髻，发束呈螺旋状绕紧，发尾收进髻内。一支深木色发簪横穿发髻，簪头带一朵小白花。",
+   "prompt_en": "Black hair with a slight side part, swept behind the ears with a few wisps at the temples. All the hair coils into a single round spiral bun centered just above the nape, with the ends tucked inside. A dark wooden hair stick tipped with a small white flower passes horizontally through the bun.",
+   "preview": "images/hair/modern/thumbs/174.webp",
+   "original": "images/hair/modern/originals/174.png"
+  },
+  {
+   "id": 175,
+   "name_zh": "露耳蘑菇短发",
+   "name_en": "Ear-Baring Mushroom Cut",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "齐刘海",
+    "直发",
+    "露耳",
+    "耳侧推短"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "耳侧推短"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "栗棕色蘑菇短发。发丝从头顶向四周梳落，形成圆润饱满的轮廓。细碎的齐刘海轻扫眉际，沿两侧向耳上方弯起。双耳露出，耳周和后颈的内层逐渐推短。",
+   "prompt_en": "A chestnut brown mushroom cut with a rounded crown. Straight strands fan out from the crown into a soft, brow-skimming fringe that curves up above the ears. Both ears are exposed, with the underlayer tapered close around the ears and at the nape.",
+   "preview": "images/hair/modern/thumbs/175.webp",
+   "original": "images/hair/modern/originals/175.png"
+  },
+  {
+   "id": 176,
+   "name_zh": "水母层次羽毛烫",
+   "name_en": "Feathered Jellyfish Cut",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "水母头",
+    "双层",
+    "羽毛剪",
+    "轻薄刘海",
+    "内扣",
+    "外翘"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "内扣",
+     "外翘"
+    ],
+    "cut": [],
+    "other": [
+     "水母头",
+     "双层",
+     "羽毛剪",
+     "轻薄刘海"
+    ],
+    "style": []
+   },
+   "prompt_zh": "浅栗棕色双层水母头，轻薄齐刘海垂到眉际。上层沿脸颊向内包到下巴，在脑后连成圆弧。下层长发垂至胸前，层层削薄的发梢向外翻起，形成轻盈的羽毛状弧线。",
+   "prompt_en": "A light chestnut jellyfish cut with wispy bangs that skim the brows. The rounded upper layer curves inward at the jaw, forming a distinct bob all the way around the head. The longer underlayer reaches the chest, with feathered ends flicking outward in graduated tiers.",
+   "preview": "images/hair/modern/thumbs/176.webp",
+   "original": "images/hair/modern/originals/176.png"
+  },
+  {
+   "id": 177,
+   "name_zh": "双龙须细辫披发",
+   "name_en": "Straight Hair with Two Face-Framing Braids",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "细辫",
+    "双辫",
+    "编发",
+    "直发",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "细辫",
+     "双辫",
+     "编发"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深棕色中分长直发，从额前分缝两侧各取一小束头发，编成两条细三股辫。细辫沿脸侧垂到锁骨，用浅粉色细发圈收尾。其余头发顺直披到胸前和背中，发梢微微内弯。",
+   "prompt_en": "Long, straight dark brown hair with a center part. A slender three-strand braid starts on each side of the front hairline and hangs beside the cheek to the collarbone, secured with a tiny pale pink elastic. The rest falls loose to the chest and mid-back with a slight inward bend at the ends.",
+   "preview": "images/hair/modern/thumbs/177.webp",
+   "original": "images/hair/modern/originals/177.png"
+  },
+  {
+   "id": 178,
+   "name_zh": "双麻花半披卷发",
+   "name_en": "Half-Up Twin Braids with Loose Waves",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "半扎发",
+    "麻花辫",
+    "双辫",
+    "编发",
+    "大波浪",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "大波浪"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "麻花辫",
+     "双辫",
+     "编发"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深巧克力棕色长卷发，额前中分，长刘海沿颧骨向外弯。两侧从太阳穴向耳后松松拧起上层头发，各编一条饱满的麻花辫垂在肩前。下层长发保持披散，大波浪一直延伸到背中。",
+   "prompt_en": "Long dark chocolate brown hair with a center part and long curtain bangs sweeping away from the cheekbones. Twist the upper sections loosely from the temples toward the ears, then braid each into a full three-strand plait over the front of the shoulder. Leave the lower layer loose in broad waves down to mid-back.",
+   "preview": "images/hair/modern/thumbs/178.webp",
+   "original": "images/hair/modern/originals/178.png"
+  },
+  {
+   "id": 179,
+   "name_zh": "短发侧高马尾",
+   "name_en": "Short High Side Ponytail",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "高马尾",
+    "马尾",
+    "扎发",
+    "齐刘海",
+    "卷发",
+    "蓬松"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "高马尾",
+     "马尾",
+     "扎发",
+     "卷发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "近黑的深棕色短发，齐刘海轻覆眉毛，两颊旁各留一缕弯曲的长鬓发。将后颈和两侧的头发斜向左上方拢起，在左耳上方扎成单束高马尾。短卷尾向侧面蓬松散开，垂到下颌附近。",
+   "prompt_en": "Short, almost black dark brown hair with brow-length bangs and a curved tendril framing each cheek. Sweep the hair diagonally up from the nape and sides into one high side ponytail above the left ear. The short curled ends fan out to the side and bounce down to the jawline.",
+   "preview": "images/hair/modern/thumbs/179.webp",
+   "original": "images/hair/modern/originals/179.png"
+  },
+  {
+   "id": 180,
+   "name_zh": "低丸子半披卷发",
+   "name_en": "Half-Up Low Bun with Long Waves",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "半扎发",
+    "低丸子头",
+    "低发髻",
+    "空气刘海",
+    "大波浪",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "大波浪"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "低丸子头",
+     "低发髻"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "暖栗棕色长卷发，薄薄的空气刘海落在眉际，脸侧留几缕柔弯碎发。把耳上两侧的头发向后拢，在后脑正中与耳垂齐高的位置盘成一个小圆髻。下层长发从发髻下方披散，宽松的大波浪垂到背中。",
+   "prompt_en": "Long warm chestnut hair with airy brow-length bangs and a few curved strands framing the face. Gather the upper sections from above the ears and coil them into a small round bun centered at the back of the head, level with the earlobes. Leave the lower hair loose in broad, soft waves down to mid-back.",
+   "preview": "images/hair/modern/thumbs/180.webp",
+   "original": "images/hair/modern/originals/180.png"
+  },
+  {
+   "id": 181,
+   "name_zh": "眉上短刘海长鬓短发",
+   "name_en": "Pixie Bob with Micro Bangs and Long Sidelocks",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "眉上刘海",
+    "长鬓发",
+    "露耳",
+    "碎剪",
+    "直发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "碎剪"
+    ],
+    "other": [
+     "眉上刘海",
+     "长鬓发"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "自然黑短直发，头顶和后脑圆润，后颈贴着发际线剪短。眉上刘海剪成细碎的短束，两侧头发轻轻掖到耳后，耳前各留一束窄长的鬓发，贴着脸颊收尖至下颌。",
+   "prompt_en": "Natural black straight hair in a short, rounded pixie bob with a close-cut nape. The wispy fringe ends well above the eyebrows. Tuck the sides behind the ears, leaving one long, narrow lock in front of each ear that tapers along the cheek to the jawline.",
+   "preview": "images/hair/modern/thumbs/181.webp",
+   "original": "images/hair/modern/originals/181.png"
+  },
+  {
+   "id": 182,
+   "name_zh": "短波波侧编宽辫",
+   "name_en": "Bob with a Wide Side Braid",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "波波头",
+    "侧分",
+    "侧编发",
+    "贴头编发",
+    "露耳",
+    "内扣"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "内扣"
+    ],
+    "cut": [
+     "波波头"
+    ],
+    "other": [
+     "侧编发",
+     "贴头编发"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "自然黑色的齐颈波波头，发尾在肩头上方轻轻内扣。刘海偏分，沿额头斜扫到颊边。从头顶分缝处沿人物右侧太阳穴向下编一条宽而立体的三股辫，绕过右耳上缘，辫尾藏在耳后。另一侧和后脑的直发自然披散。",
+   "prompt_en": "A smooth, neck-length black bob with the ends curving inward just above the shoulders. Side-swept bangs taper along the cheek. A single wide, raised Dutch braid runs from the part down the wearer’s right temple, arches over the right ear and tucks under the hair behind it. The opposite side and back hang loose and straight.",
+   "preview": "images/hair/modern/thumbs/182.webp",
+   "original": "images/hair/modern/originals/182.png"
+  },
+  {
+   "id": 183,
+   "name_zh": "短发双侧蓬松公主头",
+   "name_en": "Shoulder-Length Half-Up Twists",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "半扎发",
+    "扭转",
+    "空气刘海",
+    "内扣",
+    "蓬松"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "内扣",
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "扭转"
+    ],
+    "style": []
+   },
+   "prompt_zh": "栗棕色齐肩直发，轻薄的齐刘海扫到眉间，脸侧各留一束贴颊的长碎发。头顶两侧分段向后松松扭起，拉出几道饱满的弧线，在两耳上方各用一对交叉的银色发夹固定。下层头发自然披散，发尾微微内扣。",
+   "prompt_en": "Chestnut brown shoulder-length hair with a wispy brow-length fringe and a slender lock framing each cheek. Loosely twist the top sections back in soft, raised folds on both sides. Secure each twist just above the ear with two crossed silver pins. Leave the lower hair loose, with the ends gently curved inward.",
+   "preview": "images/hair/modern/thumbs/183.webp",
+   "original": "images/hair/modern/originals/183.png"
+  },
+  {
+   "id": 184,
+   "name_zh": "耳侧翘尾双半扎",
+   "name_en": "Half-Up Twin Loops with Flicked Ends",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "半扎发",
+    "双马尾",
+    "齐刘海",
+    "直发",
+    "外翘",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发",
+     "外翘"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "双马尾"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然黑长直发垂到胸前，轻薄齐刘海落在眉际。两侧各取一小束上层头发，在耳后用黑色细发圈对折扎成小环。每个发环上方留出几绺短发梢，向外上方翘成小扇形。其余长发柔顺地披过双肩。",
+   "prompt_en": "Straight natural black hair falls to chest level, with a light, even fringe brushing the brows. Fold a small upper section behind each ear into a little loop secured with a thin black elastic. Several short tips fan upward and outward above each loop. Most of the hair falls smoothly over the shoulders and down the back.",
+   "preview": "images/hair/modern/thumbs/184.webp",
+   "original": "images/hair/modern/originals/184.png"
+  },
+  {
+   "id": 185,
+   "name_zh": "短狼尾接双细辫",
+   "name_en": "Short Wolf Cut with Two Slim Braids",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "狼尾",
+    "层次",
+    "八字刘海",
+    "外翘",
+    "双辫",
+    "细辫",
+    "麻花辫"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "八字刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "外翘"
+    ],
+    "cut": [
+     "狼尾",
+     "层次"
+    ],
+    "other": [
+     "双辫",
+     "细辫",
+     "麻花辫"
+    ],
+    "style": []
+   },
+   "prompt_zh": "近黑色短狼尾，发根蓬松，长刘海从中间分开，沿眼角向两侧弯。耳侧的碎层次向外翻翘，后颈剪成轻薄的短发尾。仅在两耳后方各留一小束长发，编成细三股辫，沿颈侧垂到锁骨下方，用黑色细发圈收尾。",
+   "prompt_en": "A tousled near-black short wolf cut with lifted roots and center-parted curtain bangs curving past the outer corners of the eyes. Feathered layers flick out around the ears and taper into a short, wispy nape. Leave one narrow section long behind each ear and weave each into a slim three-strand braid falling just below the collarbone. Finish with thin black elastics.",
+   "preview": "images/hair/modern/thumbs/185.webp",
+   "original": "images/hair/modern/originals/185.png"
+  },
+  {
+   "id": 186,
+   "name_zh": "环头麻花盘发",
+   "name_en": "Crown Braid Updo with Full Bangs",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "盘发",
+    "麻花辫",
+    "编发",
+    "齐刘海",
+    "露耳",
+    "复古"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "盘发",
+     "麻花辫",
+     "编发",
+     "复古"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "自然黑色盘发，饱满的齐刘海略向内弯，整齐地落在眉际。粗三股辫紧贴头形，从刘海后方横过头顶，沿两耳后方绕至后颈，首尾相接成一整圈。后脑中央的头发平顺收拢，辫尾藏入编发中，露出双耳和颈部。",
+   "prompt_en": "A natural black crown braid with full, brow-length bangs curving slightly inward. A thick three-strand braid lies close to the head, crossing the crown behind the fringe, passing behind both ears and joining at the nape to form a complete ring. Smooth the hair inside the ring and tuck the ends into the braid, leaving the ears and neck exposed.",
+   "preview": "images/hair/modern/thumbs/186.webp",
+   "original": "images/hair/modern/originals/186.png"
+  },
+  {
+   "id": 187,
+   "name_zh": "心形刘海高层次姬发",
+   "name_en": "Layered Hime Cut with Heart-Shaped Bangs",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "姬发式",
+    "高层次",
+    "中分",
+    "内扣",
+    "外翘",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "内扣",
+     "外翘"
+    ],
+    "cut": [
+     "高层次"
+    ],
+    "other": [
+     "姬发式"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深咖棕色锁骨发，头顶圆润。厚刘海从正中分开，左右两片向内弯，发尖在眉心相接，额头中央露出一小块水滴形空隙。两颊旁的宽发片在嘴角处向内收尖，与下方的长发形成明显落差。后发剪出轻薄的高层次，发尾在肩头向外翘，前侧几缕长发垂到锁骨下方。",
+   "prompt_en": "Dark espresso-brown hair with a rounded crown. The full bangs part in the middle and curve inward until their tips meet between the brows, leaving a small teardrop of forehead visible above them. Wide cheek pieces curve in and taper at the corners of the mouth, distinctly shorter than the hair beneath. The feathered layers at the back flick out at the shoulders, with a few longer strands falling just below the collarbones in front.",
+   "preview": "images/hair/modern/thumbs/187.webp",
+   "original": "images/hair/modern/originals/187.png"
+  },
+  {
+   "id": 188,
+   "name_zh": "多排汇合双长辫",
+   "name_en": "Cornrows Merging into Two Long Braids",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "贴头编发",
+    "双辫",
+    "三股辫",
+    "露额",
+    "露耳",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "贴头编发",
+     "双辫",
+     "三股辫"
+    ],
+    "style": [
+     "露耳",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色长发，从前额到后颈居中分开，露出额头和双耳。左右两侧各编出多条贴着头皮的细辫，从额前中央呈扇形向耳后延伸，辫间露出清晰的弧形分缝。每侧的细辫在耳后汇成一条粗实的三股辫，绕过肩头垂到胸前。辫尾用细黑发圈扎住，留一小截散开的直发。",
+   "prompt_en": "Natural black hair parted down the center from the hairline to the nape, with the forehead and ears exposed. Several narrow cornrows fan back from the center of the forehead on each side, separated by clean curved partings. Behind each ear the rows merge into a single thick three-strand braid. Both braids drape forward over the shoulders to the chest, secured with thin black elastics above short, loose straight ends.",
+   "preview": "images/hair/modern/thumbs/188.webp",
+   "original": "images/hair/modern/originals/188.png"
+  },
+  {
+   "id": 189,
+   "name_zh": "复古弧形刘海短波波",
+   "name_en": "Retro Short Bob with Arched Bangs",
+   "gender": "female",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "波波头",
+    "卷刘海",
+    "微分",
+    "微卷",
+    "内扣",
+    "蓬松",
+    "复古",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "卷刘海"
+    ],
+    "parting": [
+     "微分"
+    ],
+    "curl": [
+     "微卷",
+     "内扣",
+     "蓬松"
+    ],
+    "cut": [
+     "波波头"
+    ],
+    "other": [
+     "复古"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色的齐耳短波波，头顶蓬松圆润。齐眉刘海从中央微微分开，在眉上弯出两道柔和的弧线。两侧的短发呈松散的 S 形波纹，盖住耳朵，发尾在鼻尖高度向前内扣，贴着两颊微微上翘。后脑圆润饱满，发层向后颈逐渐收短，露出下颌线和颈部。",
+   "prompt_en": "A retro ear-length bob in natural black, with a soft, rounded crown. Brow-skimming bangs part slightly at the center to form two gentle arches. Loose S-waves cover the ears, curling forward at nose-tip level into cheek-hugging points that flick up slightly. Full, rounded layers at the back taper close to the nape, leaving the jawline and neck exposed.",
+   "preview": "images/hair/modern/thumbs/189.webp",
+   "original": "images/hair/modern/originals/189.png"
+  },
+  {
+   "id": 190,
+   "name_zh": "薄刘海外翘及肩狼尾",
+   "name_en": "Shoulder-Length Wolf Cut with Wispy Bangs and Flipped Ends",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "狼尾",
+    "高层次",
+    "轻薄刘海",
+    "外翘",
+    "蓬松",
+    "复古",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "外翘",
+     "蓬松"
+    ],
+    "cut": [
+     "狼尾",
+     "高层次"
+    ],
+    "other": [
+     "轻薄刘海",
+     "复古"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色的及肩狼尾，头顶蓬松圆润。轻薄的齐眉刘海分成细束，微微露出额头。两侧长刘海沿颧骨向后翻，露出耳垂，耳下的短层次向前弯至下颌。后脑的发层在颈侧收窄，较长的发束顺着后颈落到肩头，发尾向外轻翘，前侧几缕向内勾向锁骨。",
+   "prompt_en": "A natural black, shoulder-length wolf cut with a full, rounded crown. Fine, wispy bangs skim the brows, with glimpses of forehead between strands. Longer fringe sweeps back across the cheekbones, revealing the earlobes. Short layers below the ears curve forward toward the jaw. The hair narrows at the sides of the neck, then flares into softly flipped ends at the shoulders. A few front pieces curl inward toward the collarbones.",
+   "preview": "images/hair/modern/thumbs/190.webp",
+   "original": "images/hair/modern/originals/190.png"
+  },
+  {
+   "id": 191,
+   "name_zh": "阶梯斜刘海锁骨发",
+   "name_en": "Collarbone Cut with Stepped Asymmetric Bangs",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "锁骨发",
+    "眉上刘海",
+    "直发",
+    "层次",
+    "内扣",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "直发",
+     "内扣"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [
+     "眉上刘海"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深栗棕色锁骨直发，发顶自然圆润。厚刘海从一侧眉际向另一侧眉上斜升，边缘剪出两级清晰的台阶，短侧露出一小片额头。两侧长发沿脸颊逐渐剪出层次，发梢在锁骨处轻轻内扣，后方发尾呈浅 U 形。",
+   "prompt_en": "Straight dark chestnut hair reaching the collarbones with a gently rounded crown. The full fringe rises diagonally in two distinct steps from brow level on one side to well above the opposite brow, exposing a small wedge of forehead. Soft layers frame the cheeks and curve inward at the collarbones. The back hem forms a shallow U.",
+   "preview": "images/hair/modern/thumbs/191.webp",
+   "original": "images/hair/modern/originals/191.png"
+  },
+  {
+   "id": 192,
+   "name_zh": "公主切高马尾",
+   "name_en": "High Ponytail with Inward-Curved Hime Sidelocks",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "高马尾",
+    "姬发式",
+    "齐刘海",
+    "内扣",
+    "外翘",
+    "露耳",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "内扣",
+     "外翘"
+    ],
+    "cut": [],
+    "other": [
+     "高马尾",
+     "姬发式"
+    ],
+    "style": [
+     "露耳",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色长发，厚实的齐刘海带着圆弧落到眉际。两耳前各留一片宽而平整的鬓发，沿脸颊直顺垂下，到下颌处齐切，末端顺着下颌线朝下巴轻轻内扣，保留清晰的齐切边。其余头发从两侧和后颈梳起，在头顶偏后扎成一束高马尾，用细发束缠住扎点。马尾从根部拱起，垂过肩头，层次分明的发梢向外翻翘。",
+   "prompt_en": "Natural black long hair with full, softly rounded blunt bangs at brow level. A wide, smooth panel falls straight in front of each ear to the jawline. The blunt ends curve gently inward toward the chin, following the jaw while retaining a crisp cut edge. The remaining hair sweeps up from the sides and nape into a single high ponytail just behind the crown. A narrow strand wraps the base. The tail arches up, falls past the shoulders and fans out in softly flipped layers.",
+   "preview": "images/hair/modern/thumbs/192.webp",
+   "original": "images/hair/modern/originals/192.png"
+  },
+  {
+   "id": 193,
+   "name_zh": "中分多股垂辫",
+   "name_en": "Six Hanging Braids with a Center Part",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "贴头编发",
+    "细辫",
+    "三股辫",
+    "露额",
+    "露耳",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "贴头编发",
+     "细辫",
+     "三股辫"
+    ],
+    "style": [
+     "露耳",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "近黑的深棕色长发，从额前发际线到后颈正中分开，露出额头和双耳。左右各分三区，沿头形向耳后贴头编起，每侧编出一条稍粗、两条较细的三股辫。六条辫子彼此分开，沿颈侧垂过肩头到胸前。每条辫子用细黑发圈单独收尾，留一小截顺直的发梢，长短略有错落。",
+   "prompt_en": "Deep brown, nearly black long hair parted down the center from the forehead to the nape, leaving the forehead and ears exposed. Divide each side into three sections and braid close to the scalp toward the back of the ears. Continue each section as a separate three-strand plait, one slightly thicker and two finer on each side. All six braids hang independently past the shoulders to the upper chest. Secure each with a thin black elastic, leaving short straight tips at slightly staggered lengths.",
+   "preview": "images/hair/modern/thumbs/193.webp",
+   "original": "images/hair/modern/originals/193.png"
+  },
+  {
+   "id": 194,
+   "name_zh": "经典齐刘海栗子头",
+   "name_en": "Classic Chestnut Crop with Blunt Micro Bangs",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "栗子头",
+    "齐刘海",
+    "短刘海",
+    "直发",
+    "渐变",
+    "露耳"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海",
+     "短刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "栗子头",
+     "渐变"
+    ],
+    "other": [],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "男士经典齐刘海栗子头，发色为接近黑色的深棕。头顶保留约两厘米的直发，顺着头形向前贴梳，形成紧凑的圆顶。浓密的短刘海在额头上部横向剪齐，两端在额角处转折。鬓角留黑，耳周和后颈逐渐推短。",
+   "prompt_en": "A classic men’s chestnut crop in very dark espresso brown. Straight hair about 2 cm long lies smoothly forward over a compact rounded crown. A dense, blunt micro fringe runs horizontally high across the forehead with squared corners at the temples. Keep the temples dark and taper the hair gradually around the ears and nape.",
+   "preview": "images/hair/modern/thumbs/194.webp",
+   "original": "images/hair/modern/originals/194.png"
+  },
+  {
+   "id": 195,
+   "name_zh": "留鬓短尾栗子头",
+   "name_en": "Textured Chestnut Crop with Pointed Sideburns and a Short Tail",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "栗子头",
+    "碎刘海",
+    "碎剪",
+    "层次",
+    "长鬓发",
+    "露耳",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "栗子头",
+     "碎剪",
+     "层次"
+    ],
+    "other": [
+     "长鬓发"
+    ],
+    "style": [
+     "露耳",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色男士留鬓短尾栗子头。圆润的发顶剪出轻薄层次，细短发束向不同方向微微翘起，额前散落长短不齐的碎刘海。两侧保留发量，耳前的尖鬓角延伸到耳朵中部，露出耳廓。后颈留一小段轻薄发尾，中央略长，形成浅 V 形。",
+   "prompt_en": "A natural black men’s chestnut crop with short, tousled layers over a rounded crown. Fine pointed strands lift in different directions and form an airy, uneven fringe. Keep the sides full with the ears exposed and taper the sideburns to narrow points at mid-ear level. A short feathered tail at the nape dips into a shallow V at the center.",
+   "preview": "images/hair/modern/thumbs/195.webp",
+   "original": "images/hair/modern/originals/195.png"
+  },
+  {
+   "id": 196,
+   "name_zh": "钢夹发根烫栗子头",
+   "name_en": "Chestnut Crop with a Crimped Root Perm and High Fade",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "栗子头",
+    "短刘海",
+    "蓬松",
+    "小卷",
+    "渐变",
+    "耳侧推短",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "短刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [
+     "栗子头",
+     "渐变"
+    ],
+    "other": [
+     "小卷",
+     "耳侧推短"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "黑色男士钢夹发根烫栗子头。头顶短发从根部烫出密集细小的折弯，发束蓬松立起，发梢自然散开，整体呈饱满的圆弧。短刘海在额头上方形成近乎平直的边缘。两侧和后脑做高渐变，耳周与后颈推至接近剃净，衬出顶部的厚度。",
+   "prompt_en": "A black men’s chestnut crop with a steel-clip root perm. Tight, irregular crimps lift the short strands at the roots, with soft loose tips forming a dense, rounded top. A very short fringe creates a nearly straight line high across the forehead. A high fade on the sides and back blends down to bare skin around the ears and nape, accentuating the volume on top.",
+   "preview": "images/hair/modern/thumbs/196.webp",
+   "original": "images/hair/modern/originals/196.png"
+  },
+  {
+   "id": 197,
+   "name_zh": "眉上平切长直发",
+   "name_en": "Long Straight Hair with Blunt Micro Bangs",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "眉上刘海",
+    "齐刘海",
+    "齐切",
+    "直发",
+    "披发",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "齐切"
+    ],
+    "other": [
+     "眉上刘海"
+    ],
+    "style": [
+     "披发",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色长直发。浓密的短刘海在眉毛上方水平剪齐，从一侧额角平直延伸到另一侧。两侧发丝贴着脸颊直垂至胸前，背后的长发落到背中，发尾厚实，底边近乎平齐。",
+   "prompt_en": "Natural black straight hair with a dense, blunt fringe cut in a clean horizontal line above the brows from temple to temple. The sides fall close to the cheeks and straight down to the chest. The back reaches mid-back with a full, nearly square hemline.",
+   "preview": "images/hair/modern/thumbs/197.webp",
+   "original": "images/hair/modern/originals/197.png"
+  },
+  {
+   "id": 198,
+   "name_zh": "斜扫刘海双层长发",
+   "name_en": "Two-Tiered Long Layers with Side-Swept Bangs",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "侧分",
+    "双层",
+    "层次",
+    "长刘海",
+    "内扣",
+    "外翘",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "内扣",
+     "外翘"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [
+     "双层",
+     "长刘海"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "近黑的深棕色长发，偏分的长刘海沿额头斜扫，在颧骨旁向外翻开。上层发束包住下颌后向颈侧弯，下层长发垂到胸前，发梢向内卷成宽大的弧线。背后层次分明，底边呈圆润的 U 形。",
+   "prompt_en": "Very dark brown hair with a side part and a long fringe sweeping diagonally across the forehead and flicking out at the cheekbones. The upper layer frames the jaw and curves toward the neck. The longer layer turns inward in broad arcs at the chest. Distinct tiers form a rounded U at the back.",
+   "preview": "images/hair/modern/thumbs/198.webp",
+   "original": "images/hair/modern/originals/198.png"
+  },
+  {
+   "id": 199,
+   "name_zh": "碎鬓外翘长狼尾",
+   "name_en": "Long Wolf Cut with Flipped Cheek Layers",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "狼尾",
+    "高层次",
+    "碎剪",
+    "外翘",
+    "长刘海",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "外翘"
+    ],
+    "cut": [
+     "狼尾",
+     "高层次",
+     "碎剪"
+    ],
+    "other": [
+     "长刘海"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "黑色长狼尾，头顶蓬松，细碎的长刘海穿过眉眼向两侧散开。颊边的短发贴脸内收，下颌和颈侧的碎层向外翘。肩部以下保留明显更长的轻薄发束，后发逐层削薄，在背中收成细长的 V 形。",
+   "prompt_en": "Long black wolf cut with an airy crown and wispy bangs falling past the eyes and parting to either side. Short cheek pieces turn inward while choppy layers flip out at the jaw and neck. Much longer, lighter sections extend below the shoulders and taper into a narrow V at mid-back.",
+   "preview": "images/hair/modern/thumbs/199.webp",
+   "original": "images/hair/modern/originals/199.png"
+  },
+  {
+   "id": 200,
+   "name_zh": "眉上弯刘海长波浪",
+   "name_en": "Long Waves with Curled Micro Bangs",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "眉上刘海",
+    "卷刘海",
+    "卷发",
+    "蓬松",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "卷刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "眉上刘海",
+     "卷发"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深咖色长卷发，眉上短刘海分成几绺细弯，弧度不一，额角各有一缕小卷贴近脸颊。长发从太阳穴附近开始起伏，波浪在肩侧蓬开，大小不一的 S 形卷束一直延伸到背中。",
+   "prompt_en": "Long deep espresso hair with a few short, unevenly curved wisps above the brows and a small curl framing each cheek. Waves begin at the temples, open out around the shoulders and fall in loose S bends of varying sizes to mid-back.",
+   "preview": "images/hair/modern/thumbs/200.webp",
+   "original": "images/hair/modern/originals/200.png"
+  },
+  {
+   "id": 201,
+   "name_zh": "手推波纹侧分长卷",
+   "name_en": "Deep Side Part with Finger Waves and Long Curls",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "侧分",
+    "手推波纹",
+    "大波浪",
+    "复古",
+    "露耳",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "大波浪"
+    ],
+    "cut": [],
+    "other": [
+     "手推波纹",
+     "复古"
+    ],
+    "style": [
+     "露耳",
+     "披发"
+    ]
+   },
+   "prompt_zh": "近黑的深棕色长发，深侧分。发量较多的一边从发根拱起，沿额侧压出光洁的 S 形手推波纹，另一边贴头梳到耳后。下方长发越过肩头，形成宽大整齐的连续波浪，发尾饱满地向内回卷。",
+   "prompt_en": "Glossy near-black hair with a deep side part. The fuller side rises at the roots and sweeps into a sculpted S-shaped finger wave along the temple. The other side lies flat behind the ear. Broad, even waves cascade past the shoulders to mid-back and curl inward at the ends.",
+   "preview": "images/hair/modern/thumbs/201.webp",
+   "original": "images/hair/modern/originals/201.png"
+  },
+  {
+   "id": 202,
+   "name_zh": "斜贴刘海蓬顶半扎",
+   "name_en": "Bouffant Half-Up Waves with a Sleek Side Fringe",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "半扎发",
+    "侧分",
+    "蓬松",
+    "大波浪",
+    "复古",
+    "露耳"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "蓬松",
+     "大波浪"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "复古"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "深巧克力棕色长发。偏分的前发紧贴额头斜向梳过耳上，头顶后侧向上蓬起，形成圆润的弧面。将耳上发束在后脑中央拢成小结。下层长发披下，肩部以下卷成整齐的大波浪，发梢微微内收。",
+   "prompt_en": "Long dark chocolate hair with a sleek side fringe swept flat across the forehead and above the ear. The crown rises in a soft rounded bouffant. The upper side sections meet in a small knot at the center back. The loose lengths fall in broad, even waves below the shoulders, with slightly turned-in tips.",
+   "preview": "images/hair/modern/thumbs/202.webp",
+   "original": "images/hair/modern/originals/202.png"
+  },
+  {
+   "id": 203,
+   "name_zh": "双顶辫波浪披发",
+   "name_en": "Twin Crown Braids over Long Waves",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "贴头编发",
+    "双辫",
+    "细辫",
+    "卷发",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "贴头编发",
+     "双辫",
+     "细辫",
+     "卷发"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深棕色长卷发，额前中分，两颊留细长的弯发。从分缝两侧各取一束，沿头顶斜向耳后编出凸起的宽辫，经过耳侧后各续成一根细麻花辫，垂到胸前。其余长发呈松散的波浪披到背中。",
+   "prompt_en": "Center-parted dark brown hair with long curved tendrils at the cheeks. Two raised plaits begin on either side of the part and run diagonally over the crown toward the ears. Each narrows into a fine three-strand braid hanging to the chest. Loose waves fill the rest of the hair down to mid-back.",
+   "preview": "images/hair/modern/thumbs/203.webp",
+   "original": "images/hair/modern/originals/203.png"
+  },
+  {
+   "id": 204,
+   "name_zh": "单侧排辫长直发",
+   "name_en": "Long Straight Hair with Cornrows on One Side",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "侧分",
+    "贴头编发",
+    "侧编发",
+    "细辫",
+    "露耳",
+    "直发",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "贴头编发",
+     "侧编发",
+     "细辫"
+    ],
+    "style": [
+     "露耳",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "黑色长直发偏分，右侧太阳穴上方分出几道平行的窄发区，沿头形斜向耳后编成贴头小辫，露出右耳。细辫继续沿耳侧垂到胸前，颊旁留一缕细发。另一侧和后方的长发平顺垂到背中，发尾自然收细。",
+   "prompt_en": "Side-parted black hair with several narrow parallel cornrows running diagonally back over the right temple, exposing the right ear. Fine braids continue down to the chest beside a loose cheek strand. The hair on the opposite side and at the back falls straight and smooth to mid-back with lightly tapered ends.",
+   "preview": "images/hair/modern/thumbs/204.webp",
+   "original": "images/hair/modern/originals/204.png"
+  },
+  {
+   "id": 205,
+   "name_zh": "双侧翘结细辫披发",
+   "name_en": "Long Hair with Flipped Side Knots and Mini Braids",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "空气刘海",
+    "半扎发",
+    "双丸子头",
+    "外翘",
+    "细辫",
+    "直发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "外翘",
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "双丸子头",
+     "细辫"
+    ],
+    "style": []
+   },
+   "prompt_zh": "浅蜂蜜金色长直发，发根略深，轻薄的空气刘海落到眉际。耳朵两侧各用一小束头发对折成圆结，短发梢向外挑起。每个发结下留两条细麻花辫，混在顺直的长发中垂到胸前，后发自然披散。",
+   "prompt_en": "Long straight honey-blonde hair with slightly darker roots and airy brow-length bangs. A small section folds into a round looped knot beside each ear, with short tips flicking outward. Two slender braids below each knot fall among the straight locks to the chest. The back remains loose.",
+   "preview": "images/hair/modern/thumbs/205.webp",
+   "original": "images/hair/modern/originals/205.png"
+  },
+  {
+   "id": 206,
+   "name_zh": "猫耳辫半披卷发",
+   "name_en": "Braided Cat-Ear Buns with Loose Waves",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "齐刘海",
+    "双丸子头",
+    "半扎发",
+    "编发",
+    "卷发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "双丸子头",
+     "半扎发",
+     "编发",
+     "卷发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深巧克力棕色长卷发，齐刘海轻扫眉毛。上层头发从头顶中央分开，在左右高处各折成底宽顶尖的三角形发髻，沿内侧斜边绕一条麻花辫，形成对称的猫耳轮廓。下层头发呈柔和的 S 形波浪，披到背中。",
+   "prompt_en": "Long dark chocolate waves with a straight fringe brushing the brows. Part the upper hair down the center and fold it into two high triangular buns with wide bases and pointed tips. A braid edges the inner slope of each bun to form symmetrical cat-ear shapes. The loose lower layer falls to mid-back in soft S waves.",
+   "preview": "images/hair/modern/thumbs/206.webp",
+   "original": "images/hair/modern/originals/206.png"
+  },
+  {
+   "id": 207,
+   "name_zh": "单侧高扎半披发",
+   "name_en": "High Side Half Ponytail",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "半扎发",
+    "高马尾",
+    "空气刘海",
+    "卷发",
+    "大波浪"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "大波浪"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "高马尾",
+     "卷发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "近黑的深棕色长发，轻薄的刘海落在眉间，脸侧留细长碎发。只把右侧上层头发提到耳朵上方高扎，马尾从扎点向外拱起，卷成大弯落在右肩前。左侧和下层头发披散，宽松的波浪垂到背中。",
+   "prompt_en": "Long near-black brown hair with wispy brow-length bangs and fine strands beside the cheeks. Gather only the upper right section into a high ponytail above the right ear. It arches outward and curls over the right shoulder. The left side and lower layers hang loose in broad waves to mid-back.",
+   "preview": "images/hair/modern/thumbs/207.webp",
+   "original": "images/hair/modern/originals/207.png"
+  },
+  {
+   "id": 208,
+   "name_zh": "双辫发箍高卷马尾",
+   "name_en": "High Wavy Ponytail with Twin Headband Braids",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "编发",
+    "双辫",
+    "高马尾",
+    "大波浪",
+    "长鬓发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "大波浪"
+    ],
+    "cut": [],
+    "other": [
+     "编发",
+     "双辫",
+     "高马尾",
+     "长鬓发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "栗棕色长发，额前中分，两颊留轻弯的细长发束。分缝两侧各编一条宽辫，沿发际线向两侧弯开，如发箍般绕向脑后。其余长发向上拢成一束高马尾，扎点系黑色缎带蝴蝶结，长卷尾呈大波浪垂过肩头。",
+   "prompt_en": "Chestnut brown hair with a center part and fine curved strands framing the cheeks. Two broad braids arc outward from the part and follow the hairline like a headband. Sweep the rest up into one high ponytail tied with a black satin bow. The tail cascades past the shoulders in broad waves.",
+   "preview": "images/hair/modern/thumbs/208.webp",
+   "original": "images/hair/modern/originals/208.png"
+  },
+  {
+   "id": 209,
+   "name_zh": "分区编辫高马尾",
+   "name_en": "High Braided Ponytail with Sectioned Side Braids",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "齐刘海",
+    "贴头编发",
+    "高马尾",
+    "麻花辫",
+    "三股辫",
+    "露耳"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "贴头编发",
+     "高马尾",
+     "麻花辫",
+     "三股辫"
+    ],
+    "style": [
+     "露耳"
+    ]
+   },
+   "prompt_zh": "自然棕色长发，薄齐刘海轻覆眉毛，耳前各留一缕弯向脸颊的细发。两侧头发分出平行的窄区，分别贴着头形向后上方编起，在头顶偏后汇成一束高马尾。扎点下方编成一条粗实的三股辫，末端留一小截直发。",
+   "prompt_en": "Natural brown hair with light straight bangs at the brows and a fine curved strand in front of each ear. Narrow parallel sections on both sides are braided close to the scalp diagonally upward into one high ponytail just behind the crown. A single thick three-strand plait hangs down the back, ending in a short straight tassel.",
+   "preview": "images/hair/modern/thumbs/209.webp",
+   "original": "images/hair/modern/originals/209.png"
+  },
+  {
+   "id": 210,
+   "name_zh": "斜冠辫侧卷马尾",
+   "name_en": "Low Wavy Side Ponytail with a Diagonal Crown Braid",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "侧编发",
+    "低马尾",
+    "卷发",
+    "大波浪",
+    "编发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "大波浪"
+    ],
+    "cut": [],
+    "other": [
+     "侧编发",
+     "低马尾",
+     "卷发",
+     "编发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深栗棕色长发，前额自然分开，脸颊两旁垂下轻弯的细发。头顶的一条宽辫沿右侧头形斜绕到右耳后，与从另一侧拢来的头发低低扎在一起，用细发束缠住扎点。马尾垂到右肩前，呈饱满连贯的大波浪。",
+   "prompt_en": "Long dark chestnut hair with a soft part and curved cheek tendrils. One broad braid crosses the crown diagonally and follows the right side to just behind the right ear. Sweep the remaining hair across the nape into a low side ponytail there and wrap its base with a strand of hair. Full waves fall over the right shoulder.",
+   "preview": "images/hair/modern/thumbs/210.webp",
+   "original": "images/hair/modern/originals/210.png"
+  },
+  {
+   "id": 211,
+   "name_zh": "蓬松半截侧麻花",
+   "name_en": "Loose Side Braid with a Long Free Tail",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "侧编发",
+    "麻花辫",
+    "三股辫",
+    "单辫",
+    "蓬松",
+    "轻薄刘海"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "侧编发",
+     "麻花辫",
+     "三股辫",
+     "单辫",
+     "轻薄刘海"
+    ],
+    "style": []
+   },
+   "prompt_zh": "近黑的深棕色长发，额前有几缕弯曲的薄刘海。耳旁头发蓬松，向左侧颈边拢起，在左肩前编三四节宽松的三股辫，轻轻拉宽每一节。胸口处用细发圈扎住，余下近一半的长度自然散开，发梢微弯收细。",
+   "prompt_en": "Near-black brown hair with a few curved wisps on the forehead and soft volume beside the ears. Gather the lengths to the left side of the neck and make three or four loose three-strand links over the left shoulder. Gently pull each link wider and tie at chest level. Leave nearly half the length free in a long tapered tail with a slight bend.",
+   "preview": "images/hair/modern/thumbs/211.webp",
+   "original": "images/hair/modern/originals/211.png"
+  },
+  {
+   "id": 212,
+   "name_zh": "薄刘海高双卷马尾",
+   "name_en": "High Wavy Pigtails with Wispy Bangs",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "双马尾",
+    "空气刘海",
+    "中分",
+    "卷发",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "空气刘海"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "双马尾",
+     "卷发"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色长发，眉前是轻薄分束的空气刘海，颊侧留细长鬓发。头顶到后颈正中分开，左右两束头发分别在耳朵上方高扎。两条马尾从发根向外弹起，形成清晰的 S 形波浪，垂过双肩到胸前，发梢轻轻翘起。",
+   "prompt_en": "Natural black hair with wispy brow-length bangs and fine cheek strands. A center part runs from the crown to the nape. Gather all the hair into two high pigtails above the ears. Each tail springs outward at its base and falls past the shoulders to the chest in defined S waves with softly flicked ends.",
+   "preview": "images/hair/modern/thumbs/212.webp",
+   "original": "images/hair/modern/originals/212.png"
+  },
+  {
+   "id": 213,
+   "name_zh": "龙须细辫双高辫",
+   "name_en": "High Twin Braids with Fine Face-Framing Plaits",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "双马尾",
+    "双辫",
+    "细辫",
+    "编发",
+    "露额",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "双马尾",
+     "双辫",
+     "细辫",
+     "编发"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "黑色长发从前额正中分至后颈。沿两侧发际线各编一条细辫，从耳前直垂到锁骨下方。其余头发在两耳上方对称高扎，分别编成饱满的粗长辫。细辫贴着脸侧，粗辫垂在双肩外侧，末端留少量直发。",
+   "prompt_en": "Black hair parted centrally from the forehead to the nape. A tiny plait traces each side of the hairline and drops in front of the ear to just below the collarbone. Tie the rest high above both ears and braid each tail into a thick long plait. The fine inner braids frame the face while the thick outer braids hang by the shoulders with short straight ends.",
+   "preview": "images/hair/modern/thumbs/213.webp",
+   "original": "images/hair/modern/originals/213.png"
+  },
+  {
+   "id": 214,
+   "name_zh": "悬环双辫配长细辫",
+   "name_en": "Twin Braided Loops with Long Slim Plaits",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "轻薄刘海",
+    "麻花辫",
+    "双辫",
+    "细辫",
+    "编发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "轻薄刘海",
+     "麻花辫",
+     "双辫",
+     "细辫",
+     "编发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "深棕色长发，前额留轻薄齐刘海，头顶至后颈中分。两侧高扎的粗麻花辫向外弯，再把辫尾折回各自的扎点，形成围在耳外的两个空心竖环。每个辫环前方另留一条细长三股辫，垂到胸前，末端散开。",
+   "prompt_en": "Deep brown hair with light straight bangs and a center part from crown to nape. Curve two thick high braids outward and fasten each tip back at its own base to make a pair of open vertical loops around the ears. A separate slender three-strand braid hangs in front of each loop to the chest and finishes in a loose tassel.",
+   "preview": "images/hair/modern/thumbs/214.webp",
+   "original": "images/hair/modern/originals/214.png"
+  },
+  {
+   "id": 215,
+   "name_zh": "双丸子接长麻花",
+   "name_en": "Twin Top Buns with Long Braids",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "双丸子头",
+    "双辫",
+    "麻花辫",
+    "三股辫",
+    "中分",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "双丸子头",
+     "双辫",
+     "麻花辫",
+     "三股辫"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色长发，从额头中央到后颈分成两半。上层头发在两耳上方盘成对称的小圆髻，髻边挑出几缕短发梢。下层从耳后各编一条粗麻花辫，搭在肩前垂到胸口，辫尾扎细黑发圈。两颊旁各留一缕细发。",
+   "prompt_en": "Long black hair parted down the center from hairline to nape. Twist the upper sections into two small round buns high above the ears, with a few wisps sticking out. Braid the lower sections into thick three-strand plaits from behind each ear to the chest. Secure the ends with thin black ties and leave a fine strand at each cheek.",
+   "preview": "images/hair/modern/thumbs/215.webp",
+   "original": "images/hair/modern/originals/215.png"
+  },
+  {
+   "id": 216,
+   "name_zh": "翘尾双髻灯笼辫",
+   "name_en": "Spiky Twin Buns with Bubble Pigtails",
+   "gender": "female",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "中分",
+    "双丸子头",
+    "双马尾",
+    "灯笼辫",
+    "分段扎发",
+    "外翘",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "外翘"
+    ],
+    "cut": [],
+    "other": [
+     "双丸子头",
+     "双马尾",
+     "灯笼辫",
+     "分段扎发"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "黑色长发中分，额角留两缕细长碎发。两侧高高盘起圆髻，发梢呈扇形向外上方翘起。每个发髻下垂出一条长马尾，用细黑发圈分段扎紧，每边拉松成三节圆润的灯笼形，末端留一小段顺直发尾。",
+   "prompt_en": "Center-parted black hair with fine wisps at the temples. Two high round buns have short spiky ends fanning up and out. A long ponytail hangs below each bun. Thin black elastics divide each tail into three rounded, gently puffed bubbles, with a short straight tassel at the end.",
+   "preview": "images/hair/modern/thumbs/216.webp",
+   "original": "images/hair/modern/originals/216.png"
+  },
+  {
+   "id": 217,
+   "name_zh": "眉上短齐刘海锁骨发",
+   "name_en": "Collarbone Cut with Blunt Baby Bangs",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "锁骨发",
+    "眉上刘海",
+    "齐刘海",
+    "露耳",
+    "直发",
+    "黑发",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "other": [
+     "眉上刘海"
+    ],
+    "style": [
+     "露耳",
+     "黑发",
+     "披发"
+    ]
+   },
+   "prompt_zh": "自然黑色锁骨直发，头顶圆润。短刘海在眉上横向剪齐，发束之间留几道窄缝。两侧掖到耳后，发尾贴着颈侧落到锁骨，背面底边近乎平直。",
+   "prompt_en": "Straight black hair with a rounded crown. Short blunt bangs sit well above the brows with narrow gaps between sections. Both sides tuck behind the ears and fall close to the neck, ending at the collarbones with a nearly level edge at the back.",
+   "preview": "images/hair/modern/thumbs/217.webp",
+   "original": "images/hair/modern/originals/217.png"
+  },
+  {
+   "id": 218,
+   "name_zh": "薄刘海方形直切发",
+   "name_en": "Square Blunt Lob with Wispy Bangs",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "锁骨发",
+    "空气刘海",
+    "齐切",
+    "直发",
+    "低层次",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "空气刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "齐切",
+     "低层次"
+    ],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深可可棕色中长直发，眉前的薄刘海分成细束。两侧盖住耳朵，沿脸颊笔直垂到锁骨。发尾保留厚度，横向一刀切齐，前侧两个底角清晰方正。",
+   "prompt_en": "A dark cocoa brown lob with fine, see-through bangs grazing the brows. The sides cover the ears and fall straight to the collarbones. A full, level blunt cut leaves distinct square corners at the front.",
+   "preview": "images/hair/modern/thumbs/218.webp",
+   "original": "images/hair/modern/originals/218.png"
+  },
+  {
+   "id": 219,
+   "name_zh": "宽齐刘海外翻锁骨发",
+   "name_en": "Wide Bangs and Flipped Collarbone Ends",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "锁骨发",
+    "齐刘海",
+    "外翘",
+    "露耳",
+    "直发",
+    "黑发",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "外翘",
+     "直发"
+    ],
+    "cut": [],
+    "other": [],
+    "style": [
+     "露耳",
+     "黑发",
+     "披发"
+    ]
+   },
+   "prompt_zh": "近黑色锁骨发，宽齐刘海从一侧眉尾延伸到另一侧，中间微微分束。耳侧头发向后掖，发身平顺。末端几厘米沿肩线整圈向外翻，两侧发梢轻轻上扬。",
+   "prompt_en": "Near-black collarbone hair with wide, straight bangs spanning both outer brows and separating slightly at the center. Smooth sides tuck behind the ears. The last few centimeters flip outward all around the shoulders, curling up at the sides.",
+   "preview": "images/hair/modern/thumbs/219.webp",
+   "original": "images/hair/modern/originals/219.png"
+  },
+  {
+   "id": 220,
+   "name_zh": "单层姬切内卷锁骨发",
+   "name_en": "Single-Step Hime Cut with Curled-In Ends",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "锁骨发",
+    "姬发式",
+    "齐刘海",
+    "齐切",
+    "内扣",
+    "日系",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "内扣"
+    ],
+    "cut": [
+     "齐切"
+    ],
+    "other": [
+     "姬发式"
+    ],
+    "style": [
+     "日系",
+     "披发"
+    ]
+   },
+   "prompt_zh": "巧克力棕色锁骨发配齐眉直刘海。两颊旁各留一片宽鬓发，在嘴角高度水平切齐，只形成一级台阶。下层头发顺直垂到锁骨，厚实的发尾卷成饱满的内弧。",
+   "prompt_en": "Chocolate brown collarbone hair with blunt brow-length bangs. One wide straight panel on each cheek ends in a horizontal line at mouth level, forming a single step. The longer layer falls smoothly to the collarbones and rolls inward in a full C curve.",
+   "preview": "images/hair/modern/thumbs/220.webp",
+   "original": "images/hair/modern/originals/220.png"
+  },
+  {
+   "id": 221,
+   "name_zh": "斜帘刘海包脸碎层发",
+   "name_en": "Face-Framing Layers with a Sweeping Fringe",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "锁骨发",
+    "侧分",
+    "遮眼刘海",
+    "长刘海",
+    "高层次",
+    "内扣",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "内扣"
+    ],
+    "cut": [
+     "高层次"
+    ],
+    "other": [
+     "遮眼刘海",
+     "长刘海"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "浅栗棕色中长发，发顶蓬起，深侧分的长刘海斜过一侧眼角。脸旁的薄层次从颧骨延伸到颈侧，一层层向内扫过下巴和锁骨。后发呈柔和的 U 形。",
+   "prompt_en": "Light chestnut hair with a lifted crown and a deep side part. A long fringe sweeps across one eye. Fine layers descend from the cheekbones along the neck, curving inward around the chin and collarbones. The back forms a soft U.",
+   "preview": "images/hair/modern/thumbs/221.webp",
+   "original": "images/hair/modern/originals/221.png"
+  },
+  {
+   "id": 222,
+   "name_zh": "上内扣下外翻双层发",
+   "name_en": "Two-Tier Cut with Inward and Outward Bends",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "锁骨发",
+    "双层",
+    "轻薄刘海",
+    "内扣",
+    "外翘",
+    "层次",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "内扣",
+     "外翘"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [
+     "双层",
+     "轻薄刘海"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深巧克力棕色双层锁骨发，轻薄齐刘海垂到眉际。上层贴着脸颊，在下颌两侧向内扣成圆弧，下层沿肩头向外翻翘。后脑上层圆润，下层发尾向两边展开。",
+   "prompt_en": "Dark chocolate brown hair with two distinct tiers and fine brow-length bangs. The upper layer hugs the cheeks and curves inward at the jaw. The lower layer flips outward at the shoulders, fanning out below the rounded back.",
+   "preview": "images/hair/modern/thumbs/222.webp",
+   "original": "images/hair/modern/originals/222.png"
+  },
+  {
+   "id": 223,
+   "name_zh": "厚齐刘海羽剪锁骨发",
+   "name_en": "Feathered Collarbone Cut with Heavy Bangs",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "锁骨发",
+    "齐刘海",
+    "羽毛剪",
+    "高层次",
+    "直发",
+    "黑发",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "高层次"
+    ],
+    "other": [
+     "羽毛剪"
+    ],
+    "style": [
+     "黑发",
+     "披发"
+    ]
+   },
+   "prompt_zh": "亮黑色中长直发，厚齐刘海平压眉眼，头顶饱满。脸侧从颧骨开始逐层削薄，细尖的发束沿下颌向内收。下层直发垂到锁骨下方，后方发尾收成轻薄的 V 形。",
+   "prompt_en": "Glossy black hair with a rounded crown and thick straight bangs just above the eyes. Feathered layers taper inward from the cheekbones along the jaw. The longer strands reach just below the collarbones and end in a soft, wispy V at the back.",
+   "preview": "images/hair/modern/thumbs/223.webp",
+   "original": "images/hair/modern/originals/223.png"
+  },
+  {
+   "id": 224,
+   "name_zh": "眉上碎刘海窄尾狼剪",
+   "name_en": "Narrow-Tailed Wolf Cut with Choppy Baby Bangs",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "狼尾",
+    "眉上刘海",
+    "碎刘海",
+    "高层次",
+    "碎剪",
+    "蓬松",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [
+     "狼尾",
+     "高层次",
+     "碎剪"
+    ],
+    "other": [
+     "眉上刘海"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "自然黑色及肩狼尾，眉上短刘海剪成参差的小束。头顶和太阳穴附近蓬松，脸侧碎发贴向颧骨。耳下迅速收窄，后颈留几束薄而尖的长尾垂到肩头。",
+   "prompt_en": "A black shoulder-length wolf cut with short choppy bangs above the brows. Airy volume at the crown and temples narrows sharply below the ears. Fine pieces skim the cheekbones and a few tapered nape strands reach the shoulders.",
+   "preview": "images/hair/modern/thumbs/224.webp",
+   "original": "images/hair/modern/originals/224.png"
+  },
+  {
+   "id": 225,
+   "name_zh": "露耳长鬓断层狼尾",
+   "name_en": "Disconnected Mullet with Long Cheek Pieces",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "狼尾",
+    "露耳",
+    "长鬓发",
+    "碎刘海",
+    "高层次",
+    "直发",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "直发"
+    ],
+    "cut": [
+     "狼尾",
+     "高层次"
+    ],
+    "other": [
+     "长鬓发"
+    ],
+    "style": [
+     "露耳",
+     "黑发"
+    ]
+   },
+   "prompt_zh": "乌黑的断层狼尾，稀疏的长碎刘海垂至眼前。耳前的尖鬓贴着颧骨延伸到嘴角，露出耳廓。耳后直接接上细长的直发束，沿颈侧垂到锁骨下方，后颈发尾呈尖细的 V 形。",
+   "prompt_en": "An ink-black mullet with sparse eye-length bangs. Tapered cheek pieces end beside the mouth, leaving the ears exposed. A sharp break behind the ears leads to slim straight lengths below the collarbones, tapering into a narrow V at the back.",
+   "preview": "images/hair/modern/thumbs/225.webp",
+   "original": "images/hair/modern/originals/225.png"
+  },
+  {
+   "id": 226,
+   "name_zh": "覆眼卷帘碎层发",
+   "name_en": "Wavy Shag with an Eye-Skimming Fringe",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "卷发",
+    "卷刘海",
+    "遮眼刘海",
+    "碎剪",
+    "高层次",
+    "外翘",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "卷刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "外翘"
+    ],
+    "cut": [
+     "碎剪",
+     "高层次"
+    ],
+    "other": [
+     "卷发",
+     "遮眼刘海"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "近黑色中长卷发，浓密卷刘海在眼前交叠。两侧从太阳穴到下颌剪出多层细碎发束，弯成不规则的 S 形，发尖向外挑。下层蓬松，碎发尾散落在锁骨附近。",
+   "prompt_en": "A near-black wavy shag with thick curled bangs overlapping at eye level. Short, piecey layers form irregular S bends and flick outward from the temples down to the jaw. The lower layers stay full with separated ends around the collarbones.",
+   "preview": "images/hair/modern/thumbs/226.webp",
+   "original": "images/hair/modern/originals/226.png"
+  },
+  {
+   "id": 227,
+   "name_zh": "复古翼形翻卷发",
+   "name_en": "Retro Winged Blowout",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "复古",
+    "卷发",
+    "侧分",
+    "羽毛剪",
+    "外翘",
+    "蓬松",
+    "黑发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "外翘",
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "复古",
+     "卷发",
+     "羽毛剪"
+    ],
+    "style": [
+     "黑发"
+    ]
+   },
+   "prompt_zh": "近黑色复古中长卷发，厚刘海从一侧斜扫过眉眼。两侧从眼尾到下颌层层向外翻卷，宽大的弧线像羽翼一样向后展开。底层发尾在锁骨处向内回勾。",
+   "prompt_en": "A near-black retro blowout with a thick fringe swept across one brow. Wide tiers roll out and back like wings from the outer eyes to the jaw. The lowest layer curls inward at the collarbones.",
+   "preview": "images/hair/modern/thumbs/227.webp",
+   "original": "images/hair/modern/originals/227.png"
+  },
+  {
+   "id": 228,
+   "name_zh": "弯鬓湿感层次卷",
+   "name_en": "Wet-Look Shag with Curved Tendrils",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "卷发",
+    "层次",
+    "碎刘海",
+    "露耳",
+    "外翘",
+    "长鬓发",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "外翘"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "other": [
+     "卷发",
+     "长鬓发"
+    ],
+    "style": [
+     "露耳",
+     "披发"
+    ]
+   },
+   "prompt_zh": "柔黑色锁骨卷发，湿润的发丝分成细束。长碎刘海松散地弯过眉眼，耳前细鬓向前绕成贴颊的弯钩，露出部分耳廓。后颈层次收窄，发尾沿肩头向外挑。",
+   "prompt_en": "Soft black collarbone hair with a damp, piecey texture. Wispy bangs bend across the brows. Fine tendrils hook forward over the cheeks, leaving part of each ear visible. The layers narrow at the nape and flick out over the shoulders.",
+   "preview": "images/hair/modern/thumbs/228.webp",
+   "original": "images/hair/modern/originals/228.png"
+  },
+  {
+   "id": 229,
+   "name_zh": "蓬松卷刘海云朵烫",
+   "name_en": "Fluffy Shoulder-Length Perm with Curly Bangs",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "卷发",
+    "卷刘海",
+    "蓬松",
+    "小卷",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "卷刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "卷发",
+     "小卷"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "暖栗棕色齐肩卷发，额前的蓬松卷刘海轻触眉眼。头顶和两侧布满大小不一的柔软卷束，脸颊两边最蓬松，轮廓到肩头逐渐收圆，发尾仍保留细卷。",
+   "prompt_en": "A warm chestnut shoulder-length perm with fluffy curled bangs brushing the brows. Soft curls of varied sizes start at the crown and billow out around the cheeks. The silhouette rounds off at the shoulders with small curls at the ends.",
+   "preview": "images/hair/modern/thumbs/229.webp",
+   "original": "images/hair/modern/originals/229.png"
+  },
+  {
+   "id": 230,
+   "name_zh": "露额湿感松波锁骨发",
+   "name_en": "Wet-Look Collarbone Waves with an Open Forehead",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "锁骨发",
+    "中分",
+    "露额",
+    "慵懒卷",
+    "微卷",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "慵懒卷",
+     "微卷"
+    ],
+    "cut": [],
+    "other": [],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深棕色锁骨发，中分露额，发根平顺。脸旁垂下几缕带湿润光泽的弯发，两侧从太阳穴到下颌形成松散的长 S 弯。发尾分成细束，在锁骨处逐渐放直。",
+   "prompt_en": "Dark brown collarbone hair with a center part, smooth roots and an open forehead. A few damp-looking strands fall over the cheeks. Loose elongated S waves run from the temples to the jaw and relax into separated, nearly straight tips at the collarbones.",
+   "preview": "images/hair/modern/thumbs/230.webp",
+   "original": "images/hair/modern/originals/230.png"
+  },
+  {
+   "id": 231,
+   "name_zh": "偏分高颅顶大弯卷",
+   "name_en": "Side-Parted Blowout with a Lifted Crown",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "锁骨发",
+    "侧分",
+    "长刘海",
+    "蓬松",
+    "大波浪",
+    "内扣",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "蓬松",
+     "大波浪",
+     "内扣"
+    ],
+    "cut": [],
+    "other": [
+     "长刘海"
+    ],
+    "style": [
+     "披发"
+    ]
+   },
+   "prompt_zh": "深巧克力棕色锁骨发，分缝略偏一侧，发根高高撑起。长刘海从颧骨旁向后翻开，耳侧形成饱满的大弯。下颌以下的发束层层向内卷，在锁骨处松松相叠。",
+   "prompt_en": "A deep chocolate brown blowout with a slightly off-center part and lifted roots. Long front sections sweep back at the cheekbones into full bends around the ears. Below the jaw, broad curls turn inward and overlap loosely at the collarbones.",
+   "preview": "images/hair/modern/thumbs/231.webp",
+   "original": "images/hair/modern/originals/231.png"
+  },
+  {
+   "id": 232,
+   "name_zh": "三节灯笼辫半披发",
+   "name_en": "Three-Bubble Half-Up Ponytail",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "半扎发",
+    "灯笼辫",
+    "分段扎发",
+    "马尾",
+    "微卷",
+    "八字刘海"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "八字刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "微卷"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "灯笼辫",
+     "分段扎发",
+     "马尾"
+    ],
+    "style": []
+   },
+   "prompt_zh": "红棕色及肩微卷发，薄刘海向两侧分开，耳前留弯曲的细发。只取上层头发在后脑偏高处扎起，用四根细红发绳分出三节圆润的灯笼辫，最后一节略小。下层波浪自然披肩。",
+   "prompt_en": "Reddish brown shoulder-length waves with parted wispy bangs and fine curls at the temples. Gather only the top layer high at the back. Four thin red ties shape three rounded bubbles, the last slightly smaller. Leave the lower waves loose over the shoulders.",
+   "preview": "images/hair/modern/thumbs/232.webp",
+   "original": "images/hair/modern/originals/232.png"
+  },
+  {
+   "id": 233,
+   "name_zh": "短宽编辫外翘半扎",
+   "name_en": "Short Wide Half Braid with Flipped Ends",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "半扎发",
+    "编发",
+    "贴头编发",
+    "外翘",
+    "蓬松",
+    "长鬓发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "外翘",
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "编发",
+     "贴头编发",
+     "长鬓发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "灰棕色齐肩发，头顶微蓬，脸旁留两缕长碎发。将两侧上层头发向后拢，在后脑中央编出两三节宽松的贴头辫，到耳后高度扎住，留一小截直尾。下层发尾沿肩线向外翘。",
+   "prompt_en": "Ash brown shoulder-length hair with a little crown volume and two long face-framing wisps. Sweep the upper sides back into two or three wide, loose French braid stitches down the center. Tie at ear level with a short free tail. The loose ends flip out at the shoulders.",
+   "preview": "images/hair/modern/thumbs/233.webp",
+   "original": "images/hair/modern/originals/233.png"
+  },
+  {
+   "id": 234,
+   "name_zh": "双层拧绳冠半扎发",
+   "name_en": "Double Rope Twist Half-Up Crown",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "半扎发",
+    "扭转",
+    "双层",
+    "交叠",
+    "编发",
+    "锁骨发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "扭转",
+     "双层",
+     "交叠",
+     "编发"
+    ],
+    "style": []
+   },
+   "prompt_zh": "栗棕色锁骨发，额前向两侧分开，脸颊旁留长发束。头顶和耳上分两层向后拧成饱满的绳状发束，在后脑交叠成横向的发冠，末端藏入发间。下层披发顺滑，发梢沿肩头轻弯。",
+   "prompt_en": "Chestnut collarbone hair with long parted strands framing the cheeks. Twist the crown and above-ear sections into two tiers of thick ropes. Overlap them horizontally across the back and tuck in the ends. The loose lower layer stays smooth with softly curved tips at the shoulders.",
+   "preview": "images/hair/modern/thumbs/234.webp",
+   "original": "images/hair/modern/originals/234.png"
+  },
+  {
+   "id": 235,
+   "name_zh": "高丸子半披细波卷",
+   "name_en": "High Half Bun with Fine Waves",
+   "gender": "female",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "半扎发",
+    "高丸子头",
+    "卷发",
+    "连续波纹",
+    "蓬松",
+    "轻薄刘海"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "连续波纹",
+     "蓬松"
+    ],
+    "cut": [],
+    "other": [
+     "半扎发",
+     "高丸子头",
+     "卷发",
+     "轻薄刘海"
+    ],
+    "style": []
+   },
+   "prompt_zh": "栗棕色中长卷发，额前留轻薄刘海，耳前几缕碎发自然弯曲。将上层约三分之一的头发拢到后脑高处，松松盘成一个圆丸子，根部缠一圈发束，边缘散出细发。下层细波卷披到肩头下方。",
+   "prompt_en": "Medium chestnut hair with wispy bangs and curled tendrils by the ears. Gather the top third into one loose round bun high at the back. Wrap a strand around its base and let fine wisps escape. The remaining hair falls in small rippling waves just past the shoulders.",
+   "preview": "images/hair/modern/thumbs/235.webp",
+   "original": "images/hair/modern/originals/235.png"
+  }
+ ],
+ "unfiltered_tags": [
+  "锁骨发"
+ ]
+}

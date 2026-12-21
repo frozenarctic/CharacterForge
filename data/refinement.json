@@ -1,0 +1,910 @@
+{
+  "references": {
+    "neckMuscles": {
+      "title": "Neck Muscles: Anatomy and Function",
+      "url": "https://my.clevelandclinic.org/health/body/21670-neck-muscles"
+    },
+    "laryngealAnatomy": {
+      "title": "Anatomy, Head and Neck: Laryngeal Prominence",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK535354/"
+    }
+  },
+  "neck_axis": {
+    "id": "neck",
+    "block": "FORM",
+    "section": "neck",
+    "name_zh": "颈部形态",
+    "options": [
+      {
+        "id": "short_slender",
+        "name_zh": "短而纤细",
+        "prompt_zh": "颈部偏短而纤细，颈肩过渡柔和",
+        "prompt_en": "a short slender neck with a soft shoulder transition",
+        "source": [
+          "neckMuscles"
+        ]
+      },
+      {
+        "id": "short_balanced",
+        "name_zh": "短而匀称",
+        "prompt_zh": "颈部偏短，围度适中",
+        "prompt_en": "a short neck with moderate circumference",
+        "source": [
+          "neckMuscles"
+        ]
+      },
+      {
+        "id": "short_thick",
+        "name_zh": "短而粗壮",
+        "prompt_zh": "颈部偏短而粗壮，颈基宽阔",
+        "prompt_en": "a short thick neck with a broad muscular base",
+        "source": [
+          "neckMuscles"
+        ]
+      },
+      {
+        "id": "medium_slender",
+        "name_zh": "中等纤细",
+        "prompt_zh": "颈部长度适中，围度较纤细",
+        "prompt_en": "a moderately long slender neck",
+        "source": [
+          "neckMuscles"
+        ]
+      },
+      {
+        "id": "medium_balanced",
+        "name_zh": "中等匀称",
+        "prompt_zh": "颈部长度与围度匀称",
+        "prompt_en": "a balanced neck with average length and circumference",
+        "source": [
+          "neckMuscles"
+        ]
+      },
+      {
+        "id": "medium_thick",
+        "name_zh": "中等粗壮",
+        "prompt_zh": "颈部长度适中，围度较大而富有力量感",
+        "prompt_en": "a thick powerful neck of moderate length",
+        "source": [
+          "neckMuscles"
+        ]
+      },
+      {
+        "id": "long_slender",
+        "name_zh": "修长纤细",
+        "prompt_zh": "颈部修长纤细，颈肩线条流畅",
+        "prompt_en": "a long slender neck with a smooth tapered transition to the shoulders",
+        "source": [
+          "neckMuscles"
+        ]
+      },
+      {
+        "id": "long_powerful",
+        "name_zh": "修长有力",
+        "prompt_zh": "颈部修长而有力，肌肉轮廓适度",
+        "prompt_en": "a long powerful neck with moderate muscular definition",
+        "source": [
+          "neckMuscles"
+        ]
+      }
+    ]
+  },
+  "neck_axes": [
+    {
+      "id": "neck_length",
+      "block": "FORM",
+      "section": "neck_advanced",
+      "name_zh": "颈长",
+      "options": [
+        {
+          "id": "short",
+          "name_zh": "短",
+          "prompt_zh": "颈部长度偏短",
+          "prompt_en": "a short neck length",
+          "source": [
+            "neckMuscles"
+          ]
+        },
+        {
+          "id": "average",
+          "name_zh": "适中",
+          "prompt_zh": "颈部长度适中",
+          "prompt_en": "an average neck length",
+          "source": [
+            "neckMuscles"
+          ]
+        },
+        {
+          "id": "long",
+          "name_zh": "长",
+          "prompt_zh": "颈部长度偏长",
+          "prompt_en": "a long neck length",
+          "source": [
+            "neckMuscles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neck_thickness",
+      "block": "FORM",
+      "section": "neck_advanced",
+      "name_zh": "颈部围度",
+      "options": [
+        {
+          "id": "slender",
+          "name_zh": "纤细",
+          "prompt_zh": "颈部围度纤细",
+          "prompt_en": "a slender neck circumference",
+          "source": [
+            "neckMuscles"
+          ]
+        },
+        {
+          "id": "average",
+          "name_zh": "适中",
+          "prompt_zh": "颈部围度适中",
+          "prompt_en": "an average neck circumference",
+          "source": [
+            "neckMuscles"
+          ]
+        },
+        {
+          "id": "thick",
+          "name_zh": "粗壮",
+          "prompt_zh": "颈部围度粗壮",
+          "prompt_en": "a thick neck circumference",
+          "source": [
+            "neckMuscles"
+          ]
+        },
+        {
+          "id": "very_broad",
+          "name_zh": "非常宽厚",
+          "prompt_zh": "颈部围度非常宽厚",
+          "prompt_en": "a very broad powerful neck circumference",
+          "source": [
+            "neckMuscles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neck_shoulder_transition",
+      "block": "FORM",
+      "section": "neck_advanced",
+      "name_zh": "颈肩过渡",
+      "options": [
+        {
+          "id": "sloping",
+          "name_zh": "平缓斜肩",
+          "prompt_zh": "颈肩过渡平缓，肩部线条向下倾斜",
+          "prompt_en": "a gently sloping neck-to-shoulder transition",
+          "source": [
+            "neckMuscles"
+          ]
+        },
+        {
+          "id": "natural",
+          "name_zh": "自然过渡",
+          "prompt_zh": "颈肩过渡自然",
+          "prompt_en": "a natural neck-to-shoulder transition",
+          "source": [
+            "neckMuscles"
+          ]
+        },
+        {
+          "id": "trapezius",
+          "name_zh": "斜方肌明显",
+          "prompt_zh": "颈肩过渡处斜方肌明显隆起",
+          "prompt_en": "a pronounced trapezius transition from neck to shoulders",
+          "source": [
+            "neckMuscles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neck_scm_definition",
+      "block": "FORM",
+      "section": "neck_advanced",
+      "name_zh": "胸锁乳突肌",
+      "options": [
+        {
+          "id": "soft",
+          "name_zh": "柔和",
+          "prompt_zh": "胸锁乳突肌轮廓柔和",
+          "prompt_en": "softly defined sternocleidomastoid contours",
+          "source": [
+            "neckMuscles"
+          ]
+        },
+        {
+          "id": "visible",
+          "name_zh": "适度可见",
+          "prompt_zh": "胸锁乳突肌轮廓适度可见",
+          "prompt_en": "moderately visible sternocleidomastoid contours",
+          "source": [
+            "neckMuscles"
+          ]
+        },
+        {
+          "id": "defined",
+          "name_zh": "轮廓清楚",
+          "prompt_zh": "胸锁乳突肌轮廓清楚",
+          "prompt_en": "clearly defined sternocleidomastoid muscles",
+          "source": [
+            "neckMuscles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laryngeal_prominence",
+      "block": "FORM",
+      "section": "neck_advanced",
+      "name_zh": "喉结／喉部隆起",
+      "options": [
+        {
+          "id": "subtle",
+          "name_zh": "不明显",
+          "prompt_zh": "喉部隆起不明显",
+          "prompt_en": "a subtle laryngeal prominence",
+          "source": [
+            "laryngealAnatomy"
+          ]
+        },
+        {
+          "id": "slight",
+          "name_zh": "轻微",
+          "prompt_zh": "喉部隆起轻微可见",
+          "prompt_en": "a slightly visible laryngeal prominence",
+          "source": [
+            "laryngealAnatomy"
+          ]
+        },
+        {
+          "id": "prominent",
+          "name_zh": "明显",
+          "prompt_zh": "喉结明显突出",
+          "prompt_en": "a prominent laryngeal prominence",
+          "source": [
+            "laryngealAnatomy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cervicomental_contour",
+      "block": "FORM",
+      "section": "neck_advanced",
+      "name_zh": "颏颈过渡",
+      "options": [
+        {
+          "id": "soft",
+          "name_zh": "柔和",
+          "prompt_zh": "下巴至颈部的过渡柔和",
+          "prompt_en": "a soft cervicomental transition",
+          "source": [
+            "neckMuscles"
+          ]
+        },
+        {
+          "id": "defined",
+          "name_zh": "清楚",
+          "prompt_zh": "下巴至颈部的过渡清楚",
+          "prompt_en": "a clearly defined cervicomental transition",
+          "source": [
+            "neckMuscles"
+          ]
+        },
+        {
+          "id": "full",
+          "name_zh": "饱满",
+          "prompt_zh": "下巴至颈部的过渡较饱满",
+          "prompt_en": "a fuller cervicomental transition",
+          "source": [
+            "neckMuscles"
+          ]
+        }
+      ]
+    }
+  ],
+  "animal_neck": {
+    "cat": "medium_slender",
+    "dog": "medium_balanced",
+    "rabbit": "short_slender",
+    "fox": "medium_slender",
+    "deer": "long_slender",
+    "snake": "long_slender",
+    "wolf": "medium_thick",
+    "bird": "medium_slender",
+    "catfish": "medium_slender",
+    "pig": "short_thick",
+    "frog": "medium_balanced",
+    "dragon": "long_powerful",
+    "horse": "long_powerful",
+    "monkey": "medium_balanced",
+    "eagle": "medium_balanced",
+    "leopard": "medium_thick",
+    "swan": "long_slender",
+    "rat": "medium_slender",
+    "ox": "short_thick",
+    "tiger": "medium_thick",
+    "lion": "medium_thick",
+    "bear": "short_thick",
+    "sheep": "medium_slender"
+  },
+  "removed_axis_ids": [
+    "frame_size",
+    "bust_hip_relation",
+    "torso_curve",
+    "bust_projection"
+  ],
+  "body_composition_axis": {
+    "id": "body_composition",
+    "block": "BODY",
+    "section": "basic",
+    "name_zh": "身形构成",
+    "options": [
+      {
+        "id": "very_thin",
+        "name_zh": "骨感型",
+        "summary_zh": "骨感型身形",
+        "summary_en": "a very thin bony figure",
+        "prompt_zh": "整体身形极瘦，体脂很低，骨骼轮廓清晰，肌肉量少",
+        "prompt_en": "a very thin figure with very low body fat, clear bone structure and minimal muscle mass"
+      },
+      {
+        "id": "slim",
+        "name_zh": "纤瘦型",
+        "summary_zh": "纤瘦型身形",
+        "summary_en": "a slender slim figure",
+        "prompt_zh": "整体身形纤瘦，体脂偏低，四肢细长，线条轻巧",
+        "prompt_en": "a slender figure with relatively low body fat and long lightly built limbs"
+      },
+      {
+        "id": "lean",
+        "name_zh": "精瘦型",
+        "summary_zh": "精瘦型身形",
+        "summary_en": "a lean firm figure",
+        "prompt_zh": "整体身形精瘦，体脂低，线条利落紧实",
+        "prompt_en": "a lean figure with low body fat and crisp firm lines"
+      },
+      {
+        "id": "average",
+        "name_zh": "匀称型",
+        "summary_zh": "匀称型身形",
+        "summary_en": "a balanced figure",
+        "prompt_zh": "身形匀称，体脂与肌肉量适中",
+        "prompt_en": "a balanced figure with moderate body fat and muscle mass"
+      },
+      {
+        "id": "muscular",
+        "name_zh": "肌肉型",
+        "summary_zh": "肌肉型身形",
+        "summary_en": "an athletic muscular figure",
+        "prompt_zh": "身形健美，体脂偏低，肌肉量充足，肩背与四肢结实",
+        "prompt_en": "an athletic muscular figure with relatively low body fat, ample muscle mass and a firm shoulder, back and limb build"
+      },
+      {
+        "id": "rounded",
+        "name_zh": "圆润型",
+        "summary_zh": "圆润型身形",
+        "summary_en": "a soft rounded figure",
+        "prompt_zh": "身形圆润，体脂适中偏高，皮下柔软，轮廓柔和",
+        "prompt_en": "a soft rounded figure with moderately high body fat and gentle contours"
+      },
+      {
+        "id": "full",
+        "name_zh": "丰满型",
+        "summary_zh": "丰满型身形",
+        "summary_en": "a full figure",
+        "prompt_zh": "身形丰满，体脂偏高，曲线饱满",
+        "prompt_en": "a full figure with higher body fat and full curved contours"
+      },
+      {
+        "id": "heavy",
+        "name_zh": "厚重型",
+        "summary_zh": "厚重型身形",
+        "summary_en": "a heavy full-bodied figure",
+        "prompt_zh": "身形厚重，体脂很高，身体体量大，轮廓宽厚",
+        "prompt_en": "a heavy figure with very high body fat, substantial body mass and broad thick contours"
+      }
+    ]
+  },
+  "body_shape_summaries": {
+    "rectangle": {
+      "summary_zh": "直筒型身材",
+      "summary_en": "a straight rectangular build"
+    },
+    "hourglass": {
+      "summary_zh": "沙漏型身材",
+      "summary_en": "an hourglass build"
+    },
+    "pear": {
+      "summary_zh": "下半身占主导的梨形身材",
+      "summary_en": "a lower-body-dominant build"
+    },
+    "oval": {
+      "summary_zh": "腰腹部中段占主导的身材",
+      "summary_en": "a midsection-dominant build"
+    },
+    "inverted_triangle": {
+      "summary_zh": "上身较宽、向下收窄的身材",
+      "summary_en": "an upper-body-dominant tapered build"
+    }
+  },
+  "hip_volume_axis": {
+    "id": "hip_volume",
+    "block": "BODY",
+    "section": "local",
+    "name_zh": "臀部围度",
+    "options": [
+      {
+        "id": "narrow",
+        "name_zh": "较窄",
+        "prompt_zh": "臀部围度较窄",
+        "prompt_en": "relatively narrow hips"
+      },
+      {
+        "id": "average",
+        "name_zh": "适中",
+        "prompt_zh": "臀部围度适中",
+        "prompt_en": "moderate hip circumference"
+      },
+      {
+        "id": "full",
+        "name_zh": "丰满",
+        "prompt_zh": "臀部围度丰满",
+        "prompt_en": "full rounded hips"
+      },
+      {
+        "id": "wide",
+        "name_zh": "宽阔",
+        "prompt_zh": "臀部围度宽阔",
+        "prompt_en": "broad full hips"
+      }
+    ]
+  },
+  "abdomen_axis": {
+    "id": "abdomen_projection",
+    "block": "BODY",
+    "section": "local",
+    "name_zh": "腹部形态",
+    "options": [
+      {
+        "id": "retracted",
+        "name_zh": "内收",
+        "prompt_zh": "腹部微微向内收，腰腹线条紧致",
+        "prompt_en": "a gently drawn-in abdomen"
+      },
+      {
+        "id": "natural",
+        "name_zh": "自然平缓",
+        "prompt_zh": "腹部自然平缓",
+        "prompt_en": "a naturally smooth gently curved abdomen"
+      },
+      {
+        "id": "full",
+        "name_zh": "柔和饱满",
+        "prompt_zh": "腹部柔和饱满",
+        "prompt_en": "a softly full abdomen"
+      },
+      {
+        "id": "prominent",
+        "name_zh": "突出",
+        "prompt_zh": "腹部突出，隆起幅度较大",
+        "prompt_en": "a strongly protruding abdomen"
+      },
+      {
+        "id": "pregnant",
+        "name_zh": "孕期隆起",
+        "prompt_zh": "腹部呈孕期圆润隆起，饱满突出，腹壁紧实",
+        "prompt_en": "a rounded full pregnant belly with a firm contour"
+      }
+    ]
+  },
+  "body_type_bindings": {
+    "rectangle": {
+      "shoulder_width": "average",
+      "bust_volume": "average",
+      "waist_volume": "average",
+      "waist_definition": "straight",
+      "abdomen_projection": "natural",
+      "hip_volume": "average",
+      "hip_projection": "average"
+    },
+    "hourglass": {
+      "shoulder_width": "average",
+      "bust_volume": "full",
+      "waist_volume": "narrow",
+      "waist_definition": "defined",
+      "abdomen_projection": "natural",
+      "hip_volume": "full",
+      "hip_projection": "average"
+    },
+    "pear": {
+      "shoulder_width": "narrow",
+      "bust_volume": "small",
+      "waist_volume": "narrow",
+      "waist_definition": "defined",
+      "abdomen_projection": "natural",
+      "hip_volume": "wide",
+      "hip_projection": "prominent"
+    },
+    "oval": {
+      "shoulder_width": "average",
+      "bust_volume": "full",
+      "waist_volume": "broad",
+      "waist_definition": "straight",
+      "abdomen_projection": "full",
+      "hip_volume": "average",
+      "hip_projection": "average"
+    },
+    "inverted_triangle": {
+      "shoulder_width": "broad",
+      "bust_volume": "full",
+      "waist_volume": "average",
+      "waist_definition": "gentle",
+      "abdomen_projection": "natural",
+      "hip_volume": "narrow",
+      "hip_projection": "flat"
+    }
+  },
+  "new_body_axes": [
+    {
+      "id": "bust_volume",
+      "block": "BODY",
+      "section": "local",
+      "name_zh": "胸部大小",
+      "options": [
+        {
+          "id": "flat",
+          "name_zh": "平胸",
+          "prompt_zh": "胸部平坦，乳房很小",
+          "prompt_en": "a flat chest with very small breasts",
+          "male": {
+            "name_zh": "平坦",
+            "prompt_zh": "胸部平坦，胸肌很薄",
+            "prompt_en": "a flat chest with minimal pectorals"
+          }
+        },
+        {
+          "id": "small",
+          "name_zh": "较小",
+          "prompt_zh": "乳房较小，轮廓轻巧",
+          "prompt_en": "small breasts with a light contour",
+          "male": {
+            "name_zh": "偏薄",
+            "prompt_zh": "胸部偏薄，胸肌较薄，轮廓轻浅",
+            "prompt_en": "a lean chest with light pectoral definition"
+          }
+        },
+        {
+          "id": "average",
+          "name_zh": "适中",
+          "prompt_zh": "乳房大小适中，轮廓自然",
+          "prompt_en": "medium-sized breasts with a natural contour",
+          "male": {
+            "name_zh": "适中",
+            "prompt_zh": "胸部厚度适中，胸肌线条自然",
+            "prompt_en": "a moderately developed chest with natural pectoral contours"
+          }
+        },
+        {
+          "id": "full",
+          "name_zh": "丰满",
+          "prompt_zh": "乳房丰满圆润",
+          "prompt_en": "full rounded breasts",
+          "male": {
+            "name_zh": "厚实",
+            "prompt_zh": "胸部厚实，胸肌饱满",
+            "prompt_en": "a thick chest with full pectorals"
+          }
+        },
+        {
+          "id": "large",
+          "name_zh": "很丰满",
+          "prompt_zh": "乳房很丰满，轮廓饱满",
+          "prompt_en": "very full large breasts with a rounded contour",
+          "male": {
+            "name_zh": "健壮",
+            "prompt_zh": "胸部非常厚实，胸肌饱满清晰",
+            "prompt_en": "a muscular chest with thick, clearly defined pectorals"
+          }
+        }
+      ]
+    },
+    {
+      "id": "breast_shape",
+      "block": "BODY",
+      "section": "local",
+      "name_zh": "乳房形状",
+      "gender": "female",
+      "options": [
+        {
+          "id": "round",
+          "name_zh": "圆盘型",
+          "prompt_zh": "乳房呈圆盘形，底盘较宽，轮廓圆润柔和",
+          "prompt_en": "round disc-shaped breasts with a wider base and a softly rounded contour"
+        },
+        {
+          "id": "hemispherical",
+          "name_zh": "半球型",
+          "prompt_zh": "乳房呈半球形，上下弧度对称",
+          "prompt_en": "hemispherical breasts with balanced upper and lower curves"
+        },
+        {
+          "id": "teardrop",
+          "name_zh": "水滴型",
+          "prompt_zh": "乳房呈水滴形，上部较窄、下部圆润",
+          "prompt_en": "teardrop-shaped breasts with a narrower upper slope and a rounded lower pole"
+        },
+        {
+          "id": "conical",
+          "name_zh": "圆锥型",
+          "prompt_zh": "乳房呈圆锥形",
+          "prompt_en": "conical breasts"
+        }
+      ]
+    },
+    {
+      "id": "breast_firmness",
+      "block": "BODY",
+      "section": "local",
+      "name_zh": "乳房挺拔度",
+      "gender": "female",
+      "options": [
+        {
+          "id": "firm",
+          "name_zh": "挺拔",
+          "prompt_zh": "乳房挺拔",
+          "prompt_en": "firm lifted breasts"
+        },
+        {
+          "id": "natural",
+          "name_zh": "自然",
+          "prompt_zh": "乳房自然挺立",
+          "prompt_en": "naturally firm breasts"
+        },
+        {
+          "id": "slight_sag",
+          "name_zh": "轻微下垂",
+          "prompt_zh": "乳房轻微下垂",
+          "prompt_en": "slightly pendulous breasts"
+        },
+        {
+          "id": "sagging",
+          "name_zh": "下垂",
+          "prompt_zh": "乳房柔软下垂",
+          "prompt_en": "soft pendulous breasts"
+        }
+      ]
+    },
+    {
+      "id": "waist_volume",
+      "block": "BODY",
+      "section": "local",
+      "name_zh": "腰部粗细",
+      "options": [
+        {
+          "id": "narrow",
+          "name_zh": "细腰",
+          "prompt_zh": "腰部纤细，腰身窄",
+          "prompt_en": "a slender narrow waist"
+        },
+        {
+          "id": "average",
+          "name_zh": "适中",
+          "prompt_zh": "腰部粗细适中",
+          "prompt_en": "a moderate waist thickness"
+        },
+        {
+          "id": "full",
+          "name_zh": "丰满",
+          "prompt_zh": "腰部较丰满圆润，有柔和肉感",
+          "prompt_en": "a fuller rounded waist with soft fullness"
+        },
+        {
+          "id": "broad",
+          "name_zh": "偏粗",
+          "prompt_zh": "腰部较粗，腰身较宽",
+          "prompt_en": "a thicker broader waist"
+        }
+      ]
+    },
+    {
+      "id": "shoulder_width",
+      "block": "BODY",
+      "section": "advanced",
+      "name_zh": "肩宽",
+      "options": [
+        {
+          "id": "narrow",
+          "name_zh": "较窄",
+          "prompt_zh": "肩部较窄",
+          "prompt_en": "relatively narrow shoulders"
+        },
+        {
+          "id": "average",
+          "name_zh": "适中",
+          "prompt_zh": "肩宽适中",
+          "prompt_en": "an average shoulder width"
+        },
+        {
+          "id": "broad",
+          "name_zh": "宽阔",
+          "prompt_zh": "肩部宽阔",
+          "prompt_en": "broad shoulders"
+        }
+      ]
+    },
+    {
+      "id": "arm_build",
+      "block": "BODY",
+      "section": "advanced",
+      "name_zh": "手臂形态",
+      "options": [
+        {
+          "id": "very_slim",
+          "name_zh": "纤瘦",
+          "prompt_zh": "手臂纤瘦，骨感清楚，体量很小",
+          "prompt_en": "very slender arms with delicate bone structure and minimal mass"
+        },
+        {
+          "id": "slim",
+          "name_zh": "纤细",
+          "prompt_zh": "手臂纤细修长，线条轻巧",
+          "prompt_en": "slender slim arms with light delicate lines"
+        },
+        {
+          "id": "average",
+          "name_zh": "适中",
+          "prompt_zh": "手臂粗细适中，线条自然",
+          "prompt_en": "moderately proportioned arms with natural lines"
+        },
+        {
+          "id": "thick",
+          "name_zh": "粗壮",
+          "prompt_zh": "手臂粗壮厚实，围度较大",
+          "prompt_en": "thick sturdy arms with a fuller circumference"
+        },
+        {
+          "id": "heavy",
+          "name_zh": "臃肿",
+          "prompt_zh": "手臂粗胖，脂肪堆积，线条松软圆钝",
+          "prompt_en": "heavy fleshy arms with soft rounded contours"
+        }
+      ]
+    },
+    {
+      "id": "leg_build",
+      "block": "BODY",
+      "section": "advanced",
+      "name_zh": "腿部形态",
+      "options": [
+        {
+          "id": "very_slim",
+          "name_zh": "纤瘦",
+          "prompt_zh": "双腿纤瘦，骨感清楚，大腿与小腿体量很小",
+          "prompt_en": "very slender legs with delicate bone structure and little mass"
+        },
+        {
+          "id": "slim",
+          "name_zh": "纤细",
+          "prompt_zh": "双腿纤细修长，线条轻巧",
+          "prompt_en": "slender slim legs with light delicate lines"
+        },
+        {
+          "id": "average",
+          "name_zh": "适中",
+          "prompt_zh": "腿部粗细适中，线条自然",
+          "prompt_en": "moderately proportioned legs with natural lines"
+        },
+        {
+          "id": "thick",
+          "name_zh": "粗壮",
+          "prompt_zh": "大腿与小腿粗壮厚实，围度较大",
+          "prompt_en": "thick sturdy thighs and calves with a fuller circumference"
+        },
+        {
+          "id": "heavy",
+          "name_zh": "臃肿",
+          "prompt_zh": "腿部粗胖，脂肪堆积，线条松软圆钝",
+          "prompt_en": "heavy fleshy legs with soft rounded contours"
+        }
+      ]
+    },
+    {
+      "id": "muscle_definition",
+      "block": "BODY",
+      "section": "basic",
+      "name_zh": "肌肉线条",
+      "options": [
+        {
+          "id": "soft",
+          "name_zh": "柔和",
+          "prompt_zh": "全身肌肉轮廓柔和，线条不突出",
+          "prompt_en": "soft musculature with subtle contours"
+        },
+        {
+          "id": "moderate",
+          "name_zh": "适度",
+          "prompt_zh": "全身肌肉轮廓适度可见，身体略显紧实",
+          "prompt_en": "moderately visible muscle tone with a lightly firm build"
+        },
+        {
+          "id": "defined",
+          "name_zh": "清晰",
+          "prompt_zh": "全身肌肉轮廓清晰可见，线条紧实",
+          "prompt_en": "clearly defined musculature with firm contours"
+        }
+      ]
+    },
+    {
+      "id": "abdomen_definition",
+      "block": "BODY",
+      "section": "local",
+      "name_zh": "腹部线条",
+      "options": [
+        {
+          "id": "soft",
+          "name_zh": "无线条",
+          "prompt_zh": "腹部线条柔和，没有可见肌肉分线",
+          "prompt_en": "a soft abdomen with no visible muscle definition"
+        },
+        {
+          "id": "faint_lines",
+          "name_zh": "隐约马甲线",
+          "prompt_zh": "腹部平坦，两侧隐约可见纵向马甲线",
+          "prompt_en": "a flat abdomen with faint vertical side lines"
+        },
+        {
+          "id": "defined_lines",
+          "name_zh": "清晰马甲线",
+          "prompt_zh": "腹部紧致平坦，两侧马甲线清晰",
+          "prompt_en": "a firm flat abdomen with clear vertical side lines"
+        },
+        {
+          "id": "abs",
+          "name_zh": "腹肌清晰",
+          "prompt_zh": "腹部肌肉分块清楚，腹白线与腹肌轮廓清晰",
+          "prompt_en": "clearly defined abdominal muscles with a visible midline and segmented contour"
+        }
+      ]
+    },
+    {
+      "id": "back_posture",
+      "block": "BODY",
+      "section": "local",
+      "name_zh": "背部体态",
+      "options": [
+        {
+          "id": "straight",
+          "name_zh": "挺拔",
+          "prompt_zh": "背部挺直，肩背舒展",
+          "prompt_en": "a straight upright back with open shoulders"
+        },
+        {
+          "id": "natural",
+          "name_zh": "自然",
+          "prompt_zh": "背部保持自然弧度",
+          "prompt_en": "a natural back curve"
+        },
+        {
+          "id": "slightly_hunched",
+          "name_zh": "轻微含胸",
+          "prompt_zh": "上背轻微前倾，肩部略微内扣",
+          "prompt_en": "a slightly rounded upper back with softly forward shoulders"
+        },
+        {
+          "id": "hunched",
+          "name_zh": "驼背",
+          "prompt_zh": "驼背体态，上背很弯、向前弓起，肩部内扣，头部略前倾",
+          "prompt_en": "a hunched upper back with rounded forward shoulders and a slightly forward-leaning head"
+        }
+      ]
+    }
+  ]
+}

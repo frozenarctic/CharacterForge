@@ -1,0 +1,1987 @@
+{
+  "references": {
+    "chineseEyeAesthetics": {
+      "title": "如何辨别眼型，桃花眼，杏眼，丹凤眼各有什么特征",
+      "url": "https://www.163.com/dy/article/CVK5C78T0525DO1L.html"
+    },
+    "eyeShapeGuide": {
+      "title": "Eye Shapes: The 8 Types and How to Identify Yours",
+      "url": "https://centreforsurgery.com/eye-shapes/"
+    },
+    "eyeColorGuide": {
+      "title": "Eye Color: Unique as a Fingerprint",
+      "url": "https://www.aao.org/eye-health/tips-prevention/eye-color-unique-as-fingerprint"
+    },
+    "irisColorWikipedia": {
+      "title": "瞳色 - 维基百科",
+      "url": "https://zh.wikipedia.org/wiki/%E7%9E%B3%E8%89%B2"
+    },
+    "scleraRednessGuide": {
+      "title": "Bloodshot Eyes",
+      "url": "https://www.specsavers.co.uk/eye-health/red-bloodshot-eye"
+    },
+    "scleraColorGuide": {
+      "title": "Why Are the Whites of My Eyes Discolored?",
+      "url": "https://www.aao.org/eye-health/tips-prevention/discolored-sclera-whites-of-my-eyes-turn-yellow"
+    },
+    "scleraShowGuide": {
+      "title": "What Are Sanpaku Eyes?",
+      "url": "https://www.visioncenter.org/blog/sanpaku-eyes/"
+    },
+    "heterochromiaGuide": {
+      "title": "Heterochromia: Causes & Types",
+      "url": "https://my.clevelandclinic.org/health/symptoms/25112-heterochromia"
+    }
+  },
+  "removed_axis_ids": [
+    "iris_size"
+  ],
+  "axes": [
+    {
+      "id": "eye_shape",
+      "block": "FEATURES",
+      "section": "eye",
+      "name_zh": "基础眼形",
+      "options": [
+        {
+          "id": "almond",
+          "name_zh": "杏核形",
+          "prompt_zh": "眼形呈长宽协调的杏核状轮廓",
+          "prompt_en": "almond-shaped eyes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "round",
+          "name_zh": "圆形",
+          "prompt_zh": "眼形轮廓偏圆",
+          "prompt_en": "round eyes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "long",
+          "name_zh": "细长形",
+          "prompt_zh": "眼形细长",
+          "prompt_en": "long narrow eyes",
+          "source": [
+            "chineseEyeAesthetics"
+          ]
+        },
+        {
+          "id": "wide",
+          "name_zh": "宽长形",
+          "prompt_zh": "眼形宽长，轮廓舒展",
+          "prompt_en": "wide elongated eyes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "angular",
+          "name_zh": "角形",
+          "prompt_zh": "眼形轮廓折角清楚",
+          "prompt_en": "angular eyes with clearly defined corners",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye_size",
+      "block": "FEATURES",
+      "section": "eye",
+      "name_zh": "眼睛面部占比",
+      "options": [
+        {
+          "id": "small",
+          "name_zh": "偏小",
+          "prompt_zh": "眼睛在面部的占比偏小",
+          "prompt_en": "small eyes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "medium",
+          "name_zh": "适中",
+          "prompt_zh": "眼睛在面部的占比适中",
+          "prompt_en": "medium-sized eyes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "large",
+          "name_zh": "偏大",
+          "prompt_zh": "眼睛在面部的占比偏大",
+          "prompt_en": "large eyes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye_tilt",
+      "block": "FEATURES",
+      "section": "eye",
+      "name_zh": "眼尾走势",
+      "options": [
+        {
+          "id": "upturned",
+          "name_zh": "明显上扬",
+          "prompt_zh": "外眼角明显高于内眼角",
+          "prompt_en": "upturned outer eye corners",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "slight_upturned",
+          "name_zh": "轻微上扬",
+          "prompt_zh": "外眼角略高于内眼角",
+          "prompt_en": "subtly upturned outer eye corners",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "level",
+          "name_zh": "平直",
+          "prompt_zh": "内外眼角基本处于同一水平线",
+          "prompt_en": "level inner and outer eye corners",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "downturned",
+          "name_zh": "下垂",
+          "prompt_zh": "外眼角低于内眼角",
+          "prompt_en": "downturned outer eye corners",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye_spacing",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "眼距",
+      "options": [
+        {
+          "id": "close",
+          "name_zh": "较近",
+          "prompt_zh": "眼距较近",
+          "prompt_en": "close-set eyes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "average",
+          "name_zh": "适中",
+          "prompt_zh": "眼距适中",
+          "prompt_en": "average eye spacing",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "wide",
+          "name_zh": "较宽",
+          "prompt_zh": "眼距较宽",
+          "prompt_en": "wide-set eyes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye_canthus",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "内眼角形态",
+      "options": [
+        {
+          "id": "pointed",
+          "name_zh": "自然收尖",
+          "prompt_zh": "内眼角自然收尖",
+          "prompt_en": "pointed inner eye corners",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "pointed_downturned",
+          "name_zh": "尖细下勾",
+          "prompt_zh": "内眼角尖细并略微下勾",
+          "prompt_en": "pointed slightly downturned inner eye corners",
+          "source": [
+            "chineseEyeAesthetics"
+          ]
+        },
+        {
+          "id": "rounded",
+          "name_zh": "圆钝",
+          "prompt_zh": "内眼角圆钝",
+          "prompt_en": "rounded inner eye corners",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outer_canthus",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "外眼角收束",
+      "options": [
+        {
+          "id": "rounded",
+          "name_zh": "圆钝",
+          "prompt_zh": "外眼角圆钝收束",
+          "prompt_en": "rounded outer eye corners",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "tapered",
+          "name_zh": "逐渐收尖",
+          "prompt_zh": "外眼角逐渐收尖",
+          "prompt_en": "finely tapered outer eye corners",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "extended",
+          "name_zh": "向外延长",
+          "prompt_zh": "外眼角向外延长并收尖",
+          "prompt_en": "extended outer eye corners tapering outward",
+          "source": [
+            "chineseEyeAesthetics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye_opening_height",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "自然睁眼高度",
+      "options": [
+        {
+          "id": "narrow",
+          "name_zh": "较窄",
+          "prompt_zh": "自然睁眼时眼睛开合较窄",
+          "prompt_en": "a narrow natural eye opening",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "medium",
+          "name_zh": "适中",
+          "prompt_zh": "自然睁眼时眼睛开合适中",
+          "prompt_en": "an average natural eye opening",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "wide",
+          "name_zh": "较高",
+          "prompt_zh": "自然睁眼时眼睛开合较高",
+          "prompt_en": "a wide natural eye opening",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "very_wide",
+          "name_zh": "很高",
+          "prompt_zh": "自然睁眼时眼睛开合很高",
+          "prompt_en": "a very wide natural eye opening",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye_socket",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "眼窝与眼球位置",
+      "options": [
+        {
+          "id": "deep",
+          "name_zh": "深眼窝",
+          "prompt_zh": "眼窝较深，眉眶阴影清楚",
+          "prompt_en": "deep-set eyes with a clearly shadowed brow area",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "average",
+          "name_zh": "位置适中",
+          "prompt_zh": "眼窝深浅适中",
+          "prompt_en": "average eye socket depth",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "shallow",
+          "name_zh": "浅眼窝",
+          "prompt_zh": "眼窝较浅",
+          "prompt_en": "shallow eye sockets",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "prominent",
+          "name_zh": "眼球较前突",
+          "prompt_zh": "眼球在眼眶中位置较靠前，眼球略微前突",
+          "prompt_en": "prominent forward-set eyes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eyelid_crease",
+      "block": "FEATURES",
+      "section": "eye",
+      "name_zh": "眼皮类型",
+      "options": [
+        {
+          "id": "monolid",
+          "name_zh": "单眼皮",
+          "prompt_zh": "单眼皮，上眼睑没有明显褶皱",
+          "prompt_en": "monolids with no visible upper eyelid crease",
+          "source": [
+            "asianEyelid2015"
+          ]
+        },
+        {
+          "id": "low",
+          "name_zh": "内双",
+          "prompt_zh": "内双，睁眼时只露出较窄的双眼皮褶皱",
+          "prompt_en": "subtle double eyelids with a low partially hidden crease",
+          "source": [
+            "asianEyelid2015"
+          ]
+        },
+        {
+          "id": "infold",
+          "name_zh": "扇形双眼皮",
+          "prompt_zh": "扇形双眼皮，褶皱从内眼角附近向外逐渐展开",
+          "prompt_en": "tapered double eyelids with a crease widening toward the outer corners",
+          "source": [
+            "asianEyelid2015"
+          ]
+        },
+        {
+          "id": "outfold",
+          "name_zh": "平行双眼皮",
+          "prompt_zh": "平行双眼皮，褶皱与上睑缘大致平行",
+          "prompt_en": "parallel double eyelids with a clearly visible crease",
+          "source": [
+            "asianEyelid2015"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eyelid_fullness",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "上眼皮饱满度",
+      "options": [
+        {
+          "id": "thin",
+          "name_zh": "较薄",
+          "prompt_zh": "上眼皮较薄，眼周轮廓清楚",
+          "prompt_en": "thin upper eyelids with a clearly defined eye area",
+          "source": [
+            "asianEyelid2015"
+          ]
+        },
+        {
+          "id": "natural",
+          "name_zh": "自然",
+          "prompt_zh": "上眼皮饱满度自然",
+          "prompt_en": "natural upper eyelid fullness",
+          "source": [
+            "asianEyelid2015"
+          ]
+        },
+        {
+          "id": "full",
+          "name_zh": "饱满",
+          "prompt_zh": "上眼皮组织饱满",
+          "prompt_en": "full upper eyelids",
+          "source": [
+            "asianEyelid2015"
+          ]
+        },
+        {
+          "id": "very_full",
+          "name_zh": "明显饱满",
+          "prompt_zh": "上眼皮明显饱满，睁眼时可见眼皮面积较小",
+          "prompt_en": "very full upper eyelids with little visible lid space",
+          "source": [
+            "asianEyelid2015"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye_lid_coverage",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "上眼皮遮盖褶皱",
+      "options": [
+        {
+          "id": "none",
+          "name_zh": "无明显遮盖",
+          "prompt_zh": "上眼皮没有明显遮盖褶皱",
+          "prompt_en": "minimal upper eyelid coverage of the crease",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "slight",
+          "name_zh": "轻度遮盖",
+          "prompt_zh": "上眼皮遮住少量褶皱，睁眼时仍可见部分眼皮",
+          "prompt_en": "slight upper eyelid coverage with some visible lid space",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "moderate",
+          "name_zh": "明显遮盖",
+          "prompt_zh": "上眼皮覆盖大部分褶皱，只露出很少的眼皮",
+          "prompt_en": "moderate hooded eyelid coverage with little visible lid space",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "heavy",
+          "name_zh": "重度遮盖",
+          "prompt_zh": "上眼皮几乎覆盖全部褶皱",
+          "prompt_en": "heavy hooded eyelid coverage hiding almost the entire crease",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "upper_iris_coverage",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "上眼皮遮挡虹膜",
+      "options": [
+        {
+          "id": "none",
+          "name_zh": "无额外遮挡",
+          "prompt_zh": "上眼皮没有额外遮挡虹膜",
+          "prompt_en": "no extra upper eyelid coverage of the irises",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "slight",
+          "name_zh": "轻度",
+          "prompt_zh": "上眼皮轻微遮住虹膜上缘",
+          "prompt_en": "slight upper eyelid coverage of the tops of the irises",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "moderate",
+          "name_zh": "明显",
+          "prompt_zh": "上眼皮遮住较多虹膜上部，瞳孔仍大部分可见",
+          "prompt_en": "moderate upper eyelid coverage of the upper irises with most of the pupils still visible",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epicanthal_fold",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "内眼角皮肤遮盖",
+      "options": [
+        {
+          "id": "none",
+          "name_zh": "无明显遮盖",
+          "prompt_zh": "内眼角没有明显皮肤遮盖",
+          "prompt_en": "no visible skin coverage over the inner eye corners",
+          "source": [
+            "asianEyelid2015"
+          ]
+        },
+        {
+          "id": "mild",
+          "name_zh": "轻度",
+          "prompt_zh": "内眼角有轻度皮肤遮盖，露出的眼角较圆",
+          "prompt_en": "mild skin coverage making the inner eye corners slightly rounded",
+          "source": [
+            "asianEyelid2015"
+          ]
+        },
+        {
+          "id": "moderate",
+          "name_zh": "中度",
+          "prompt_zh": "内眼角有部分皮肤遮盖",
+          "prompt_en": "partial skin coverage over the inner eye corners",
+          "source": [
+            "asianEyelid2015"
+          ]
+        },
+        {
+          "id": "prominent",
+          "name_zh": "明显",
+          "prompt_zh": "内眼角有明显皮肤遮盖",
+          "prompt_en": "prominent skin coverage over the inner eye corners",
+          "source": [
+            "asianEyelid2015"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye_undereye",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "下睑轮廓",
+      "options": [
+        {
+          "id": "flat",
+          "name_zh": "平缓",
+          "prompt_zh": "下眼睑轮廓较平缓",
+          "prompt_en": "a relatively flat lower eyelid contour",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "natural",
+          "name_zh": "自然弧线",
+          "prompt_zh": "下眼睑呈自然弧线",
+          "prompt_en": "a natural lower eyelid contour",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "curved",
+          "name_zh": "圆润弧线",
+          "prompt_zh": "下眼睑呈较圆润的弧线",
+          "prompt_en": "a gently rounded lower eyelid contour",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lower_lid_fullness",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "卧蚕",
+      "options": [
+        {
+          "id": "none",
+          "name_zh": "无明显卧蚕",
+          "prompt_zh": "下睫毛下方没有明显卧蚕隆起",
+          "prompt_en": "no prominent fullness beneath the lower lashes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "subtle",
+          "name_zh": "轻微",
+          "prompt_zh": "下睫毛下方有轻微饱满的卧蚕",
+          "prompt_en": "subtle fullness directly beneath the lower lashes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "prominent",
+          "name_zh": "明显",
+          "prompt_zh": "下睫毛下方有明显饱满的卧蚕",
+          "prompt_en": "pronounced fullness directly beneath the lower lashes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye_bags",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "眼袋",
+      "options": [
+        {
+          "id": "none",
+          "name_zh": "无明显眼袋",
+          "prompt_zh": "卧蚕下方没有明显袋状隆起",
+          "prompt_en": "no visible under-eye bags",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "slight",
+          "name_zh": "轻微",
+          "prompt_zh": "下眼睑下方有轻微袋状隆起",
+          "prompt_en": "slight under-eye bags below the lower eyelids",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "prominent",
+          "name_zh": "明显",
+          "prompt_zh": "下眼睑下方有明显袋状隆起",
+          "prompt_en": "pronounced under-eye bags below the lower eyelids",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eyelash_style",
+      "block": "FEATURES",
+      "section": "eye",
+      "name_zh": "睫毛形态",
+      "options": [
+        {
+          "id": "short_natural",
+          "name_zh": "短而自然",
+          "prompt_zh": "睫毛短而自然",
+          "prompt_en": "short natural eyelashes",
+          "source": [
+            "promptGallery"
+          ]
+        },
+        {
+          "id": "straight_down",
+          "name_zh": "直而下垂",
+          "prompt_zh": "睫毛较直并自然下垂",
+          "prompt_en": "straight downward-pointing eyelashes",
+          "source": [
+            "promptGallery"
+          ]
+        },
+        {
+          "id": "long_curl",
+          "name_zh": "长而柔卷",
+          "prompt_zh": "睫毛长而柔和卷曲",
+          "prompt_en": "long softly curled upper eyelashes",
+          "source": [
+            "promptGallery"
+          ]
+        },
+        {
+          "id": "dense_lifted",
+          "name_zh": "浓密上翘",
+          "prompt_zh": "睫毛浓密并向上翘起",
+          "prompt_en": "dense lifted eyelashes with a clear upward curl",
+          "source": [
+            "promptGallery"
+          ]
+        },
+        {
+          "id": "outer_accent",
+          "name_zh": "外侧加长",
+          "prompt_zh": "外眼角区域的睫毛较长",
+          "prompt_en": "eyelashes with extended length at the outer corners",
+          "source": [
+            "promptGallery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iris_color",
+      "block": "FEATURES",
+      "section": "eye",
+      "name_zh": "瞳色",
+      "options": [
+        {
+          "id": "brown",
+          "name_zh": "棕色",
+          "color_en": "brown",
+          "prompt_zh": "虹膜呈棕色",
+          "prompt_en": "brown eyes",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "hazel",
+          "name_zh": "淡褐",
+          "color_en": "hazel",
+          "prompt_zh": "虹膜呈棕绿与淡金混合的淡褐色",
+          "prompt_en": "hazel eyes with a blend of brown green and soft gold",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "amber",
+          "name_zh": "琥珀色",
+          "color_en": "amber",
+          "prompt_zh": "虹膜呈琥珀色",
+          "prompt_en": "amber eyes",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "yellow",
+          "name_zh": "黄色",
+          "color_en": "yellow",
+          "prompt_zh": "虹膜呈黄色",
+          "prompt_en": "yellow eyes",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "orange",
+          "name_zh": "橙色",
+          "color_en": "orange",
+          "prompt_zh": "虹膜呈橙色",
+          "prompt_en": "orange eyes",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "green",
+          "name_zh": "绿色",
+          "color_en": "green",
+          "prompt_zh": "虹膜呈绿色",
+          "prompt_en": "green eyes",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "gray_green",
+          "name_zh": "灰绿色",
+          "color_en": "gray-green",
+          "prompt_zh": "虹膜呈灰绿色",
+          "prompt_en": "gray-green eyes",
+          "source": [
+            "eyeColorGuide"
+          ]
+        },
+        {
+          "id": "blue_green",
+          "name_zh": "蓝绿色",
+          "color_en": "blue-green",
+          "prompt_zh": "虹膜呈蓝绿色",
+          "prompt_en": "blue-green eyes",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "gray",
+          "name_zh": "灰色",
+          "color_en": "gray",
+          "prompt_zh": "虹膜呈灰色",
+          "prompt_en": "gray eyes",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "gray_blue",
+          "name_zh": "灰蓝色",
+          "color_en": "gray-blue",
+          "prompt_zh": "虹膜呈灰蓝色",
+          "prompt_en": "gray-blue eyes",
+          "source": [
+            "eyeColorGuide"
+          ]
+        },
+        {
+          "id": "blue",
+          "name_zh": "蓝色",
+          "color_en": "blue",
+          "prompt_zh": "虹膜呈蓝色",
+          "prompt_en": "blue eyes",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "violet",
+          "name_zh": "紫色",
+          "color_en": "purple",
+          "summary_zh": "紫罗兰色调，现实非常罕见，常用于幻想角色",
+          "prompt_zh": "虹膜呈紫色",
+          "prompt_en": "purple eyes",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "red",
+          "name_zh": "红色",
+          "color_en": "red",
+          "summary_zh": "鲜红色调，现实罕见，多见于白化或幻想角色",
+          "prompt_zh": "虹膜呈红色",
+          "prompt_en": "red eyes",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iris_depth",
+      "block": "FEATURES",
+      "section": "eye",
+      "name_zh": "瞳色深浅",
+      "options": [
+        {
+          "id": "dark",
+          "name_zh": "深",
+          "prefix_zh": "深",
+          "prefix_en": "dark",
+          "prompt_zh": "虹膜颜色偏深",
+          "prompt_en": "dark iris tone",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "medium",
+          "name_zh": "中",
+          "prefix_zh": "中",
+          "prefix_en": "medium",
+          "prompt_zh": "虹膜颜色明度适中",
+          "prompt_en": "medium iris tone",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "light",
+          "name_zh": "浅",
+          "prefix_zh": "浅",
+          "prefix_en": "light",
+          "prompt_zh": "虹膜颜色偏浅",
+          "prompt_en": "light iris tone",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iris_heterochromia",
+      "block": "FEATURES",
+      "section": "eye",
+      "name_zh": "虹膜异色",
+      "options": [
+        {
+          "id": "same",
+          "name_zh": "左右同色",
+          "prompt_zh": "左右虹膜颜色一致",
+          "prompt_en": "the same natural color in both irises",
+          "source": [
+            "heterochromiaGuide"
+          ]
+        },
+        {
+          "id": "complete",
+          "name_zh": "左右异色",
+          "prompt_zh": "左右虹膜呈不同颜色",
+          "prompt_en": "different colors in the left and right irises",
+          "source": [
+            "heterochromiaGuide"
+          ]
+        },
+        {
+          "id": "sectoral",
+          "name_zh": "单眼局部异色",
+          "prompt_zh": "虹膜局部有一块颜色不同的区域",
+          "prompt_en": "a differently colored patch within one iris",
+          "source": [
+            "heterochromiaGuide"
+          ]
+        },
+        {
+          "id": "central",
+          "name_zh": "瞳孔周围异色环",
+          "prompt_zh": "瞳孔周围有一圈颜色不同的环",
+          "prompt_en": "a colored ring around the pupil distinct from the rest of the iris",
+          "source": [
+            "heterochromiaGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iris_color_alt",
+      "block": "FEATURES",
+      "section": "eye",
+      "name_zh": "异色色系",
+      "options": [
+        {
+          "id": "brown",
+          "name_zh": "棕色",
+          "color_en": "brown",
+          "prompt_zh": "异色虹膜呈棕色",
+          "prompt_en": "brown iris",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "hazel",
+          "name_zh": "淡褐",
+          "color_en": "hazel",
+          "prompt_zh": "异色虹膜呈淡褐色",
+          "prompt_en": "hazel iris",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "amber",
+          "name_zh": "琥珀色",
+          "color_en": "amber",
+          "prompt_zh": "异色虹膜呈琥珀色",
+          "prompt_en": "amber iris",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "yellow",
+          "name_zh": "黄色",
+          "color_en": "yellow",
+          "prompt_zh": "异色虹膜呈黄色",
+          "prompt_en": "yellow iris",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "orange",
+          "name_zh": "橙色",
+          "color_en": "orange",
+          "prompt_zh": "异色虹膜呈橙色",
+          "prompt_en": "orange iris",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "green",
+          "name_zh": "绿色",
+          "color_en": "green",
+          "prompt_zh": "异色虹膜呈绿色",
+          "prompt_en": "green iris",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "gray_green",
+          "name_zh": "灰绿色",
+          "color_en": "gray-green",
+          "prompt_zh": "异色虹膜呈灰绿色",
+          "prompt_en": "gray-green iris",
+          "source": [
+            "eyeColorGuide"
+          ]
+        },
+        {
+          "id": "blue_green",
+          "name_zh": "蓝绿色",
+          "color_en": "blue-green",
+          "prompt_zh": "异色虹膜呈蓝绿色",
+          "prompt_en": "blue-green iris",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "gray",
+          "name_zh": "灰色",
+          "color_en": "gray",
+          "prompt_zh": "异色虹膜呈灰色",
+          "prompt_en": "gray iris",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "gray_blue",
+          "name_zh": "灰蓝色",
+          "color_en": "gray-blue",
+          "prompt_zh": "异色虹膜呈灰蓝色",
+          "prompt_en": "gray-blue iris",
+          "source": [
+            "eyeColorGuide"
+          ]
+        },
+        {
+          "id": "blue",
+          "name_zh": "蓝色",
+          "color_en": "blue",
+          "prompt_zh": "异色虹膜呈蓝色",
+          "prompt_en": "blue iris",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "violet",
+          "name_zh": "紫色",
+          "color_en": "purple",
+          "prompt_zh": "异色虹膜呈紫色",
+          "prompt_en": "purple iris",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        },
+        {
+          "id": "red",
+          "name_zh": "红色",
+          "color_en": "red",
+          "prompt_zh": "异色虹膜呈红色",
+          "prompt_en": "red iris",
+          "source": [
+            "eyeColorGuide",
+            "irisColorWikipedia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iris_white_ratio",
+      "block": "FEATURES",
+      "section": "eye",
+      "name_zh": "虹膜与眼白比例",
+      "options": [
+        {
+          "id": "low",
+          "name_zh": "眼白偏少",
+          "prompt_zh": "虹膜在眼裂中占比较大，周围只露出少量眼白",
+          "prompt_en": "relatively large irises with only a small amount of visible white around them",
+          "source": [
+            "scleraShowGuide"
+          ]
+        },
+        {
+          "id": "natural",
+          "name_zh": "自然比例",
+          "prompt_zh": "虹膜与眼白的可见比例自然",
+          "prompt_en": "a natural visible proportion between the irises and the whites",
+          "source": [
+            "scleraShowGuide"
+          ]
+        },
+        {
+          "id": "high",
+          "name_zh": "眼白偏多",
+          "prompt_zh": "虹膜在眼裂中占比较小，周围露出的眼白较多",
+          "prompt_en": "relatively small irises with more visible white around them",
+          "source": [
+            "scleraShowGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scleral_show",
+      "block": "FEATURES",
+      "section": "eye",
+      "name_zh": "眼白露出位置",
+      "options": [
+        {
+          "id": "natural",
+          "name_zh": "左右自然露出",
+          "prompt_zh": "眼白主要位于左右两侧，上下方自然贴合",
+          "prompt_en": "visible white mainly at the left and right sides, with a natural fit above and below",
+          "source": [
+            "scleraShowGuide"
+          ]
+        },
+        {
+          "id": "lower",
+          "name_zh": "下方露出",
+          "prompt_zh": "眼睛下方露出一条少量眼白",
+          "prompt_en": "a small band of visible white along the lower edge of the eyes",
+          "source": [
+            "scleraShowGuide"
+          ]
+        },
+        {
+          "id": "upper",
+          "name_zh": "上方露出",
+          "prompt_zh": "眼睛上方露出一条少量眼白",
+          "prompt_en": "a small band of visible white along the upper edge of the eyes",
+          "source": [
+            "scleraShowGuide"
+          ]
+        },
+        {
+          "id": "upper_lower",
+          "name_zh": "上下均露出",
+          "prompt_zh": "眼睛上方和下方均可见少量眼白",
+          "prompt_en": "visible white along both the upper and lower edges of the eyes",
+          "source": [
+            "scleraShowGuide"
+          ]
+        },
+        {
+          "id": "surrounding",
+          "name_zh": "四周明显露出",
+          "prompt_zh": "眼睛四周均可见明显眼白",
+          "prompt_en": "clearly visible white all around the edges of the eyes",
+          "source": [
+            "scleraShowGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sclera_base",
+      "block": "FEATURES",
+      "section": "eye",
+      "name_zh": "眼白底色",
+      "options": [
+        {
+          "id": "natural_off_white",
+          "name_zh": "自然乳白",
+          "prompt_zh": "眼白呈自然乳白色，保留柔和层次",
+          "prompt_en": "naturally off-white sclera with soft tonal variation",
+          "source": [
+            "scleraColorGuide"
+          ]
+        },
+        {
+          "id": "ivory",
+          "name_zh": "象牙白",
+          "prompt_zh": "眼白带轻微象牙色",
+          "prompt_en": "ivory-tinted sclera",
+          "source": [
+            "scleraColorGuide"
+          ]
+        },
+        {
+          "id": "cool_white",
+          "name_zh": "冷白",
+          "prompt_zh": "眼白带轻微冷白色调",
+          "prompt_en": "cool white sclera",
+          "source": [
+            "scleraColorGuide"
+          ]
+        },
+        {
+          "id": "gray_blue",
+          "name_zh": "灰白／蓝灰",
+          "prompt_zh": "眼白带淡淡蓝灰色调",
+          "prompt_en": "sclera with a subtle blue-gray tint",
+          "source": [
+            "scleraColorGuide"
+          ]
+        },
+        {
+          "id": "pale_yellow",
+          "name_zh": "淡黄",
+          "prompt_zh": "眼白整体带淡黄色调",
+          "prompt_en": "sclera with a pale yellow tint",
+          "source": [
+            "scleraColorGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sclera_redness",
+      "block": "FEATURES",
+      "section": "eye",
+      "name_zh": "眼白血色",
+      "options": [
+        {
+          "id": "none",
+          "name_zh": "无明显血色",
+          "prompt_zh": "眼白干净，无明显粉红或红色",
+          "prompt_en": "no pink or red discoloration of the sclera",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        },
+        {
+          "id": "inner_corners",
+          "name_zh": "眼角轻微泛红",
+          "prompt_zh": "内眼角附近的眼白带轻微粉红色",
+          "prompt_en": "slightly pink sclera near the inner eye corners",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        },
+        {
+          "id": "local_pink",
+          "name_zh": "局部淡红",
+          "prompt_zh": "眼白局部呈淡粉红色，其余区域仍接近乳白色",
+          "prompt_en": "localized pale pink areas in the sclera with the remaining areas off-white",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        },
+        {
+          "id": "diffuse_pink",
+          "name_zh": "弥漫红润",
+          "prompt_zh": "眼白整体带淡粉红至红润色",
+          "prompt_en": "diffuse pink-red coloration across the sclera",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        },
+        {
+          "id": "marked_red",
+          "name_zh": "明显发红",
+          "prompt_zh": "眼白大面积明显发红，虹膜仍保持原有颜色",
+          "prompt_en": "markedly red sclera while retaining the original iris color",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sclera_vessels",
+      "block": "FEATURES",
+      "section": "eye",
+      "name_zh": "眼红血丝",
+      "options": [
+        {
+          "id": "none",
+          "name_zh": "几乎不可见",
+          "prompt_zh": "眼白上几乎没有可见血丝",
+          "prompt_en": "no clearly visible red vessels in the sclera",
+          "base_zh": "几乎没有可见血丝",
+          "base_en": "no clearly visible red vessels",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        },
+        {
+          "id": "fine",
+          "name_zh": "少量细丝",
+          "prompt_zh": "眼白上可见少量细小红色血丝",
+          "prompt_en": "a few fine red vessels in the whites of the eyes",
+          "base_zh": "少量细红血丝",
+          "base_en": "a few fine red vessels",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        },
+        {
+          "id": "branching",
+          "name_zh": "清晰分支",
+          "prompt_zh": "眼白上有清晰的细分支状红色血管",
+          "prompt_en": "visible branching red vessels in the whites of the eyes",
+          "base_zh": "清晰的细分支状红色血管",
+          "base_en": "visible branching red vessels",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        },
+        {
+          "id": "dense",
+          "name_zh": "密集明显",
+          "prompt_zh": "眼白上布满密集明显的红色血丝",
+          "prompt_en": "dense prominent red vessels across the whites of the eyes",
+          "base_zh": "密集明显的红色血丝",
+          "base_en": "dense prominent red vessels",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        },
+        {
+          "id": "coarse_local",
+          "name_zh": "局部粗血管",
+          "prompt_zh": "眼白局部有少数较粗的红色血管",
+          "prompt_en": "a few relatively coarse red vessels in localized areas of the sclera",
+          "base_zh": "少数较粗的红色血管",
+          "base_en": "a few relatively coarse red vessels",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sclera_vessel_distribution",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "血丝分布",
+      "options": [
+        {
+          "id": "inner",
+          "name_zh": "内眼角附近",
+          "prompt_zh": "血丝集中在内眼角附近的眼白",
+          "prompt_en": "fine red vessels concentrated near the inner eye corners",
+          "suffix_zh": "集中在内眼角附近",
+          "suffix_en": "concentrated near the inner eye corners",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        },
+        {
+          "id": "outer",
+          "name_zh": "外眼角附近",
+          "prompt_zh": "血丝集中在外眼角附近的眼白",
+          "prompt_en": "fine red vessels concentrated near the outer eye corners",
+          "suffix_zh": "集中在外眼角附近",
+          "suffix_en": "concentrated near the outer eye corners",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        },
+        {
+          "id": "both_corners",
+          "name_zh": "内外眼角均有",
+          "prompt_zh": "内外眼角附近的眼白均可见血丝",
+          "prompt_en": "fine red vessels near both the inner and outer eye corners",
+          "suffix_zh": "分布在内外眼角附近",
+          "suffix_en": "visible near both the inner and outer eye corners",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        },
+        {
+          "id": "limbal",
+          "name_zh": "虹膜周围",
+          "prompt_zh": "血丝主要分布在虹膜周围",
+          "prompt_en": "fine red vessels mainly around the irises",
+          "suffix_zh": "主要分布在虹膜周围",
+          "suffix_en": "distributed mainly around the irises",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        },
+        {
+          "id": "diffuse",
+          "name_zh": "弥漫分布",
+          "prompt_zh": "血丝弥漫分布在眼白上",
+          "prompt_en": "fine red vessels diffusely distributed across the sclera",
+          "suffix_zh": "弥漫分布在眼白上",
+          "suffix_en": "diffusely distributed across the sclera",
+          "source": [
+            "scleraRednessGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iris_pattern",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "虹膜纹理",
+      "options": [
+        {
+          "id": "uniform",
+          "name_zh": "均匀",
+          "prompt_zh": "虹膜纹理较均匀",
+          "prompt_en": "a relatively uniform iris pattern",
+          "source": [
+            "eyeColorGuide"
+          ]
+        },
+        {
+          "id": "fine_radial",
+          "name_zh": "细放射纹",
+          "prompt_zh": "虹膜内有细密的放射状纹理",
+          "prompt_en": "fine radial fibers in the irises",
+          "source": [
+            "eyeColorGuide"
+          ]
+        },
+        {
+          "id": "crypts",
+          "name_zh": "放射纹与凹纹",
+          "prompt_zh": "虹膜带明显放射纹与细小不规则凹纹",
+          "prompt_en": "detailed radial iris fibers with small irregular surface markings",
+          "source": [
+            "eyeColorGuide"
+          ]
+        },
+        {
+          "id": "multicolor",
+          "name_zh": "多色混合",
+          "prompt_zh": "虹膜呈自然多色混合纹理",
+          "prompt_en": "a naturally variegated multicolor iris pattern",
+          "source": [
+            "eyeColorGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limbal_ring",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "虹膜边缘",
+      "options": [
+        {
+          "id": "soft",
+          "name_zh": "柔和",
+          "prompt_zh": "虹膜外圈边缘柔和",
+          "prompt_en": "a soft subtle dark edge around the irises",
+          "source": [
+            "eyeColorGuide"
+          ]
+        },
+        {
+          "id": "natural",
+          "name_zh": "自然深色环",
+          "prompt_zh": "虹膜外圈有一圈自然的深色边缘",
+          "prompt_en": "a natural dark ring around the outer edge of the irises",
+          "source": [
+            "eyeColorGuide"
+          ]
+        },
+        {
+          "id": "strong",
+          "name_zh": "明显深色环",
+          "prompt_zh": "虹膜外圈有一圈明显的深色边缘",
+          "prompt_en": "a pronounced dark ring around the outer edge of the irises",
+          "source": [
+            "eyeColorGuide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye_symmetry",
+      "block": "FEATURES",
+      "section": "eye_advanced",
+      "name_zh": "左右眼差异",
+      "options": [
+        {
+          "id": "symmetric",
+          "name_zh": "基本对称",
+          "prompt_zh": "左右眼形基本对称",
+          "prompt_en": "nearly symmetrical eye shapes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "natural",
+          "name_zh": "自然轻差",
+          "prompt_zh": "左右眼形保留自然轻微差异",
+          "prompt_en": "subtle natural asymmetry between the eye shapes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        },
+        {
+          "id": "noticeable",
+          "name_zh": "明显差异",
+          "prompt_zh": "左右眼的大小或形态有明显差异",
+          "prompt_en": "noticeable differences in size or shape between the eyes",
+          "source": [
+            "eyeShapeGuide"
+          ]
+        }
+      ]
+    }
+  ],
+  "iris_ethnicity": {
+    "east_asian": {
+      "default": [
+        "brown",
+        "dark"
+      ],
+      "recommended": [
+        "brown",
+        "hazel",
+        "amber",
+        "green",
+        "gray",
+        "blue"
+      ]
+    },
+    "southeast_asian": {
+      "default": [
+        "brown",
+        "medium"
+      ],
+      "recommended": [
+        "brown",
+        "hazel",
+        "amber"
+      ]
+    },
+    "south_asian": {
+      "default": [
+        "brown",
+        "dark"
+      ],
+      "recommended": [
+        "brown",
+        "hazel",
+        "amber",
+        "green"
+      ]
+    },
+    "european": {
+      "default": [
+        "blue",
+        "medium"
+      ],
+      "recommended": [
+        "brown",
+        "hazel",
+        "amber",
+        "yellow",
+        "green",
+        "gray_green",
+        "blue_green",
+        "gray",
+        "gray_blue",
+        "blue"
+      ]
+    },
+    "african": {
+      "default": [
+        "brown",
+        "dark"
+      ],
+      "recommended": [
+        "brown",
+        "hazel",
+        "amber"
+      ]
+    },
+    "latin": {
+      "default": [
+        "brown",
+        "medium"
+      ],
+      "recommended": [
+        "brown",
+        "hazel",
+        "amber",
+        "green",
+        "gray_green",
+        "blue_green",
+        "gray",
+        "gray_blue",
+        "blue"
+      ]
+    },
+    "mixed": {
+      "default": [
+        "brown",
+        "medium"
+      ],
+      "recommended": [
+        "brown",
+        "hazel",
+        "amber",
+        "yellow",
+        "orange",
+        "green",
+        "gray_green",
+        "blue_green",
+        "gray",
+        "gray_blue",
+        "blue"
+      ]
+    }
+  },
+  "eye_presets": [
+    {
+      "id": "almond",
+      "name_zh": "杏眼",
+      "summary_zh": "杏核轮廓，长宽协调，眼角略偏圆",
+      "prompt_zh": "眼形为杏眼，杏核状轮廓长宽比例协调，内外眼角自然收束、略偏圆",
+      "prompt_en": "The eye shape is almond, with balanced length-to-height proportions and softly rounded inner and outer eye corners",
+      "tag_zh": "杏眼，杏核状轮廓，眼角略偏圆",
+      "tag_en": "almond eye shape, softly rounded eye corners",
+      "identity_bindings": {
+        "eye_shape": "almond",
+        "eye_canthus": "rounded",
+        "outer_canthus": "rounded"
+      },
+      "compiled_axes": [
+        "eye_shape",
+        "eye_tilt",
+        "eye_canthus",
+        "outer_canthus"
+      ],
+      "bindings": {
+        "eye_shape": "almond",
+        "eye_tilt": "level",
+        "eye_canthus": "rounded",
+        "outer_canthus": "rounded"
+      },
+      "source": [
+        "chineseEyeAesthetics"
+      ]
+    },
+    {
+      "id": "round",
+      "name_zh": "圆眼／荔枝眼",
+      "summary_zh": "轮廓偏圆，自然睁眼高度较大",
+      "prompt_zh": "眼形为圆眼，轮廓偏圆，自然睁眼时眼睛开合较高",
+      "prompt_en": "The eye shape is round, with a rounded outline and a naturally wide vertical opening",
+      "tag_zh": "圆眼，圆润轮廓，自然睁眼高度较大",
+      "tag_en": "round eye shape, wide natural vertical opening",
+      "identity_bindings": {
+        "eye_shape": "round",
+        "eye_opening_height": "wide"
+      },
+      "compiled_axes": [
+        "eye_shape",
+        "eye_tilt",
+        "eye_canthus",
+        "outer_canthus",
+        "eye_opening_height"
+      ],
+      "bindings": {
+        "eye_shape": "round",
+        "eye_tilt": "level",
+        "eye_canthus": "rounded",
+        "outer_canthus": "rounded",
+        "eye_opening_height": "wide"
+      },
+      "source": [
+        "chineseEyeAesthetics"
+      ]
+    },
+    {
+      "id": "danfeng",
+      "name_zh": "丹凤眼",
+      "summary_zh": "眼形细长，内眼角下勾，外眼角平滑上扬",
+      "prompt_zh": "眼形为丹凤眼，眼裂细长，内眼角略向下，外眼角平滑上扬",
+      "prompt_en": "The eye shape is Danfeng, with long narrow eye openings, slightly downturned inner corners and smoothly upturned outer corners",
+      "tag_zh": "丹凤眼，眼裂细长，内眼角下勾，外眼角上扬",
+      "tag_en": "Danfeng eye shape, long narrow eye openings, downturned inner corners, upturned outer corners",
+      "identity_bindings": {
+        "eye_shape": "long",
+        "eye_tilt": "upturned",
+        "eye_canthus": "pointed_downturned",
+        "outer_canthus": "tapered"
+      },
+      "compiled_axes": [
+        "eye_shape",
+        "eye_tilt",
+        "eye_canthus",
+        "outer_canthus"
+      ],
+      "bindings": {
+        "eye_shape": "long",
+        "eye_tilt": "upturned",
+        "eye_canthus": "pointed_downturned",
+        "outer_canthus": "tapered"
+      },
+      "source": [
+        "chineseEyeAesthetics"
+      ]
+    },
+    {
+      "id": "ruifeng",
+      "name_zh": "瑞凤眼",
+      "summary_zh": "细长眼形，眼尾微扬，轻微遮住虹膜上缘",
+      "prompt_zh": "眼形为瑞凤眼，眼裂细长，外眼角轻微上扬，上眼皮轻微遮住虹膜上缘",
+      "prompt_en": "The eye shape is Ruifeng, with long narrow eye openings, gently lifted outer corners and upper eyelids slightly covering the tops of the irises",
+      "tag_zh": "瑞凤眼，细长眼形，眼尾微扬，轻微遮住虹膜上缘",
+      "tag_en": "Ruifeng eye shape, long narrow eyes, gently lifted outer corners, slight upper iris coverage",
+      "identity_bindings": {
+        "eye_shape": "long",
+        "eye_tilt": "slight_upturned",
+        "upper_iris_coverage": "slight"
+      },
+      "compiled_axes": [
+        "eye_shape",
+        "eye_tilt",
+        "eye_canthus",
+        "outer_canthus",
+        "upper_iris_coverage"
+      ],
+      "bindings": {
+        "eye_shape": "long",
+        "eye_tilt": "slight_upturned",
+        "eye_canthus": "pointed",
+        "outer_canthus": "tapered",
+        "upper_iris_coverage": "slight"
+      },
+      "source": [
+        "chineseEyeAesthetics"
+      ]
+    },
+    {
+      "id": "shuifeng",
+      "name_zh": "睡凤眼",
+      "summary_zh": "细长眼形，上眼皮遮盖较多，睁眼较窄",
+      "prompt_zh": "眼形为睡凤眼，眼裂细长，上眼皮遮住较多虹膜上部，自然睁眼时眼睛开合较窄",
+      "prompt_en": "The eye shape is Shuifeng, with long narrow eye openings, substantial upper eyelid coverage of the upper irises and a naturally narrow opening",
+      "tag_zh": "睡凤眼，细长眼形，上眼皮遮盖较多，睁眼较窄",
+      "tag_en": "Shuifeng eye shape, long narrow eyes, substantial upper iris coverage, narrow natural opening",
+      "identity_bindings": {
+        "eye_shape": "long",
+        "upper_iris_coverage": "moderate",
+        "eye_opening_height": "narrow"
+      },
+      "compiled_axes": [
+        "eye_shape",
+        "eye_tilt",
+        "eye_canthus",
+        "outer_canthus",
+        "upper_iris_coverage",
+        "eye_opening_height"
+      ],
+      "bindings": {
+        "eye_shape": "long",
+        "eye_tilt": "slight_upturned",
+        "eye_canthus": "pointed",
+        "outer_canthus": "tapered",
+        "upper_iris_coverage": "moderate",
+        "eye_opening_height": "narrow"
+      },
+      "source": [
+        "chineseEyeAesthetics"
+      ]
+    },
+    {
+      "id": "willow",
+      "name_zh": "柳叶眼",
+      "summary_zh": "柳叶般细长弯曲，两端逐渐收尖",
+      "prompt_zh": "眼形为柳叶眼，眼裂如柳叶般细长弯曲，内外眼角逐渐收尖",
+      "prompt_en": "The eye shape is willow-leaf shaped, long and softly curved with finely tapered inner and outer corners",
+      "tag_zh": "柳叶眼，细长弯曲，两端收尖",
+      "tag_en": "willow-leaf eye shape, long softly curved outline, tapered corners",
+      "identity_bindings": {
+        "eye_shape": "long",
+        "eye_canthus": "pointed",
+        "outer_canthus": "tapered"
+      },
+      "compiled_axes": [
+        "eye_shape",
+        "eye_tilt",
+        "eye_canthus",
+        "outer_canthus"
+      ],
+      "bindings": {
+        "eye_shape": "long",
+        "eye_tilt": "slight_upturned",
+        "eye_canthus": "pointed",
+        "outer_canthus": "tapered"
+      },
+      "source": [
+        "chineseEyeAesthetics"
+      ]
+    },
+    {
+      "id": "peach",
+      "name_zh": "桃花眼",
+      "summary_zh": "眼形修长，上睑弧线较大，眼尾略弯",
+      "prompt_zh": "眼形为桃花眼，眼裂修长，上眼睑弧线较大，外眼角略弯并轻微上扬",
+      "prompt_en": "The eye shape is peach-blossom shaped, with an elongated outline, a broadly curved upper eyelid and gently curved slightly lifted outer corners",
+      "tag_zh": "桃花眼，眼裂修长，上睑弧度较大，眼尾略弯",
+      "tag_en": "peach-blossom eye shape, elongated outline, curved upper eyelid, gently lifted outer corners",
+      "identity_bindings": {
+        "eye_shape": "long",
+        "eye_tilt": "slight_upturned",
+        "eye_canthus": "pointed",
+        "outer_canthus": "tapered"
+      },
+      "compiled_axes": [
+        "eye_shape",
+        "eye_tilt",
+        "eye_canthus",
+        "outer_canthus"
+      ],
+      "bindings": {
+        "eye_shape": "long",
+        "eye_tilt": "slight_upturned",
+        "eye_canthus": "pointed",
+        "outer_canthus": "tapered"
+      },
+      "source": [
+        "chineseEyeAesthetics"
+      ]
+    },
+    {
+      "id": "fox",
+      "name_zh": "狐狸眼",
+      "summary_zh": "延长眼形，内眼角下勾，外眼角明显上扬",
+      "prompt_zh": "眼形为狐狸眼，眼裂延长，内眼角下勾，外眼角明显上扬并向外延伸",
+      "prompt_en": "The eye shape is fox-like and elongated, with downturned inner corners and markedly upturned outer corners extending outward",
+      "tag_zh": "狐狸眼，延长眼形，内眼角下勾，外眼角上扬延伸",
+      "tag_en": "fox-like elongated eye shape, downturned inner corners, extended upturned outer corners",
+      "identity_bindings": {
+        "eye_shape": "long",
+        "eye_tilt": "upturned",
+        "eye_canthus": "pointed_downturned",
+        "outer_canthus": "extended"
+      },
+      "compiled_axes": [
+        "eye_shape",
+        "eye_tilt",
+        "eye_canthus",
+        "outer_canthus"
+      ],
+      "bindings": {
+        "eye_shape": "long",
+        "eye_tilt": "upturned",
+        "eye_canthus": "pointed_downturned",
+        "outer_canthus": "extended"
+      },
+      "source": [
+        "chineseEyeAesthetics"
+      ]
+    },
+    {
+      "id": "deer",
+      "name_zh": "小鹿眼",
+      "summary_zh": "柔圆轮廓，眼尾平直，眼角圆钝",
+      "prompt_zh": "眼形为小鹿眼，轮廓柔圆，眼尾平直，内外眼角圆钝",
+      "prompt_en": "The eye shape is gentle and rounded, with level outer corners and softly rounded inner and outer corners",
+      "tag_zh": "小鹿眼，柔圆轮廓，平直眼尾，圆钝眼角",
+      "tag_en": "gentle rounded deer-like eye shape, level outer corners, rounded eye corners",
+      "identity_bindings": {
+        "eye_shape": "round",
+        "eye_tilt": "level",
+        "eye_canthus": "rounded",
+        "outer_canthus": "rounded"
+      },
+      "compiled_axes": [
+        "eye_shape",
+        "eye_tilt",
+        "eye_canthus",
+        "outer_canthus"
+      ],
+      "bindings": {
+        "eye_shape": "round",
+        "eye_tilt": "level",
+        "eye_canthus": "rounded",
+        "outer_canthus": "rounded"
+      },
+      "source": [
+        "chineseEyeAesthetics"
+      ]
+    },
+    {
+      "id": "droopy",
+      "name_zh": "下垂眼",
+      "summary_zh": "外眼角低于内眼角，轮廓柔和",
+      "prompt_zh": "眼形为下垂眼，外眼角低于内眼角，轮廓柔和",
+      "prompt_en": "The eye shape is softly downturned, with outer corners below the inner corners",
+      "tag_zh": "下垂眼，外眼角低于内眼角",
+      "tag_en": "downturned eye shape, outer corners below the inner corners",
+      "identity_bindings": {
+        "eye_tilt": "downturned"
+      },
+      "compiled_axes": [
+        "eye_tilt",
+        "eye_canthus",
+        "outer_canthus"
+      ],
+      "bindings": {
+        "eye_tilt": "downturned",
+        "eye_canthus": "rounded",
+        "outer_canthus": "rounded"
+      },
+      "source": [
+        "eyeShapeGuide"
+      ]
+    },
+    {
+      "id": "hunter",
+      "name_zh": "猎手眼",
+      "summary_zh": "深眼窝，上眼皮外露较少，眼尾微扬",
+      "prompt_zh": "眼形为猎手眼，眼窝较深，上眼皮覆盖大部分褶皱，外眼角轻微上扬",
+      "prompt_en": "The eye area is deep-set, with substantial upper eyelid coverage of the crease and slightly upturned outer corners",
+      "tag_zh": "猎手眼，深眼窝，上眼皮外露较少，眼尾微扬",
+      "tag_en": "deep-set hunter eye shape, substantial upper eyelid coverage, slightly upturned outer corners",
+      "identity_bindings": {
+        "eye_socket": "deep",
+        "eye_lid_coverage": "moderate",
+        "eye_tilt": "slight_upturned"
+      },
+      "compiled_axes": [
+        "eye_socket",
+        "eye_lid_coverage",
+        "eye_tilt"
+      ],
+      "bindings": {
+        "eye_socket": "deep",
+        "eye_lid_coverage": "moderate",
+        "eye_tilt": "slight_upturned"
+      },
+      "source": [
+        "eyeShapeGuide"
+      ]
+    }
+  ]
+}

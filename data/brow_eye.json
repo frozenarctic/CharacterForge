@@ -1,0 +1,182 @@
+{
+  "references": {
+    "havenBrow": {"title": "Eyebrow Shapes and Brow Mapping", "url": "https://www.havennoire.com/blog/eyebrow-shapes"},
+    "kimBrow2023": {"title": "Analysis of Korean Women’s Eyebrow Shape for Makeup Design", "url": "https://e-ajbc.org/journal/view.php?doi=10.20402/ajbc.2023.0035"},
+    "goodskinEyes": {"title": "Eye Shape Guide", "url": "https://goodskin.app/eye-shapes"},
+    "asianEyelid2015": {"title": "The Asian Eyelid: Relevant Anatomy", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4536062/"},
+    "gaoPeriocular2024": {"title": "Racial and sexual differences of eyebrow and eyelid morphology", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11744102/"},
+    "promptGallery": {"title": "AI Prompt Gallery", "url": "https://www.openzhenzhen.com/prompt-gallery/archive/all"},
+    "attributePrompts": {"title": "Attribute-Centric Compositional Text-to-Image Generation", "url": "https://arxiv.org/html/2301.01413"}
+  },
+  "feature_axis_ids": ["eye_shape", "eye_tilt", "eye_spacing", "eye_canthus", "eye_lid_coverage", "eye_size", "eye_undereye", "iris_color", "eye_socket", "nose_bridge_height", "nose_bridge_width", "nose_dorsum", "nose_tip_definition", "mouth_corners", "lip_shape", "lip_projection", "mouth_width", "ear_protrusion", "brow_projection", "nasal_base_projection"],
+  "eye_lid_axis": {"id": "eye_lid_coverage", "block": "FEATURES", "section": "eye_advanced", "name_zh": "上眼睑遮盖", "options": [
+    {"id": "none", "name_zh": "无明显遮盖", "prompt_zh": "上眼睑无明显遮盖", "prompt_en": "minimal upper eyelid coverage", "source": ["goodskinEyes"]},
+    {"id": "slight", "name_zh": "轻度遮瞳", "prompt_zh": "上眼睑轻度遮盖虹膜", "prompt_en": "slight upper eyelid coverage of the irises", "source": ["goodskinEyes"]},
+    {"id": "natural", "name_zh": "自然遮盖", "prompt_zh": "上眼睑呈自然遮盖", "prompt_en": "natural upper eyelid coverage", "source": ["goodskinEyes"]},
+    {"id": "heavy", "name_zh": "明显遮盖", "prompt_zh": "上眼睑明显遮盖并形成hooded外观", "prompt_en": "heavy upper eyelid coverage with a hooded appearance", "source": ["goodskinEyes"]}
+  ]},
+  "new_axes": [
+    {"id": "brow_shape", "block": "FEATURES", "section": "brow", "name_zh": "基础几何眉形", "options": [
+      {"id": "straight", "name_zh": "平直眉", "prompt_zh": "眉毛整体接近水平，眉峰很低", "prompt_en": "straight eyebrows with little to no arch and a mostly level line", "source": ["havenBrow"]},
+      {"id": "soft_angled", "name_zh": "柔弧眉", "prompt_zh": "眉毛缓慢上升，眉峰柔和，眉尾渐细", "prompt_en": "softly angled eyebrows with a gentle rise and a softly pointed arch", "source": ["havenBrow"]},
+      {"id": "rounded", "name_zh": "圆拱眉", "prompt_zh": "眉毛呈连续圆弧，没有明显尖角", "prompt_en": "smoothly rounded eyebrows with a continuous curved arch and no sharp peak", "source": ["havenBrow"]},
+      {"id": "hard_angled", "name_zh": "锐角眉", "prompt_zh": "眉峰转角清楚，轮廓利落", "prompt_en": "hard-angled eyebrows with a sharply defined peak and clean angular contours", "source": ["havenBrow"]},
+      {"id": "s_shaped", "name_zh": "S形眉", "prompt_zh": "眉头、眉峰和眉尾形成连续双向曲线", "prompt_en": "S-shaped eyebrows with a gentle inner rise, a curved arch and a subtle dip toward the tail", "source": ["havenBrow"]},
+      {"id": "upswept", "name_zh": "上扬眉", "prompt_zh": "眉尾相对眉头明显抬高", "prompt_en": "upswept eyebrows with clearly elevated tails and an upward overall direction", "source": ["kimBrow2023"]}
+    ]},
+    {"id": "brow_thickness", "block": "FEATURES", "section": "brow", "name_zh": "眉毛粗细", "options": [
+      {"id": "fine", "name_zh": "纤细", "prompt_zh": "眉毛整体纤细", "prompt_en": "fine slender eyebrows", "source": ["kimBrow2023"]},
+      {"id": "medium", "name_zh": "适中", "prompt_zh": "眉毛粗细适中", "prompt_en": "medium-thickness eyebrows", "source": ["kimBrow2023"]},
+      {"id": "thick", "name_zh": "较粗", "prompt_zh": "眉毛整体较粗", "prompt_en": "thick eyebrows", "source": ["kimBrow2023"]},
+      {"id": "very_thick", "name_zh": "很粗", "prompt_zh": "眉毛非常粗而有体量", "prompt_en": "very thick full-bodied eyebrows", "source": ["kimBrow2023"]}
+    ]},
+    {"id": "brow_density", "block": "FEATURES", "section": "brow", "name_zh": "眉毛密度", "options": [
+      {"id": "sparse", "name_zh": "稀疏", "prompt_zh": "眉毛较稀疏，皮肤间隙清楚", "prompt_en": "sparse eyebrows with visible skin between hairs", "source": ["kimBrow2023"]},
+      {"id": "patchy", "name_zh": "局部断续", "prompt_zh": "眉毛局部稀疏断续", "prompt_en": "patchy eyebrows with small interrupted areas", "source": ["kimBrow2023"]},
+      {"id": "medium", "name_zh": "适中", "prompt_zh": "眉毛密度适中", "prompt_en": "moderately dense eyebrows", "source": ["kimBrow2023"]},
+      {"id": "dense", "name_zh": "浓密", "prompt_zh": "眉毛浓密", "prompt_en": "dense full eyebrows", "source": ["attributePrompts"]}
+    ]},
+    {"id": "brow_texture", "block": "FEATURES", "section": "brow", "name_zh": "毛流质感", "options": [
+      {"id": "sleek", "name_zh": "整齐服帖", "prompt_zh": "眉毛毛流整齐服帖", "prompt_en": "sleek neatly groomed eyebrow hairs", "source": ["promptGallery"]},
+      {"id": "natural", "name_zh": "自然毛流", "prompt_zh": "眉毛保留自然毛流", "prompt_en": "natural visible eyebrow hair strokes", "source": ["promptGallery"]},
+      {"id": "feathered", "name_zh": "羽毛感", "prompt_zh": "眉毛呈轻柔羽毛感毛流", "prompt_en": "soft feathered eyebrows with separated hair strokes", "source": ["promptGallery"]},
+      {"id": "bushy", "name_zh": "蓬松浓密", "prompt_zh": "眉毛蓬松浓密，单根毛发可见", "prompt_en": "bushy eyebrows with visible individual hairs", "source": ["attributePrompts"]},
+      {"id": "unruly", "name_zh": "明显凌乱", "prompt_zh": "眉毛毛流明显凌乱不规则", "prompt_en": "unruly eyebrows with irregular hair directions", "source": ["promptGallery"]}
+    ]},
+    {"id": "brow_color", "block": "FEATURES", "section": "brow", "name_zh": "眉毛颜色", "options": [
+      {"id": "black", "name_zh": "黑色", "prompt_zh": "眉毛呈黑色", "prompt_en": "black eyebrows", "source": ["kimBrow2023"]},
+      {"id": "gray_black", "name_zh": "灰黑", "prompt_zh": "眉毛呈灰黑色", "prompt_en": "soft gray-black eyebrows", "source": ["kimBrow2023"]},
+      {"id": "dark_brown", "name_zh": "深棕", "prompt_zh": "眉毛呈深棕色", "prompt_en": "dark brown eyebrows", "source": ["kimBrow2023"]},
+      {"id": "brown", "name_zh": "棕色", "prompt_zh": "眉毛呈棕色", "prompt_en": "brown eyebrows", "source": ["kimBrow2023"]},
+      {"id": "light_brown", "name_zh": "浅棕", "prompt_zh": "眉毛呈浅棕色", "prompt_en": "light brown eyebrows", "source": ["kimBrow2023"]},
+      {"id": "golden", "name_zh": "金棕", "prompt_zh": "眉毛呈金棕色", "prompt_en": "golden brown eyebrows", "source": ["kimBrow2023"]},
+      {"id": "gray_white", "name_zh": "灰白", "prompt_zh": "眉毛呈灰白色", "prompt_en": "gray-white eyebrows", "source": ["kimBrow2023"]}
+    ]},
+    {"id": "brow_arch_height", "block": "FEATURES", "section": "brow_advanced", "name_zh": "眉峰高度", "options": [
+      {"id": "low", "name_zh": "低平", "prompt_zh": "眉峰高度低平", "prompt_en": "a low eyebrow arch", "source": ["kimBrow2023"]},
+      {"id": "medium", "name_zh": "中等", "prompt_zh": "眉峰高度中等", "prompt_en": "a moderately raised eyebrow arch", "source": ["kimBrow2023"]},
+      {"id": "high", "name_zh": "高弓", "prompt_zh": "眉峰形成高弓", "prompt_en": "a high eyebrow arch", "source": ["havenBrow"]}
+    ]},
+    {"id": "brow_arch_position", "block": "FEATURES", "section": "brow_advanced", "name_zh": "眉峰位置", "options": [
+      {"id": "medial", "name_zh": "偏内", "prompt_zh": "眉峰位置偏内", "prompt_en": "a medially placed eyebrow arch", "source": ["havenBrow"]},
+      {"id": "center", "name_zh": "中央偏外", "prompt_zh": "眉峰位于中央偏外", "prompt_en": "an eyebrow arch just lateral to the center", "source": ["havenBrow"]},
+      {"id": "lateral", "name_zh": "明显偏外", "prompt_zh": "眉峰位置明显偏外", "prompt_en": "a laterally placed eyebrow arch", "source": ["havenBrow"]}
+    ]},
+    {"id": "brow_head", "block": "FEATURES", "section": "brow_advanced", "name_zh": "眉头形态", "options": [
+      {"id": "soft", "name_zh": "柔和渐变", "prompt_zh": "眉头柔和淡入", "prompt_en": "softly diffused inner eyebrow ends", "source": ["havenBrow"]},
+      {"id": "rounded", "name_zh": "圆润", "prompt_zh": "眉头轮廓圆润", "prompt_en": "rounded inner eyebrow ends", "source": ["havenBrow"]},
+      {"id": "square", "name_zh": "方钝", "prompt_zh": "眉头轮廓方钝", "prompt_en": "square blunt inner eyebrow ends", "source": ["havenBrow"]},
+      {"id": "sharp", "name_zh": "清楚锐利", "prompt_zh": "眉头轮廓清楚锐利", "prompt_en": "sharply defined inner eyebrow ends", "source": ["havenBrow"]}
+    ]},
+    {"id": "brow_tail_direction", "block": "FEATURES", "section": "brow_advanced", "name_zh": "眉尾方向", "options": [
+      {"id": "down", "name_zh": "下斜", "prompt_zh": "眉尾向下倾斜", "prompt_en": "downward-sloping eyebrow tails", "source": ["kimBrow2023"]},
+      {"id": "level", "name_zh": "水平", "prompt_zh": "眉尾接近水平", "prompt_en": "nearly level eyebrow tails", "source": ["kimBrow2023"]},
+      {"id": "slight_up", "name_zh": "微上扬", "prompt_zh": "眉尾轻微上扬", "prompt_en": "slightly lifted eyebrow tails", "source": ["kimBrow2023"]},
+      {"id": "up", "name_zh": "明显上扬", "prompt_zh": "眉尾明显上扬", "prompt_en": "strongly upswept eyebrow tails", "source": ["kimBrow2023"]}
+    ]},
+    {"id": "brow_tail_shape", "block": "FEATURES", "section": "brow_advanced", "name_zh": "眉尾收束", "options": [
+      {"id": "tapered", "name_zh": "细长渐尖", "prompt_zh": "眉尾细长并逐渐收尖", "prompt_en": "finely tapered eyebrow tails", "source": ["havenBrow"]},
+      {"id": "soft_point", "name_zh": "柔和尖尾", "prompt_zh": "眉尾柔和收尖", "prompt_en": "softly pointed eyebrow tails", "source": ["havenBrow"]},
+      {"id": "blunt", "name_zh": "圆钝", "prompt_zh": "眉尾圆钝", "prompt_en": "blunt rounded eyebrow tails", "source": ["havenBrow"]},
+      {"id": "sharp", "name_zh": "锐利", "prompt_zh": "眉尾收束锐利", "prompt_en": "sharply defined eyebrow tails", "source": ["havenBrow"]}
+    ]},
+    {"id": "brow_length", "block": "FEATURES", "section": "brow_advanced", "name_zh": "眉毛长度", "options": [
+      {"id": "short", "name_zh": "短", "prompt_zh": "眉毛整体较短", "prompt_en": "short eyebrows", "source": ["kimBrow2023"]},
+      {"id": "medium", "name_zh": "适中", "prompt_zh": "眉毛长度适中", "prompt_en": "medium-length eyebrows", "source": ["kimBrow2023"]},
+      {"id": "long", "name_zh": "长", "prompt_zh": "眉毛整体较长", "prompt_en": "long eyebrows", "source": ["kimBrow2023"]},
+      {"id": "extended", "name_zh": "明显延长", "prompt_zh": "眉毛明显向外延长", "prompt_en": "extended eyebrows with elongated tails", "source": ["kimBrow2023"]}
+    ]},
+    {"id": "brow_spacing", "block": "FEATURES", "section": "brow_advanced", "name_zh": "眉间距", "options": [
+      {"id": "close", "name_zh": "较窄", "prompt_zh": "两侧眉头间距较窄", "prompt_en": "closely spaced eyebrows", "source": ["gaoPeriocular2024"]},
+      {"id": "average", "name_zh": "适中", "prompt_zh": "两侧眉头间距适中", "prompt_en": "average eyebrow spacing", "source": ["gaoPeriocular2024"]},
+      {"id": "wide", "name_zh": "较宽", "prompt_zh": "两侧眉头间距较宽", "prompt_en": "widely spaced eyebrows", "source": ["gaoPeriocular2024"]}
+    ]},
+    {"id": "brow_eye_distance", "block": "FEATURES", "section": "brow_advanced", "name_zh": "眉眼间距", "options": [
+      {"id": "close", "name_zh": "较近", "prompt_zh": "眉眼间距较近", "prompt_en": "a short eyebrow-to-eye distance", "source": ["gaoPeriocular2024"]},
+      {"id": "average", "name_zh": "适中", "prompt_zh": "眉眼间距适中", "prompt_en": "an average eyebrow-to-eye distance", "source": ["gaoPeriocular2024"]},
+      {"id": "wide", "name_zh": "较宽", "prompt_zh": "眉眼间距较宽", "prompt_en": "a wide eyebrow-to-eye distance", "source": ["gaoPeriocular2024"]}
+    ]},
+    {"id": "brow_symmetry", "block": "FEATURES", "section": "brow_advanced", "name_zh": "眉毛对称性", "options": [
+      {"id": "symmetric", "name_zh": "基本对称", "prompt_zh": "两侧眉毛基本对称", "prompt_en": "nearly symmetrical eyebrows", "source": ["kimBrow2023"]},
+      {"id": "natural", "name_zh": "自然轻差", "prompt_zh": "两侧眉毛保留自然轻微差异", "prompt_en": "subtle natural asymmetry between the eyebrows", "source": ["kimBrow2023"]},
+      {"id": "noticeable", "name_zh": "明显差异", "prompt_zh": "两侧眉毛有明显形态差异", "prompt_en": "noticeably asymmetrical eyebrows", "source": ["kimBrow2023"]}
+    ]},
+    {"id": "eyelid_crease", "block": "FEATURES", "section": "eye", "name_zh": "上眼睑皱褶", "options": [
+      {"id": "monolid", "name_zh": "单眼皮／无可见皱褶", "prompt_zh": "上眼睑无可见皱褶", "prompt_en": "no visible upper eyelid crease", "source": ["asianEyelid2015"]},
+      {"id": "low", "name_zh": "低位内折／内双", "prompt_zh": "上眼睑为低位内折的内双形态", "prompt_en": "a low nasally tapered eyelid crease", "source": ["asianEyelid2015"]},
+      {"id": "infold", "name_zh": "内折型双眼皮", "prompt_zh": "上眼睑呈内折型双眼皮", "prompt_en": "a subtle infold double eyelid crease", "source": ["asianEyelid2015"]},
+      {"id": "onfold", "name_zh": "中间过渡型", "prompt_zh": "上眼睑皱褶呈中间过渡形态", "prompt_en": "an on-fold eyelid crease following the inner corner fold", "source": ["asianEyelid2015"]},
+      {"id": "outfold", "name_zh": "平行外折型", "prompt_zh": "上眼睑呈清楚的平行外折型双眼皮", "prompt_en": "a well-defined parallel outfold eyelid crease", "source": ["asianEyelid2015"]}
+    ]},
+    {"id": "eyelash_style", "block": "FEATURES", "section": "eye", "name_zh": "睫毛形态", "options": [
+      {"id": "short_natural", "name_zh": "短而自然", "prompt_zh": "睫毛短而自然", "prompt_en": "short natural eyelashes", "source": ["promptGallery"]},
+      {"id": "straight_down", "name_zh": "直而下垂", "prompt_zh": "睫毛较直并自然下垂", "prompt_en": "straight downward-pointing eyelashes", "source": ["promptGallery"]},
+      {"id": "long_curl", "name_zh": "长而柔卷", "prompt_zh": "睫毛长而柔和卷曲", "prompt_en": "long softly curled upper eyelashes", "source": ["promptGallery"]},
+      {"id": "dense_lifted", "name_zh": "浓密上翘", "prompt_zh": "睫毛浓密并向上翘起", "prompt_en": "dense lifted eyelashes with a clear upward curl", "source": ["promptGallery"]},
+      {"id": "outer_accent", "name_zh": "外侧加长", "prompt_zh": "睫毛在外眼角区域加长", "prompt_en": "eyelashes with extended length at the outer corners", "source": ["promptGallery"]}
+    ]},
+    {"id": "epicanthal_fold", "block": "FEATURES", "section": "eye_advanced", "name_zh": "内眦赘皮", "options": [
+      {"id": "none", "name_zh": "无", "prompt_zh": "内眼角无明显赘皮遮盖", "prompt_en": "no visible epicanthal fold", "source": ["asianEyelid2015"]},
+      {"id": "mild", "name_zh": "轻度", "prompt_zh": "内眼角有轻度赘皮", "prompt_en": "a mild epicanthal fold partially covering the inner corner", "source": ["asianEyelid2015"]},
+      {"id": "moderate", "name_zh": "中度", "prompt_zh": "内眼角有中度赘皮遮盖", "prompt_en": "a moderate epicanthal fold covering part of the inner corner", "source": ["asianEyelid2015"]},
+      {"id": "prominent", "name_zh": "明显", "prompt_zh": "内眼角赘皮明显", "prompt_en": "a prominent epicanthal fold covering the inner corner", "source": ["asianEyelid2015"]}
+    ]},
+    {"id": "eye_opening_height", "block": "FEATURES", "section": "eye_advanced", "name_zh": "睑裂高度", "options": [
+      {"id": "narrow", "name_zh": "较窄", "prompt_zh": "睑裂高度较窄", "prompt_en": "a narrow palpebral fissure height", "source": ["gaoPeriocular2024"]},
+      {"id": "medium", "name_zh": "适中", "prompt_zh": "睑裂高度适中", "prompt_en": "an average palpebral fissure height", "source": ["gaoPeriocular2024"]},
+      {"id": "wide", "name_zh": "较宽", "prompt_zh": "睑裂高度较宽", "prompt_en": "a wide palpebral fissure height", "source": ["gaoPeriocular2024"]},
+      {"id": "very_wide", "name_zh": "很宽", "prompt_zh": "睑裂高度很宽", "prompt_en": "a very wide palpebral fissure height", "source": ["gaoPeriocular2024"]}
+    ]},
+    {"id": "lower_lid_fullness", "block": "FEATURES", "section": "eye_advanced", "name_zh": "下睑饱满度", "options": [
+      {"id": "none", "name_zh": "无明显卧蚕", "prompt_zh": "下睑无明显卧蚕隆起", "prompt_en": "no prominent lower eyelid fullness", "source": ["gaoPeriocular2024"]},
+      {"id": "subtle", "name_zh": "轻微卧蚕", "prompt_zh": "下睑有轻微卧蚕", "prompt_en": "subtle natural fullness beneath the lower lash line", "source": ["gaoPeriocular2024"]},
+      {"id": "prominent", "name_zh": "明显卧蚕", "prompt_zh": "下睑卧蚕明显", "prompt_en": "pronounced lower eyelid fullness beneath the lash line", "source": ["gaoPeriocular2024"]}
+    ]},
+    {"id": "scleral_show", "block": "FEATURES", "section": "eye_advanced", "name_zh": "眼白露出", "options": [
+      {"id": "none", "name_zh": "正常", "prompt_zh": "眼睑自然贴合，无额外眼白露出", "prompt_en": "no extra scleral show with a natural fit", "source": ["goodskinEyes"]},
+      {"id": "lower", "name_zh": "下方可见", "prompt_zh": "眼睛下方可见少量眼白", "prompt_en": "a small amount of visible sclera along the lower edge of the eyes", "source": ["goodskinEyes"]},
+      {"id": "upper_lower", "name_zh": "上下均可见", "prompt_zh": "眼睛上下方均可见眼白", "prompt_en": "visible sclera along both the upper and lower edges of the eyes", "source": ["goodskinEyes"]}
+    ]},
+    {"id": "iris_size", "block": "FEATURES", "section": "eye_advanced", "name_zh": "虹膜大小", "options": [
+      {"id": "small", "name_zh": "偏小", "prompt_zh": "虹膜在睑裂中占比偏小", "prompt_en": "relatively small irises within the eye openings", "source": ["gaoPeriocular2024"]},
+      {"id": "medium", "name_zh": "适中", "prompt_zh": "虹膜在睑裂中占比适中", "prompt_en": "average-sized irises within the eye openings", "source": ["gaoPeriocular2024"]},
+      {"id": "large", "name_zh": "偏大", "prompt_zh": "虹膜在睑裂中占比偏大", "prompt_en": "large irises occupying much of the eye openings", "source": ["gaoPeriocular2024"]}
+    ]},
+    {"id": "limbal_ring", "block": "FEATURES", "section": "eye_advanced", "name_zh": "虹膜边缘", "options": [
+      {"id": "soft", "name_zh": "柔和", "prompt_zh": "虹膜边缘柔和", "prompt_en": "a soft subtle limbal ring", "source": ["promptGallery"]},
+      {"id": "natural", "name_zh": "自然深色环", "prompt_zh": "虹膜带自然深色边缘环", "prompt_en": "a natural dark limbal ring", "source": ["promptGallery"]},
+      {"id": "strong", "name_zh": "明显深色环", "prompt_zh": "虹膜深色边缘环明显", "prompt_en": "a pronounced dark limbal ring", "source": ["promptGallery"]}
+    ]},
+    {"id": "iris_pattern", "block": "FEATURES", "section": "eye_advanced", "name_zh": "虹膜纹理", "options": [
+      {"id": "uniform", "name_zh": "均匀", "prompt_zh": "虹膜纹理较均匀", "prompt_en": "a relatively uniform iris pattern", "source": ["promptGallery"]},
+      {"id": "fine_radial", "name_zh": "细放射纹", "prompt_zh": "虹膜带细放射状纹理", "prompt_en": "fine radial iris fibers", "source": ["promptGallery"]},
+      {"id": "crypts", "name_zh": "放射纹与隐窝", "prompt_zh": "虹膜带明显放射纹与隐窝", "prompt_en": "detailed radial iris fibers with visible crypts", "source": ["promptGallery"]},
+      {"id": "multicolor", "name_zh": "多色混合", "prompt_zh": "虹膜呈自然多色混合纹理", "prompt_en": "a naturally variegated multicolor iris pattern", "source": ["promptGallery"]}
+    ]},
+    {"id": "eye_symmetry", "block": "FEATURES", "section": "eye_advanced", "name_zh": "眼睛对称性", "options": [
+      {"id": "symmetric", "name_zh": "基本对称", "prompt_zh": "双眼形态基本对称", "prompt_en": "nearly symmetrical eyes", "source": ["gaoPeriocular2024"]},
+      {"id": "natural", "name_zh": "自然轻差", "prompt_zh": "双眼保留自然轻微差异", "prompt_en": "subtle natural asymmetry between the eyes", "source": ["gaoPeriocular2024"]},
+      {"id": "noticeable", "name_zh": "明显差异", "prompt_zh": "双眼形态有明显差异", "prompt_en": "noticeably asymmetrical eyes", "source": ["gaoPeriocular2024"]}
+    ]}
+  ],
+  "brow_presets": [
+    {"id": "standard", "name_zh": "标准柔弧眉", "bindings": {"brow_shape": "soft_angled", "brow_arch_height": "medium", "brow_arch_position": "lateral", "brow_head": "soft", "brow_tail_direction": "level", "brow_tail_shape": "tapered", "brow_length": "medium", "brow_thickness": "medium", "brow_density": "medium", "brow_texture": "natural", "brow_color": "dark_brown", "brow_eye_distance": "average"}},
+    {"id": "straight", "name_zh": "一字平直眉", "bindings": {"brow_shape": "straight", "brow_arch_height": "low", "brow_tail_direction": "level", "brow_tail_shape": "soft_point", "brow_length": "medium", "brow_thickness": "thick", "brow_density": "medium", "brow_texture": "natural", "brow_color": "gray_black"}},
+    {"id": "willow", "name_zh": "柳叶眉", "bindings": {"brow_shape": "soft_angled", "brow_arch_height": "medium", "brow_head": "soft", "brow_tail_direction": "slight_up", "brow_tail_shape": "tapered", "brow_length": "long", "brow_thickness": "fine", "brow_density": "medium", "brow_texture": "sleek", "brow_color": "gray_black"}},
+    {"id": "sword", "name_zh": "剑眉", "bindings": {"brow_shape": "upswept", "brow_arch_height": "high", "brow_arch_position": "lateral", "brow_head": "square", "brow_tail_direction": "up", "brow_tail_shape": "sharp", "brow_length": "long", "brow_thickness": "thick", "brow_density": "dense", "brow_texture": "sleek", "brow_color": "black"}},
+    {"id": "crescent", "name_zh": "新月眉", "bindings": {"brow_shape": "rounded", "brow_arch_height": "high", "brow_head": "soft", "brow_tail_direction": "down", "brow_tail_shape": "tapered", "brow_length": "medium", "brow_thickness": "fine", "brow_density": "medium", "brow_texture": "sleek", "brow_color": "dark_brown"}},
+    {"id": "distant", "name_zh": "远山眉", "bindings": {"brow_shape": "soft_angled", "brow_arch_height": "low", "brow_head": "soft", "brow_tail_direction": "level", "brow_tail_shape": "tapered", "brow_length": "extended", "brow_thickness": "fine", "brow_density": "sparse", "brow_texture": "feathered", "brow_color": "gray_black"}},
+    {"id": "wild", "name_zh": "野生眉", "bindings": {"brow_shape": "soft_angled", "brow_head": "soft", "brow_tail_shape": "soft_point", "brow_thickness": "thick", "brow_density": "dense", "brow_texture": "bushy", "brow_color": "dark_brown"}},
+    {"id": "high_arch", "name_zh": "欧式高挑眉", "bindings": {"brow_shape": "hard_angled", "brow_arch_height": "high", "brow_arch_position": "lateral", "brow_head": "sharp", "brow_tail_direction": "down", "brow_tail_shape": "sharp", "brow_thickness": "medium", "brow_density": "medium", "brow_texture": "sleek"}}
+  ],
+  "eye_presets": [
+    {"id": "almond", "name_zh": "杏眼", "bindings": {"eye_shape": "almond", "eye_size": "medium", "eye_tilt": "level", "eye_canthus": "pointed", "eye_lid_coverage": "natural", "eyelid_crease": "infold", "eye_opening_height": "medium", "eye_undereye": "natural", "scleral_show": "none"}},
+    {"id": "round", "name_zh": "圆眼／荔枝眼", "bindings": {"eye_shape": "large_round", "eye_size": "large", "eye_tilt": "level", "eye_canthus": "rounded", "eye_lid_coverage": "natural", "eyelid_crease": "outfold", "eye_opening_height": "wide", "eye_undereye": "curved", "scleral_show": "lower"}},
+    {"id": "danfeng", "name_zh": "丹凤眼", "bindings": {"eye_shape": "long", "eye_size": "medium", "eye_tilt": "upturned", "eye_canthus": "pointed_downturned", "eye_lid_coverage": "slight", "eyelid_crease": "low", "eye_opening_height": "narrow", "scleral_show": "none"}},
+    {"id": "willow", "name_zh": "柳叶眼", "bindings": {"eye_shape": "long", "eye_size": "medium", "eye_tilt": "slight_upturned", "eye_canthus": "pointed", "eye_lid_coverage": "natural", "eyelid_crease": "infold", "eye_opening_height": "narrow", "eye_undereye": "curved"}},
+    {"id": "peach", "name_zh": "桃花眼", "bindings": {"eye_shape": "almond", "eye_size": "medium", "eye_tilt": "slight_upturned", "eye_canthus": "pointed", "eye_lid_coverage": "natural", "eyelid_crease": "outfold", "eye_opening_height": "medium", "eye_undereye": "curved", "lower_lid_fullness": "subtle", "eyelash_style": "long_curl"}},
+    {"id": "fox", "name_zh": "狐狸眼", "bindings": {"eye_shape": "long", "eye_size": "medium", "eye_tilt": "upturned", "eye_canthus": "pointed_downturned", "eye_lid_coverage": "slight", "eyelid_crease": "low", "eye_opening_height": "narrow", "epicanthal_fold": "mild", "eyelash_style": "outer_accent"}},
+    {"id": "droopy", "name_zh": "下垂眼", "bindings": {"eye_shape": "round", "eye_size": "medium", "eye_tilt": "downturned", "eye_canthus": "rounded", "eye_lid_coverage": "natural", "eyelid_crease": "infold", "eye_opening_height": "medium", "eye_undereye": "curved"}},
+    {"id": "hunter", "name_zh": "猎手眼", "bindings": {"eye_shape": "long", "eye_size": "medium", "eye_tilt": "slight_upturned", "eye_canthus": "pointed", "eye_lid_coverage": "slight", "eyelid_crease": "low", "eye_opening_height": "narrow", "eye_socket": "deep", "brow_projection": "prominent", "eye_undereye": "natural"}}
+  ]
+}
