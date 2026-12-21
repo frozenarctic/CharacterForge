@@ -13,7 +13,8 @@
     "短刘海",
     "微厚刘海",
     "无刘海",
-    "露额"
+    "露额",
+    "括号刘海"
    ]
   },
   {
@@ -44,7 +45,10 @@
     "芭比卷",
     "螺旋卷",
     "密集小卷",
-    "蓬松"
+    "蓬松",
+    "纹理烫",
+    "摩根烫",
+    "锡纸烫"
    ]
   },
   {
@@ -66,7 +70,11 @@
     "圆寸",
     "板寸",
     "平顶",
-    "精灵短发"
+    "精灵短发",
+    "法式短发",
+    "前刺",
+    "飞机头",
+    "蓬巴杜"
    ]
   },
   {
@@ -138,7 +146,11 @@
     "横八字髻",
     "发簪",
     "交叠",
-    "港风"
+    "港风",
+    "背头",
+    "油头",
+    "脏辫",
+    "爆炸头"
    ]
   }
  ],
@@ -7504,6 +7516,595 @@
    "prompt_en": "Medium chestnut hair with wispy bangs and curled tendrils by the ears. Gather the top third into one loose round bun high at the back. Wrap a strand around its base and let fine wisps escape. The remaining hair falls in small rippling waves just past the shoulders.",
    "preview": "images/hair/modern/thumbs/235.webp",
    "original": "images/hair/modern/originals/235.png"
+  },
+  {
+   "id": 236,
+   "name_zh": "渐变短发",
+   "name_en": "Taper Fade Short Hair",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "渐变",
+    "层次",
+    "无刘海",
+    "露额"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "无刘海",
+     "露额"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "渐变",
+     "层次"
+    ],
+    "style": [],
+    "other": []
+   },
+   "prompt_zh": "自然黑色男士渐变短发，两侧与后颈从贴近皮肤的极短长度向上柔和过渡，顶部保留约三到四厘米的短发层次，发丝顺着头型向前上方自然铺展，发际线与鬓角干净利落，整体轮廓紧凑清爽，发丝质感真实自然。",
+   "prompt_en": "Natural black men's taper fade short hair, sides and nape closely faded from near-skin length and blending smoothly upward into slightly longer hair on top, about three to four centimeters long on top with soft layered texture brushed slightly forward, clean hairline and neatly trimmed sideburns, compact crisp silhouette, realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/236.webp",
+   "original": "images/hair/modern/originals/236.png"
+  },
+  {
+   "id": 237,
+   "name_zh": "法式短发",
+   "name_en": "French Crop",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "法式短发",
+    "齐刘海",
+    "碎剪",
+    "渐变"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "齐刘海"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "法式短发",
+     "碎剪",
+     "渐变"
+    ],
+    "style": [],
+    "other": []
+   },
+   "prompt_zh": "自然黑色男士法式短发，两侧与后颈推短并柔和渐变，顶部头发碎剪出细密层次，短齐刘海横向覆盖额头上部，刘海边缘整齐而略带碎发感，顶部发丝自然向前铺落，整体呈干净的短圆形轮廓，发丝质感真实自然。",
+   "prompt_en": "Natural black men's French crop, sides and nape cut short with a soft fade, top hair textured and choppy with short straight-across fringe brushing the upper forehead, clean slightly piecey fringe edge, top strands falling naturally forward, neat rounded short silhouette, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/237.webp",
+   "original": "images/hair/modern/originals/237.png"
+  },
+  {
+   "id": 238,
+   "name_zh": "美式前刺",
+   "name_en": "Textured Spiky Short Hair",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "前刺",
+    "碎剪",
+    "无刘海",
+    "露额"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "无刘海",
+     "露额"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [
+     "前刺",
+     "碎剪"
+    ],
+    "style": [],
+    "other": []
+   },
+   "prompt_zh": "自然黑色男士美式前刺短发，两侧推短利落，顶部短发保留约四到五厘米长度，发丝向上抓起并略向前倾，形成一束束清晰的短刺状纹理，额头完全露出，整体轮廓精神利落，发丝质感真实自然。",
+   "prompt_en": "Natural black men's textured spiky short hair, short cropped sides, top hair about four to five centimeters long styled upward with a slight forward lean into defined short spiky strands, fully exposed forehead, sharp energetic silhouette, realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/238.webp",
+   "original": "images/hair/modern/originals/238.png"
+  },
+  {
+   "id": 239,
+   "name_zh": "飞机头",
+   "name_en": "Quiff",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "飞机头",
+    "蓬松",
+    "露额"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [
+     "飞机头"
+    ],
+    "style": [],
+    "other": []
+   },
+   "prompt_zh": "自然黑色男士飞机头，两侧与后颈推短，顶部和前额头发向上并向斜前方吹起，形成高于头顶的饱满立体发束，发根蓬松有支撑力，前额完全露出，整体轮廓向上延伸，发丝质感真实自然。",
+   "prompt_en": "Natural black men's quiff haircut, short sides and nape, top and front hair lifted upward and slightly forward into a voluminous elevated shape above the crown, roots full of lift, fully exposed forehead, upward-extending silhouette, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/239.webp",
+   "original": "images/hair/modern/originals/239.png"
+  },
+  {
+   "id": 240,
+   "name_zh": "大背头",
+   "name_en": "Slicked-Back Hair",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "背头",
+    "后梳",
+    "露额",
+    "无明显分缝"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [
+     "无明显分缝"
+    ],
+    "curl": [],
+    "cut": [],
+    "style": [],
+    "other": [
+     "背头",
+     "后梳"
+    ]
+   },
+   "prompt_zh": "自然黑色男士大背头，全部头发向后梳拢并贴合头型，露出饱满额头，发丝带有整齐的梳理纹理与轻微定型光泽，两侧与后脑收束利落，整体线条向后延伸，发丝质感真实自然。",
+   "prompt_en": "Natural black men's slicked-back hair, all hair combed back close to the head with a smooth pomade sheen and orderly comb lines, fully exposed forehead, neat sides and back, sleek backward-flowing silhouette, realistic individual strands.",
+   "preview": "images/hair/modern/thumbs/240.webp",
+   "original": "images/hair/modern/originals/240.png"
+  },
+  {
+   "id": 241,
+   "name_zh": "侧分油头",
+   "name_en": "Side-Part Pomade Hair",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "油头",
+    "侧分",
+    "后梳",
+    "露额"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [],
+    "cut": [],
+    "style": [],
+    "other": [
+     "油头",
+     "后梳"
+    ]
+   },
+   "prompt_zh": "自然黑色男士侧分油头，头发沿清晰侧分线向两侧分开，较长一侧斜向后方梳贴并露出额头，另一侧收束服帖，发丝带有整齐梳纹和克制光泽，两侧修剪干净利落，整体轮廓利落整洁，发丝质感真实自然。",
+   "prompt_en": "Natural black men's side-part pomade hair, a clear side part dividing the hair, the longer side combed sleekly back and across with the forehead exposed, the other side neatly tucked, orderly comb lines with restrained sheen, cleanly trimmed sides, sleek polished silhouette, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/241.webp",
+   "original": "images/hair/modern/originals/241.png"
+  },
+  {
+   "id": 242,
+   "name_zh": "复古蓬巴杜",
+   "name_en": "Retro Pompadour",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "蓬巴杜",
+    "蓬松",
+    "露额",
+    "复古"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [
+     "蓬巴杜"
+    ],
+    "style": [],
+    "other": [
+     "复古"
+    ]
+   },
+   "prompt_zh": "自然黑色男士复古蓬巴杜，前额头发高高向上向后卷起形成饱满圆润的高耸发量，顶部发丝向后收拢，两侧推短干净，发际线清晰露出额头，整体轮廓高挺而富有复古感，发丝质感真实自然。",
+   "prompt_en": "Natural black men's retro pompadour, front hair swept high up and back into a full rounded raised volume, top hair smoothed backward, sides cleanly short, clear hairline and exposed forehead, tall voluminous vintage silhouette, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/242.webp",
+   "original": "images/hair/modern/originals/242.png"
+  },
+  {
+   "id": 243,
+   "name_zh": "中分括号刘海",
+   "name_en": "Center-Parted Curtain Bangs",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "括号刘海",
+    "中分",
+    "内扣",
+    "层次"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "括号刘海"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "内扣"
+    ],
+    "cut": [
+     "层次"
+    ],
+    "style": [],
+    "other": []
+   },
+   "prompt_zh": "自然黑色男士中分括号刘海，中分线清晰，两侧前发沿额头向内弯出对称的括号形弧度，露出额头中央，发尾柔和收拢，两侧头发自然垂落至耳侧并与顶部层次衔接，整体轮廓清爽柔和，发丝质感真实自然。",
+   "prompt_en": "Natural black men's center-parted curtain bangs, a clear center part with front sections curving inward along the forehead into symmetrical bracket shapes and exposing the center of the forehead, softly tucked ends, side hair falling naturally to the ears and blending with the layered top, clean soft silhouette, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/243.webp",
+   "original": "images/hair/modern/originals/243.png"
+  },
+  {
+   "id": 244,
+   "name_zh": "韩式侧分碎发",
+   "name_en": "Soft Korean Side-Part Fringe",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "侧分",
+    "碎刘海",
+    "碎剪",
+    "层次",
+    "蓬松"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [
+     "侧分"
+    ],
+    "curl": [
+     "蓬松"
+    ],
+    "cut": [
+     "碎剪",
+     "层次"
+    ],
+    "style": [],
+    "other": []
+   },
+   "prompt_zh": "自然黑色男士韩式侧分碎发，头发呈三七侧分，较轻薄的一侧刘海斜落额前并带细碎层次，另一侧向后收拢露出部分额头，顶部与两侧发丝柔和蓬松，发尾自然碎剪，整体轮廓清爽柔和，发丝质感真实自然。",
+   "prompt_en": "Natural black men's soft Korean side-part fringe, hair divided with a three-seven side part, a light layered fringe sweeping diagonally across the forehead on one side while the other side is tucked back to reveal part of the forehead, soft voluminous top and sides, naturally feathered ends, clean gentle silhouette, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/244.webp",
+   "original": "images/hair/modern/originals/244.png"
+  },
+  {
+   "id": 245,
+   "name_zh": "纹理烫短发",
+   "name_en": "Textured Perm Short Hair",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "纹理烫",
+    "微卷",
+    "蓬松",
+    "碎剪"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "纹理烫",
+     "微卷",
+     "蓬松"
+    ],
+    "cut": [
+     "碎剪"
+    ],
+    "style": [],
+    "other": []
+   },
+   "prompt_zh": "自然黑色男士纹理烫短发，顶部头发烫出柔和的S形与C形纹理，发束带有自然流向和空气感蓬松度，两侧修短利落，额前碎发略微起伏，整体轮廓轻盈有层次，发丝质感真实自然。",
+   "prompt_en": "Natural black men's textured perm short hair, top hair permed into soft S-shaped and C-shaped strands with natural flow and airy volume, neatly short sides, lightly rippling forehead strands, light layered silhouette, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/245.webp",
+   "original": "images/hair/modern/originals/245.png"
+  },
+  {
+   "id": 246,
+   "name_zh": "摩根烫碎盖",
+   "name_en": "Root-Perm Crop",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "摩根烫",
+    "碎盖",
+    "碎刘海",
+    "蓬松"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "摩根烫",
+     "蓬松"
+    ],
+    "cut": [
+     "碎盖"
+    ],
+    "style": [],
+    "other": []
+   },
+   "prompt_zh": "自然黑色男士摩根烫碎盖，发根烫后向上撑起，头顶轮廓蓬松饱满，碎盖刘海自然覆盖额头并保留少量发束间隙，两侧头发修短贴合，发尾细碎轻盈，整体轮廓立体圆润，发丝质感真实自然。",
+   "prompt_en": "Natural black men's root-perm crop, roots lifted after perming for a full rounded crown, textured crop fringe naturally covering the forehead with small strand separations, short close sides, fine light ends, dimensional rounded silhouette, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/246.webp",
+   "original": "images/hair/modern/originals/246.png"
+  },
+  {
+   "id": 247,
+   "name_zh": "锡纸烫短发",
+   "name_en": "Foil Perm Short Hair",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "锡纸烫",
+    "卷发",
+    "蓬松",
+    "碎刘海"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "锡纸烫",
+     "蓬松"
+    ],
+    "cut": [],
+    "style": [],
+    "other": [
+     "卷发"
+    ]
+   },
+   "prompt_zh": "自然黑色男士锡纸烫短发，顶部与刘海发束被烫成细束扭曲的小卷，纹理立体分明，发束之间空气感充足，两侧推短保持清爽，额前碎卷自然垂落，整体轮廓蓬松不规则，发丝质感真实自然。",
+   "prompt_en": "Natural black men's foil perm short hair, top and fringe strands twisted into thin crimped curls with crisp dimensional texture and airy spacing, short clean sides, small curls falling naturally over the forehead, fluffy irregular silhouette, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/247.webp",
+   "original": "images/hair/modern/originals/247.png"
+  },
+  {
+   "id": 248,
+   "name_zh": "男士羊毛卷",
+   "name_en": "Men's Wool Curls",
+   "gender": "male",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "羊毛卷",
+    "密集小卷",
+    "蓬松",
+    "卷发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "羊毛卷",
+     "密集小卷",
+     "蓬松"
+    ],
+    "cut": [],
+    "style": [],
+    "other": [
+     "卷发"
+    ]
+   },
+   "prompt_zh": "自然黑色男士羊毛卷中短发，全头密集小卷从发根蓬松撑起，卷束圆润清晰，长度及耳下至颈部，刘海与两侧卷发自然包裹头型，整体轮廓饱满蓬松，发丝质感真实自然。",
+   "prompt_en": "Natural black men's wool curl medium-short hair, dense small curls lifted from the roots with rounded defined curl clusters, length from below the ears to the neck, curls naturally framing the forehead and sides, full fluffy silhouette, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/248.webp",
+   "original": "images/hair/modern/originals/248.png"
+  },
+  {
+   "id": 249,
+   "name_zh": "日系中长碎发",
+   "name_en": "Japanese Medium Layered Hair",
+   "gender": "male",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "日系",
+    "层次",
+    "碎剪",
+    "碎刘海",
+    "微卷"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "碎刘海"
+    ],
+    "parting": [],
+    "curl": [
+     "微卷"
+    ],
+    "cut": [
+     "层次",
+     "碎剪"
+    ],
+    "style": [
+     "日系"
+    ],
+    "other": []
+   },
+   "prompt_zh": "自然深棕色男士日系中长碎发，长度至耳下与颈部，整体剪出轻盈多层次，顶部与两侧发丝柔和微卷并自然垂落，碎刘海轻薄遮额，发尾细碎灵动，后颈保留自然碎发，整体轮廓柔和带少年感，发丝质感真实自然。",
+   "prompt_en": "Natural dark brown men's Japanese medium-length layered hair, reaching from below the ears to the neck with light multi-layering, soft lightly wavy top and side strands falling naturally, thin wispy fringe over the forehead, finely textured ends, natural wisps at the nape, soft youthful silhouette, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/249.webp",
+   "original": "images/hair/modern/originals/249.png"
+  },
+  {
+   "id": 250,
+   "name_zh": "男士半扎丸子头",
+   "name_en": "Men's Half-Up Bun",
+   "gender": "male",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "半扎发",
+    "高丸子头",
+    "扎发",
+    "露额"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "露额"
+    ],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "style": [],
+    "other": [
+     "半扎发",
+     "高丸子头",
+     "扎发"
+    ]
+   },
+   "prompt_zh": "自然黑色男士半扎丸子头，头发长度及肩以下，上半部分头发向后上方拢起并盘成高丸子，下半部分长发自然垂落，额前完全露出，耳侧与后颈保留少量自然碎发，整体轮廓利落而随性，发丝质感真实自然。",
+   "prompt_en": "Natural black men's half-up bun, hair reaching below the shoulders with the upper section gathered up and back into a high bun, the lower length falling naturally down the back, fully exposed forehead, a few loose strands around the ears and nape, neat casual silhouette, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/250.webp",
+   "original": "images/hair/modern/originals/250.png"
+  },
+  {
+   "id": 251,
+   "name_zh": "男士披肩长发",
+   "name_en": "Men's Shoulder-Length Long Hair",
+   "gender": "male",
+   "length": "长发",
+   "tags": [
+    "长发",
+    "披发",
+    "直发",
+    "中分",
+    "无刘海"
+   ],
+   "tag_groups": {
+    "bangs": [
+     "无刘海"
+    ],
+    "parting": [
+     "中分"
+    ],
+    "curl": [
+     "直发"
+    ],
+    "cut": [],
+    "style": [
+     "披发"
+    ],
+    "other": []
+   },
+   "prompt_zh": "自然黑色男士披肩长发，头发长度及肩至锁骨下方，中分无刘海，发丝顺直自然垂落于两侧与后背，发尾平齐或轻微内收，整体轮廓修长简洁，发丝质感真实自然。",
+   "prompt_en": "Natural black men's shoulder-length long hair, reaching from the shoulders to just below the collarbones, center-parted with no bangs, straight strands falling naturally along both sides and down the back, blunt or slightly inward-curved ends, long clean silhouette, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/251.webp",
+   "original": "images/hair/modern/originals/251.png"
+  },
+  {
+   "id": 252,
+   "name_zh": "脏辫",
+   "name_en": "Dreadlocks",
+   "gender": "male",
+   "length": "中长发",
+   "tags": [
+    "中长发",
+    "脏辫",
+    "披发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [],
+    "cut": [],
+    "style": [
+     "披发"
+    ],
+    "other": [
+     "脏辫"
+    ]
+   },
+   "prompt_zh": "自然黑色男士脏辫，头发分成均匀的束状粗辫从头顶与两侧自然垂下，每条辫子紧密结实、粗细一致，长度及肩或胸前，发际线干净，整体轮廓厚实有分量，发丝质感真实自然。",
+   "prompt_en": "Natural black men's dreadlocks, hair divided into evenly sized thick rope-like locks hanging naturally from the crown and sides, each lock tight and consistent in thickness, length reaching the shoulders or chest, clean hairline, substantial weighty silhouette, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/252.webp",
+   "original": "images/hair/modern/originals/252.png"
+  },
+  {
+   "id": 253,
+   "name_zh": "爆炸头",
+   "name_en": "Afro",
+   "gender": "male",
+   "length": "短发",
+   "tags": [
+    "短发",
+    "爆炸头",
+    "密集小卷",
+    "蓬松",
+    "卷发"
+   ],
+   "tag_groups": {
+    "bangs": [],
+    "parting": [],
+    "curl": [
+     "密集小卷",
+     "蓬松"
+    ],
+    "cut": [],
+    "style": [],
+    "other": [
+     "爆炸头",
+     "卷发"
+    ]
+   },
+   "prompt_zh": "自然黑色男士爆炸头，紧密自然卷从头顶向四周蓬起，形成饱满圆润的圆形轮廓，卷发密度高且轮廓清晰，两侧与后颈自然收拢于圆形轮廓内，整体体积感突出，发丝质感真实自然。",
+   "prompt_en": "Natural black men's afro, tight natural curls expanding outward from the crown into a full rounded silhouette, dense clearly defined curls, sides and nape gathered into the round shape, strong volumetric presence, realistic hair texture.",
+   "preview": "images/hair/modern/thumbs/253.webp",
+   "original": "images/hair/modern/originals/253.png"
   }
  ],
  "unfiltered_tags": [
