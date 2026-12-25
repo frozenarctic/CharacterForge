@@ -1190,7 +1190,7 @@ console.log('PASS 头肩／表情删除体型姿势、单幅精简与多视图�
 
 run("state = freshState(); state.language = 'zh'; state.block = 'PRESENTATION'; render()");
 assert.strictEqual(run('D.presentation_spec.visual_styles.length'), 10);
-assert(run("document.getElementById('visualStylePromptPreview').value.includes('写实摄影')"));
+assert(run("document.getElementById('visualStylePromptPreview').value.includes('写实人像摄影')"));
 assert(run("document.getElementById('panel').innerHTML.indexOf('id=\"aspectRatio\"') < document.getElementById('panel').innerHTML.indexOf('id=\"visualStyle\"')"));
 assert(run("document.getElementById('panel').innerHTML.indexOf('id=\"visualStyle\"') < document.getElementById('panel').innerHTML.indexOf('id=\"backgroundType\"')"));
 run("setVisualStyle('anime'); renderOutput()");
@@ -1207,7 +1207,48 @@ assert(run('compileVisualStylePrompt()').includes('Q版'));
 assert(!run('renderCardPrompt()').includes('约7头身'));
 run("setVisualStyle('realistic'); renderOutput()");
 assert.strictEqual(run('state.proportionMode'), 'standard');
-assert(run('compileVisualStylePrompt()').includes('写实摄影'));
+assert(run('compileVisualStylePrompt()').includes('写实人像摄影'));
 assert.strictEqual(run('configJSON().presentation_settings.visualStyle'), 'realistic');
 assert.strictEqual(run('configJSON().presentation_settings.contentProfile'), 'compact');
+run("setVisualStyle('cinematic'); renderOutput()");
+assert(!run('compileVisualStylePrompt()').includes('35mm'));
+run("setVisualStyle('watercolor'); renderOutput()");
+assert(run('compileVisualStylePrompt()').includes('自然渗色'));
+assert(!run('compileVisualStylePrompt()').includes('保留可辨识'));
+run("setVisualStyle('anime'); renderOutput()");
+assert(run('compileVisualStylePrompt()').includes('避免3D CGI外观'));
+assert(!run('compileVisualStylePrompt()').includes('保持自然人体比例'));
+run("setVisualStyle('realistic'); renderOutput()");
 console.log('PASS 画面风格、插画镜头联动、Q版比例恢复与画幅后背景前顺序');
+
+
+run("state = freshState(); state.language = 'zh'; setLayout('single'); renderOutput()");
+const singlePrompt = run('renderCardPrompt()');
+assert(singlePrompt.startsWith('写实人像摄影'));
+assert(!singlePrompt.includes('\n\n'));
+assert(singlePrompt.split('\n').every(line => line.length > 0));
+assert.strictEqual((singlePrompt.match(/3:4/g) || []).length, 1);
+assert(!singlePrompt.includes('【画面风格】') && !singlePrompt.includes('【人物】') && !singlePrompt.includes('【景别与构图】') && !singlePrompt.includes('【背景与照明】'));
+run("Object.keys(state.promptPrefixes).forEach(key => { state.promptPrefixes[key] = true; }); renderOutput()");
+assert(!run('renderCardPrompt()').includes('\n\n'));
+assert(run('renderCardPrompt()').split('\n').every(line => line.length > 0));
+assert(run('renderCardPrompt()').includes('【画面风格】'));
+assert(run('renderCardPrompt()').includes('【人物】'));
+assert(run('renderCardPrompt()').includes('【景别与构图】'));
+assert(run('renderCardPrompt()').includes('【背景与照明】'));
+run("Object.keys(state.promptPrefixes).forEach(key => { state.promptPrefixes[key] = false; }); renderOutput()");
+assert.strictEqual(run('renderCardPrompt()'), singlePrompt);
+run("state.promptSectioned = false; renderOutput()");
+assert(!run('renderCardPrompt()').includes('\n\n'));
+assert.strictEqual(run('configJSON().presentation_settings.promptSectioned'), false);
+assert.strictEqual(run("JSON.stringify(configJSON().presentation_settings.promptPrefixes)"), '{"visualStyle":false,"identity":false,"framing":false,"backgroundLighting":false}');
+console.log('PASS 最终提示词前缀开关、分段显示与单幅画幅去重');
+
+run("state.promptSectioned = true; setLayout('five_panel'); renderOutput()");
+assert(run('renderCardPrompt()').startsWith('写实人像摄影'));
+assert(run('renderCardPrompt()').includes('等比四列幅视图'));
+assert.strictEqual((run('renderCardPrompt()').match(/16:9/g) || []).length, 1);
+run("setLayout('expression_six'); renderOutput()");
+assert(run('renderCardPrompt()').includes('2行3列共六个独立面板'));
+assert(!run('renderCardPrompt()').includes('自然站姿') && !run('renderCardPrompt()').includes('沙漏型'));
+console.log('PASS 多视图结构、表情结构与画幅只出现一次');

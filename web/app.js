@@ -29,6 +29,7 @@ function freshState() {
     composition: 'centered', aspectRatio: '3:4', lightPattern: 'front_soft',
     temperature: 'neutral_5600', layout: 'single', cardPurpose: 'production', visualStyle: 'realistic', visualStylePreviousProportion: '',
     backgroundType: 'color', backgroundColor: '#808080', backgroundImageMeta: null,
+    promptPrefixes: {visualStyle: false, identity: false, framing: false, backgroundLighting: false}, promptSectioned: true,
   };
 }
 let state = freshState();
@@ -56,6 +57,8 @@ if (state.visualStyle === 'chibi') state.proportionMode = 'chibi';
 state.backgroundColor = /^#[0-9a-fA-F]{6}$/.test(state.backgroundColor || '') ? state.backgroundColor.toUpperCase() : '#808080';
 state.backgroundType = state.backgroundType === 'image' && state.backgroundImageMeta ? 'image' : 'color';
 if (state.backgroundImageMeta && typeof state.backgroundImageMeta !== 'object') state.backgroundImageMeta = null;
+state.promptPrefixes = Object.assign({visualStyle: false, identity: false, framing: false, backgroundLighting: false}, state.promptPrefixes || {});
+state.promptSectioned = state.promptSectioned !== false;
 state.hairEra = state.hairEra === 'ancient' ? 'ancient' : 'modern';
 state.hairFilters = Object.assign({search: '', gender: 'all', length: 'all', tags: {}}, state.hairFilters || {});
 state.hairFilters.tags = state.hairFilters.tags && typeof state.hairFilters.tags === 'object' ? state.hairFilters.tags : {};
@@ -944,6 +947,7 @@ function compileLayoutPrompt(lang = state.language) {
   const variant = currentLayoutVariant();
   let text = specText(variant, lang);
   if (state.aspectRatio !== variant.aspect_ratio) text = text.replaceAll(variant.aspect_ratio, state.aspectRatio);
+  text = text.replace(/^一张\d+:\d+的/, '').replace(/^A \d+:\d+ /, '').replace(/^A single \d+:\d+ /, 'A single ');
   if (!isMultiLayout() && state.shotRange === 'full_body') {
     text += lang === 'zh'
       ? '全身构图必须从头顶到足底完整入镜，头顶、双手和双脚均不得被画面边缘或背景参考图裁切，人物四周保留适当留白。'
@@ -1063,15 +1067,33 @@ function renderViewPrompt(viewId, lang = state.language) {
   const core = styleAdjustedCore(compileGlobal(viewCompileMode(shot, angleId), lang, state.outputMode, profile), lang);
   return joinPrompt([core, compileVisualStylePrompt(lang), compileCameraPrompt(lang, viewId), compileBackgroundPrompt(lang), compileLightingPrompt(lang)], lang);
 }
-function renderCardPrompt(lang = state.language) {
+function compilePromptSections(lang = state.language) {
   const profile = promptContentProfile();
-  if (!isMultiLayout()) {
-    const view = viewSpec(state.selectedPanel);
-    const core = styleAdjustedCore(compileGlobal(viewCompileMode(state.shotRange || view.shot, state.angle || view.angle), lang, state.outputMode, profile), lang);
-    return joinPrompt([core, compileVisualStylePrompt(lang), compileLayoutPrompt(lang), compileCameraPrompt(lang, state.selectedPanel), compileBackgroundPrompt(lang), compileLightingPrompt(lang)], lang);
-  }
-  const core = styleAdjustedCore(compileGlobal('identity', lang, state.outputMode, profile), lang);
-  return joinPrompt([core, compileVisualStylePrompt(lang), compileLayoutPrompt(lang), compileCameraPrompt(lang), compileBackgroundPrompt(lang), compileLightingPrompt(lang)], lang);
+  const mode = isMultiLayout() ? 'identity' : viewCompileMode(state.shotRange || viewSpec(state.selectedPanel).shot, state.angle || viewSpec(state.selectedPanel).angle);
+  const identity = styleAdjustedCore(compileGlobal(mode, lang, state.outputMode, profile), lang);
+  const framing = joinPrompt([compileLayoutPrompt(lang), compileCameraPrompt(lang, state.selectedPanel)], lang);
+  const backgroundLighting = joinPrompt([compileBackgroundPrompt(lang), compileLightingPrompt(lang)], lang);
+  return [
+    {id: 'visualStyle', content: compileVisualStylePrompt(lang)},
+    {id: 'identity', content: identity},
+    {id: 'framing', content: framing},
+    {id: 'backgroundLighting', content: backgroundLighting},
+  ].filter(section => section.content);
+}
+function renderCardPrompt(lang = state.language) {
+  const labels = {
+    visualStyle: lang === 'zh' ? '画面风格' : 'Visual style',
+    identity: lang === 'zh' ? '人物' : 'Character',
+    framing: lang === 'zh' ? '景别与构图' : 'Framing and composition',
+    backgroundLighting: lang === 'zh' ? '背景与照明' : 'Background and lighting',
+  };
+  const sections = compilePromptSections(lang).map(section => ({
+    ...section,
+    content: state.promptPrefixes[section.id] ? `【${labels[section.id]}】\n${section.content}` : section.content,
+  }));
+  if (state.outputMode === 'tags') return sections.map(section => section.content).join(lang === 'zh' ? '，' : ', ');
+  if (state.promptSectioned) return sections.map(section => section.content).join('\n');
+  return sections.map(section => section.content).join(lang === 'zh' ? '' : ' ');
 }
 function withLanguage(lang, fn) {
   const previous = state.language;
@@ -2472,7 +2494,8 @@ function renderOutput() {
   $('promptWarnings').textContent = warnings.length ? `编译检查：\n${warnings.join('\n')}` : '';
   if (!singleViewIds().includes(state.selectedPanel)) state.selectedPanel = 'full_front';
   const profileLabels = {head: '头肩精简', compact: '单幅精简', expression: '表情精简', full: '完整设定'};
-  $('viewPrompts').innerHTML = `<section class="view-card"><div class="output-head"><label for="view-${state.selectedPanel}">最终角色卡提示词 · ${esc(currentLayout().name_zh)} · ${profileLabels[promptContentProfile()]}</label><button type="button" data-generate-card ${characterCardBusy ? 'disabled' : ''}>${characterCardBusy ? '正在生成…' : '生成角色卡'}</button></div><textarea id="view-${state.selectedPanel}" data-view-prompt="${state.selectedPanel}" rows="7" spellcheck="false"></textarea><div id="characterCardResult">${renderCharacterCardResult()}</div></section>`;
+  const prefixControls = `<div class="prompt-prefix-controls"><span>提示词前缀</span>${[['visualStyle', '画面风格'], ['identity', '人物'], ['framing', '景别与构图'], ['backgroundLighting', '背景与照明']].map(([id, label]) => `<label><input type="checkbox" data-prefix="${id}" ${state.promptPrefixes[id] ? 'checked' : ''}>${label}</label>`).join('')}<label><input id="promptSectioned" type="checkbox" ${state.promptSectioned ? 'checked' : ''}>分段显示</label></div>`;
+  $('viewPrompts').innerHTML = `<section class="view-card"><div class="output-head"><label for="view-${state.selectedPanel}">最终角色卡提示词 · ${esc(currentLayout().name_zh)} · ${profileLabels[promptContentProfile()]}</label><button type="button" data-generate-card ${characterCardBusy ? 'disabled' : ''}>${characterCardBusy ? '正在生成…' : '生成角色卡'}</button></div>${prefixControls}<textarea id="view-${state.selectedPanel}" data-view-prompt="${state.selectedPanel}" rows="7" spellcheck="false"></textarea><div id="characterCardResult">${renderCharacterCardResult()}</div></section>`;
   $(`view-${state.selectedPanel}`).value = renderCardPrompt();
   save();
 }
@@ -2520,6 +2543,7 @@ function configJSON() {
       depth: state.depth, focus: state.focus, cameraHeight: state.cameraHeight, composition: state.composition,
       aspectRatio: state.aspectRatio, lightPattern: state.lightPattern, temperature: state.temperature,
       layout: state.layout, cardPurpose: state.cardPurpose, visualStyle: state.visualStyle, contentProfile: promptContentProfile(),
+      promptPrefixes: state.promptPrefixes, promptSectioned: state.promptSectioned,
       background: {type: state.backgroundType, color: state.backgroundColor, imageMeta: state.backgroundImageMeta, imageData: state.backgroundType === 'image' ? backgroundImageData : ''},
     },
     card_prompt: {zh: withLanguage('zh', () => renderCardPrompt('zh')), en: withLanguage('en', () => renderCardPrompt('en'))},
@@ -2750,6 +2774,18 @@ $('viewPrompts').addEventListener('input', event => {
   if (!panel) return;
   const value = Number(input.value);
   if (Number.isFinite(value)) panel.crop[input.dataset.cropKey] = Math.min(1, Math.max(0, value / 100));
+});
+$('viewPrompts').addEventListener('change', event => {
+  const prefix = event.target.closest('[data-prefix]');
+  if (prefix) {
+    state.promptPrefixes[prefix.dataset.prefix] = prefix.checked;
+    renderOutput();
+    return;
+  }
+  if (event.target.id === 'promptSectioned') {
+    state.promptSectioned = event.target.checked;
+    renderOutput();
+  }
 });
 $('copyGlobal').onclick = () => copyText($('globalPrompt').value, '锁定段已复制');
 if ($('hairImageClose')) $('hairImageClose').onclick = closeHairImageModal;

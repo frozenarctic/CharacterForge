@@ -249,3 +249,9 @@ textarea { resize: vertical; line-height: 1.5; }
 .character-crop-region input { padding: 4px; font-size: 11px; }
 .character-crop-item .character-card-actions { margin-top: 7px; }
 @media (max-width: 680px) { .background-type-row { grid-template-columns: 1fr 48px 100px; } }
+
+
+.prompt-prefix-controls { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 4px 0 8px; color: var(--muted); font-size: 11px; }
+.prompt-prefix-controls > span { color: var(--text); margin-right: 2px; }
+.prompt-prefix-controls label { display: inline-flex; align-items: center; gap: 4px; margin: 0; white-space: nowrap; cursor: pointer; }
+.prompt-prefix-controls input[type="checkbox"] { width: 13px; height: 13px; margin: 0; accent-color: var(--accent); }
