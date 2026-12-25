@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HumanIDAtlas · 发型制作工作台</title>
+<link rel="stylesheet" href="style.css?v=20261221">
+<link rel="stylesheet" href="hair-studio.css?v=20261221">
+</head>
+<body class="studio-body">
+<header class="topbar studio-topbar">
+  <div>
+    <h1>发型制作工作台 <span>描述 → 三视图预览 → 质检入库</span></h1>
+  </div>
+  <div class="top-actions">
+    <span id="apiStatus" class="studio-status-pill">正在连接本地服务…</span>
+    <a class="studio-link-button" href="index.html">返回发型库</a>
+  </div>
+</header>
+
+<div id="fatalBanner" class="studio-banner" hidden></div>
+
+<main class="studio-layout">
+  <section class="studio-form">
+    <div class="card">
+      <h2>基本信息</h2>
+      <div class="studio-grid">
+        <div class="field">
+          <label for="nameZh">中文名称 *</label>
+          <input id="nameZh" type="text" maxlength="60" placeholder="例如：男士层次短发">
+        </div>
+        <div class="field">
+          <label for="nameEn">英文名称 *</label>
+          <input id="nameEn" type="text" maxlength="120" placeholder="例如：Layered men's short hair">
+        </div>
+        <div class="field">
+          <label for="gender">适用性别 *</label>
+          <select id="gender"></select>
+        </div>
+        <div class="field">
+          <label for="length">发长 *</label>
+          <select id="length"></select>
+        </div>
+        <div class="field studio-span-2">
+          <label for="hairColor">头发颜色 *</label>
+          <select id="hairColor"></select>
+          <small class="studio-hint">发色独立于发型，仅用于生成预览图和最终角色提示词，不写入发型描述。</small>
+        </div>
+        <div class="field studio-span-2">
+          <label for="aliases">别名（可选，用逗号或顿号分隔）</label>
+          <input id="aliases" type="text" placeholder="例如：狼尾、鸡冠头">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>描述提示词</h2>
+      <div class="field">
+        <div class="studio-label-row">
+          <label for="promptZh">中文描述 *</label>
+          <span id="promptZhCount" class="studio-counter">0 / 300 字</span>
+        </div>
+        <textarea id="promptZh" rows="4" placeholder="只描述发型形状：长度、刘海、分缝、卷度、层次、发尾与发丝质感，不要写发色。"></textarea>
+        <div class="studio-inline-actions">
+          <button id="btnAnalyze" type="button">从描述提取标签</button>
+          <span class="studio-hint">根据名称与中文描述自动匹配已有分类标签、性别、发长与别名建议。</span>
+        </div>
+      </div>
+      <div class="field">
+        <div class="studio-label-row">
+          <label for="promptEn">英文描述 *</label>
+          <span id="promptEnCount" class="studio-counter">0 / 600 词</span>
+        </div>
+        <textarea id="promptEn" rows="4" placeholder="Describe the hairstyle shape only, without hair color. ..."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>分类标签</h2>
+      <p class="studio-hint">同一标签组内多选为“或”，不同标签组之间为“且”。入库时标签会与发长一起构成条目的完整标签。</p>
+      <div id="tagGroups" class="studio-tag-groups"></div>
+      <div class="studio-new-tag-row">
+        <select id="newTagGroup" aria-label="新增标签分组"></select>
+        <input id="newTagName" type="text" maxlength="20" placeholder="新标签名称">
+        <button id="btnAddTag" type="button">添加新标签</button>
+      </div>
+      <div id="pendingNewTags" class="studio-pending-tags"></div>
+    </div>
+
+    <div class="card">
+      <h2>三视图模板</h2>
+      <p class="studio-hint">生成时以该模板为参考图，保持白色无脸人头模型、正面/左侧面/背面三栏、浅灰圆领 T 恤、浅暖灰背景与柔和正面光，只替换发型。</p>
+      <img id="templatePreview" class="studio-template-img" alt="三视图模板预览">
+      <p class="studio-hint">模型：<code id="modelName"></code>，比例 3:2，2K 档位；原图保存为 PNG（2496×1664），显示缩略图为 480px 宽 WebP。</p>
+    </div>
+  </section>
+
+  <section class="studio-side">
+    <div class="card studio-actions-card">
+      <h2>生成与入库</h2>
+      <div class="studio-actions">
+        <button id="btnGenerate" class="primary" type="button">生成预览</button>
+        <button id="btnRegenerate" type="button" disabled>重新生成</button>
+        <button id="btnPublish" type="button" disabled>确认入库</button>
+        <button id="btnCancelDraft" type="button" disabled>取消草稿</button>
+      </div>
+      <p id="dirtyHint" class="studio-hint" hidden>表单已修改，需要重新生成预览后才能入库。</p>
+      <div id="studioMessage" class="studio-message" role="status"></div>
+      <div id="publishResult" class="studio-result" hidden></div>
+    </div>
+
+    <div class="card">
+      <h2>预览</h2>
+      <div id="previewEmpty" class="studio-preview-empty">尚未生成预览图</div>
+      <div id="previewWrap" hidden>
+        <img id="previewImage" class="studio-preview-img" alt="生成的三视图预览" title="点击查看原图">
+        <div class="studio-image-meta" id="imageMeta"></div>
+        <div class="studio-inline-actions">
+          <button id="btnOpenOriginal" type="button">查看原图</button>
+          <span class="studio-hint">确认预览的发型、三视图排版与模板一致性后再入库。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="studioModal" class="image-modal" hidden>
+  <div class="image-modal-panel" role="dialog" aria-modal="true" aria-labelledby="studioModalTitle">
+    <div class="image-modal-head">
+      <strong id="studioModalTitle">原图预览</strong>
+      <div class="image-modal-actions">
+        <a id="studioModalDownload" class="hair-download" download>下载原图</a>
+        <button id="studioModalCopy" type="button">复制图片</button>
+        <button id="studioModalClose" type="button">关闭</button>
+      </div>
+    </div>
+    <div class="image-modal-body"><img id="studioModalImg" alt=""></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="hair-studio.js?v=20261221"></script>
+</body>
+</html>

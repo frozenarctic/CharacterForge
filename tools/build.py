@@ -18,6 +18,12 @@ def main():
     hair_modern_path = ROOT / "data" / "hair_modern.json"
     if hair_modern_path.exists():
         payload["hair_modern"] = json.loads(hair_modern_path.read_text(encoding="utf-8"))
+    hair_ancient_path = ROOT / "data" / "hair_ancient.json"
+    if hair_ancient_path.exists():
+        payload["hair_ancient"] = json.loads(hair_ancient_path.read_text(encoding="utf-8"))
+    pose_path = ROOT / "data" / "pose.json"
+    if pose_path.exists():
+        payload["pose"] = json.loads(pose_path.read_text(encoding="utf-8"))
     presentation_path = ROOT / "data" / "presentation.json"
     if presentation_path.exists():
         payload["presentation_spec"] = json.loads(presentation_path.read_text(encoding="utf-8"))
@@ -170,6 +176,60 @@ def main():
     modern_unfiltered = set(modern.get("unfiltered_tags", []))
     if modern_unfiltered & (set(modern_tag_group) | modern_length_set):
         errors.append("hair_modern: unfiltered tag overlaps filter groups")
+    if "黑发" in modern_tag_group:
+        errors.append("hair_modern: 发色标签 黑发 不应出现在发型筛选组中")
+    modern_color_groups = modern.get("color_groups", [])
+    modern_color_group_ids = set()
+    for group in modern_color_groups:
+        cgid = group.get("id")
+        if not cgid or cgid in modern_color_group_ids:
+            errors.append(f"hair_modern: duplicate or missing color group id {cgid}")
+            continue
+        modern_color_group_ids.add(cgid)
+        if not group.get("name_zh"):
+            errors.append(f"hair_modern: color group {cgid} missing name_zh")
+    modern_colors = modern.get("hair_colors", [])
+    modern_color_ids = set()
+    zh_color_terms = {"黑发", "黑长直", "金色", "银灰", "白色", "灰色", "亚麻", "奶茶", "巧克力", "咖啡", "焦糖",
+                      "樱花粉", "玫瑰粉", "雾霾蓝", "薄荷绿", "薰衣草紫", "鲜红", "宝蓝", "湖青", "墨绿", "深紫", "橘橙"}
+    en_color_terms = {"black", "brown", "blonde", "red", "silver", "gray", "grey", "white", "pink", "blue", "green",
+                      "purple", "orange", "auburn", "chestnut", "chocolate", "coffee", "caramel", "ash", "burgundy",
+                      "copper", "ginger", "honey", "platinum", "lavender", "teal", "mint", "pastel"}
+    for color in modern_colors:
+        cid = color.get("id")
+        if not cid or cid in modern_color_ids:
+            errors.append(f"hair_modern: duplicate or missing color id {cid}")
+            continue
+        modern_color_ids.add(cid)
+        for field in ("name_zh", "name_en", "prompt_zh", "prompt_en"):
+            if not color.get(field):
+                errors.append(f"hair_modern.color.{cid}: missing {field}")
+        if color.get("group") not in modern_color_group_ids:
+            errors.append(f"hair_modern.color.{cid}: unknown group {color.get('group')}")
+        swatch = color.get("swatch")
+        if swatch and not re.fullmatch(r"#[0-9a-fA-F]{6}", str(swatch)):
+            errors.append(f"hair_modern.color.{cid}: invalid swatch {swatch}")
+        prompt_zh = str(color.get("prompt_zh", ""))
+        prompt_en = str(color.get("prompt_en", ""))
+        if prompt_zh:
+            zh_color_terms.add(prompt_zh)
+            if prompt_zh.endswith("色"):
+                zh_color_terms.add(prompt_zh[:-1])
+        if prompt_en:
+            en_color_terms.add(prompt_en.lower())
+    if modern_colors:
+        if modern.get("default_color") not in modern_color_ids:
+            errors.append(f"hair_modern: invalid default_color {modern.get('default_color')}")
+    elif modern.get("default_color"):
+        errors.append("hair_modern: default_color set without hair_colors")
+    zh_color_terms = sorted((t for t in zh_color_terms if t), key=len, reverse=True)
+    en_color_terms = sorted((t for t in en_color_terms if t), key=len, reverse=True)
+    for canonical, aliases in modern.get("tag_aliases", {}).items():
+        if canonical not in modern_tag_group:
+            errors.append(f"hair_modern: unknown tag alias key {canonical}")
+        for alias in aliases:
+            if alias in modern_tag_group or alias in modern_length_set or alias == canonical:
+                errors.append(f"hair_modern: invalid tag alias {alias} for {canonical}")
     modern_ids = set()
     for style in modern_styles:
         sid = style.get("id")
@@ -180,6 +240,13 @@ def main():
         for field in ("name_zh", "name_en", "gender", "length", "prompt_zh", "prompt_en", "preview", "original"):
             if not style.get(field):
                 errors.append(f"hair_modern.{sid}: missing {field}")
+        prompt_zh = str(style.get("prompt_zh", ""))
+        prompt_en = str(style.get("prompt_en", ""))
+        if any(prompt_zh.startswith(term) for term in zh_color_terms):
+            errors.append(f"hair_modern.{sid}: prompt_zh starts with hair color")
+        lowered = re.sub(r"^(?:a|an|the)\s+", "", prompt_en.strip().lower())
+        if any(lowered.startswith(term) for term in en_color_terms):
+            errors.append(f"hair_modern.{sid}: prompt_en starts with hair color")
         if style.get("gender") not in {"female", "male", "any"}:
             errors.append(f"hair_modern.{sid}: invalid gender {style.get('gender')}")
         if style.get("length") not in modern_length_set:
@@ -197,10 +264,66 @@ def main():
             for tag in group_tags:
                 if modern_tag_group.get(tag) != gid:
                     errors.append(f"hair_modern.{sid}: tag {tag} not in group {gid}")
+        aliases = style.get("aliases", [])
+        if not isinstance(aliases, list):
+            errors.append(f"hair_modern.{sid}: aliases must be a list")
+        for alias in aliases:
+            if not isinstance(alias, str) or not alias.strip() or alias == style.get("name_zh"):
+                errors.append(f"hair_modern.{sid}: invalid alias {alias}")
         for field, directory in (("preview", "thumb"), ("original", "original")):
             path = style.get(field)
             if path and not (ROOT / path).exists():
                 errors.append(f"hair_modern.{sid}: missing {directory} image {path}")
+    ancient = payload.get("hair_ancient", {})
+    ancient_styles = ancient.get("styles", [])
+    ancient_ids = set()
+    for style in ancient_styles:
+        sid = style.get("id")
+        if not isinstance(sid, str) or not sid or sid in ancient_ids:
+            errors.append(f"hair_ancient: duplicate or missing id {sid}")
+            continue
+        ancient_ids.add(sid)
+        for field in ("name_zh", "name_en", "gender", "era", "structure", "prompt_zh", "prompt_en", "preview", "original"):
+            if not style.get(field):
+                errors.append(f"hair_ancient.{sid}: missing {field}")
+        if style.get("gender") not in {"female", "male", "any"}:
+            errors.append(f"hair_ancient.{sid}: invalid gender {style.get('gender')}")
+        aliases = style.get("aliases", [])
+        if not isinstance(aliases, list):
+            errors.append(f"hair_ancient.{sid}: aliases must be a list")
+        else:
+            for alias in aliases:
+                if not isinstance(alias, str) or not alias.strip() or alias == style.get("name_zh"):
+                    errors.append(f"hair_ancient.{sid}: invalid alias {alias}")
+        for field, directory in (("preview", "thumb"), ("original", "original")):
+            path = style.get(field)
+            if path and not (ROOT / path).exists():
+                errors.append(f"hair_ancient.{sid}: missing {directory} image {path}")
+    if ancient.get("default_color") and modern_color_ids and ancient.get("default_color") not in modern_color_ids:
+        errors.append(f"hair_ancient: invalid default_color {ancient.get('default_color')}")
+    pose_data = payload.get("pose", {})
+    pose_entries = pose_data.get("poses", [])
+    pose_ids = set()
+    for pose in pose_entries:
+        pid = pose.get("id")
+        if not pid or pid in pose_ids:
+            errors.append(f"pose: duplicate or missing id {pid}")
+            continue
+        pose_ids.add(pid)
+        for field in ("group", "category", "name_zh", "name_en", "prompt_zh", "prompt_en", "angles"):
+            if not pose.get(field):
+                errors.append(f"pose.{pid}: missing {field}")
+        angles = pose.get("angles") or {}
+        if not isinstance(angles, dict) or not angles:
+            errors.append(f"pose.{pid}: invalid angles")
+        for aid, imgs in angles.items():
+            if not isinstance(imgs, dict):
+                errors.append(f"pose.{pid}.{aid}: invalid angle entry")
+                continue
+            for key in ("line_thumb", "depth_thumb", "line", "depth"):
+                path = imgs.get(key)
+                if not path or not (ROOT / path).exists():
+                    errors.append(f"pose.{pid}.{aid}: missing {key} {path}")
     for preset_kind in ("brow_presets", "eye_presets"):
         preset_ids = set()
         for preset in payload.get(preset_kind, []):
@@ -427,15 +550,43 @@ def main():
             if (axis_id, value_id) not in values:
                 errors.append(f"semantics: unknown phrase value {axis_id}.{value_id}")
     spec = payload.get("presentation_spec", {})
-    for field in ["shot_ranges", "angles", "lenses", "depths", "focuses", "heights", "compositions", "light_patterns", "temperatures"]:
+    for field in ["shot_ranges", "angles", "lenses", "projections", "depths", "focuses", "heights", "compositions", "light_patterns", "temperatures", "visual_styles"]:
         for item in spec.get(field, []):
             if not item.get("prompt_zh") or not item.get("prompt_en"):
                 errors.append(f"{field}:{item.get('id')}: missing bilingual prompt")
+    aspect_ids = {item["id"] for item in spec.get("aspect_ratios", [])}
     view_map = {v["id"]: v for v in spec.get("views", [])}
     for layout in spec.get("layouts", []):
-        for view_id in layout["view_ids"]:
+        if not layout.get("name_zh") or not layout.get("name_en") or layout.get("default_aspect_ratio") not in aspect_ids:
+            errors.append(f"{layout.get('id')}: invalid layout name or default aspect ratio")
+        for view_id in layout.get("view_ids", []):
             if view_id not in view_map:
                 errors.append(f"{layout['id']}: unknown view {view_id}")
+        if not layout.get("variants"):
+            errors.append(f"{layout.get('id')}: missing layout variants")
+        for variant in layout.get("variants", []):
+            if variant.get("aspect_ratio") not in aspect_ids:
+                errors.append(f"{layout['id']}: unknown aspect ratio {variant.get('aspect_ratio')}")
+            if not variant.get("prompt_zh") or not variant.get("prompt_en"):
+                errors.append(f"{layout['id']}.{variant.get('aspect_ratio')}: missing bilingual layout prompt")
+            if not variant.get("panels"):
+                errors.append(f"{layout['id']}.{variant.get('aspect_ratio')}: missing panels")
+            for panel in variant.get("panels", []):
+                if panel.get("view_id") not in view_map:
+                    errors.append(f"{layout['id']}: unknown panel view {panel.get('view_id')}")
+                try:
+                    x, y, w, h = (float(panel[key]) for key in ("x", "y", "w", "h"))
+                    if min(x, y, w, h) < 0 or w <= 0 or h <= 0 or x + w > 1.001 or y + h > 1.001:
+                        raise ValueError
+                except (KeyError, TypeError, ValueError):
+                    errors.append(f"{layout['id']}.{panel.get('view_id')}: invalid crop region")
+    color_ids = set()
+    for color in spec.get("background_colors", []):
+        if color["id"] in color_ids or not re.fullmatch(r"#[0-9A-Fa-f]{6}", color.get("hex", "")):
+            errors.append(f"background_colors:{color.get('id')}: duplicate id or invalid hex")
+        color_ids.add(color["id"])
+    if not spec.get("layouts") or spec["layouts"][0].get("id") != "single":
+        errors.append("layouts: single must be the default first layout")
     report = {
         "errors": errors,
         "counts": {
@@ -444,10 +595,13 @@ def main():
             "axes": len(payload["axes"]),
             "values": len(values),
             "hair_modern": len(modern_styles),
+            "hair_ancient": len(ancient_styles),
+            "pose": len(pose_entries),
             "views": len(payload["presentation"]["views"]),
             "appearance_goals": len(payload.get("appearance_goals", [])),
             "alignment_goals": len(payload.get("alignment_goals", [])),
             "layouts": len(payload.get("presentation_spec", {}).get("layouts", [])),
+            "visual_styles": len(spec.get("visual_styles", [])),
             "semantic_groups": len(semantic_groups),
             "mapped_axes": len(axis_map),
             "brow_presets": len(payload.get("brow_presets", [])),

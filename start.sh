@@ -34,4 +34,4 @@ echo "URL: $URL"
 echo "Press Ctrl+C to stop the local server."
 
 (sleep 1; open_browser) &
-exec "$PYTHON" -m http.server "$PORT" --bind "$HOST" --directory .
+exec "$PYTHON" tools/hair_studio_server.py --host "$HOST" --port "$PORT"

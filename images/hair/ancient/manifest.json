@@ -1,0 +1,930 @@
+{
+ "preview_count": 62,
+ "style": "三视图白模（正面/左侧面/背面）·平滑蛋形脸·柔和平光·白色汉服交领·深棕发色",
+ "entries": [
+  {
+   "id": "chuiji",
+   "name": "垂髻（垂髻分髾）",
+   "aliases": [
+    "垂髻",
+    "垂髻分髾",
+    "垂髻分肖髻",
+    "垂鬟分肖髻"
+   ],
+   "gender": "female",
+   "era": "秦汉",
+   "structure": "结椎式 / 垂发",
+   "desc": "头发中分向上收拢，在头顶盘出左右两个圆弧形发环，两环相接成拱形发髻，余发在脑后束成一缕细长头发自然垂落肩背。",
+   "original": "originals/chuiji.png",
+   "thumb": "thumbs/chuiji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "shiziji",
+   "name": "十字髻",
+   "aliases": [],
+   "gender": "female",
+   "era": "魏晋南北朝",
+   "structure": "盘叠式 / 结鬟式",
+   "desc": "先在头顶正中盘出一个横竖交叉的十字形发髻，再将余发在头两侧各盘一鬟，垂至肩部，以簪、钗、梳固定。盛行于魏晋南北朝贵族妇女，庄重对称。",
+   "original": "originals/shiziji.png",
+   "thumb": "thumbs/shiziji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "banfanji",
+   "name": "半翻髻（单刀 / 双刀半翻髻）",
+   "aliases": [
+    "半翻髻",
+    "单刀半翻髻",
+    "双刀半翻髻"
+   ],
+   "gender": "female",
+   "era": "隋唐",
+   "structure": "反绾式",
+   "desc": "头发向上梳拢至头顶，束成高髻后髻顶向前或向后翻卷，形如翻转荷叶或刀形，分单刀、双刀两种。初唐至盛唐流行，常为贵族妇女与高等侍女发式。",
+   "original": "originals/banfanji.png",
+   "thumb": "thumbs/banfanji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "shuanghuan",
+   "name": "双环望仙髻（双鬟望仙髻）",
+   "aliases": [
+    "双环望仙髻",
+    "双鬟望仙髻",
+    "望仙髻"
+   ],
+   "gender": "female",
+   "era": "唐",
+   "structure": "结鬟式",
+   "desc": "头发中分，头顶左右各盘一个高耸的中空环形发鬟，左右对称上举，环内可用丝带或金属丝支撑，余发收于脑后。舞女与未婚少女常见。",
+   "original": "originals/shuanghuan.png",
+   "thumb": "thumbs/shuanghuan.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "luoji",
+   "name": "螺髻（双螺髻 / 单螺髻）",
+   "aliases": [
+    "螺髻",
+    "单螺",
+    "双螺",
+    "双螺髻",
+    "百合螺"
+   ],
+   "gender": "female",
+   "era": "唐（魏晋已有）",
+   "structure": "盘叠式",
+   "desc": "头发分股盘叠成螺旋状，双螺分置头顶两侧，单螺置于顶中；髻体盘绕纹理清晰，形似螺壳。",
+   "original": "originals/luoji.png",
+   "thumb": "thumbs/luoji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "gaoji",
+   "name": "高髻（单球髻 / 双球髻 / 峨髻）",
+   "aliases": [
+    "高髻",
+    "峨髻"
+   ],
+   "gender": "female",
+   "era": "唐",
+   "structure": "结椎 / 盘叠",
+   "desc": "头发高束于顶，盘成饱满高耸的单球或双球髻，可高出面庞；常插簪钗、梳篦、花钿、步摇。盛唐以后高髻愈加蓬松高大，有时使用假发垫衬。",
+   "original": "originals/gaoji.png",
+   "thumb": "thumbs/gaoji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "shuangchuiji",
+   "name": "双垂髻",
+   "aliases": [
+    "双垂髻"
+   ],
+   "gender": "female",
+   "era": "唐",
+   "structure": "双挂式",
+   "desc": "头发平分两侧，在耳旁或脸颊两侧各绾一个小髻，发髻向下垂挂，常见于侍女、舞女与少女。",
+   "original": "originals/shuangchuiji.png",
+   "thumb": "thumbs/shuangchuiji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "yaji",
+   "name": "丫髻（双丫髻）",
+   "aliases": [
+    "丫髻",
+    "双丫髻",
+    "丱发"
+   ],
+   "gender": "female",
+   "era": "唐",
+   "structure": "双挂式 / 结椎式",
+   "desc": "发髻小巧，形如树丫或“丫”字，可单可双，多在头顶两侧或顶部；多见于少女、侍女，俏皮轻巧。",
+   "original": "originals/yaji.png",
+   "thumb": "thumbs/yaji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "duomaji",
+   "name": "堕马髻（坠马髻）",
+   "aliases": [
+    "堕马髻",
+    "坠马髻"
+   ],
+   "gender": "female",
+   "era": "汉—唐",
+   "structure": "结椎 / 偏侧",
+   "desc": "双鬓抱面，发髻不居头顶正中，而偏向头部一侧，低垂似堕非堕。汉代已有名（传孙寿所创），晚唐再度流行，常与“抛家髻”“倭堕髻”有分类交叉。",
+   "original": "originals/duomaji.png",
+   "thumb": "thumbs/duomaji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "paojiaji",
+   "name": "抛家髻",
+   "aliases": [
+    "抛家髻",
+    "凤头",
+    "鬅鬓"
+   ],
+   "gender": "female",
+   "era": "唐末",
+   "structure": "结椎 / 抱面",
+   "desc": "两鬓头发梳成饱满蓬松的弧形发卷抱拢脸颊两侧，头顶正中挽一个圆润高耸的发髻，余发收拢。",
+   "original": "originals/paojiaji.png",
+   "thumb": "thumbs/paojiaji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "woduojii",
+   "name": "倭堕髻（倭坠髻）",
+   "aliases": [
+    "倭堕髻",
+    "倭坠髻"
+   ],
+   "gender": "female",
+   "era": "汉魏—唐",
+   "structure": "结椎 / 盘叠",
+   "desc": "双鬓抱面，发髻由后向前置于头顶，呈单个或多个低垂俯偃状，似堕非堕。盛唐女立俑常见，部分资料也把它与乌蛮髻对应。",
+   "original": "originals/woduojii.png",
+   "thumb": "thumbs/woduojii.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "wumanji",
+   "name": "乌蛮髻",
+   "aliases": [],
+   "gender": "female",
+   "era": "唐",
+   "structure": "结椎 / 偏垂",
+   "desc": "鬓发抱面，发髻垂于额前或偏向一侧，造型饱满，可能受西南少数民族影响；与倭堕髻形态接近，部分学者认为二者有对应关系。",
+   "original": "originals/wumanji.png",
+   "thumb": "thumbs/wumanji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "fanwanji",
+   "name": "反绾髻",
+   "aliases": [],
+   "gender": "female",
+   "era": "魏晋—唐",
+   "structure": "反绾式",
+   "desc": "头发向后梳拢，或自两侧引出发束向脑后反绾，髻体紧收不蓬松下坠；初唐较流行。",
+   "original": "originals/fanwanji.png",
+   "thumb": "thumbs/fanwanji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "jinghuji",
+   "name": "惊鹄髻",
+   "aliases": [
+    "惊鹄髻",
+    "惊鸿髻"
+   ],
+   "gender": "female",
+   "era": "魏晋—唐",
+   "structure": "盘叠 / 结鬟",
+   "desc": "高髻向两侧展开，形如鹄鸟受惊振翅欲飞，左右舒展；孙机认为永泰公主墓石椁线刻中“如鸟振双翼状”的髻式即惊鹄髻。",
+   "original": "originals/jinghuji.png",
+   "thumb": "thumbs/jinghuji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "naosao",
+   "name": "闹扫妆髻",
+   "aliases": [],
+   "gender": "female",
+   "era": "中晚唐",
+   "structure": "盘叠 / 繁复多髻",
+   "desc": "中晚唐宫中及民间流行的繁复髻式，多个发髻重叠交错、杂饰繁多，似乱而有序；“闹扫妆”本有纷繁炫耀之意。",
+   "original": "originals/naosao.png",
+   "thumb": "thumbs/naosao.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "congji",
+   "name": "丛髻（拔丛髻 / 丛梳百叶髻）",
+   "aliases": [],
+   "gender": "female",
+   "era": "中晚唐",
+   "structure": "盘叠 / 多髻",
+   "desc": "多个小髻簇集满头，或发片层叠如百叶；孙机认为唐诗中“丛髻”“丛梳百叶髻”大体与图中繁复叠髻相当。",
+   "original": "originals/congji.png",
+   "thumb": "thumbs/congji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "song_baoji",
+   "name": "包髻",
+   "aliases": [],
+   "gender": "female",
+   "era": "宋辽金",
+   "structure": "包覆式",
+   "desc": "将发髻盘于头顶或脑后，外以巾帕、布帛包裹并用带子束结，造型简洁朴素，宋辽金壁画、俑像中常见，多为日常或劳作女性发式。",
+   "original": "originals/song_baoji.png",
+   "thumb": "thumbs/song_baoji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "chaotianji",
+   "name": "朝天髻（晋祠宋代彩塑参考）",
+   "aliases": [
+    "朝天髻"
+   ],
+   "gender": "female",
+   "era": "宋",
+   "structure": "反绾 / 高髻",
+   "desc": "头发全部向上梳至头顶，在头顶左右并排盘成两个圆润饱满的圆髻，双髻对称紧挨，髻体略向前倾。",
+   "original": "originals/chaotianji.png",
+   "thumb": "thumbs/chaotianji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "huixinji",
+   "name": "回心髻",
+   "aliases": [
+    "回心髻"
+   ],
+   "gender": "female",
+   "era": "魏晋南北朝（清画袭古）",
+   "structure": "拧旋式",
+   "desc": "头发分股交拧，向后上方盘结回旋成圆润紧实的回旋状发髻，发股围绕中心盘绕成清晰螺旋纹，髻体扁圆。",
+   "original": "originals/huixinji.png",
+   "thumb": "thumbs/huixinji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "song_sanyaji",
+   "name": "三丫髻（宋代女童）",
+   "aliases": [],
+   "gender": "female",
+   "era": "宋",
+   "structure": "双挂 / 丫髻",
+   "desc": "女童头发分束，在头顶梳成三个小髻或三小鬟，用垂珠头须（头绳）勒住，可插短钗；与双丫髻同属少女、女童发式。",
+   "original": "originals/song_sanyaji.png",
+   "thumb": "thumbs/song_sanyaji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "song_shuanghuanji",
+   "name": "双鬟髻（宋代侍女参考）",
+   "aliases": [
+    "双鬟髻"
+   ],
+   "gender": "female",
+   "era": "宋",
+   "structure": "结鬟式",
+   "desc": "头发中分，左右各盘成中空环形发鬟，垂于耳旁或两侧，鬟内有支撑物，可簪凤钗、花钿；为少女、侍女常见发式，与唐代双环望仙髻同属环鬟系统但更低垂。",
+   "original": "originals/song_shuanghuanji.png",
+   "thumb": "thumbs/song_shuanghuanji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "lingyunji",
+   "name": "凌云髻（现代复原 / 示意参考）",
+   "aliases": [
+    "凌云髻"
+   ],
+   "gender": "female",
+   "era": "魏晋南北朝—唐（文献）",
+   "structure": "结鬟 / 高髻",
+   "desc": "头发全部向上拢结于顶，盘成单个巨大的椭圆形中空发环，高耸如凌空圆环，环心镂空，余发紧收于脑后。",
+   "original": "originals/lingyunji.png",
+   "thumb": "thumbs/lingyunji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "feixianji",
+   "name": "飞仙髻（现代AIGC示意参考）",
+   "aliases": [
+    "飞仙髻"
+   ],
+   "gender": "female",
+   "era": "汉—唐（文献）",
+   "structure": "结鬟式",
+   "desc": "头发中分向上，头顶左右各盘一个高耸宽大的环形发鬟，两环对称向外上方展开如双翼，底部相接，余发收于脑后。",
+   "original": "originals/feixianji.png",
+   "thumb": "thumbs/feixianji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "mudantou",
+   "name": "牡丹头 / 牡丹髻（现代示意图 + 明代绘画参考）",
+   "aliases": [
+    "牡丹头",
+    "牡丹髻"
+   ],
+   "gender": "female",
+   "era": "明末清初",
+   "structure": "高髻 / 盘叠",
+   "desc": "头发向上收拢，在头顶和头部两侧盘成宽大蓬松的牡丹花形发髻，多个圆润弧形发瓣层层围绕排列，轮廓如盛开的牡丹花瓣。",
+   "original": "originals/mudantou.png",
+   "thumb": "thumbs/mudantou.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "lingsheji",
+   "name": "灵蛇髻",
+   "aliases": [
+    "灵蛇髻"
+   ],
+   "gender": "female",
+   "era": "魏晋",
+   "structure": "拧旋式 / 高髻",
+   "desc": "头发掠至头顶，编成一股或双股，随形盘绕成蜿蜒环曲的髻形，如灵蛇游走，变化无常态。传为魏文帝甄后见绿蛇盘结而创；东晋顾恺之《洛神赋图》中洛神及侍女即梳此类高髻。",
+   "original": "originals/lingsheji.png",
+   "thumb": "thumbs/lingsheji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "baiheji",
+   "name": "百合髻（现代教程参考）",
+   "aliases": [
+    "百合髻",
+    "百合螺"
+   ],
+   "gender": "female",
+   "era": "唐五代（文献）",
+   "structure": "盘叠 / 双髻",
+   "desc": "头发中分向上，头顶正中盘出左右对称的两片环形发瓣，两瓣中间相接，形如百合花瓣，余发紧收于脑后。",
+   "original": "originals/baiheji.png",
+   "thumb": "thumbs/baiheji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "feitianji",
+   "name": "飞天髻",
+   "aliases": [
+    "飞天紒"
+   ],
+   "gender": "female",
+   "era": "魏晋—唐",
+   "structure": "结鬟式",
+   "desc": "头发向上收拢于头顶，盘出多个高低错落、向上舒展的环形发鬟，左右两侧发环向外上方翻卷，中间发环高耸，轻盈上扬如飞天飘带。",
+   "original": "originals/feitianji.png",
+   "thumb": "thumbs/feitianji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "chaoyunjinxiangji",
+   "name": "朝云近香髻",
+   "aliases": [
+    "近香髻"
+   ],
+   "gender": "female",
+   "era": "隋唐",
+   "structure": "拧旋式",
+   "desc": "头发分股拧转盘叠成高髻，多层发股错落堆叠，顶部一束发股卷成柔和螺旋卷，髻体略向一侧倾斜，两侧留细长鬓发。",
+   "original": "originals/chaoyunjinxiangji.png",
+   "thumb": "thumbs/chaoyunjinxiangji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "suiyunji",
+   "name": "随云髻",
+   "aliases": [],
+   "gender": "female",
+   "era": "隋唐",
+   "structure": "拧旋式",
+   "desc": "头发向上收拢盘成高髻，髻体向一侧倾斜卷曲，顶部发股绕成松软卷环，如云朵随风舒卷，两侧留细鬓发。",
+   "original": "originals/suiyunji.png",
+   "thumb": "thumbs/suiyunji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "lingxuji",
+   "name": "凌虚髻",
+   "aliases": [],
+   "gender": "female",
+   "era": "隋唐",
+   "structure": "拧旋式",
+   "desc": "头发向后上方收拢，在头顶盘成单个高耸的环形发髻，发环向后上方盘卷挺立，环心镂空，顶部发环明显高出头顶，余发紧收于脑后，前额中分，两侧留细长鬓发。",
+   "original": "originals/lingxuji.png",
+   "thumb": "thumbs/lingxuji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "panhuanji",
+   "name": "盘桓髻",
+   "aliases": [
+    "盘桓螺"
+   ],
+   "gender": "female",
+   "era": "唐",
+   "structure": "盘叠式",
+   "desc": "头发分股向上收拢，围绕头顶发芯层层横向盘绕成高耸圆髻，发股盘桓包裹，层次清晰。",
+   "original": "originals/panhuanji.png",
+   "thumb": "thumbs/panhuanji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "gaozhuiji",
+   "name": "高椎髻",
+   "aliases": [],
+   "gender": "female",
+   "era": "唐",
+   "structure": "结椎式",
+   "desc": "头发全部向上梳拢于头顶，盘卷成高耸直立的椎形发髻，上窄下宽，层层盘绕，髻腰略束。",
+   "original": "originals/gaozhuiji.png",
+   "thumb": "thumbs/gaozhuiji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "qingji",
+   "name": "倾髻",
+   "aliases": [],
+   "gender": "female",
+   "era": "晋—唐",
+   "structure": "结椎式",
+   "desc": "头发分股结椎，盘成偏向一侧的大髻，髻体倾斜俯侧、圆润饱满，另一侧头发顺滑抱面。",
+   "original": "originals/qingji.png",
+   "thumb": "thumbs/qingji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "yuanbaoji",
+   "name": "元宝髻",
+   "aliases": [],
+   "gender": "female",
+   "era": "唐",
+   "structure": "反绾式",
+   "desc": "头发中分，头顶左右各盘一个圆润饱满的环状发髻，两髻对称并立、中间略低，轮廓如元宝。",
+   "original": "originals/yuanbaoji.png",
+   "thumb": "thumbs/yuanbaoji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "chuiguaji",
+   "name": "垂挂髻",
+   "aliases": [
+    "双挂髻"
+   ],
+   "gender": "female",
+   "era": "宋—明",
+   "structure": "双挂式",
+   "desc": "头发中分，头顶左右各引出一股头发盘成细长环形发鬟，发鬟垂挂在脸颊两侧，环心镂空，左右对称。",
+   "original": "originals/chuiguaji.png",
+   "thumb": "thumbs/chuiguaji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "shuangpingji",
+   "name": "双平髻",
+   "aliases": [],
+   "gender": "female",
+   "era": "秦汉—近代",
+   "structure": "双挂式",
+   "desc": "少女发式，头发中分，头顶左右各盘一个横向伸展的圆环形发鬟，两环平展于头顶两侧，额前留轻薄碎刘海。",
+   "original": "originals/shuangpingji.png",
+   "thumb": "thumbs/shuangpingji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "yiwoosi",
+   "name": "一窝丝",
+   "aliases": [],
+   "gender": "female",
+   "era": "明",
+   "structure": "盘叠式",
+   "desc": "头发全部向上收拢于头顶，不编辫，整头青丝顺滑地盘卷成圆润蓬松的云朵状高髻，髻面光滑饱满。",
+   "original": "originals/yiwoosi.png",
+   "thumb": "thumbs/yiwoosi.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "male_shufaji",
+   "name": "束发髻",
+   "aliases": [
+    "束发"
+   ],
+   "gender": "male",
+   "era": "先秦—明",
+   "structure": "束发式",
+   "desc": "成年男性发式，头发全部向上梳拢至头顶，在头顶正中束成一个紧实圆润的小高髻，发根收紧，余发全部收进髻内，头顶轮廓干净利落。",
+   "original": "originals/male_shufaji.png",
+   "thumb": "thumbs/male_shufaji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "male_zhuiji",
+   "name": "椎髻",
+   "aliases": [
+    "锥髻"
+   ],
+   "gender": "male",
+   "era": "周—汉",
+   "structure": "结椎式",
+   "desc": "成年男性发式，头发全部收拢至头顶，拧成一股盘成一个朴素的锤状椎髻，髻体略高、上窄下宽，表面光滑，余发收进髻内。",
+   "original": "originals/male_zhuiji.png",
+   "thumb": "thumbs/male_zhuiji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "male_pianzhuiji",
+   "name": "偏椎髻",
+   "aliases": [
+    "偏髻",
+    "圆锥形髻"
+   ],
+   "gender": "male",
+   "era": "秦",
+   "structure": "圆锥形髻",
+   "desc": "秦代武士发式，头发向后梳拢，两鬓和后脑的头发编成细辫交错盘结于脑后，全部头发拢到头顶偏左侧（人物自身左侧，正面画面右侧），绾成一个高而挺立的圆锥形发髻，发髻明显偏离头顶中线。",
+   "original": "originals/male_pianzhuiji.png",
+   "thumb": "thumbs/male_pianzhuiji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "male_yuanji",
+   "name": "圆髻",
+   "aliases": [
+    "圆丘髻"
+   ],
+   "gender": "male",
+   "era": "秦",
+   "structure": "圆髻",
+   "desc": "秦代武士发式，头发向后梳拢，两鬓和后脑的头发编成细辫盘结于脑后，全部头发拢到头顶偏右侧（人物自身右侧，正面画面左侧、背面画面右侧），盘成一个圆润饱满的圆丘形发髻，顶部圆润无尖顶，发髻明显偏离头顶中线。",
+   "original": "originals/male_yuanji.png",
+   "thumb": "thumbs/male_yuanji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "male_bianji",
+   "name": "扁髻",
+   "aliases": [
+    "脑后扁束发"
+   ],
+   "gender": "male",
+   "era": "秦—汉",
+   "structure": "扁髻",
+   "desc": "秦代军吏发式，头发由前向后梳拢，在脑后编成一条扁平的宽发辫，再向上折起贴紧后脑，形成扁平贴服的发髻，头顶平顺，正面轮廓干净，无高髻。",
+   "original": "originals/male_bianji.png",
+   "thumb": "thumbs/male_bianji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "male_bianfa",
+   "name": "商周辫发",
+   "aliases": [
+    "辫发"
+   ],
+   "gender": "male",
+   "era": "商周",
+   "structure": "辫发",
+   "desc": "成年男性发式，头发全部向后梳拢，编成一条粗实的三股麻花辫，发辫从脑后自然垂落至肩背，发尾收拢整齐，头顶平顺。",
+   "original": "originals/male_bianfa.png",
+   "thumb": "thumbs/male_bianfa.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "male_zongjiao",
+   "name": "总角",
+   "aliases": [
+    "总角髻"
+   ],
+   "gender": "male",
+   "era": "先秦—",
+   "structure": "双髻",
+   "desc": "少年男童发型，头发左右平分，在头顶两侧各扎成一个圆润饱满的小圆锥髻，左右对称，形如两只小角，其余头发收拢，无发饰。",
+   "original": "originals/male_zongjiao.png",
+   "thumb": "thumbs/male_zongjiao.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "male_guanfa",
+   "name": "丱发",
+   "aliases": [],
+   "gender": "male",
+   "era": "秦汉—",
+   "structure": "双髻",
+   "desc": "少年发型，头发平分两股，在头顶左右两侧各结成一个圆锥形发髻，左右对称，每个发髻下引出一小绺细发自然垂落，其余头发收拢。",
+   "original": "originals/male_guanfa.png",
+   "thumb": "thumbs/male_guanfa.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "male_pifa",
+   "name": "披发",
+   "aliases": [
+    "散发"
+   ],
+   "gender": "male",
+   "era": "先秦—魏晋",
+   "structure": "披发",
+   "desc": "头发中分，全部自然披散在双肩和背后，发丝顺直，长度过肩，头顶平顺，无发髻。",
+   "original": "originals/male_pifa.png",
+   "thumb": "thumbs/male_pifa.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "male_banshufa",
+   "name": "半束发",
+   "aliases": [
+    "半披发",
+    "半束垂发"
+   ],
+   "gender": "male",
+   "era": "魏晋",
+   "structure": "半束式",
+   "desc": "头发中分，上半部分头发向后收拢，在头顶上方束成一个小圆髻，下半部分长发自然披散在肩背，两侧留少量细长鬓发。",
+   "original": "originals/male_banshufa.png",
+   "thumb": "thumbs/male_banshufa.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "male_kunfa",
+   "name": "髡发",
+   "aliases": [
+    "髡首"
+   ],
+   "gender": "male",
+   "era": "辽金元",
+   "structure": "髡发",
+   "desc": "契丹式髡发，剃去头顶和两鬓的头发，前额留一排短而整齐的碎发，脑后留一束头发编成一条细辫垂在脑后，两耳露出。",
+   "original": "originals/male_kunfa.png",
+   "thumb": "thumbs/male_kunfa.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "male_pojiao",
+   "name": "婆焦",
+   "aliases": [
+    "不狼儿",
+    "三搭头"
+   ],
+   "gender": "male",
+   "era": "元",
+   "structure": "髡发式",
+   "desc": "元代蒙古式婆焦发，剃去头顶大部分头发，前额留一小撮短发自然垂在额前，左右两侧各留一绺头发编成细长辫子垂在肩前，脑后头发收拢。",
+   "original": "originals/male_pojiao.png",
+   "thumb": "thumbs/male_pojiao.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "male_jinqianshuwei",
+   "name": "金钱鼠尾",
+   "aliases": [
+    "金钱鼠尾辫"
+   ],
+   "gender": "male",
+   "era": "清初",
+   "structure": "剃发留辫",
+   "desc": "清代金钱鼠尾发式，整个头部四周和前额的头发全部剃光，仅在头顶偏后留一枚铜钱大小的一小撮头发，编成一条极细的短辫垂在脑后，辫子细如鼠尾。",
+   "original": "originals/male_jinqianshuwei.png",
+   "thumb": "thumbs/male_jinqianshuwei.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "male_niuwei",
+   "name": "牛尾辫",
+   "aliases": [
+    "清代牛尾辫"
+   ],
+   "gender": "male",
+   "era": "清晚期",
+   "structure": "剃发留辫",
+   "desc": "清代牛尾辫发式，前额和头顶前部头发剃光，脑后留长发，编成一条粗长的辫子垂在背后，辫子粗如牛尾，发辫编结纹理清晰，辫梢收拢。",
+   "original": "originals/male_niuwei.png",
+   "thumb": "thumbs/male_niuwei.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "xiaoliangbatou",
+   "name": "小两把头",
+   "aliases": [
+    "清代小两把头"
+   ],
+   "gender": "female",
+   "era": "清",
+   "structure": "双挂式",
+   "desc": "清代小两把头：头发中分，左右两侧头发向上盘成两个横向伸展的扁平小髻，两髻对称位于头顶左右，形状像两个横放的抓髻，顶部平展、两端圆润，后脑头发平整收拢，无碎发。",
+   "original": "originals/xiaoliangbatou.png",
+   "thumb": "thumbs/xiaoliangbatou.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "liangbatou",
+   "name": "两把头",
+   "aliases": [
+    "清代两把头"
+   ],
+   "gender": "female",
+   "era": "清",
+   "structure": "双挂式",
+   "desc": "清代两把头：头发中分向后梳拢，左右两侧头发横向展开盘成宽平的翼状发髻，左右对称，发髻横向延伸出头部两侧，脑后头发收拢平整，发髻线条平直圆润。",
+   "original": "originals/liangbatou.png",
+   "thumb": "thumbs/liangbatou.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "qin_naohou_diji",
+   "name": "秦代·脑后低髻",
+   "aliases": [
+    "秦代脑后低髻"
+   ],
+   "gender": "female",
+   "era": "秦",
+   "structure": "结椎式",
+   "desc": "秦代脑后低髻：头发中分，全部头发顺滑向后梳拢，在脑后偏低位置盘成一个圆润饱满的低髻，发髻紧贴颈后，两侧鬓发贴服，前额光洁无刘海。",
+   "original": "originals/qin_naohou_diji.png",
+   "thumb": "thumbs/qin_naohou_diji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "han_dishuchuifa",
+   "name": "汉代·低束垂发",
+   "aliases": [
+    "汉代低束垂发"
+   ],
+   "gender": "female",
+   "era": "汉",
+   "structure": "垂发式",
+   "desc": "汉代低束垂发：头发中分，长直发自然披垂在双肩和背后，长度及背，在背后偏低位置将全部发尾拢合束结成一个低垂发束，发尾自然垂落，头顶平顺无发髻，两侧鬓发贴服，前额中分无刘海。",
+   "original": "originals/han_dishuchuifa.png",
+   "thumb": "thumbs/han_dishuchuifa.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "weijin_shuanghuan_gaoji",
+   "name": "魏晋·双环高髻",
+   "aliases": [
+    "魏晋双环高髻"
+   ],
+   "gender": "female",
+   "era": "魏晋",
+   "structure": "结鬟式",
+   "desc": "魏晋双环高髻：头发中分向后梳拢，头顶正中盘一个高耸饱满的发髻，左右两侧各盘一个横向伸展的大环形发鬟，双环对称向外展开、环心镂空，左右两缕细长鬓发垂至胸前，余发收拢，前额中分。",
+   "original": "originals/weijin_shuanghuan_gaoji.png",
+   "thumb": "thumbs/weijin_shuanghuan_gaoji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "yuan_danyuanji",
+   "name": "元代·单圆髻",
+   "aliases": [
+    "元代单圆髻"
+   ],
+   "gender": "female",
+   "era": "元",
+   "structure": "结椎式",
+   "desc": "元代单圆髻：头发中分，全部头发向上梳拢至头顶正中，盘成一个圆润饱满的单个圆髻，髻体居中、表面光滑，两侧及脑后头发收拢贴服，前额中分无刘海。",
+   "original": "originals/yuan_danyuanji.png",
+   "thumb": "thumbs/yuan_danyuanji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "ming_cening_gaoji",
+   "name": "明代·侧拧高髻",
+   "aliases": [
+    "明代侧拧高髻"
+   ],
+   "gender": "female",
+   "era": "明",
+   "structure": "拧旋式",
+   "desc": "明代侧拧高髻：头发侧分，向后上方拧转收拢，在头顶偏一侧盘成一个饱满的高髻，髻体呈拧转的椭圆形，脑后留一个小低髻，鬓发柔和贴面，前额侧分光洁。",
+   "original": "originals/ming_cening_gaoji.png",
+   "thumb": "thumbs/ming_cening_gaoji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "song_cechuiji",
+   "name": "宋代·侧垂髻",
+   "aliases": [
+    "宋代侧垂髻"
+   ],
+   "gender": "female",
+   "era": "宋",
+   "structure": "偏侧式",
+   "desc": "宋代侧垂髻：头发侧分，头发向一侧梳拢，在头部一侧（人物右侧，正面画面左侧、背面画面右侧）盘成一个松散的侧髻，余下长发自然垂落在肩背，两侧留少量细长鬓发，前额侧分。",
+   "original": "originals/song_cechuiji.png",
+   "thumb": "thumbs/song_cechuiji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "tang_ceqing_gaoji",
+   "name": "唐代·侧倾高髻",
+   "aliases": [
+    "唐代侧倾高髻"
+   ],
+   "gender": "female",
+   "era": "唐",
+   "structure": "结椎式",
+   "desc": "唐代侧倾高髻：头发向后上方梳拢，在头顶偏后上方盘成一个高耸饱满的发髻，髻体略向一侧倾斜，耳前留一小段短鬓贴合脸颊，余发收拢平整，前额中分。",
+   "original": "originals/tang_ceqing_gaoji.png",
+   "thumb": "thumbs/tang_ceqing_gaoji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "qing_naohou_diji",
+   "name": "清代·脑后低髻",
+   "aliases": [
+    "清代脑后低髻"
+   ],
+   "gender": "female",
+   "era": "清",
+   "structure": "结椎式",
+   "desc": "清代脑后低髻：头发中分，两侧头发平顺向后梳拢，不蓬松，在脑后正中偏低位置盘成一个紧致的圆润低髻，发髻小巧贴合颈后，前额光洁，鬓发贴服。",
+   "original": "originals/qing_naohou_diji.png",
+   "thumb": "thumbs/qing_naohou_diji.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  },
+  {
+   "id": "minguo_shoutuibo_wen_duanfa",
+   "name": "民国·手推波纹短发",
+   "aliases": [
+    "民国手推波纹短发"
+   ],
+   "gender": "female",
+   "era": "民国",
+   "structure": "短发",
+   "desc": "民国手推波纹短发：齐下巴长度的短发，侧分，发丝做成规则流畅的手推波浪卷，波纹横向起伏贴合头部，发尾向内卷曲，两侧头发蓬松有光泽，后脑短发收拢贴合，无发髻。",
+   "original": "originals/minguo_shoutuibo_wen_duanfa.png",
+   "thumb": "thumbs/minguo_shoutuibo_wen_duanfa.webp",
+   "size": "2496x1664",
+   "source": "seedream-5-5 doubao-seedream-5-5-261028"
+  }
+ ]
+}

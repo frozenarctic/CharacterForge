@@ -1,0 +1,907 @@
+{
+ "default_color": "natural_dark_brown",
+ "note": "古代发髻库。发髻名称在进入提示词时自动带入；发色复用 hair_modern.json 的 hair_colors。",
+ "styles": [
+  {
+   "id": "chuiji",
+   "name_zh": "垂髻",
+   "name_en": "Chuiji (trailing-lock bun)",
+   "gender": "female",
+   "era": "秦汉",
+   "structure": "结鬟式",
+   "aliases": [
+    "垂髻分髾",
+    "垂髻分肖髻",
+    "垂鬟分肖髻"
+   ],
+   "prompt_zh": "头发中分向上收拢，在头顶盘出左右两个圆弧形发环，两环相接成拱形发髻，余发束成一缕细长头发自然垂落肩背，鬓发贴服。",
+   "prompt_en": "center-parted hair drawn up into two arched loops at the crown with a long slender lock trailing down over one shoulder, temples smooth and hair ends tucked in.",
+   "preview": "images/hair/ancient/thumbs/chuiji.webp",
+   "original": "images/hair/ancient/originals/chuiji.png"
+  },
+  {
+   "id": "shiziji",
+   "name_zh": "十字髻",
+   "name_en": "Cross bun (Shiziji)",
+   "gender": "female",
+   "era": "魏晋南北朝",
+   "structure": "结鬟式",
+   "aliases": [],
+   "prompt_zh": "头发在头顶正中盘成横竖交叉的十字形高髻，其余头发在左右两侧各盘一个中空发鬟垂至肩部，左右对称，前额中分。",
+   "prompt_en": "hair coiled into a cross-shaped high bun at the crown, with a symmetric hollow loop on each side hanging to the shoulders, forehead center-parted.",
+   "preview": "images/hair/ancient/thumbs/shiziji.webp",
+   "original": "images/hair/ancient/originals/shiziji.png"
+  },
+  {
+   "id": "banfanji",
+   "name_zh": "半翻髻",
+   "name_en": "Half-flipped bun (Banfan bun)",
+   "gender": "female",
+   "era": "隋唐",
+   "structure": "反绾式",
+   "aliases": [
+    "单刀半翻髻",
+    "双刀半翻髻"
+   ],
+   "prompt_zh": "头发从两侧向上梳拢至头顶，束成高耸发髻，髻顶整片向一侧翻卷，形成宽大扁平的翻卷髻面，如翻卷荷叶，前额露出，鬓发向后收拢。",
+   "prompt_en": "hair gathered up into a tall bun at the crown, the top section flipped broadly to one side like a folded lotus leaf, forehead bare and temples smoothed back.",
+   "preview": "images/hair/ancient/thumbs/banfanji.webp",
+   "original": "images/hair/ancient/originals/banfanji.png"
+  },
+  {
+   "id": "shuanghuan",
+   "name_zh": "双环望仙髻",
+   "name_en": "Twin-ring Wangxian bun",
+   "gender": "female",
+   "era": "唐",
+   "structure": "结鬟式",
+   "aliases": [
+    "双鬟望仙髻",
+    "望仙髻"
+   ],
+   "prompt_zh": "头发中分，头顶左右两侧各盘一个高耸对称的中空环形发鬟，发环薄而挺立，环心镂空，余发平整收于脑后。",
+   "prompt_en": "center-parted hair with a tall symmetric hollow ring bun rising above each side of the crown, thin upright loops with open centers, remaining hair smoothed at the back.",
+   "preview": "images/hair/ancient/thumbs/shuanghuan.webp",
+   "original": "images/hair/ancient/originals/shuanghuan.png"
+  },
+  {
+   "id": "luoji",
+   "name_zh": "螺髻",
+   "name_en": "Spiral bun (Luoji)",
+   "gender": "female",
+   "era": "唐（魏晋已有）",
+   "structure": "盘叠式",
+   "aliases": [
+    "单螺",
+    "双螺",
+    "双螺髻",
+    "百合螺"
+   ],
+   "prompt_zh": "头发分股盘叠成螺旋状发髻，左右各一个，分置头顶两侧，螺髻盘绕纹理清晰，形似螺壳，对称挺立，余发收于脑后。",
+   "prompt_en": "hair coiled into a pair of spiral buns set symmetrically on either side of the crown, clear shell-like coils, forehead bare and temples smooth.",
+   "preview": "images/hair/ancient/thumbs/luoji.webp",
+   "original": "images/hair/ancient/originals/luoji.png"
+  },
+  {
+   "id": "gaoji",
+   "name_zh": "高髻",
+   "name_en": "High bun (Gaoji)",
+   "gender": "female",
+   "era": "唐",
+   "structure": "结椎式",
+   "aliases": [
+    "峨髻"
+   ],
+   "prompt_zh": "头发全部向上梳拢至头顶，盘成一个饱满高耸的圆形高髻，髻体高大饱满，表面光滑圆润，前额露出，鬓发贴服。",
+   "prompt_en": "hair gathered high on the crown into a full rounded single high bun rising above the face, smooth surface, forehead bare and temples smoothed back.",
+   "preview": "images/hair/ancient/thumbs/gaoji.webp",
+   "original": "images/hair/ancient/originals/gaoji.png"
+  },
+  {
+   "id": "shuangchuiji",
+   "name_zh": "双垂髻",
+   "name_en": "Twin hanging buns (Shuangchuiji)",
+   "gender": "female",
+   "era": "唐",
+   "structure": "双挂式",
+   "aliases": [],
+   "prompt_zh": "头发中分，左右两侧在耳旁各绾一个向下垂挂的小髻，双髻对称下垂，其余头发向后收拢，鬓发贴服。",
+   "prompt_en": "center-parted hair with a small low bun hanging at each temple beside the cheeks, symmetric drooping buns, remaining hair gathered at the back.",
+   "preview": "images/hair/ancient/thumbs/shuangchuiji.webp",
+   "original": "images/hair/ancient/originals/shuangchuiji.png"
+  },
+  {
+   "id": "yaji",
+   "name_zh": "双丫髻",
+   "name_en": "Twin horn buns (Shuangyaji)",
+   "gender": "female",
+   "era": "唐",
+   "structure": "双挂式",
+   "aliases": [
+    "丫髻",
+    "丱发"
+   ],
+   "prompt_zh": "头发中分，左右两侧头顶各盘一个小巧圆润的对称发髻，形如双丫，额前留轻薄碎发和少量细软刘海，其余头发向后收拢。",
+   "prompt_en": "center-parted hair with a small rounded symmetric bun on each side of the crown, twin horn-like buns, light wispy fringe and fine baby hairs at the forehead.",
+   "preview": "images/hair/ancient/thumbs/yaji.webp",
+   "original": "images/hair/ancient/originals/yaji.png"
+  },
+  {
+   "id": "duomaji",
+   "name_zh": "堕马髻",
+   "name_en": "Tilted falling-horse bun (Duomaji)",
+   "gender": "female",
+   "era": "汉—唐",
+   "structure": "结椎式",
+   "aliases": [
+    "坠马髻"
+   ],
+   "prompt_zh": "双鬓头发抱面，发髻偏向头部一侧低垂，似堕非堕，髻体蓬松略呈偏坠状，其余头发向后收拢。",
+   "prompt_en": "double side locks framing the face, a low bun tilted to one side at the back of the head as if about to fall, soft and full, forehead center-parted.",
+   "preview": "images/hair/ancient/thumbs/duomaji.webp",
+   "original": "images/hair/ancient/originals/duomaji.png"
+  },
+  {
+   "id": "paojiaji",
+   "name_zh": "抛家髻",
+   "name_en": "Paojia bun (side-swept bun)",
+   "gender": "female",
+   "era": "唐末",
+   "structure": "结椎式",
+   "aliases": [
+    "凤头",
+    "鬅鬓"
+   ],
+   "prompt_zh": "两鬓头发梳成饱满蓬松的弧形发卷抱拢脸颊两侧，头顶正中挽一个圆润高耸的球形发髻，余发全部收进发髻。",
+   "prompt_en": "voluminous rounded side rolls framing both cheeks, a round high bun centered at the crown, full and smooth, forehead center-parted.",
+   "preview": "images/hair/ancient/thumbs/paojiaji.webp",
+   "original": "images/hair/ancient/originals/paojiaji.png"
+  },
+  {
+   "id": "woduojii",
+   "name_zh": "倭堕髻",
+   "name_en": "Woduo bun (drooping side bun)",
+   "gender": "female",
+   "era": "汉魏—唐",
+   "structure": "结椎式",
+   "aliases": [
+    "倭坠髻"
+   ],
+   "prompt_zh": "双鬓抱面，发髻由脑后向前移至头顶，呈低垂俯偃状，髻体饱满前倾，似堕非堕。",
+   "prompt_en": "side hair hugging the face, a full low bun shifted forward onto the crown and tilting forward, soft and drooping, forehead center-parted.",
+   "preview": "images/hair/ancient/thumbs/woduojii.webp",
+   "original": "images/hair/ancient/originals/woduojii.png"
+  },
+  {
+   "id": "wumanji",
+   "name_zh": "乌蛮髻",
+   "name_en": "Wuman bun (forward-drooping bun)",
+   "gender": "female",
+   "era": "唐",
+   "structure": "结椎式",
+   "aliases": [],
+   "prompt_zh": "鬓发抱面，发髻垂于额前上方并偏向一侧，造型饱满圆润，余发向后收拢。",
+   "prompt_en": "side hair framing the face, a full rounded bun positioned forward and slightly to one side above the forehead, forehead center-parted.",
+   "preview": "images/hair/ancient/thumbs/wumanji.webp",
+   "original": "images/hair/ancient/originals/wumanji.png"
+  },
+  {
+   "id": "fanwanji",
+   "name_zh": "反绾髻",
+   "name_en": "Back-turned bun (Fanwan bun)",
+   "gender": "female",
+   "era": "魏晋—唐",
+   "structure": "反绾式",
+   "aliases": [],
+   "prompt_zh": "头发从两侧向后梳拢，在脑后反绾收紧成一个圆润整洁的髻，髻体紧实不蓬松，发尾收进髻内。",
+   "prompt_en": "hair swept back from both sides and turned back tightly into a neat compact rounded bun at the upper back of the head, smooth and sleek, forehead bare.",
+   "preview": "images/hair/ancient/thumbs/fanwanji.webp",
+   "original": "images/hair/ancient/originals/fanwanji.png"
+  },
+  {
+   "id": "jinghuji",
+   "name_zh": "惊鹄髻",
+   "name_en": "Startled-swan bun (Jinghu bun)",
+   "gender": "female",
+   "era": "魏晋—唐",
+   "structure": "反绾式",
+   "aliases": [
+    "惊鸿髻"
+   ],
+   "prompt_zh": "高髻位于头顶，左右两侧各盘出一个向外舒展的宽大弧形发鬟，呈对称的翼状轮廓，如鹄鸟振翅，发尾收进髻内。",
+   "prompt_en": "a high bun at the crown with a pair of rounded wing-like loops spreading outward and upward on both sides, symmetric, like a startled swan spreading its wings.",
+   "preview": "images/hair/ancient/thumbs/jinghuji.webp",
+   "original": "images/hair/ancient/originals/jinghuji.png"
+  },
+  {
+   "id": "naosao",
+   "name_zh": "闹扫妆髻",
+   "name_en": "Naosao bun (clustered festive bun)",
+   "gender": "female",
+   "era": "中晚唐",
+   "structure": "盘叠式",
+   "aliases": [],
+   "prompt_zh": "多个圆润发髻重叠交错盘于头顶，大小高低错落，层次繁复，似乱而有序，发尾收进髻内。",
+   "prompt_en": "multiple rounded buns layered and clustered at the crown in staggered heights, rich and intricate but orderly, hair ends tucked in, forehead center-parted.",
+   "preview": "images/hair/ancient/thumbs/naosao.webp",
+   "original": "images/hair/ancient/originals/naosao.png"
+  },
+  {
+   "id": "congji",
+   "name_zh": "丛髻",
+   "name_en": "Clustered bun (Congji)",
+   "gender": "female",
+   "era": "中晚唐",
+   "structure": "盘叠式",
+   "aliases": [
+    "拔丛髻",
+    "丛梳百叶髻"
+   ],
+   "prompt_zh": "多个小圆髻簇集在头顶和两侧，密集排列，高低错落，整体轮廓如花丛，余发收拢。",
+   "prompt_en": "several small rounded buns clustered densely over the crown and sides, staggered in height like a thicket of flowers, hair ends tucked in.",
+   "preview": "images/hair/ancient/thumbs/congji.webp",
+   "original": "images/hair/ancient/originals/congji.png"
+  },
+  {
+   "id": "song_baoji",
+   "name_zh": "包髻",
+   "name_en": "Cloth-wrapped bun (Baoji)",
+   "gender": "female",
+   "era": "宋辽金",
+   "structure": "包覆式",
+   "aliases": [],
+   "prompt_zh": "头发在头顶盘成一个圆润发髻，髻外以素白色布巾平整包裹，布巾紧贴发髻缠绕并在髻下收拢打结，布料素净无花纹。",
+   "prompt_en": "hair coiled into a round bun at the crown, the bun wrapped neatly in plain white cloth tied beneath, smooth and unfussy, forehead bare.",
+   "preview": "images/hair/ancient/thumbs/song_baoji.webp",
+   "original": "images/hair/ancient/originals/song_baoji.png"
+  },
+  {
+   "id": "chaotianji",
+   "name_zh": "朝天髻",
+   "name_en": "Chaotian bun (upward twin buns)",
+   "gender": "female",
+   "era": "宋",
+   "structure": "反绾式",
+   "aliases": [],
+   "prompt_zh": "头发全部向上梳至头顶，在头顶左右并排盘成两个圆润饱满的圆髻，双髻对称紧挨，髻体略向前倾。",
+   "prompt_en": "hair drawn up into two rounded buns side by side at the crown, symmetric and close together, tilting slightly forward, temples smoothed back.",
+   "preview": "images/hair/ancient/thumbs/chaotianji.webp",
+   "original": "images/hair/ancient/originals/chaotianji.png"
+  },
+  {
+   "id": "huixinji",
+   "name_zh": "回心髻",
+   "name_en": "Spiral-centered bun (Huixin bun)",
+   "gender": "female",
+   "era": "魏晋南北朝",
+   "structure": "拧旋式",
+   "aliases": [],
+   "prompt_zh": "头发分股交拧，向后上方盘结回旋成一个圆润紧实的回旋状发髻，发股围绕中心盘绕成清晰螺旋纹，髻体扁圆。",
+   "prompt_en": "hair twisted and coiled back into a compact circular spiral bun at the upper back of the head, clear spiral coils, smooth surface, forehead center-parted.",
+   "preview": "images/hair/ancient/thumbs/huixinji.webp",
+   "original": "images/hair/ancient/originals/huixinji.png"
+  },
+  {
+   "id": "song_sanyaji",
+   "name_zh": "三丫髻",
+   "name_en": "Triple horn buns (Sanyaji)",
+   "gender": "female",
+   "era": "宋",
+   "structure": "双挂式",
+   "aliases": [],
+   "prompt_zh": "少女发型，头发分束，在头顶梳成三个小巧圆润的小髻，呈品字形分布，额前留轻薄碎发，其余头发向后收拢。",
+   "prompt_en": "a young girl's hairstyle with three small rounded buns arranged on the crown in a triangular grouping, light wispy fringe, remaining hair pulled back.",
+   "preview": "images/hair/ancient/thumbs/song_sanyaji.webp",
+   "original": "images/hair/ancient/originals/song_sanyaji.png"
+  },
+  {
+   "id": "song_shuanghuanji",
+   "name_zh": "双鬟髻",
+   "name_en": "Twin loop bun (Shuanghuan bun)",
+   "gender": "female",
+   "era": "宋",
+   "structure": "结鬟式",
+   "aliases": [],
+   "prompt_zh": "头发中分，左右各盘成一个中空环形发鬟，发鬟垂于耳旁两侧，环心镂空，位置较低垂，左右对称。",
+   "prompt_en": "center-parted hair with a hollow ring-shaped loop hanging at each ear, open centers, symmetric and lower-set, forehead center-parted and temples smooth.",
+   "preview": "images/hair/ancient/thumbs/song_shuanghuanji.webp",
+   "original": "images/hair/ancient/originals/song_shuanghuanji.png"
+  },
+  {
+   "id": "lingyunji",
+   "name_zh": "凌云髻",
+   "name_en": "Lingyun bun (sky-reaching halo bun)",
+   "gender": "female",
+   "era": "魏晋南北朝—唐",
+   "structure": "结鬟式",
+   "aliases": [],
+   "prompt_zh": "头发全部向上梳拢于头顶，盘成一个高耸的大环形发髻：整股粗发束在头顶绕成单个巨大的椭圆形中空发环，环心镂空，余发紧收于脑后。",
+   "prompt_en": "hair gathered up into one large upright oval hollow loop at the crown, an open halo-like ring rising above the head, remaining hair smoothed at the back.",
+   "preview": "images/hair/ancient/thumbs/lingyunji.webp",
+   "original": "images/hair/ancient/originals/lingyunji.png"
+  },
+  {
+   "id": "feixianji",
+   "name_zh": "飞仙髻",
+   "name_en": "Feixian bun (flying-immortal twin loops)",
+   "gender": "female",
+   "era": "汉—唐",
+   "structure": "结鬟式",
+   "aliases": [],
+   "prompt_zh": "头发中分向上梳拢，在头顶左右两侧各盘一个高耸宽大的环形发鬟，两环左右对称向外上方伸展，形如展开的双翼，底部相接。",
+   "prompt_en": "center-parted hair with two tall wide hollow loops rising symmetrically outward from both sides of the crown like spread wings, joined at the center, remaining hair smoothed at the back.",
+   "preview": "images/hair/ancient/thumbs/feixianji.webp",
+   "original": "images/hair/ancient/originals/feixianji.png"
+  },
+  {
+   "id": "mudantou",
+   "name_zh": "牡丹头",
+   "name_en": "Peony bun (Mudan head)",
+   "gender": "female",
+   "era": "明末清初",
+   "structure": "盘叠式",
+   "aliases": [
+    "牡丹髻"
+   ],
+   "prompt_zh": "头发向上收拢，在头顶和头部两侧盘成宽大蓬松的牡丹花形发髻，多个圆润弧形发瓣层层围绕排列，轮廓如盛开的牡丹花瓣。",
+   "prompt_en": "hair coiled into a wide voluminous peony-shaped bun around the head with multiple rounded overlapping petal-like lobes, symmetric and full, forehead center-parted.",
+   "preview": "images/hair/ancient/thumbs/mudantou.webp",
+   "original": "images/hair/ancient/originals/mudantou.png"
+  },
+  {
+   "id": "lingsheji",
+   "name_zh": "灵蛇髻",
+   "name_en": "Lingshe bun (serpentine bun)",
+   "gender": "female",
+   "era": "魏晋",
+   "structure": "拧旋式",
+   "aliases": [],
+   "prompt_zh": "头发向后上方收拢，发股以光滑整股头发扭转盘绕，在头顶绕成蜿蜒回旋的S形和环形高髻，表面光滑无编辫纹理。",
+   "prompt_en": "smooth strands twisted and coiled into a serpentine S-shaped and looped high bun at the crown, flowing rounded curves with no braided texture, forehead center-parted.",
+   "preview": "images/hair/ancient/thumbs/lingsheji.webp",
+   "original": "images/hair/ancient/originals/lingsheji.png"
+  },
+  {
+   "id": "baiheji",
+   "name_zh": "百合髻",
+   "name_en": "Lily bun (Baihe bun)",
+   "gender": "female",
+   "era": "唐五代",
+   "structure": "盘叠式",
+   "aliases": [
+    "百合螺"
+   ],
+   "prompt_zh": "头发中分向上梳拢，在头顶正中盘出左右对称的两片环形发瓣，每片发瓣绕成圆润饱满的环形，两瓣在中间相接，形如百合花瓣。",
+   "prompt_en": "center-parted hair with two symmetric hollow ring-shaped petals at the crown, the two loops meeting at the center like lily petals, full and rounded, remaining hair smoothed at the back.",
+   "preview": "images/hair/ancient/thumbs/baiheji.webp",
+   "original": "images/hair/ancient/originals/baiheji.png"
+  },
+  {
+   "id": "feitianji",
+   "name_zh": "飞天髻",
+   "name_en": "Feitian bun (flying-apsara loops)",
+   "gender": "female",
+   "era": "魏晋—唐",
+   "structure": "结鬟式",
+   "aliases": [
+    "飞天紒"
+   ],
+   "prompt_zh": "头发向上收拢于头顶，盘出多个高低错落、向上舒展的环形发鬟，左右两侧发环向外上方翻卷，中间发环高耸，轻盈上扬如飞天飘带。",
+   "prompt_en": "hair arranged in several tiered loops fanning upward and outward from the crown, tall central and side loops like floating silk ribbons, symmetric and airy.",
+   "preview": "images/hair/ancient/thumbs/feitianji.webp",
+   "original": "images/hair/ancient/originals/feitianji.png"
+  },
+  {
+   "id": "chaoyunjinxiangji",
+   "name_zh": "朝云近香髻",
+   "name_en": "Chaoyun Jinxiang bun (morning-cloud bun)",
+   "gender": "female",
+   "era": "隋唐",
+   "structure": "拧旋式",
+   "aliases": [
+    "近香髻"
+   ],
+   "prompt_zh": "头发向上收拢，分股扭转盘叠成高髻，多层发股错落堆叠，顶部一束发股卷成柔和的螺旋卷，髻体略向一侧倾斜，两侧留细长鬓发。",
+   "prompt_en": "hair twisted and stacked into a high bun of layered coils, the top coil curling softly, the bun tilting slightly to one side, slender side locks at the temples.",
+   "preview": "images/hair/ancient/thumbs/chaoyunjinxiangji.webp",
+   "original": "images/hair/ancient/originals/chaoyunjinxiangji.png"
+  },
+  {
+   "id": "suiyunji",
+   "name_zh": "随云髻",
+   "name_en": "Suiyun bun (drifting-cloud bun)",
+   "gender": "female",
+   "era": "隋唐",
+   "structure": "拧旋式",
+   "aliases": [],
+   "prompt_zh": "头发向上收拢，盘成高髻，髻体向一侧倾斜卷曲，顶部发股绕成松软的卷环，如云朵随风舒卷，两侧留细鬓发。",
+   "prompt_en": "hair coiled into a high bun leaning to one side with a soft rolled loop at the top, like a drifting cloud, full and rounded, slender side locks.",
+   "preview": "images/hair/ancient/thumbs/suiyunji.webp",
+   "original": "images/hair/ancient/originals/suiyunji.png"
+  },
+  {
+   "id": "lingxuji",
+   "name_zh": "凌虚髻",
+   "name_en": "Lingxu bun (void-reaching single loop bun)",
+   "gender": "female",
+   "era": "隋唐",
+   "structure": "拧旋式",
+   "aliases": [],
+   "prompt_zh": "头发向后上方收拢，在头顶盘成单个高耸的环形发髻，发环向后上方盘卷挺立，环心镂空，顶部发环明显高出头顶，余发紧收于脑后，前额中分，两侧留细长鬓发。",
+   "prompt_en": "hair gathered back and upward into one tall hollow loop bun at the crown, the loop coiling upward and backward with an open center, clearly rising above the top of the head, remaining hair smoothed tightly at the back, center-parted with a few slender face-framing locks.",
+   "preview": "images/hair/ancient/thumbs/lingxuji.webp",
+   "original": "images/hair/ancient/originals/lingxuji.png"
+  },
+  {
+   "id": "panhuanji",
+   "name_zh": "盘桓髻",
+   "name_en": "Panhuan bun (coiled bun)",
+   "gender": "female",
+   "era": "唐",
+   "structure": "盘叠式",
+   "aliases": [
+    "盘桓螺"
+   ],
+   "prompt_zh": "头发分股向上收拢，围绕头顶发芯层层盘绕，盘成高耸饱满的圆髻，发股横向盘旋包裹，层次清晰。",
+   "prompt_en": "hair wound in horizontal coils around a core at the crown into a tall full rounded bun with clear overlapping tiers, coiled upward in layers.",
+   "preview": "images/hair/ancient/thumbs/panhuanji.webp",
+   "original": "images/hair/ancient/originals/panhuanji.png"
+  },
+  {
+   "id": "gaozhuiji",
+   "name_zh": "高椎髻",
+   "name_en": "Tall hammer bun (Gaozhui bun)",
+   "gender": "female",
+   "era": "唐",
+   "structure": "结椎式",
+   "aliases": [],
+   "prompt_zh": "头发全部向上梳拢于头顶，盘卷成一个高耸直立的椎形发髻，上窄下宽、层层盘绕，髻腰略束。",
+   "prompt_en": "hair gathered up into a tall upright hammer-shaped bun at the crown, wider at the base and narrowing toward the top, layered coils with a slightly cinched waist.",
+   "preview": "images/hair/ancient/thumbs/gaozhuiji.webp",
+   "original": "images/hair/ancient/originals/gaozhuiji.png"
+  },
+  {
+   "id": "qingji",
+   "name_zh": "倾髻",
+   "name_en": "Tilted bun (Qingji)",
+   "gender": "female",
+   "era": "晋—唐",
+   "structure": "结椎式",
+   "aliases": [],
+   "prompt_zh": "头发向后上方收拢，盘成一个偏向一侧的大髻，髻体倾斜俯侧、圆润饱满，如侧倾的云卷，另一侧头发顺滑抱面。",
+   "prompt_en": "hair gathered and coiled into a large bun tilted to one side, full, rounded and leaning, while the opposite side sweeps smoothly against the head.",
+   "preview": "images/hair/ancient/thumbs/qingji.webp",
+   "original": "images/hair/ancient/originals/qingji.png"
+  },
+  {
+   "id": "yuanbaoji",
+   "name_zh": "元宝髻",
+   "name_en": "Ingot bun (Yuanbao bun)",
+   "gender": "female",
+   "era": "唐",
+   "structure": "反绾式",
+   "aliases": [],
+   "prompt_zh": "头发中分，头顶左右各盘一个圆润饱满的环状发髻，两个发环对称并立、中间略低，整体轮廓如元宝。",
+   "prompt_en": "center-parted hair with a full rounded loop bun on each side of the crown, the two loops standing symmetrically with a slight dip in the middle, like an ingot.",
+   "preview": "images/hair/ancient/thumbs/yuanbaoji.webp",
+   "original": "images/hair/ancient/originals/yuanbaoji.png"
+  },
+  {
+   "id": "chuiguaji",
+   "name_zh": "垂挂髻",
+   "name_en": "Hanging loop buns (Chuigua bun)",
+   "gender": "female",
+   "era": "宋—明",
+   "structure": "双挂式",
+   "aliases": [
+    "双挂髻"
+   ],
+   "prompt_zh": "头发中分，头顶左右两侧各引出一股头发盘成细长的环形发鬟，发鬟从两侧垂挂在脸颊旁，环心镂空，左右对称。",
+   "prompt_en": "center-parted hair with a long slender loop drawn from each side of the crown and hanging beside the cheeks, open centers, symmetric, remaining hair smoothed at the back.",
+   "preview": "images/hair/ancient/thumbs/chuiguaji.webp",
+   "original": "images/hair/ancient/originals/chuiguaji.png"
+  },
+  {
+   "id": "shuangpingji",
+   "name_zh": "双平髻",
+   "name_en": "Twin flat loops (Shuangping bun)",
+   "gender": "female",
+   "era": "秦汉—近代",
+   "structure": "双挂式",
+   "aliases": [],
+   "prompt_zh": "少女发型，头发中分，头顶左右两侧各盘一个横向伸展的圆环形发鬟，两个发环平展于头顶两侧，环心镂空，左右对称，额前留轻薄碎刘海。",
+   "prompt_en": "a young girl's hairstyle with a hollow circular loop extending flat to each side of the crown, the two loops spread horizontally, light wispy fringe.",
+   "preview": "images/hair/ancient/thumbs/shuangpingji.webp",
+   "original": "images/hair/ancient/originals/shuangpingji.png"
+  },
+  {
+   "id": "yiwoosi",
+   "name_zh": "一窝丝",
+   "name_en": "Yiwoosi (cloud-coiled bun)",
+   "gender": "female",
+   "era": "明",
+   "structure": "盘叠式",
+   "aliases": [],
+   "prompt_zh": "头发全部向上收拢于头顶，不编辫，整头头发顺滑地盘卷成一个圆润蓬松的云朵状高髻，发丝走向自然流畅，髻面光滑饱满。",
+   "prompt_en": "all hair gathered straight up without braiding and coiled smoothly into a soft full cloud-like high bun, smooth glossy coils, hair ends tucked in.",
+   "preview": "images/hair/ancient/thumbs/yiwoosi.webp",
+   "original": "images/hair/ancient/originals/yiwoosi.png"
+  },
+  {
+   "id": "male_shufaji",
+   "name_zh": "束发髻",
+   "name_en": "Topknot bun (Shufa bun)",
+   "gender": "male",
+   "era": "先秦—明",
+   "structure": "束发式",
+   "aliases": [
+    "束发"
+   ],
+   "prompt_zh": "头发全部向上梳拢至头顶，在头顶正中束成一个紧实圆润的小高髻，发根收紧，余发全部收进髻内，头顶轮廓干净利落。",
+   "prompt_en": "all hair gathered up into a compact rounded topknot at the crown, bound tightly at the base, remaining hair tucked into the knot, clean and neat silhouette.",
+   "preview": "images/hair/ancient/thumbs/male_shufaji.webp",
+   "original": "images/hair/ancient/originals/male_shufaji.png"
+  },
+  {
+   "id": "male_zhuiji",
+   "name_zh": "椎髻",
+   "name_en": "Hammer bun (Zhuiji)",
+   "gender": "male",
+   "era": "周—汉",
+   "structure": "结椎式",
+   "aliases": [
+    "锥髻"
+   ],
+   "prompt_zh": "头发全部收拢至头顶，拧成一股盘成一个朴素的锤状椎髻，髻体略高、上窄下宽，表面光滑，余发收进髻内。",
+   "prompt_en": "all hair gathered on the crown and twisted into a simple upright hammer-shaped bun, slightly tall, narrower at the top and wider at the base, smooth surface with the ends tucked in.",
+   "preview": "images/hair/ancient/thumbs/male_zhuiji.webp",
+   "original": "images/hair/ancient/originals/male_zhuiji.png"
+  },
+  {
+   "id": "male_pianzhuiji",
+   "name_zh": "偏椎髻",
+   "name_en": "Side-set conical bun (Pian zhuiji)",
+   "gender": "male",
+   "era": "秦",
+   "structure": "圆锥形髻",
+   "aliases": [
+    "偏髻",
+    "圆锥形髻"
+   ],
+   "prompt_zh": "秦代武士发式，头发向后梳拢，两鬓和后脑的头发编成细辫交错盘结于脑后，全部头发拢到头顶偏左侧（人物自身左侧，正面画面右侧），绾成一个高而挺立的圆锥形发髻，发髻明显偏离头顶中线。",
+   "prompt_en": "Qin warrior hairstyle, fine braids from the temples and nape interlaced at the back, all hair gathered to the left side of the crown (the figure's left, viewer's right in the front view) into a tall upright conical bun clearly set off-center, bound tightly at the base.",
+   "preview": "images/hair/ancient/thumbs/male_pianzhuiji.webp",
+   "original": "images/hair/ancient/originals/male_pianzhuiji.png"
+  },
+  {
+   "id": "male_yuanji",
+   "name_zh": "圆髻",
+   "name_en": "Round mound bun (Yuanji)",
+   "gender": "male",
+   "era": "秦",
+   "structure": "圆髻",
+   "aliases": [
+    "圆丘髻"
+   ],
+   "prompt_zh": "秦代武士发式，头发向后梳拢，两鬓和后脑的头发编成细辫盘结于脑后，全部头发拢到头顶偏右侧（人物自身右侧，正面画面左侧、背面画面右侧），盘成一个圆润饱满的圆丘形发髻，顶部圆润无尖顶，发髻明显偏离头顶中线。",
+   "prompt_en": "Qin warrior hairstyle, fine braids from the temples and nape coiled at the back of the head, all hair gathered to the right side of the crown (the figure's right: viewer's left in the front view, viewer's right in the back view) and coiled into a full rounded mound-shaped bun with a soft round top, clearly set off-center.",
+   "preview": "images/hair/ancient/thumbs/male_yuanji.webp",
+   "original": "images/hair/ancient/originals/male_yuanji.png"
+  },
+  {
+   "id": "male_bianji",
+   "name_zh": "扁髻",
+   "name_en": "Flat folded bun (Bianji)",
+   "gender": "male",
+   "era": "秦—汉",
+   "structure": "扁髻",
+   "aliases": [
+    "脑后扁束发"
+   ],
+   "prompt_zh": "头发由前向后梳拢，在脑后编成一条扁平的宽发辫，再向上折起贴紧后脑，形成扁平贴服的发髻，头顶平顺，正面轮廓干净，无高髻。",
+   "prompt_en": "hair combed back from the front and woven into a broad flat braid at the nape, folded upward and pressed flat against the back of the head, smooth crown and clean frontal silhouette with no high bun.",
+   "preview": "images/hair/ancient/thumbs/male_bianji.webp",
+   "original": "images/hair/ancient/originals/male_bianji.png"
+  },
+  {
+   "id": "male_bianfa",
+   "name_zh": "商周辫发",
+   "name_en": "Shang-Zhou braid",
+   "gender": "male",
+   "era": "商周",
+   "structure": "辫发",
+   "aliases": [
+    "辫发"
+   ],
+   "prompt_zh": "头发全部向后梳拢，编成一条粗实的三股麻花辫，发辫从脑后自然垂落至肩背，发尾收拢整齐，头顶平顺。",
+   "prompt_en": "all hair combed back into one thick three-strand braid hanging naturally from the back of the head to the upper back, neatly tapered ends, smooth crown.",
+   "preview": "images/hair/ancient/thumbs/male_bianfa.webp",
+   "original": "images/hair/ancient/originals/male_bianfa.png"
+  },
+  {
+   "id": "male_zongjiao",
+   "name_zh": "总角",
+   "name_en": "Twin horn buns (Zongjiao)",
+   "gender": "male",
+   "era": "先秦—",
+   "structure": "双髻",
+   "aliases": [
+    "总角髻"
+   ],
+   "prompt_zh": "总角：头发中分，头顶左右两侧各盘一个圆润饱满的圆形发髻，左右对称；额前留整齐平直的齐刘海，长度到眉上；两耳前各垂一缕细长鬓发，垂到下颌以下；其余头发向后收拢。",
+   "prompt_en": "Zongjiao (twin horn buns): center-parted hair with one full rounded circular bun on each side of the crown, symmetrical; a neat straight blunt fringe across the forehead reaching just above the brows; one slender lock hangs in front of each ear down below the jaw; remaining hair gathered back.",
+   "preview": "images/hair/ancient/thumbs/male_zongjiao.webp",
+   "original": "images/hair/ancient/originals/male_zongjiao.png"
+  },
+  {
+   "id": "male_guanfa",
+   "name_zh": "丱发",
+   "name_en": "Twin horned buns with wisps (Guanfa)",
+   "gender": "male",
+   "era": "秦汉—",
+   "structure": "双髻",
+   "aliases": [],
+   "prompt_zh": "少年发型，头发平分两股，在头顶左右两侧各结成一个圆锥形发髻，左右对称，每个发髻下引出一小绺细发自然垂落，其余头发收拢。",
+   "prompt_en": "a youth hairstyle with hair divided into two parts and tied into a symmetrical conical bun on each side of the crown, each bun with a small slender strand hanging beneath it, remaining hair gathered.",
+   "preview": "images/hair/ancient/thumbs/male_guanfa.webp",
+   "original": "images/hair/ancient/originals/male_guanfa.png"
+  },
+  {
+   "id": "male_pifa",
+   "name_zh": "披发",
+   "name_en": "Loose flowing hair",
+   "gender": "male",
+   "era": "先秦—魏晋",
+   "structure": "披发",
+   "aliases": [
+    "散发"
+   ],
+   "prompt_zh": "头发中分，全部自然披散在双肩和背后，发丝顺直，长度过肩，头顶平顺，无发髻。",
+   "prompt_en": "center-parted hair worn loose over both shoulders and down the back, straight strands falling past the shoulders, smooth crown, no bun.",
+   "preview": "images/hair/ancient/thumbs/male_pifa.webp",
+   "original": "images/hair/ancient/originals/male_pifa.png"
+  },
+  {
+   "id": "male_banshufa",
+   "name_zh": "半束发",
+   "name_en": "Half-up topknot with loose hair",
+   "gender": "male",
+   "era": "魏晋",
+   "structure": "半束式",
+   "aliases": [
+    "半披发",
+    "半束垂发"
+   ],
+   "prompt_zh": "头发中分，上半部分头发向后收拢，在头顶上方束成一个小圆髻，下半部分长发自然披散在肩背，两侧留少量细长鬓发。",
+   "prompt_en": "center-parted hair with the upper half gathered back into a small round topknot, the lower half falling loose over the shoulders and back, a few slender side locks framing the face.",
+   "preview": "images/hair/ancient/thumbs/male_banshufa.webp",
+   "original": "images/hair/ancient/originals/male_banshufa.png"
+  },
+  {
+   "id": "male_kunfa",
+   "name_zh": "髡发",
+   "name_en": "Khitan-style shaved hair (Kunfa)",
+   "gender": "male",
+   "era": "辽金元",
+   "structure": "髡发",
+   "aliases": [
+    "髡首"
+   ],
+   "prompt_zh": "契丹式髡发，剃去头顶和两鬓的头发，前额留一排短而整齐的碎发，脑后留一束头发编成一条细辫垂在脑后，两耳露出。",
+   "prompt_en": "Khitan-style partly shaved hair, crown and temples shaved, a neat row of short fringe left across the forehead, a tuft of hair at the back braided into one thin braid hanging behind the head, ears exposed.",
+   "preview": "images/hair/ancient/thumbs/male_kunfa.webp",
+   "original": "images/hair/ancient/originals/male_kunfa.png"
+  },
+  {
+   "id": "male_pojiao",
+   "name_zh": "婆焦",
+   "name_en": "Pojiao (Mongol three-tuft style)",
+   "gender": "male",
+   "era": "元",
+   "structure": "髡发式",
+   "aliases": [
+    "不狼儿",
+    "三搭头"
+   ],
+   "prompt_zh": "元代蒙古式婆焦发，剃去头顶大部分头发，前额留一小撮短发自然垂在额前，左右两侧各留一绺头发编成细长辫子垂在肩前，脑后头发收拢。",
+   "prompt_en": "Yuan Mongol pojiao style, most of the crown shaved, a short forelock left hanging over the forehead, one slender braid kept on each side and hanging down in front of the shoulders, back hair gathered.",
+   "preview": "images/hair/ancient/thumbs/male_pojiao.webp",
+   "original": "images/hair/ancient/originals/male_pojiao.png"
+  },
+  {
+   "id": "male_jinqianshuwei",
+   "name_zh": "金钱鼠尾",
+   "name_en": "Coin-sized rat-tail queue",
+   "gender": "male",
+   "era": "清初",
+   "structure": "剃发留辫",
+   "aliases": [
+    "金钱鼠尾辫"
+   ],
+   "prompt_zh": "清代金钱鼠尾发式，整个头部四周和前额的头发全部剃光，仅在头顶偏后留一枚铜钱大小的一小撮头发，编成一条极细的短辫垂在脑后，辫子细如鼠尾。",
+   "prompt_en": "early Qing coin-sized rat-tail queue, the entire head and forehead shaved clean except for a coin-sized tuft at the back of the crown, braided into a very thin short queue hanging behind the head.",
+   "preview": "images/hair/ancient/thumbs/male_jinqianshuwei.webp",
+   "original": "images/hair/ancient/originals/male_jinqianshuwei.png"
+  },
+  {
+   "id": "male_niuwei",
+   "name_zh": "牛尾辫",
+   "name_en": "Ox-tail queue",
+   "gender": "male",
+   "era": "清晚期",
+   "structure": "剃发留辫",
+   "aliases": [
+    "清代牛尾辫"
+   ],
+   "prompt_zh": "清代牛尾辫发式，前额和头顶前部头发剃光，脑后留长发，编成一条粗长的辫子垂在背后，辫子粗如牛尾，发辫编结纹理清晰，辫梢收拢。",
+   "prompt_en": "late Qing ox-tail queue, forehead and front crown shaved clean, long back hair braided into one thick long queue hanging down the back, clearly woven texture and neatly bound end.",
+   "preview": "images/hair/ancient/thumbs/male_niuwei.webp",
+   "original": "images/hair/ancient/originals/male_niuwei.png"
+  },
+  {
+   "id": "xiaoliangbatou",
+   "name_zh": "小两把头",
+   "name_en": "Xiaoliangbatou (small two-handled bun)",
+   "gender": "female",
+   "era": "清",
+   "structure": "双挂式",
+   "aliases": [
+    "清代小两把头"
+   ],
+   "prompt_zh": "清代小两把头：头发中分，左右两侧头发向上盘成两个横向伸展的扁平小髻，两髻对称位于头顶左右，形状像两个横放的抓髻，顶部平展、两端圆润，后脑头发平整收拢，无碎发。",
+   "prompt_en": "Qing-dynasty xiaoliangbatou: center-parted hair with the left and right sections coiled upward into two horizontally stretched flat buns set symmetrically on either side of the crown, shaped like a pair of small horizontal grip buns with smooth flat tops and rounded ends, back hair smoothly gathered with no loose strands.",
+   "preview": "images/hair/ancient/thumbs/xiaoliangbatou.webp",
+   "original": "images/hair/ancient/originals/xiaoliangbatou.png"
+  },
+  {
+   "id": "liangbatou",
+   "name_zh": "两把头",
+   "name_en": "Liangbatou (two-handled winged bun)",
+   "gender": "female",
+   "era": "清",
+   "structure": "双挂式",
+   "aliases": [
+    "清代两把头"
+   ],
+   "prompt_zh": "清代两把头：头发中分向后梳拢，左右两侧头发横向展开盘成宽平的翼状发髻，左右对称，发髻横向延伸出头部两侧，脑后头发收拢平整，发髻线条平直圆润。",
+   "prompt_en": "Qing-dynasty liangbatou: center-parted hair combed back, the left and right sections coiled outward into two broad flat wing-shaped buns extending horizontally beyond both sides of the head, symmetrical, with straight smooth lines and rounded ends, back hair gathered flat and neat.",
+   "preview": "images/hair/ancient/thumbs/liangbatou.webp",
+   "original": "images/hair/ancient/originals/liangbatou.png"
+  },
+  {
+   "id": "qin_naohou_diji",
+   "name_zh": "秦代·脑后低髻",
+   "name_en": "Qin-dynasty low nape bun",
+   "gender": "female",
+   "era": "秦",
+   "structure": "结椎式",
+   "aliases": [
+    "秦代脑后低髻"
+   ],
+   "prompt_zh": "秦代脑后低髻：头发中分，全部头发顺滑向后梳拢，在脑后偏低位置盘成一个圆润饱满的低髻，发髻紧贴颈后，两侧鬓发贴服，前额光洁无刘海。",
+   "prompt_en": "Qin-dynasty low nape bun: center-parted hair combed smoothly back into one full rounded low bun at the base of the back of the head, resting close to the nape, temples smooth and forehead bare without bangs.",
+   "preview": "images/hair/ancient/thumbs/qin_naohou_diji.webp",
+   "original": "images/hair/ancient/originals/qin_naohou_diji.png"
+  },
+  {
+   "id": "han_dishuchuifa",
+   "name_zh": "汉代·低束垂发",
+   "name_en": "Han-dynasty low-tied flowing hair",
+   "gender": "female",
+   "era": "汉",
+   "structure": "垂发式",
+   "aliases": [
+    "汉代低束垂发"
+   ],
+   "prompt_zh": "汉代低束垂发：头发中分，前额光洁无刘海，耳朵露出；全部长发披在背后，发丝顺直，发帘是一整片连续密实的头发，没有分叉、空隙或镂空，宽度约与肩同宽，沿背部轮廓向外形成柔和弧度，不紧贴后颈；在后背正中靠近腰部的最低位置用发丝缠绕束紧，束结位置很低；束结上方头发自然收拢，束结下方发束明显更小、更收拢，宽度只比束结略宽一点，不鼓成大团；尾端收拢圆润，发尾下方垂出一缕细长发丝至画面底部。",
+   "prompt_en": "Han-dynasty low-tied flowing hair: center-parted hair with a clean forehead and no bangs, ears exposed; all long hair falls behind the back as one continuous dense straight curtain with no gaps, split sections or hollows, about shoulder-width, bowing gently outward along the back instead of clinging to the nape; at the center of the back near the waist the hair is bound very low with a wrapped strand; the hair above the binding gathers naturally, while below the binding the bound section is visibly smaller and tighter, only slightly wider than the binding without forming a large puffed bundle, ending in a soft rounded tip with one slender strand trailing down to the bottom edge.",
+   "preview": "images/hair/ancient/thumbs/han_dishuchuifa.webp",
+   "original": "images/hair/ancient/originals/han_dishuchuifa.png"
+  },
+  {
+   "id": "weijin_shuanghuan_gaoji",
+   "name_zh": "魏晋·双环高髻",
+   "name_en": "Wei-Jin double-loop high bun",
+   "gender": "female",
+   "era": "魏晋",
+   "structure": "结鬟式",
+   "aliases": [
+    "魏晋双环高髻"
+   ],
+   "prompt_zh": "魏晋双环高髻：前额发际线干净圆润，没有中分线；前额、鬓角和头顶的头发整体向后上方梳拢，全部汇入头顶正中偏后的高耸发髻；从高髻根部左右两侧各伸出一个横向大环形发鬟，双环对称、环心镂空；耳前各留一缕细长鬓发垂到胸前；后脑和颈后头发全部向上收拢，没有披散后发，没有刘海。",
+   "prompt_en": "Wei-Jin double-loop high bun: clean rounded hairline with no center part; hair from the forehead, temples and crown combed straight back and upward into one tall compact high bun set slightly behind the center of the crown; from the base of the high bun, one large hollow ring-shaped loop extends horizontally to each side, symmetrical with open centers; one slender lock is left in front of each ear and hangs down to the chest; all back and nape hair is drawn up into the bun with no loose hair and no bangs.",
+   "preview": "images/hair/ancient/thumbs/weijin_shuanghuan_gaoji.webp",
+   "original": "images/hair/ancient/originals/weijin_shuanghuan_gaoji.png"
+  },
+  {
+   "id": "yuan_danyuanji",
+   "name_zh": "元代·单圆髻",
+   "name_en": "Yuan-dynasty single round bun",
+   "gender": "female",
+   "era": "元",
+   "structure": "结椎式",
+   "aliases": [
+    "元代单圆髻"
+   ],
+   "prompt_zh": "元代单圆髻：头发中分，全部头发向上梳拢至头顶正中，盘成一个圆润饱满的单个圆髻，髻体居中、表面光滑，两侧及脑后头发收拢贴服，前额中分无刘海。",
+   "prompt_en": "Yuan-dynasty single round bun: center-parted hair gathered straight up to the center of the crown into one full smooth rounded bun, centered on top of the head, with the sides and back smoothly drawn back, forehead center-parted without bangs.",
+   "preview": "images/hair/ancient/thumbs/yuan_danyuanji.webp",
+   "original": "images/hair/ancient/originals/yuan_danyuanji.png"
+  },
+  {
+   "id": "ming_cening_gaoji",
+   "name_zh": "明代·侧拧高髻",
+   "name_en": "Ming-dynasty side-twisted high bun",
+   "gender": "female",
+   "era": "明",
+   "structure": "拧旋式",
+   "aliases": [
+    "明代侧拧高髻"
+   ],
+   "prompt_zh": "明代侧拧高髻：前额无中分线，额前头发向上向后梳拢汇入头顶发髻；头顶一个饱满主髻，主髻人物右侧下方连一个拧转侧卷，形成偏侧双叶髻；耳后颈侧有一个很小的竖向低髻，紧贴颈后；耳朵露出，无刘海，无长鬓发。",
+   "prompt_en": "Ming-dynasty side-twisted high bun: no center part; hair from the forehead combed up and back into the top bun; one full main bun at the crown with a thick twisted side roll attached below it on the figure's right (viewer's left in front view), forming an off-center two-lobed high bun; one very small narrow vertical low bun close behind the ear at the nape; ears exposed, no bangs and no long face-framing locks.",
+   "preview": "images/hair/ancient/thumbs/ming_cening_gaoji.webp",
+   "original": "images/hair/ancient/originals/ming_cening_gaoji.png"
+  },
+  {
+   "id": "song_cechuiji",
+   "name_zh": "宋代·侧垂髻",
+   "name_en": "Song-dynasty side-swept hanging bun",
+   "gender": "female",
+   "era": "宋",
+   "structure": "偏侧式",
+   "aliases": [
+    "宋代侧垂髻"
+   ],
+   "prompt_zh": "宋代侧垂髻：头发中分，额前留轻薄八字碎刘海，两侧留长须发垂到下颌；头顶头发向后上方收拢束成一个小髻；左右耳后两侧各盘一个圆润的环形垂髻，左右对称，环心微空；其余长直发披在肩前和背后，长度及腰；无发饰。",
+   "prompt_en": "Song-dynasty side-swept hanging bun: center-parted hair with light wispy curtain bangs at the forehead and long face-framing strands falling to the jaw; the hair on top is gathered back and up into a small topknot; behind each ear on both sides sits a rounded ring-shaped hanging loop bun, symmetrical with slightly open centers; the remaining long straight hair falls over the shoulders and down the back to waist length; no ornaments.",
+   "preview": "images/hair/ancient/thumbs/song_cechuiji.webp",
+   "original": "images/hair/ancient/originals/song_cechuiji.png"
+  },
+  {
+   "id": "tang_ceqing_gaoji",
+   "name_zh": "唐代·侧倾高髻",
+   "name_en": "Tang-dynasty tilted high bun",
+   "gender": "female",
+   "era": "唐",
+   "structure": "结椎式",
+   "aliases": [
+    "唐代侧倾高髻"
+   ],
+   "prompt_zh": "唐代侧倾高髻：前额发际线圆润，头发从额头整体向后上方斜梳，汇入头顶偏后、略向人物右侧（正面画面左侧，背面画面右侧）的高耸发髻，高髻饱满并略向一侧倾斜；在人物右侧（正面画面左侧，背面画面右侧）从太阳穴外侧垂下一大片光滑饱满的侧发卷，粗发束向外弯出后沿脸颊旁向下垂落，末端在脸颊下方收成圆润的弧形，形成明显不对称的侧倾大卷；人物左侧头发紧贴头部向后梳；耳朵露出，无刘海，无长鬓发垂到胸前。",
+   "prompt_en": "Tang-dynasty tilted high bun: clean rounded hairline with hair swept diagonally up and back from the forehead into a tall full high bun set toward the back and slightly to the figure's right (viewer's left in front view, viewer's right in back view), the bun leaning gently to one side; on the figure's right side a large smooth voluminous side-swept hair roll descends from the temple, curving outward and downward along the cheek and ending in a soft rounded arc below cheek level, creating a strongly asymmetrical side-tilted silhouette; the hair on the figure's left side is drawn smoothly back close to the head; ears visible, no bangs, no long face-framing locks hanging to the chest.",
+   "preview": "images/hair/ancient/thumbs/tang_ceqing_gaoji.webp",
+   "original": "images/hair/ancient/originals/tang_ceqing_gaoji.png"
+  },
+  {
+   "id": "qing_naohou_diji",
+   "name_zh": "清代·脑后低髻",
+   "name_en": "Qing-dynasty low nape bun",
+   "gender": "female",
+   "era": "清",
+   "structure": "结椎式",
+   "aliases": [
+    "清代脑后低髻"
+   ],
+   "prompt_zh": "清代脑后低髻：头发中分，两侧平顺向后梳拢，头顶圆润；后脑上部居中盘一个圆润的圆形发髻；其下方颈后盘一个较收拢的倒梯形低髻，上端收窄连接上方发髻，下端略微变宽，左右外扩幅度很小，整体偏窄，宽度约为后脑的三分之一到五分之二，底缘圆润，紧贴后颈；前额光洁无刘海，鬓发贴服。",
+   "prompt_en": "Qing-dynasty low nape bun: center-parted hair combed smoothly back on both sides with a rounded crown; at the upper center of the back of the head sits one full rounded circular bun; directly below it at the nape sits a relatively compact inverted-trapezoid low bun, narrow at the top where it joins the upper bun and only slightly widening toward a softly rounded bottom edge, with very little outward flare, about one-third to two-fifths the width of the back of the head, close to the nape; forehead bare without bangs, temples smooth.",
+   "preview": "images/hair/ancient/thumbs/qing_naohou_diji.webp",
+   "original": "images/hair/ancient/originals/qing_naohou_diji.png"
+  },
+  {
+   "id": "minguo_shoutuibo_wen_duanfa",
+   "name_zh": "民国·手推波纹短发",
+   "name_en": "Republican-era finger-wave bob",
+   "gender": "female",
+   "era": "民国",
+   "structure": "短发",
+   "aliases": [
+    "民国手推波纹短发"
+   ],
+   "prompt_zh": "民国手推波纹短发：齐下巴长度的短发，侧分，发丝做成规则流畅的手推波浪卷，波纹横向起伏贴合头部，发尾向内卷曲，两侧头发蓬松有光泽，后脑短发收拢贴合，无发髻。",
+   "prompt_en": "Republican-era finger-wave bob: chin-length short hair with a side part, set in regular flowing finger waves that ripple horizontally around the head, ends curled inward, full glossy waves at the sides, back hair smooth and close to the head, no bun.",
+   "preview": "images/hair/ancient/thumbs/minguo_shoutuibo_wen_duanfa.webp",
+   "original": "images/hair/ancient/originals/minguo_shoutuibo_wen_duanfa.png"
+  }
+ ]
+}

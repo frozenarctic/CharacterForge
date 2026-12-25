@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+images/hair/modern/drafts/
+images/character-cards/
+build/card-validation/

@@ -1,105 +1,1630 @@
 {
-  "shot_ranges": [
-    {"id": "head", "name_zh": "头部特写", "prompt_zh": "头部特写", "prompt_en": "close-up face portrait"},
-    {"id": "head_shoulders", "name_zh": "头肩像", "prompt_zh": "头肩人像", "prompt_en": "head-and-shoulders portrait"},
-    {"id": "bust", "name_zh": "胸像", "prompt_zh": "胸像", "prompt_en": "bust portrait"},
-    {"id": "three_quarter", "name_zh": "头到腿部", "prompt_zh": "膝上三分身", "prompt_en": "three-quarter body portrait, knees-up"},
-    {"id": "full_body", "name_zh": "全身", "prompt_zh": "全身", "prompt_en": "full-body portrait"}
-  ],
-  "angles": [
-    {"id": "front", "name_zh": "正面", "prompt_zh": "正面", "prompt_en": "front view"},
-    {"id": "three_quarter", "name_zh": "半侧", "prompt_zh": "四分之三侧", "prompt_en": "three-quarter view"},
-    {"id": "profile", "name_zh": "正侧", "prompt_zh": "正侧面", "prompt_en": "true side profile"},
-    {"id": "rear_three_quarter", "name_zh": "后半侧", "prompt_zh": "后四分之三侧", "prompt_en": "rear three-quarter view"},
-    {"id": "back", "name_zh": "背面", "prompt_zh": "背面", "prompt_en": "back view"}
-  ],
-  "lenses": [
-    {"id": "wide", "name_zh": "广角 24–35mm", "prompt_zh": "24–35mm广角镜头，环境透视", "prompt_en": "24-35mm wide-angle lens with environmental perspective"},
-    {"id": "normal", "name_zh": "标准 50mm", "prompt_zh": "50mm标准镜头，自然透视", "prompt_en": "50mm lens with natural perspective"},
-    {"id": "portrait", "name_zh": "人像 85–135mm", "prompt_zh": "85–135mm人像镜头，稳定面部透视", "prompt_en": "85-135mm portrait lens with controlled facial perspective"},
-    {"id": "telephoto", "name_zh": "长焦 135mm+", "prompt_zh": "135mm以上长焦镜头，压缩背景", "prompt_en": "telephoto lens above 135mm with compressed background"},
-    {"id": "macro", "name_zh": "微距 100mm", "prompt_zh": "100mm微距镜头，局部细节清晰", "prompt_en": "100mm macro lens with fine local detail"}
-  ],
-  "depths": [
-    {"id": "shallow", "name_zh": "浅景深", "prompt_zh": "浅景深，背景柔和虚化，眼睛清晰对焦", "prompt_en": "shallow depth of field, softly blurred background, sharp focus on the eyes"},
-    {"id": "moderate", "name_zh": "中景深", "prompt_zh": "中等景深，主体清晰，背景自然分离", "prompt_en": "moderate depth of field, clear subject with restrained background separation"},
-    {"id": "deep", "name_zh": "深景深", "prompt_zh": "深景深，背景结构与全身细节清晰", "prompt_en": "deep depth of field, background structure and full-body details clearly visible"}
-  ],
-  "focuses": [
-    {"id": "eyes", "name_zh": "眼睛对焦", "prompt_zh": "眼睛清晰对焦", "prompt_en": "sharp focus on the eyes"},
-    {"id": "face", "name_zh": "面部对焦", "prompt_zh": "面部清晰对焦", "prompt_en": "sharp focus on the face"},
-    {"id": "full", "name_zh": "全身清晰", "prompt_zh": "全身清晰对焦", "prompt_en": "sharp focus across the full figure"},
-    {"id": "detail", "name_zh": "局部细节", "prompt_zh": "局部细节清晰对焦", "prompt_en": "sharp focus on the selected local detail"},
-    {"id": "foreground", "name_zh": "前景轻虚化", "prompt_zh": "前景轻虚化，面部保持清晰", "prompt_en": "subtle foreground blur with the face remaining sharp"}
-  ],
-  "heights": [
-    {"id": "eye", "name_zh": "平视", "prompt_zh": "平视机位", "prompt_en": "eye-level camera"},
-    {"id": "high", "name_zh": "高机位", "prompt_zh": "轻微高机位俯拍", "prompt_en": "slightly elevated high-angle camera"},
-    {"id": "low", "name_zh": "低机位", "prompt_zh": "低机位仰拍", "prompt_en": "low-angle camera"},
-    {"id": "bird", "name_zh": "鸟瞰", "prompt_zh": "鸟瞰机位", "prompt_en": "bird's-eye view"},
-    {"id": "worm", "name_zh": "虫视", "prompt_zh": "虫视机位", "prompt_en": "worm's-eye view"}
-  ],
-  "compositions": [
-    {"id": "centered", "name_zh": "居中", "prompt_zh": "居中构图", "prompt_en": "centered composition"},
-    {"id": "thirds", "name_zh": "三分法", "prompt_zh": "三分法构图", "prompt_en": "rule-of-thirds composition"},
-    {"id": "symmetry", "name_zh": "受控对称", "prompt_zh": "受控对称构图", "prompt_en": "controlled symmetrical composition"},
-    {"id": "headroom", "name_zh": "完整留白", "prompt_zh": "头顶与下颌完整留白", "prompt_en": "controlled headroom with the full chin and hairline visible"},
-    {"id": "negative_space", "name_zh": "充分留白", "prompt_zh": "头部周围保留充分留白", "prompt_en": "generous negative space around the subject"},
-    {"id": "leading_lines", "name_zh": "柔和引导线", "prompt_zh": "柔和引导线指向面部", "prompt_en": "subtle leading lines toward the face"},
-    {"id": "over_shoulder", "name_zh": "过肩取景", "prompt_zh": "过肩取景", "prompt_en": "over-the-shoulder framing"},
-    {"id": "frame_within", "name_zh": "框中框", "prompt_zh": "框中框构图", "prompt_en": "frame-within-a-frame composition"}
-  ],
-  "aspect_ratios": [
-    {"id": "1:1", "name_zh": "1:1"},
-    {"id": "3:2", "name_zh": "3:2"},
-    {"id": "4:3", "name_zh": "4:3"},
-    {"id": "16:9", "name_zh": "16:9"},
-    {"id": "9:16", "name_zh": "9:16"},
-    {"id": "2:3", "name_zh": "2:3"},
-    {"id": "3:4", "name_zh": "3:4"}
-  ],
-  "light_patterns": [
-    {"id": "front_soft", "name_zh": "正面柔光", "prompt_zh": "大面积正面柔光，主光略高于眼睛，柔和补光", "prompt_en": "large soft frontal key light slightly above eye level with gentle fill", "angles": ["front", "three_quarter", "profile", "rear_three_quarter", "back"]},
-    {"id": "butterfly", "name_zh": "蝴蝶光", "prompt_zh": "蝴蝶光，主光位于正前上方，鼻下形成对称小阴影", "prompt_en": "butterfly lighting, key light centered above the face with a small symmetrical shadow under the nose", "angles": ["front", "three_quarter"]},
-    {"id": "loop", "name_zh": "环形光", "prompt_zh": "环形光，柔和主光位于侧上方约30–45°，鼻侧形成小环形阴影", "prompt_en": "loop lighting, soft key light 30-45 degrees to one side and above eye level, creating a small loop-shaped nose shadow", "angles": ["front", "three_quarter", "profile"]},
-    {"id": "rembrandt", "name_zh": "伦勃朗光", "prompt_zh": "伦勃朗光，侧上方主光，暗侧脸颊形成三角形光斑，暗部保留细节", "prompt_en": "Rembrandt lighting, key light high and to one side, creating a small triangular patch of light on the shadow cheek with detail retained in the shadows", "angles": ["three_quarter", "profile"]},
-    {"id": "split", "name_zh": "分割光", "prompt_zh": "分割光，一侧受光、另一侧处于阴影，暗部保留细节", "prompt_en": "split lighting with one side of the face illuminated and the other in shadow with detail retained", "angles": ["three_quarter", "profile"]},
-    {"id": "broad", "name_zh": "宽面光", "prompt_zh": "宽面光，较宽的一侧面孔受主光", "prompt_en": "broad lighting with the broader visible side of the face receiving the key light", "angles": ["three_quarter"]},
-    {"id": "short", "name_zh": "窄面光", "prompt_zh": "窄面光，较窄的一侧面孔受主光", "prompt_en": "short lighting with the narrower visible side of the face receiving the key light", "angles": ["three_quarter"]},
-    {"id": "clamshell", "name_zh": "贝壳光", "prompt_zh": "贝壳光，上方柔光配合下方轻补光，眼神光清楚", "prompt_en": "clamshell lighting with soft key above the face and gentle fill from below, creating clear catchlights", "angles": ["front", "three_quarter"]},
-    {"id": "rim", "name_zh": "轮廓光", "prompt_zh": "正面柔光配合克制轮廓光，头发和肩部与背景分离", "prompt_en": "soft frontal key light with a restrained rim light separating hair and shoulders from the background", "angles": ["front", "three_quarter", "profile", "rear_three_quarter", "back"]},
-    {"id": "back", "name_zh": "逆光", "prompt_zh": "逆光形成克制轮廓，正面轻补光保留细节", "prompt_en": "backlighting with a controlled rim and soft frontal fill preserving facial detail", "angles": ["three_quarter", "profile", "rear_three_quarter", "back"]},
-    {"id": "window", "name_zh": "窗光", "prompt_zh": "一侧大窗柔光，面部明暗自然过渡", "prompt_en": "large window soft light from one side with natural gradual falloff", "angles": ["front", "three_quarter", "profile"]},
-    {"id": "hard_side", "name_zh": "硬侧光", "prompt_zh": "小光源硬侧光，阴影边缘清楚，纹理和骨相突出", "prompt_en": "small hard side light with clearly defined shadow edges emphasizing texture and bone structure", "angles": ["three_quarter", "profile"]},
-    {"id": "high_key", "name_zh": "高调光", "prompt_zh": "高调照明，整体偏亮，亮部细节与柔和阴影保留", "prompt_en": "high-key lighting with a bright tonal range while retaining highlight detail and soft shadows", "angles": ["front", "three_quarter", "profile", "rear_three_quarter", "back"]},
-    {"id": "low_key", "name_zh": "低调光", "prompt_zh": "低调照明，整体偏暗，面部结构与暗部细节保留", "prompt_en": "low-key lighting with a predominantly dark tonal range while preserving facial structure and shadow detail", "angles": ["front", "three_quarter", "profile", "rear_three_quarter", "back"]}
-  ],
-  "temperatures": [
-    {"id": "neutral_5600", "name_zh": "中性日光", "prompt_zh": "中性日光，肤色与服装颜色自然", "prompt_en": "neutral daylight with natural skin and garment colors"},
-    {"id": "warm_3200", "name_zh": "暖白炽灯", "prompt_zh": "暖白炽灯，克制的暖色光", "prompt_en": "warm tungsten light with a restrained warm cast"},
-    {"id": "golden_4500", "name_zh": "金色暖光", "prompt_zh": "金色暖光，柔和的黄昏色调", "prompt_en": "warm golden light with a gentle golden-hour tone"},
-    {"id": "cool_6500", "name_zh": "阴天冷光", "prompt_zh": "阴天冷光，克制的蓝灰色调", "prompt_en": "cool overcast daylight with a restrained blue-gray tone"},
-    {"id": "shade_8000", "name_zh": "阴影冷蓝", "prompt_zh": "阴影冷蓝光，轻微冷色倾向", "prompt_en": "cool shaded light with a subtle blue cast"},
-    {"id": "mixed", "name_zh": "冷暖混合", "prompt_zh": "暖色主光配合克制冷色补光，肤色保持自然", "prompt_en": "warm key light with restrained cool fill while keeping natural skin color"}
-  ],
-  "layouts": [
-    {"id": "single", "name_zh": "单幅", "view_ids": ["full_front", "full_three_quarter", "full_profile", "full_back", "head_front", "head_three_quarter"]},
-    {"id": "identity_six", "name_zh": "六视图身份卡", "view_ids": ["full_front", "full_three_quarter", "full_profile", "full_back", "head_front", "head_three_quarter"]},
-    {"id": "four_panel", "name_zh": "四幅设定卡", "view_ids": ["head_front", "full_front", "full_profile", "full_back"]},
-    {"id": "expression_six", "name_zh": "六宫格表情", "view_ids": ["expr_neutral", "expr_happy", "expr_sad", "expr_angry", "expr_surprised", "expr_afraid"]}
-  ],
-  "views": [
-    {"id": "full_front", "name_zh": "全身正面", "shot": "full_body", "angle": "front", "prompt_zh": "全身正面", "prompt_en": "full-body front view"},
-    {"id": "full_three_quarter", "name_zh": "全身四分之三侧", "shot": "full_body", "angle": "three_quarter", "prompt_zh": "全身四分之三侧", "prompt_en": "full-body three-quarter view"},
-    {"id": "full_profile", "name_zh": "全身正侧", "shot": "full_body", "angle": "profile", "prompt_zh": "全身正侧面", "prompt_en": "full-body true side profile"},
-    {"id": "full_back", "name_zh": "全身背面", "shot": "full_body", "angle": "back", "prompt_zh": "全身背面", "prompt_en": "full-body back view"},
-    {"id": "head_front", "name_zh": "头部正面", "shot": "head_shoulders", "angle": "front", "prompt_zh": "头肩正面", "prompt_en": "head-and-shoulders front portrait"},
-    {"id": "head_three_quarter", "name_zh": "头部四分之三侧", "shot": "head_shoulders", "angle": "three_quarter", "prompt_zh": "头肩四分之三侧", "prompt_en": "head-and-shoulders three-quarter portrait"},
-    {"id": "expr_neutral", "name_zh": "平和", "shot": "head_shoulders", "angle": "front", "prompt_zh": "头肩正面，表情平和", "prompt_en": "head-and-shoulders front portrait, neutral expression"},
-    {"id": "expr_happy", "name_zh": "开心", "shot": "head_shoulders", "angle": "front", "prompt_zh": "头肩正面，轻微开心，嘴角轻提，嘴唇自然闭合", "prompt_en": "head-and-shoulders front portrait, subtle happiness, mouth corners slightly lifted, lips together"},
-    {"id": "expr_sad", "name_zh": "悲伤", "shot": "head_shoulders", "angle": "front", "prompt_zh": "头肩正面，轻微悲伤，眼眶湿润，嘴唇轻抿，眉毛保持自然", "prompt_en": "head-and-shoulders front portrait, subtle sadness, slightly wet eyes, lips pressed gently, brows remain natural"},
-    {"id": "expr_angry", "name_zh": "生气", "shot": "head_shoulders", "angle": "front", "prompt_zh": "头肩正面，克制怒意，眉内侧轻压，眼睛保持放松", "prompt_en": "head-and-shoulders front portrait, restrained anger, inner brows slightly lowered, eyes remain relaxed"},
-    {"id": "expr_surprised", "name_zh": "惊讶", "shot": "head_shoulders", "angle": "front", "prompt_zh": "头肩正面，轻微惊讶，眉毛微抬，眼睛略睁大，嘴唇闭合", "prompt_en": "head-and-shoulders front portrait, subtle surprise, brows slightly raised, eyes slightly widened, lips together"},
-    {"id": "expr_afraid", "name_zh": "害怕或紧张", "shot": "head_shoulders", "angle": "front", "prompt_zh": "头肩正面，轻微紧张，眼神收敛，肩膀略收，嘴唇闭合", "prompt_en": "head-and-shoulders front portrait, subtle nervousness, guarded gaze, shoulders slightly drawn in, lips together"}
-  ]
+ "shot_ranges": [
+  {
+   "id": "head",
+   "name_zh": "头部特写",
+   "prompt_zh": "头部特写",
+   "prompt_en": "close-up face portrait"
+  },
+  {
+   "id": "head_shoulders",
+   "name_zh": "头肩像",
+   "prompt_zh": "头肩人像",
+   "prompt_en": "head-and-shoulders portrait"
+  },
+  {
+   "id": "bust",
+   "name_zh": "胸像",
+   "prompt_zh": "胸像",
+   "prompt_en": "bust portrait"
+  },
+  {
+   "id": "three_quarter",
+   "name_zh": "头到腿部",
+   "prompt_zh": "膝上三分身",
+   "prompt_en": "three-quarter body portrait, knees-up"
+  },
+  {
+   "id": "full_body",
+   "name_zh": "全身",
+   "prompt_zh": "全身",
+   "prompt_en": "full-body portrait"
+  }
+ ],
+ "angles": [
+  {
+   "id": "front",
+   "name_zh": "正面",
+   "prompt_zh": "正面",
+   "prompt_en": "front view"
+  },
+  {
+   "id": "three_quarter",
+   "name_zh": "半侧",
+   "prompt_zh": "四分之三侧",
+   "prompt_en": "three-quarter view"
+  },
+  {
+   "id": "profile",
+   "name_zh": "正侧",
+   "prompt_zh": "正侧面",
+   "prompt_en": "true side profile"
+  },
+  {
+   "id": "rear_three_quarter",
+   "name_zh": "后半侧",
+   "prompt_zh": "后四分之三侧",
+   "prompt_en": "rear three-quarter view"
+  },
+  {
+   "id": "back",
+   "name_zh": "背面",
+   "prompt_zh": "背面",
+   "prompt_en": "back view"
+  }
+ ],
+ "lenses": [
+  {
+   "id": "wide",
+   "name_zh": "广角 24–35mm",
+   "prompt_zh": "24–35mm广角镜头，环境透视",
+   "prompt_en": "24-35mm wide-angle lens with environmental perspective"
+  },
+  {
+   "id": "normal",
+   "name_zh": "标准 50mm",
+   "prompt_zh": "50mm标准镜头，自然透视",
+   "prompt_en": "50mm lens with natural perspective"
+  },
+  {
+   "id": "portrait",
+   "name_zh": "人像 85–135mm",
+   "prompt_zh": "85–135mm人像镜头，稳定面部透视",
+   "prompt_en": "85-135mm portrait lens with controlled facial perspective"
+  },
+  {
+   "id": "telephoto",
+   "name_zh": "长焦 135mm+",
+   "prompt_zh": "135mm以上长焦镜头，压缩背景",
+   "prompt_en": "telephoto lens above 135mm with compressed background"
+  },
+  {
+   "id": "macro",
+   "name_zh": "微距 100mm",
+   "prompt_zh": "100mm微距镜头，局部细节清晰",
+   "prompt_en": "100mm macro lens with fine local detail"
+  }
+ ],
+ "depths": [
+  {
+   "id": "shallow",
+   "name_zh": "浅景深",
+   "prompt_zh": "浅景深，背景柔和虚化，眼睛清晰对焦",
+   "prompt_en": "shallow depth of field, softly blurred background, sharp focus on the eyes"
+  },
+  {
+   "id": "moderate",
+   "name_zh": "中景深",
+   "prompt_zh": "中等景深，主体清晰，背景自然分离",
+   "prompt_en": "moderate depth of field, clear subject with restrained background separation"
+  },
+  {
+   "id": "deep",
+   "name_zh": "深景深",
+   "prompt_zh": "深景深，背景结构与全身细节清晰",
+   "prompt_en": "deep depth of field, background structure and full-body details clearly visible"
+  }
+ ],
+ "focuses": [
+  {
+   "id": "eyes",
+   "name_zh": "眼睛对焦",
+   "prompt_zh": "眼睛清晰对焦",
+   "prompt_en": "sharp focus on the eyes"
+  },
+  {
+   "id": "face",
+   "name_zh": "面部对焦",
+   "prompt_zh": "面部清晰对焦",
+   "prompt_en": "sharp focus on the face"
+  },
+  {
+   "id": "full",
+   "name_zh": "全身清晰",
+   "prompt_zh": "全身清晰对焦",
+   "prompt_en": "sharp focus across the full figure"
+  },
+  {
+   "id": "detail",
+   "name_zh": "局部细节",
+   "prompt_zh": "局部细节清晰对焦",
+   "prompt_en": "sharp focus on the selected local detail"
+  },
+  {
+   "id": "foreground",
+   "name_zh": "前景轻虚化",
+   "prompt_zh": "前景轻虚化，面部保持清晰",
+   "prompt_en": "subtle foreground blur with the face remaining sharp"
+  }
+ ],
+ "heights": [
+  {
+   "id": "eye",
+   "name_zh": "平视",
+   "prompt_zh": "平视机位",
+   "prompt_en": "eye-level camera"
+  },
+  {
+   "id": "high",
+   "name_zh": "高机位",
+   "prompt_zh": "轻微高机位俯拍",
+   "prompt_en": "slightly elevated high-angle camera"
+  },
+  {
+   "id": "low",
+   "name_zh": "低机位",
+   "prompt_zh": "低机位仰拍",
+   "prompt_en": "low-angle camera"
+  },
+  {
+   "id": "bird",
+   "name_zh": "鸟瞰",
+   "prompt_zh": "鸟瞰机位",
+   "prompt_en": "bird's-eye view"
+  },
+  {
+   "id": "worm",
+   "name_zh": "虫视",
+   "prompt_zh": "虫视机位",
+   "prompt_en": "worm's-eye view"
+  }
+ ],
+ "compositions": [
+  {
+   "id": "centered",
+   "name_zh": "居中",
+   "prompt_zh": "居中构图",
+   "prompt_en": "centered composition"
+  },
+  {
+   "id": "thirds",
+   "name_zh": "三分法",
+   "prompt_zh": "三分法构图",
+   "prompt_en": "rule-of-thirds composition"
+  },
+  {
+   "id": "symmetry",
+   "name_zh": "受控对称",
+   "prompt_zh": "受控对称构图",
+   "prompt_en": "controlled symmetrical composition"
+  },
+  {
+   "id": "headroom",
+   "name_zh": "完整留白",
+   "prompt_zh": "头顶与下颌完整留白",
+   "prompt_en": "controlled headroom with the full chin and hairline visible"
+  },
+  {
+   "id": "negative_space",
+   "name_zh": "充分留白",
+   "prompt_zh": "头部周围保留充分留白",
+   "prompt_en": "generous negative space around the subject"
+  },
+  {
+   "id": "leading_lines",
+   "name_zh": "柔和引导线",
+   "prompt_zh": "柔和引导线指向面部",
+   "prompt_en": "subtle leading lines toward the face"
+  },
+  {
+   "id": "over_shoulder",
+   "name_zh": "过肩取景",
+   "prompt_zh": "过肩取景",
+   "prompt_en": "over-the-shoulder framing"
+  },
+  {
+   "id": "frame_within",
+   "name_zh": "框中框",
+   "prompt_zh": "框中框构图",
+   "prompt_en": "frame-within-a-frame composition"
+  }
+ ],
+ "aspect_ratios": [
+  {
+   "id": "1:1",
+   "name_zh": "1:1"
+  },
+  {
+   "id": "3:2",
+   "name_zh": "3:2"
+  },
+  {
+   "id": "4:3",
+   "name_zh": "4:3"
+  },
+  {
+   "id": "16:9",
+   "name_zh": "16:9"
+  },
+  {
+   "id": "9:16",
+   "name_zh": "9:16"
+  },
+  {
+   "id": "2:3",
+   "name_zh": "2:3"
+  },
+  {
+   "id": "3:4",
+   "name_zh": "3:4"
+  },
+  {
+   "id": "21:9",
+   "name_zh": "21:9"
+  }
+ ],
+ "light_patterns": [
+  {
+   "id": "front_soft",
+   "name_zh": "正面柔光",
+   "prompt_zh": "大面积正面柔光，主光略高于眼睛，柔和补光",
+   "prompt_en": "large soft frontal key light slightly above eye level with gentle fill",
+   "angles": [
+    "front",
+    "three_quarter",
+    "profile",
+    "rear_three_quarter",
+    "back"
+   ]
+  },
+  {
+   "id": "butterfly",
+   "name_zh": "蝴蝶光",
+   "prompt_zh": "蝴蝶光，主光位于正前上方，鼻下形成对称小阴影",
+   "prompt_en": "butterfly lighting, key light centered above the face with a small symmetrical shadow under the nose",
+   "angles": [
+    "front",
+    "three_quarter"
+   ]
+  },
+  {
+   "id": "loop",
+   "name_zh": "环形光",
+   "prompt_zh": "环形光，柔和主光位于侧上方约30–45°，鼻侧形成小环形阴影",
+   "prompt_en": "loop lighting, soft key light 30-45 degrees to one side and above eye level, creating a small loop-shaped nose shadow",
+   "angles": [
+    "front",
+    "three_quarter",
+    "profile"
+   ]
+  },
+  {
+   "id": "rembrandt",
+   "name_zh": "伦勃朗光",
+   "prompt_zh": "伦勃朗光，侧上方主光，暗侧脸颊形成三角形光斑，暗部保留细节",
+   "prompt_en": "Rembrandt lighting, key light high and to one side, creating a small triangular patch of light on the shadow cheek with detail retained in the shadows",
+   "angles": [
+    "three_quarter",
+    "profile"
+   ]
+  },
+  {
+   "id": "split",
+   "name_zh": "分割光",
+   "prompt_zh": "分割光，一侧受光、另一侧处于阴影，暗部保留细节",
+   "prompt_en": "split lighting with one side of the face illuminated and the other in shadow with detail retained",
+   "angles": [
+    "three_quarter",
+    "profile"
+   ]
+  },
+  {
+   "id": "broad",
+   "name_zh": "宽面光",
+   "prompt_zh": "宽面光，较宽的一侧面孔受主光",
+   "prompt_en": "broad lighting with the broader visible side of the face receiving the key light",
+   "angles": [
+    "three_quarter"
+   ]
+  },
+  {
+   "id": "short",
+   "name_zh": "窄面光",
+   "prompt_zh": "窄面光，较窄的一侧面孔受主光",
+   "prompt_en": "short lighting with the narrower visible side of the face receiving the key light",
+   "angles": [
+    "three_quarter"
+   ]
+  },
+  {
+   "id": "clamshell",
+   "name_zh": "贝壳光",
+   "prompt_zh": "贝壳光，上方柔光配合下方轻补光，眼神光清楚",
+   "prompt_en": "clamshell lighting with soft key above the face and gentle fill from below, creating clear catchlights",
+   "angles": [
+    "front",
+    "three_quarter"
+   ]
+  },
+  {
+   "id": "rim",
+   "name_zh": "轮廓光",
+   "prompt_zh": "正面柔光配合克制轮廓光，头发和肩部与背景分离",
+   "prompt_en": "soft frontal key light with a restrained rim light separating hair and shoulders from the background",
+   "angles": [
+    "front",
+    "three_quarter",
+    "profile",
+    "rear_three_quarter",
+    "back"
+   ]
+  },
+  {
+   "id": "back",
+   "name_zh": "逆光",
+   "prompt_zh": "逆光形成克制轮廓，正面轻补光保留细节",
+   "prompt_en": "backlighting with a controlled rim and soft frontal fill preserving facial detail",
+   "angles": [
+    "three_quarter",
+    "profile",
+    "rear_three_quarter",
+    "back"
+   ]
+  },
+  {
+   "id": "window",
+   "name_zh": "窗光",
+   "prompt_zh": "一侧大窗柔光，面部明暗自然过渡",
+   "prompt_en": "large window soft light from one side with natural gradual falloff",
+   "angles": [
+    "front",
+    "three_quarter",
+    "profile"
+   ]
+  },
+  {
+   "id": "hard_side",
+   "name_zh": "硬侧光",
+   "prompt_zh": "小光源硬侧光，阴影边缘清楚，纹理和骨相突出",
+   "prompt_en": "small hard side light with clearly defined shadow edges emphasizing texture and bone structure",
+   "angles": [
+    "three_quarter",
+    "profile"
+   ]
+  },
+  {
+   "id": "high_key",
+   "name_zh": "高调光",
+   "prompt_zh": "高调照明，整体偏亮，亮部细节与柔和阴影保留",
+   "prompt_en": "high-key lighting with a bright tonal range while retaining highlight detail and soft shadows",
+   "angles": [
+    "front",
+    "three_quarter",
+    "profile",
+    "rear_three_quarter",
+    "back"
+   ]
+  },
+  {
+   "id": "low_key",
+   "name_zh": "低调光",
+   "prompt_zh": "低调照明，整体偏暗，面部结构与暗部细节保留",
+   "prompt_en": "low-key lighting with a predominantly dark tonal range while preserving facial structure and shadow detail",
+   "angles": [
+    "front",
+    "three_quarter",
+    "profile",
+    "rear_three_quarter",
+    "back"
+   ]
+  }
+ ],
+ "temperatures": [
+  {
+   "id": "neutral_5600",
+   "name_zh": "中性日光",
+   "prompt_zh": "中性日光，肤色与服装颜色自然",
+   "prompt_en": "neutral daylight with natural skin and garment colors"
+  },
+  {
+   "id": "warm_3200",
+   "name_zh": "暖白炽灯",
+   "prompt_zh": "暖白炽灯，克制的暖色光",
+   "prompt_en": "warm tungsten light with a restrained warm cast"
+  },
+  {
+   "id": "golden_4500",
+   "name_zh": "金色暖光",
+   "prompt_zh": "金色暖光，柔和的黄昏色调",
+   "prompt_en": "warm golden light with a gentle golden-hour tone"
+  },
+  {
+   "id": "cool_6500",
+   "name_zh": "阴天冷光",
+   "prompt_zh": "阴天冷光，克制的蓝灰色调",
+   "prompt_en": "cool overcast daylight with a restrained blue-gray tone"
+  },
+  {
+   "id": "shade_8000",
+   "name_zh": "阴影冷蓝",
+   "prompt_zh": "阴影冷蓝光，轻微冷色倾向",
+   "prompt_en": "cool shaded light with a subtle blue cast"
+  },
+  {
+   "id": "mixed",
+   "name_zh": "冷暖混合",
+   "prompt_zh": "暖色主光配合克制冷色补光，肤色保持自然",
+   "prompt_en": "warm key light with restrained cool fill while keeping natural skin color"
+  }
+ ],
+ "layouts": [
+  {
+   "id": "single",
+   "name_zh": "单幅",
+   "name_en": "Single image",
+   "default_aspect_ratio": "3:4",
+   "view_ids": [
+    "full_front"
+   ],
+   "variants": [
+    {
+     "aspect_ratio": "3:4",
+     "panels": [
+      {
+       "view_id": "full_front",
+       "x": 0,
+       "y": 0,
+       "w": 1,
+       "h": 1
+      }
+     ],
+     "prompt_zh": "一张3:4的单幅角色图，只呈现一个角色和一个当前选定视角，完整展示所选景别。",
+     "prompt_en": "A single 3:4 character image showing one character from the currently selected angle with the selected framing."
+    }
+   ]
+  },
+  {
+   "id": "four_panel",
+   "name_zh": "AI剧四视图角色卡",
+   "name_en": "AI drama four-view character card",
+   "default_aspect_ratio": "16:9",
+   "view_ids": [
+    "head_front",
+    "full_front",
+    "full_profile",
+    "full_back"
+   ],
+   "variants": [
+    {
+     "aspect_ratio": "16:9",
+     "panels": [
+      {
+       "view_id": "head_front",
+       "x": 0,
+       "y": 0,
+       "w": 0.3,
+       "h": 1
+      },
+      {
+       "view_id": "full_front",
+       "x": 0.3,
+       "y": 0,
+       "w": 0.23333,
+       "h": 1
+      },
+      {
+       "view_id": "full_profile",
+       "x": 0.53333,
+       "y": 0,
+       "w": 0.23333,
+       "h": 1
+      },
+      {
+       "view_id": "full_back",
+       "x": 0.76667,
+       "y": 0,
+       "w": 0.23333,
+       "h": 1
+      }
+     ],
+     "prompt_zh": "【画面布局】单张画面内等比四列幅视图——头部正面特写、正面全身、纯侧面全身、背面全身——后三幅视图的支撑脚底严格对齐同一水平线，构图紧凑，角色占满画框高度，从头到脚完整无裁切。【分视图差异】头部正面特写：目视镜头，头部与肩部完整入镜；正面全身：正对镜头，目光直视镜头；纯侧面全身：身体最薄的侧面正对镜头，不露正面五官，仅见一侧脸轮廓；背面全身：从后方拍摄，展示背部脊柱线条、肩胛、腰线及后侧波浪卷发。",
+     "prompt_en": "LAYOUT: One image with four equal columns: front head portrait, full-body front, strict side profile and full-body back. Align the supporting feet of the three full-body views to one horizontal line without cropping. VIEW DIFFERENCES: Head portrait looking into the camera; full-body front facing the camera; strict side profile with only one side of the face visible; back view showing the spine, shoulder blades, waist and wavy hair down the back."
+    },
+    {
+     "aspect_ratio": "9:16",
+     "panels": [
+      {
+       "view_id": "head_front",
+       "x": 0.0,
+       "y": 0.0,
+       "w": 0.5,
+       "h": 0.5
+      },
+      {
+       "view_id": "full_front",
+       "x": 0.5,
+       "y": 0.0,
+       "w": 0.5,
+       "h": 0.5
+      },
+      {
+       "view_id": "full_profile",
+       "x": 0.0,
+       "y": 0.5,
+       "w": 0.5,
+       "h": 0.5
+      },
+      {
+       "view_id": "full_back",
+       "x": 0.5,
+       "y": 0.5,
+       "w": 0.5,
+       "h": 0.5
+      }
+     ],
+     "prompt_zh": "一张9:16的AI剧四视图角色卡，画面共4个视图。采用2×2网格，依次放置头肩正面、全身正面、全身正侧面和全身背面，四个区域大小一致。4个视图均为同一时刻、同一造型，保持相同的面型、五官、发型、肤色、体型、服装、配饰和身份特征，使用统一背景、镜头投影和照明。各视图独立呈现，不加其他视图、额外人物或水印。",
+     "prompt_en": "A 9:16 AI drama four-view character card with 4 views. Use a 2 by 2 grid containing a head-and-shoulders front portrait, full-body front, full-body side and full-body back views in reading order, with equal regions.. All 4 views show the same moment and styling, with identical facial structure, features, hairstyle, skin tone, body build, outfit, accessories and identity, plus consistent background, camera projection and lighting. Keep every view independent without additional views, extra people or watermarks."
+    }
+   ]
+  },
+  {
+   "id": "five_panel",
+   "name_zh": "AI剧五视图角色卡",
+   "name_en": "AI drama five-view character card",
+   "default_aspect_ratio": "16:9",
+   "view_ids": [
+    "head_front",
+    "head_three_quarter",
+    "full_front",
+    "full_profile",
+    "full_back"
+   ],
+   "variants": [
+    {
+     "aspect_ratio": "16:9",
+     "panels": [
+      {
+       "view_id": "head_front",
+       "x": 0,
+       "y": 0,
+       "w": 0.3,
+       "h": 0.5
+      },
+      {
+       "view_id": "head_three_quarter",
+       "x": 0,
+       "y": 0.5,
+       "w": 0.3,
+       "h": 0.5
+      },
+      {
+       "view_id": "full_front",
+       "x": 0.3,
+       "y": 0,
+       "w": 0.23333,
+       "h": 1
+      },
+      {
+       "view_id": "full_profile",
+       "x": 0.53333,
+       "y": 0,
+       "w": 0.23333,
+       "h": 1
+      },
+      {
+       "view_id": "full_back",
+       "x": 0.76667,
+       "y": 0,
+       "w": 0.23333,
+       "h": 1
+      }
+     ],
+     "prompt_zh": "【画面布局】单张画面内等比四列幅视图——最左列上下分割为头部正面特写与半侧头部特写，右侧三列依次为正面全身、纯侧面全身、背面全身——后三幅视图的支撑脚底严格对齐同一水平线，构图紧凑，角色占满画框高度，从头到脚完整无裁切。【分视图差异】头部特写：分为上下两部分，分别是目视镜头的头部正面特写和目视左侧的半侧头部特写；正面全身：分为正面头部特写和正面全身特写正对镜头，目光直视镜头；纯侧面全身：身体最薄的侧面正对镜头（身体呈扁平轮廓），目光平视前方，表情平静；不露正面五官，仅见一侧脸轮廓。背面全身：从后方拍摄，重点展示背部脊柱线条、肩胛、腰线及右侧身体轮廓；波浪卷发从后侧清晰可见，垂于背中。",
+     "prompt_en": "LAYOUT: One image with four equal columns: the leftmost column is split into two stacked head portraits (front and three-quarter); full-body front, full-body side profile and full-body back occupy the other three columns. Align the supporting feet of the three full-body views to the same horizontal line. Fill the frame from head to feet without cropping. VIEW DIFFERENCES: Two head portraits stacked on the left, one looking into the camera and one looking left. Full-body front view facing the camera. Strict side profile with the thinnest body silhouette, only one side of the face visible and no frontal facial features. Full-body back view emphasizing the spine, shoulder blades, waist and long wavy hair down the back."
+    },
+    {
+     "aspect_ratio": "9:16",
+     "panels": [
+      {
+       "view_id": "head_front",
+       "x": 0,
+       "y": 0,
+       "w": 0.5,
+       "h": 0.25
+      },
+      {
+       "view_id": "head_three_quarter",
+       "x": 0.5,
+       "y": 0,
+       "w": 0.5,
+       "h": 0.25
+      },
+      {
+       "view_id": "full_front",
+       "x": 0,
+       "y": 0.25,
+       "w": 0.33333,
+       "h": 0.75
+      },
+      {
+       "view_id": "full_profile",
+       "x": 0.33333,
+       "y": 0.25,
+       "w": 0.33333,
+       "h": 0.75
+      },
+      {
+       "view_id": "full_back",
+       "x": 0.66667,
+       "y": 0.25,
+       "w": 0.33333,
+       "h": 0.75
+      }
+     ],
+     "prompt_zh": "【画面布局】单张竖版画面，顶部左右排列头部正面特写与目视左侧的半侧头部特写，下部依次排列正面全身、纯侧面全身、背面全身，后三幅视图的支撑脚底严格对齐同一水平线，从头到脚完整无裁切。【分视图差异】正面全身正对镜头；纯侧面全身仅见一侧脸轮廓，不露正面五官；背面全身展示背部脊柱线条、肩胛、腰线及后侧波浪卷发。",
+     "prompt_en": "LAYOUT: One vertical image with front and left-looking three-quarter head portraits across the top, and full-body front, strict side and back views below. Align supporting feet to one horizontal line without cropping. VIEW DIFFERENCES: Front view facing the camera; strict side view with only one side of the face visible; back view showing the spine, shoulder blades, waist and wavy hair down the back."
+    }
+   ]
+  },
+  {
+   "id": "turnaround_three",
+   "name_zh": "三视图转面",
+   "name_en": "Three-view turnaround",
+   "default_aspect_ratio": "16:9",
+   "view_ids": [
+    "full_front",
+    "full_profile",
+    "full_back"
+   ],
+   "variants": [
+    {
+     "aspect_ratio": "16:9",
+     "panels": [
+      {
+       "view_id": "full_front",
+       "x": 0.0,
+       "y": 0.0,
+       "w": 0.33333,
+       "h": 1.0
+      },
+      {
+       "view_id": "full_profile",
+       "x": 0.33333,
+       "y": 0.0,
+       "w": 0.33333,
+       "h": 1.0
+      },
+      {
+       "view_id": "full_back",
+       "x": 0.66667,
+       "y": 0.0,
+       "w": 0.33333,
+       "h": 1.0
+      }
+     ],
+     "prompt_zh": "一张16:9的三视图转面，画面共3个视图。单排依次排列全身正面、90度全身正侧面和全身背面，三者采用相同姿势，等高等比例、头顶与脚底基线对齐。3个视图均为同一时刻、同一造型，保持相同的面型、五官、发型、肤色、体型、服装、配饰和身份特征，使用统一背景、镜头投影和照明。各视图独立呈现，不加其他视图、额外人物或水印。",
+     "prompt_en": "A 16:9 Three-view turnaround with 3 views. Arrange full-body front, 90-degree side and back views in one row with the same pose, equal height and scale, and aligned head and ground levels.. All 3 views show the same moment and styling, with identical facial structure, features, hairstyle, skin tone, body build, outfit, accessories and identity, plus consistent background, camera projection and lighting. Keep every view independent without additional views, extra people or watermarks."
+    }
+   ]
+  },
+  {
+   "id": "turnaround_four",
+   "name_zh": "四角度转面",
+   "name_en": "Four-angle turnaround",
+   "default_aspect_ratio": "21:9",
+   "view_ids": [
+    "full_front",
+    "full_three_quarter",
+    "full_profile",
+    "full_back"
+   ],
+   "variants": [
+    {
+     "aspect_ratio": "21:9",
+     "panels": [
+      {
+       "view_id": "full_front",
+       "x": 0.0,
+       "y": 0.0,
+       "w": 0.25,
+       "h": 1.0
+      },
+      {
+       "view_id": "full_three_quarter",
+       "x": 0.25,
+       "y": 0.0,
+       "w": 0.25,
+       "h": 1.0
+      },
+      {
+       "view_id": "full_profile",
+       "x": 0.5,
+       "y": 0.0,
+       "w": 0.25,
+       "h": 1.0
+      },
+      {
+       "view_id": "full_back",
+       "x": 0.75,
+       "y": 0.0,
+       "w": 0.25,
+       "h": 1.0
+      }
+     ],
+     "prompt_zh": "一张21:9的四角度转面，画面共4个视图。单排依次排列全身正面、全身四分之三侧、全身正侧面和全身背面，四个视图采用相同姿势，等高等比例、脚底对齐。4个视图均为同一时刻、同一造型，保持相同的面型、五官、发型、肤色、体型、服装、配饰和身份特征，使用统一背景、镜头投影和照明。各视图独立呈现，不加其他视图、额外人物或水印。",
+     "prompt_en": "A 21:9 Four-angle turnaround with 4 views. Arrange full-body front, three-quarter, true side and back views in one row with the same pose, equal height and scale, and aligned feet.. All 4 views show the same moment and styling, with identical facial structure, features, hairstyle, skin tone, body build, outfit, accessories and identity, plus consistent background, camera projection and lighting. Keep every view independent without additional views, extra people or watermarks."
+    }
+   ]
+  },
+  {
+   "id": "identity_six",
+   "name_zh": "六视图身份卡",
+   "name_en": "Six-view identity card",
+   "default_aspect_ratio": "3:2",
+   "view_ids": [
+    "full_front",
+    "full_three_quarter",
+    "full_profile",
+    "full_back",
+    "head_front",
+    "head_three_quarter"
+   ],
+   "variants": [
+    {
+     "aspect_ratio": "3:2",
+     "panels": [
+      {
+       "view_id": "full_front",
+       "x": 0.0,
+       "y": 0.0,
+       "w": 0.25,
+       "h": 0.65
+      },
+      {
+       "view_id": "full_three_quarter",
+       "x": 0.25,
+       "y": 0.0,
+       "w": 0.25,
+       "h": 0.65
+      },
+      {
+       "view_id": "full_profile",
+       "x": 0.5,
+       "y": 0.0,
+       "w": 0.25,
+       "h": 0.65
+      },
+      {
+       "view_id": "full_back",
+       "x": 0.75,
+       "y": 0.0,
+       "w": 0.25,
+       "h": 0.65
+      },
+      {
+       "view_id": "head_front",
+       "x": 0.25,
+       "y": 0.65,
+       "w": 0.25,
+       "h": 0.35
+      },
+      {
+       "view_id": "head_three_quarter",
+       "x": 0.5,
+       "y": 0.65,
+       "w": 0.25,
+       "h": 0.35
+      }
+     ],
+     "prompt_zh": "一张3:2的六视图身份卡，画面共6个视图。上排并列全身正面、四分之三侧、正侧面和背面，占约65%画面高度；下排居中放置头肩正面与头肩四分之三侧面，全身视图等高等比例。6个视图均为同一时刻、同一造型，保持相同的面型、五官、发型、肤色、体型、服装、配饰和身份特征，使用统一背景、镜头投影和照明。各视图独立呈现，不加其他视图、额外人物或水印。",
+     "prompt_en": "A 3:2 Six-view identity card with 6 views. Place full-body front, three-quarter, side and back views across the top 65 percent. Center front and three-quarter head-and-shoulders portraits in the lower row. Keep all full-body figures at equal scale.. All 6 views show the same moment and styling, with identical facial structure, features, hairstyle, skin tone, body build, outfit, accessories and identity, plus consistent background, camera projection and lighting. Keep every view independent without additional views, extra people or watermarks."
+    },
+    {
+     "aspect_ratio": "9:16",
+     "panels": [
+      {
+       "view_id": "full_front",
+       "x": 0.0,
+       "y": 0.0,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "full_three_quarter",
+       "x": 0.5,
+       "y": 0.0,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "full_profile",
+       "x": 0.0,
+       "y": 0.33333,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "full_back",
+       "x": 0.5,
+       "y": 0.33333,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "head_front",
+       "x": 0.0,
+       "y": 0.66667,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "head_three_quarter",
+       "x": 0.5,
+       "y": 0.66667,
+       "w": 0.5,
+       "h": 0.33333
+      }
+     ],
+     "prompt_zh": "一张9:16的六视图身份卡，画面共6个视图。采用2×3网格，依次为全身正面、全身四分之三侧、全身正侧、全身背面、头肩正面和头肩四分之三侧面。6个视图均为同一时刻、同一造型，保持相同的面型、五官、发型、肤色、体型、服装、配饰和身份特征，使用统一背景、镜头投影和照明。各视图独立呈现，不加其他视图、额外人物或水印。",
+     "prompt_en": "A 9:16 Six-view identity card with 6 views. Use a 2 by 3 grid in this order: full-body front, three-quarter, side and back, followed by front and three-quarter head-and-shoulders portraits.. All 6 views show the same moment and styling, with identical facial structure, features, hairstyle, skin tone, body build, outfit, accessories and identity, plus consistent background, camera projection and lighting. Keep every view independent without additional views, extra people or watermarks."
+    }
+   ]
+  },
+  {
+   "id": "identity_eight",
+   "name_zh": "八视图身份参考卡",
+   "name_en": "Eight-view identity reference card",
+   "default_aspect_ratio": "3:2",
+   "view_ids": [
+    "full_front",
+    "full_three_quarter",
+    "full_profile",
+    "full_back",
+    "head_front",
+    "head_three_quarter",
+    "head_profile",
+    "head_back"
+   ],
+   "variants": [
+    {
+     "aspect_ratio": "3:2",
+     "panels": [
+      {
+       "view_id": "full_front",
+       "x": 0.0,
+       "y": 0.0,
+       "w": 0.25,
+       "h": 0.65
+      },
+      {
+       "view_id": "full_three_quarter",
+       "x": 0.25,
+       "y": 0.0,
+       "w": 0.25,
+       "h": 0.65
+      },
+      {
+       "view_id": "full_profile",
+       "x": 0.5,
+       "y": 0.0,
+       "w": 0.25,
+       "h": 0.65
+      },
+      {
+       "view_id": "full_back",
+       "x": 0.75,
+       "y": 0.0,
+       "w": 0.25,
+       "h": 0.65
+      },
+      {
+       "view_id": "head_front",
+       "x": 0,
+       "y": 0.65,
+       "w": 0.25,
+       "h": 0.35
+      },
+      {
+       "view_id": "head_three_quarter",
+       "x": 0.25,
+       "y": 0.65,
+       "w": 0.25,
+       "h": 0.35
+      },
+      {
+       "view_id": "head_profile",
+       "x": 0.5,
+       "y": 0.65,
+       "w": 0.25,
+       "h": 0.35
+      },
+      {
+       "view_id": "head_back",
+       "x": 0.75,
+       "y": 0.65,
+       "w": 0.25,
+       "h": 0.35
+      }
+     ],
+     "prompt_zh": "一张3:2的八视图身份参考卡，画面共8个视图。采用四列两排，四列依次为正面、四分之三侧、正侧面和背面；每列上方为完整全身，下方为同角度头肩像，全身与头肩各自保持相同尺度和裁切。8个视图均为同一时刻、同一造型，保持相同的面型、五官、发型、肤色、体型、服装、配饰和身份特征，使用统一背景、镜头投影和照明。各视图独立呈现，不加其他视图、额外人物或水印。",
+     "prompt_en": "A 3:2 Eight-view identity reference card with 8 views. Use four columns for front, three-quarter, side and back angles. Place a full-body view above a matching head-and-shoulders portrait in each column, with uniform full-body scale and portrait crops.. All 8 views show the same moment and styling, with identical facial structure, features, hairstyle, skin tone, body build, outfit, accessories and identity, plus consistent background, camera projection and lighting. Keep every view independent without additional views, extra people or watermarks."
+    }
+   ]
+  },
+  {
+   "id": "head_five",
+   "name_zh": "头部五角度",
+   "name_en": "Five-angle head turnaround",
+   "default_aspect_ratio": "16:9",
+   "view_ids": [
+    "head_front",
+    "head_three_quarter",
+    "head_profile",
+    "head_rear_three_quarter",
+    "head_back"
+   ],
+   "variants": [
+    {
+     "aspect_ratio": "16:9",
+     "panels": [
+      {
+       "view_id": "head_front",
+       "x": 0.0,
+       "y": 0.0,
+       "w": 0.2,
+       "h": 1.0
+      },
+      {
+       "view_id": "head_three_quarter",
+       "x": 0.2,
+       "y": 0.0,
+       "w": 0.2,
+       "h": 1.0
+      },
+      {
+       "view_id": "head_profile",
+       "x": 0.4,
+       "y": 0.0,
+       "w": 0.2,
+       "h": 1.0
+      },
+      {
+       "view_id": "head_rear_three_quarter",
+       "x": 0.6,
+       "y": 0.0,
+       "w": 0.2,
+       "h": 1.0
+      },
+      {
+       "view_id": "head_back",
+       "x": 0.8,
+       "y": 0.0,
+       "w": 0.2,
+       "h": 1.0
+      }
+     ],
+     "prompt_zh": "一张16:9的头部五角度，画面共5个视图。单排依次排列头肩正面、四分之三侧面、正侧面、四分之三后侧面和背面，五个头部保持相同大小、头顶高度、肩颈裁切范围与光照。5个视图均为同一时刻、同一造型，保持相同的面型、五官、发型、肤色、体型、服装、配饰和身份特征，使用统一背景、镜头投影和照明。各视图独立呈现，不加其他视图、额外人物或水印。",
+     "prompt_en": "A 16:9 Five-angle head turnaround with 5 views. Arrange front, three-quarter, true side, rear three-quarter and back head-and-shoulders portraits in one row with matching head size, head level, shoulder crop and lighting.. All 5 views show the same moment and styling, with identical facial structure, features, hairstyle, skin tone, body build, outfit, accessories and identity, plus consistent background, camera projection and lighting. Keep every view independent without additional views, extra people or watermarks."
+    }
+   ]
+  },
+  {
+   "id": "identity_lr",
+   "name_zh": "左右侧身份卡",
+   "name_en": "Left-right identity card",
+   "default_aspect_ratio": "16:9",
+   "view_ids": [
+    "head_front",
+    "full_front",
+    "full_profile_left",
+    "full_profile_right",
+    "full_back"
+   ],
+   "variants": [
+    {
+     "aspect_ratio": "16:9",
+     "panels": [
+      {
+       "view_id": "head_front",
+       "x": 0,
+       "y": 0,
+       "w": 0.3,
+       "h": 1
+      },
+      {
+       "view_id": "full_front",
+       "x": 0.3,
+       "y": 0,
+       "w": 0.175,
+       "h": 1
+      },
+      {
+       "view_id": "full_profile_left",
+       "x": 0.475,
+       "y": 0,
+       "w": 0.175,
+       "h": 1
+      },
+      {
+       "view_id": "full_profile_right",
+       "x": 0.65,
+       "y": 0,
+       "w": 0.175,
+       "h": 1
+      },
+      {
+       "view_id": "full_back",
+       "x": 0.825,
+       "y": 0,
+       "w": 0.175,
+       "h": 1
+      }
+     ],
+     "prompt_zh": "一张16:9的左右侧身份卡，画面共5个视图。左侧约30%宽度为头肩正面，右侧依次排列全身正面、严格左侧、严格右侧和背面，四个全身等高等比例，左右非对称特征保持真实位置。5个视图均为同一时刻、同一造型，保持相同的面型、五官、发型、肤色、体型、服装、配饰和身份特征，使用统一背景、镜头投影和照明。各视图独立呈现，不加其他视图、额外人物或水印。",
+     "prompt_en": "A 16:9 Left-right identity card with 5 views. Place a front head-and-shoulders portrait in the left 30 percent. Arrange full-body front, strict left profile, strict right profile and back views to the right at equal scale, preserving asymmetric features on their correct sides.. All 5 views show the same moment and styling, with identical facial structure, features, hairstyle, skin tone, body build, outfit, accessories and identity, plus consistent background, camera projection and lighting. Keep every view independent without additional views, extra people or watermarks."
+    }
+   ]
+  },
+  {
+   "id": "expression_six",
+   "name_zh": "六宫格表情",
+   "name_en": "Six-panel expression sheet",
+   "default_aspect_ratio": "3:2",
+   "view_ids": [
+    "expr_neutral",
+    "expr_happy",
+    "expr_sad",
+    "expr_angry",
+    "expr_surprised",
+    "expr_afraid"
+   ],
+   "variants": [
+    {
+     "aspect_ratio": "3:2",
+     "panels": [
+      {
+       "view_id": "expr_neutral",
+       "x": 0.0,
+       "y": 0.0,
+       "w": 0.33333,
+       "h": 0.5
+      },
+      {
+       "view_id": "expr_happy",
+       "x": 0.33333,
+       "y": 0.0,
+       "w": 0.33333,
+       "h": 0.5
+      },
+      {
+       "view_id": "expr_sad",
+       "x": 0.66667,
+       "y": 0.0,
+       "w": 0.33333,
+       "h": 0.5
+      },
+      {
+       "view_id": "expr_angry",
+       "x": 0.0,
+       "y": 0.5,
+       "w": 0.33333,
+       "h": 0.5
+      },
+      {
+       "view_id": "expr_surprised",
+       "x": 0.33333,
+       "y": 0.5,
+       "w": 0.33333,
+       "h": 0.5
+      },
+      {
+       "view_id": "expr_afraid",
+       "x": 0.66667,
+       "y": 0.5,
+       "w": 0.33333,
+       "h": 0.5
+      }
+     ],
+     "prompt_zh": "六宫格表情设定图，2行3列共六个独立面板，每格仅显示同一角色的头肩特写，不显示全身。六个面板依次为平和、开心、悲伤、生气、惊讶、紧张，头部大小、拍摄距离、发型和光照保持一致，仅表情不同。各视图独立呈现，不加其他视图、额外人物或水印。",
+     "prompt_en": "A six-panel expression sheet with 2 rows and 3 columns. Each of the six independent panels contains only a head-and-shoulders portrait of the same character, with no full-body view. Show neutral, happy, sad, angry, surprised and nervous expressions in order. Keep head size, framing, hairstyle and lighting consistent, changing only the expression. Do not add extra views, people or watermarks."
+    },
+    {
+     "aspect_ratio": "9:16",
+     "panels": [
+      {
+       "view_id": "expr_neutral",
+       "x": 0.0,
+       "y": 0.0,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "expr_happy",
+       "x": 0.5,
+       "y": 0.0,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "expr_sad",
+       "x": 0.0,
+       "y": 0.33333,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "expr_angry",
+       "x": 0.5,
+       "y": 0.33333,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "expr_surprised",
+       "x": 0.0,
+       "y": 0.66667,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "expr_afraid",
+       "x": 0.5,
+       "y": 0.66667,
+       "w": 0.5,
+       "h": 0.33333
+      }
+     ],
+     "prompt_zh": "竖版六宫格表情设定图，3行2列共六个独立面板，每格仅显示同一角色的头肩特写，不显示全身。六个面板依次为平和、开心、悲伤、生气、惊讶、紧张，头部大小、拍摄距离、发型和光照一致，仅表情不同。各视图独立呈现，不加其他视图、额外人物或水印。",
+     "prompt_en": "A vertical six-panel expression sheet with 3 rows and 2 columns. Each independent panel contains only a head-and-shoulders portrait of the same character, with no full-body view. Show neutral, happy, sad, angry, surprised and nervous expressions in order. Keep head size, framing, hairstyle and lighting consistent, changing only the expression. Do not add extra views, people or watermarks."
+    }
+   ]
+  },
+  {
+   "id": "pose_six",
+   "name_zh": "姿势六视图",
+   "name_en": "Six-view pose sheet",
+   "default_aspect_ratio": "1:1",
+   "view_ids": [
+    "full_front",
+    "full_three_quarter",
+    "full_profile",
+    "full_back",
+    "full_high",
+    "full_low"
+   ],
+   "variants": [
+    {
+     "aspect_ratio": "1:1",
+     "panels": [
+      {
+       "view_id": "full_front",
+       "x": 0.0,
+       "y": 0.0,
+       "w": 0.33333,
+       "h": 0.5
+      },
+      {
+       "view_id": "full_three_quarter",
+       "x": 0.33333,
+       "y": 0.0,
+       "w": 0.33333,
+       "h": 0.5
+      },
+      {
+       "view_id": "full_profile",
+       "x": 0.66667,
+       "y": 0.0,
+       "w": 0.33333,
+       "h": 0.5
+      },
+      {
+       "view_id": "full_back",
+       "x": 0.0,
+       "y": 0.5,
+       "w": 0.33333,
+       "h": 0.5
+      },
+      {
+       "view_id": "full_high",
+       "x": 0.33333,
+       "y": 0.5,
+       "w": 0.33333,
+       "h": 0.5
+      },
+      {
+       "view_id": "full_low",
+       "x": 0.66667,
+       "y": 0.5,
+       "w": 0.33333,
+       "h": 0.5
+      }
+     ],
+     "prompt_zh": "一张1:1的姿势六视图，画面共6个视图。采用3×2网格，以同一姿势依次展示全身正面、四分之三侧、正侧面、背面、俯视和仰视，所有视图保持相同肢体动作、身体比例与服装。6个视图均为同一时刻、同一造型，保持相同的面型、五官、发型、肤色、体型、服装、配饰和身份特征，使用统一背景、镜头投影和照明。各视图独立呈现，不加其他视图、额外人物或水印。",
+     "prompt_en": "A 1:1 Six-view pose sheet with 6 views. Use a 3 by 2 grid to show the same pose from full-body front, three-quarter, side, back, elevated and low cameras. Preserve identical limb positions, body proportions and outfit.. All 6 views show the same moment and styling, with identical facial structure, features, hairstyle, skin tone, body build, outfit, accessories and identity, plus consistent background, camera projection and lighting. Keep every view independent without additional views, extra people or watermarks."
+    },
+    {
+     "aspect_ratio": "9:16",
+     "panels": [
+      {
+       "view_id": "full_front",
+       "x": 0.0,
+       "y": 0.0,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "full_three_quarter",
+       "x": 0.5,
+       "y": 0.0,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "full_profile",
+       "x": 0.0,
+       "y": 0.33333,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "full_back",
+       "x": 0.5,
+       "y": 0.33333,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "full_high",
+       "x": 0.0,
+       "y": 0.66667,
+       "w": 0.5,
+       "h": 0.33333
+      },
+      {
+       "view_id": "full_low",
+       "x": 0.5,
+       "y": 0.66667,
+       "w": 0.5,
+       "h": 0.33333
+      }
+     ],
+     "prompt_zh": "一张9:16的姿势六视图，画面共6个视图。采用2×3网格，以同一姿势依次展示全身正面、四分之三侧、正侧面、背面、俯视和仰视。6个视图均为同一时刻、同一造型，保持相同的面型、五官、发型、肤色、体型、服装、配饰和身份特征，使用统一背景、镜头投影和照明。各视图独立呈现，不加其他视图、额外人物或水印。",
+     "prompt_en": "A 9:16 Six-view pose sheet with 6 views. Use a 2 by 3 grid to show the same pose from full-body front, three-quarter, side, back, elevated and low cameras.. All 6 views show the same moment and styling, with identical facial structure, features, hairstyle, skin tone, body build, outfit, accessories and identity, plus consistent background, camera projection and lighting. Keep every view independent without additional views, extra people or watermarks."
+    }
+   ]
+  }
+ ],
+ "views": [
+  {
+   "id": "full_front",
+   "name_zh": "全身正面",
+   "name_en": "Full-body front",
+   "shot": "full_body",
+   "angle": "front",
+   "prompt_zh": "全身正面",
+   "prompt_en": "full-body front view",
+   "reference_role": "body_front"
+  },
+  {
+   "id": "full_three_quarter",
+   "name_zh": "全身四分之三侧",
+   "name_en": "Full-body three-quarter",
+   "shot": "full_body",
+   "angle": "three_quarter",
+   "prompt_zh": "全身四分之三侧",
+   "prompt_en": "full-body three-quarter view",
+   "reference_role": "body_three_quarter"
+  },
+  {
+   "id": "full_profile",
+   "name_zh": "全身正侧",
+   "name_en": "Full-body profile",
+   "shot": "full_body",
+   "angle": "profile",
+   "prompt_zh": "全身正侧面",
+   "prompt_en": "full-body true side profile",
+   "reference_role": "body_profile"
+  },
+  {
+   "id": "full_profile_left",
+   "name_zh": "全身严格左侧",
+   "name_en": "Full-body strict left profile",
+   "shot": "full_body",
+   "angle": "profile",
+   "prompt_zh": "全身严格左侧，面向画面左侧",
+   "prompt_en": "full-body strict left profile facing the left edge",
+   "reference_role": "body_profile_left"
+  },
+  {
+   "id": "full_profile_right",
+   "name_zh": "全身严格右侧",
+   "name_en": "Full-body strict right profile",
+   "shot": "full_body",
+   "angle": "profile",
+   "prompt_zh": "全身严格右侧，面向画面右侧",
+   "prompt_en": "full-body strict right profile facing the right edge",
+   "reference_role": "body_profile_right"
+  },
+  {
+   "id": "full_back",
+   "name_zh": "全身背面",
+   "name_en": "Full-body back",
+   "shot": "full_body",
+   "angle": "back",
+   "prompt_zh": "全身背面",
+   "prompt_en": "full-body back view",
+   "reference_role": "body_back"
+  },
+  {
+   "id": "full_high",
+   "name_zh": "全身俯视",
+   "name_en": "Full-body high angle",
+   "shot": "full_body",
+   "angle": "front",
+   "prompt_zh": "全身正面俯视",
+   "prompt_en": "full-body front view from an elevated camera",
+   "camera_height": "high",
+   "reference_role": "body_high"
+  },
+  {
+   "id": "full_low",
+   "name_zh": "全身仰视",
+   "name_en": "Full-body low angle",
+   "shot": "full_body",
+   "angle": "front",
+   "prompt_zh": "全身正面仰视",
+   "prompt_en": "full-body front view from a low camera",
+   "camera_height": "low",
+   "reference_role": "body_low"
+  },
+  {
+   "id": "head_front",
+   "name_zh": "头肩正面",
+   "name_en": "Head-and-shoulders front",
+   "shot": "head_shoulders",
+   "angle": "front",
+   "prompt_zh": "头肩正面",
+   "prompt_en": "head-and-shoulders front portrait",
+   "reference_role": "face_identity"
+  },
+  {
+   "id": "head_three_quarter",
+   "name_zh": "头肩半侧",
+   "name_en": "Head-and-shoulders three-quarter",
+   "shot": "head_shoulders",
+   "angle": "three_quarter",
+   "prompt_zh": "约45度头肩四分之三侧面",
+   "prompt_en": "head-and-shoulders portrait turned approximately 45 degrees into a three-quarter view",
+   "reference_role": "face_identity"
+  },
+  {
+   "id": "head_profile",
+   "name_zh": "头肩正侧",
+   "name_en": "Head-and-shoulders profile",
+   "shot": "head_shoulders",
+   "angle": "profile",
+   "prompt_zh": "90度头肩正侧面",
+   "prompt_en": "90-degree head-and-shoulders true side profile",
+   "reference_role": "face_identity"
+  },
+  {
+   "id": "head_rear_three_quarter",
+   "name_zh": "头肩后半侧",
+   "name_en": "Head-and-shoulders rear three-quarter",
+   "shot": "head_shoulders",
+   "angle": "rear_three_quarter",
+   "prompt_zh": "头肩四分之三后侧面",
+   "prompt_en": "head-and-shoulders rear three-quarter portrait",
+   "reference_role": "face_identity"
+  },
+  {
+   "id": "head_back",
+   "name_zh": "头肩背面",
+   "name_en": "Head-and-shoulders back",
+   "shot": "head_shoulders",
+   "angle": "back",
+   "prompt_zh": "头肩背面",
+   "prompt_en": "head-and-shoulders back view",
+   "reference_role": "face_identity"
+  },
+  {
+   "id": "expr_neutral",
+   "name_zh": "平和",
+   "shot": "head_shoulders",
+   "angle": "front",
+   "prompt_zh": "头肩正面，表情平和",
+   "prompt_en": "head-and-shoulders front portrait, neutral expression"
+  },
+  {
+   "id": "expr_happy",
+   "name_zh": "开心",
+   "shot": "head_shoulders",
+   "angle": "front",
+   "prompt_zh": "头肩正面，轻微开心，嘴角轻提，嘴唇自然闭合",
+   "prompt_en": "head-and-shoulders front portrait, subtle happiness, mouth corners slightly lifted, lips together"
+  },
+  {
+   "id": "expr_sad",
+   "name_zh": "悲伤",
+   "shot": "head_shoulders",
+   "angle": "front",
+   "prompt_zh": "头肩正面，轻微悲伤，眼眶湿润，嘴唇轻抿，眉毛保持自然",
+   "prompt_en": "head-and-shoulders front portrait, subtle sadness, slightly wet eyes, lips pressed gently, brows remain natural"
+  },
+  {
+   "id": "expr_angry",
+   "name_zh": "生气",
+   "shot": "head_shoulders",
+   "angle": "front",
+   "prompt_zh": "头肩正面，克制怒意，眉内侧轻压，眼睛保持放松",
+   "prompt_en": "head-and-shoulders front portrait, restrained anger, inner brows slightly lowered, eyes remain relaxed"
+  },
+  {
+   "id": "expr_surprised",
+   "name_zh": "惊讶",
+   "shot": "head_shoulders",
+   "angle": "front",
+   "prompt_zh": "头肩正面，轻微惊讶，眉毛微抬，眼睛略睁大，嘴唇闭合",
+   "prompt_en": "head-and-shoulders front portrait, subtle surprise, brows slightly raised, eyes slightly widened, lips together"
+  },
+  {
+   "id": "expr_afraid",
+   "name_zh": "害怕或紧张",
+   "shot": "head_shoulders",
+   "angle": "front",
+   "prompt_zh": "头肩正面，轻微紧张，眼神收敛，肩膀略收，嘴唇闭合",
+   "prompt_en": "head-and-shoulders front portrait, subtle nervousness, guarded gaze, shoulders slightly drawn in, lips together"
+  }
+ ],
+ "projections": [
+  {
+   "id": "perspective",
+   "name_zh": "透视投影",
+   "prompt_zh": "自然透视投影",
+   "prompt_en": "natural perspective projection"
+  },
+  {
+   "id": "orthographic",
+   "name_zh": "正交／弱透视",
+   "prompt_zh": "正交或弱透视投影，减少远近变形",
+   "prompt_en": "orthographic or weak-perspective projection with minimal distance distortion"
+  }
+ ],
+ "card_purposes": [
+  {
+   "id": "production",
+   "name_zh": "生产参考"
+  },
+  {
+   "id": "display",
+   "name_zh": "展示设定卡"
+  }
+ ],
+ "background_colors": [
+  {
+   "id": "white",
+   "name_zh": "纯白",
+   "name_en": "pure white",
+   "hex": "#FFFFFF"
+  },
+  {
+   "id": "warm_white",
+   "name_zh": "暖白",
+   "name_en": "warm white",
+   "hex": "#F5F2EA"
+  },
+  {
+   "id": "light_gray",
+   "name_zh": "浅灰",
+   "name_en": "light gray",
+   "hex": "#D3D3D3"
+  },
+  {
+   "id": "mid_gray",
+   "name_zh": "中灰",
+   "name_en": "mid-gray",
+   "hex": "#808080"
+  },
+  {
+   "id": "dark_gray",
+   "name_zh": "深灰",
+   "name_en": "dark gray",
+   "hex": "#2B2B2B"
+  },
+  {
+   "id": "black",
+   "name_zh": "纯黑",
+   "name_en": "pure black",
+   "hex": "#000000"
+  },
+  {
+   "id": "chroma_green",
+   "name_zh": "抠像绿",
+   "name_en": "chroma-key green",
+   "hex": "#00B140"
+  }
+ ],
+ "visual_styles": [
+  {
+   "id": "realistic",
+   "name_zh": "写实摄影",
+   "name_en": "Photorealistic photography",
+   "camera_mode": "photographic",
+   "prompt_zh": "写实摄影风格，真实自然的五官比例与皮肤纹理，克制磨皮，保留清晰发丝和真实人体结构。",
+   "prompt_en": "Photorealistic photography with natural facial proportions and skin texture, restrained retouching, crisp hair detail and realistic human anatomy."
+  },
+  {
+   "id": "cinematic",
+   "name_zh": "电影写实",
+   "name_en": "Cinematic realism",
+   "camera_mode": "photographic",
+   "prompt_zh": "真人电影剧照风格，电影级色彩与光影，轻微胶片颗粒，真实皮肤与服装材质，保持自然面部结构。",
+   "prompt_en": "Cinematic live-action stills with filmic color and lighting, subtle film grain, realistic skin and fabric textures, and natural facial structure."
+  },
+  {
+   "id": "cg_3d",
+   "name_zh": "3D CG",
+   "name_en": "3D CG render",
+   "camera_mode": "photographic",
+   "prompt_zh": "高精度三维角色渲染，清晰几何结构，PBR材质，皮肤次表面散射，柔和真实的材质反射，保持统一人物比例。",
+   "prompt_en": "High-quality 3D character rendering with clean geometry, PBR materials, subsurface skin scattering, controlled material reflections and consistent body proportions."
+  },
+  {
+   "id": "anime",
+   "name_zh": "日系动漫",
+   "name_en": "Japanese anime",
+   "camera_mode": "illustration",
+   "prompt_zh": "日系二维动画风格，干净清晰的线稿，赛璐璐上色，克制的阴影层次，统一面部结构与发型，保持自然人体比例。",
+   "prompt_en": "Japanese 2D anime style with clean line art, cel shading and restrained shadow layers, consistent facial structure and hairstyle, and natural body proportions."
+  },
+  {
+   "id": "guoman",
+   "name_zh": "国漫",
+   "name_en": "Chinese animation",
+   "camera_mode": "illustration",
+   "prompt_zh": "国漫插画风格，精致线稿，分层赛璐璐阴影，清晰五官与发丝，色彩协调，保持统一角色比例和造型。",
+   "prompt_en": "Chinese animation illustration with refined linework, layered cel-shaded shadows, clear facial features and hair, coordinated colors, and consistent character proportions and design."
+  },
+  {
+   "id": "manhwa",
+   "name_zh": "韩漫",
+   "name_en": "Korean webtoon",
+   "camera_mode": "illustration",
+   "prompt_zh": "韩漫插画风格，纤细干净的线稿，柔和赛璐璐上色，细腻面部刻画与清晰发丝，保持统一角色结构。",
+   "prompt_en": "Korean webtoon illustration with fine clean linework, soft cel shading, delicate facial rendering and crisp hair detail, preserving consistent character structure."
+  },
+  {
+   "id": "watercolor",
+   "name_zh": "水彩插画",
+   "name_en": "Watercolor illustration",
+   "camera_mode": "illustration",
+   "prompt_zh": "透明水彩插画，柔和自然的颜料晕染，轻微纸张纹理，清晰人物轮廓，保留可辨识的五官与发型。",
+   "prompt_en": "Transparent watercolor illustration with soft pigment washes, subtle paper texture and clear character silhouettes, preserving recognizable facial features and hairstyle."
+  },
+  {
+   "id": "painterly",
+   "name_zh": "厚涂插画",
+   "name_en": "Painterly illustration",
+   "camera_mode": "illustration",
+   "prompt_zh": "厚涂插画风格，可见绘画笔触，丰富体积感与统一色块，清晰明暗层次，保持角色面部和形体结构一致。",
+   "prompt_en": "Painterly illustration with visible brushwork, rich volume, unified color blocks and clear tonal layering, preserving consistent facial and body structure."
+  },
+  {
+   "id": "lineart",
+   "name_zh": "线稿",
+   "name_en": "Clean line art",
+   "camera_mode": "lineart",
+   "prompt_zh": "清晰单色线稿，干净闭合轮廓线，少量关节与结构辅助线，极少阴影，保持各视图线条粗细一致。",
+   "prompt_en": "Clean monochrome line art with crisp closed contours, sparse joint and construction guides, minimal shading and consistent line weight across all views."
+  },
+  {
+   "id": "chibi",
+   "name_zh": "Q版",
+   "name_en": "Chibi character design",
+   "camera_mode": "illustration",
+   "proportion_mode": "chibi",
+   "prompt_zh": "Q版角色设计，较大的头部比例，简化五官与四肢，轮廓清晰，保留可辨识的发型和角色特征，各视图比例统一。",
+   "prompt_en": "Chibi character design with enlarged head proportions, simplified facial features and limbs, clear silhouettes and recognizable hair and identity details, using consistent proportions across all views."
+  }
+ ]
 }

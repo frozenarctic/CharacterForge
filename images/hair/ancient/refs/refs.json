@@ -1,0 +1,2215 @@
+{
+ "note": "古代发型参考图审核清单（第四轮：加入现代复原/AIGC/传世绘画补图）；images 为本地复制，仅作审核与后续图生图参考，版权归原作者/博物馆所有。",
+ "entries": [
+  {
+   "id": "chuiji",
+   "name": "垂髻（垂髻分髾）",
+   "pinyin": "chuí jì",
+   "era": "秦汉",
+   "structure": "结椎式 / 垂发",
+   "status": "实物照片 + 文章图鉴示意",
+   "desc": "头发中分向上收拢，在头顶盘出左右两个圆弧形发环，两环相接成拱形发髻，余发在脑后束成一缕细长头发自然垂落肩背。",
+   "images": [
+    [
+     "01_chuiji_han.jpg",
+     "西汉 塑衣式彩绘拱手跽坐女俑（侧面），汉景帝阳陵博物院藏；可见中分、后拢低髻与髻后垂发。"
+    ],
+    [
+     "sohu_49_jiehuan.png",
+     "搜狐文章《古代女子发髻图鉴》结鬟式图版，底部为垂髻分肖髻示意。"
+    ],
+    [
+     "sohu_49_chuiji.jpg",
+     "文章图版垂髻分肖髻局部：头顶双弧环发髻加一缕垂发。"
+    ]
+   ],
+   "sources": [
+    [
+     "陕西日报《塑衣式彩绘拱手跽坐女俑：来自西汉的微笑》",
+     "https://www.sxdaily.com.cn/2026-05/06/content_20019426.html"
+    ],
+    [
+     "汉阳陵博物院藏品页：塑衣式跽坐拱手俑",
+     "http://www.hylae.com/index.php?ac=article&at=read&did=63"
+    ],
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ],
+   "note": "照片带“群众新闻”水印；用于发型轮廓参考。",
+   "aliases": [
+    "垂髻",
+    "垂髻分髾",
+    "垂髻分肖髻",
+    "垂鬟分肖髻"
+   ]
+  },
+  {
+   "id": "shiziji",
+   "name": "十字髻",
+   "pinyin": "shí zì jì",
+   "era": "魏晋南北朝",
+   "structure": "盘叠式 / 结鬟式",
+   "status": "现代示意图 + 北朝陶俑参考",
+   "desc": "先在头顶正中盘出一个横竖交叉的十字形发髻，再将余发在头两侧各盘一鬟，垂至肩部，以簪、钗、梳固定。盛行于魏晋南北朝贵族妇女，庄重对称。",
+   "images": [
+    [
+     "02_shiziji_illustration.jpg",
+     "现代绘制的“十字髻”正面示意图（标注十字髻），用于看清顶部十字与两侧垂鬟结构，非出土实物照片。"
+    ],
+    [
+     "02b_beichao_figurine.jpg",
+     "北朝彩绘女乐俑（Aurora Museum，CC0），可见顶部高髻与两侧横向展开的髻体，可作北朝高髻/十字髻类发式参考。"
+    ]
+   ],
+   "sources": [
+    [
+     "堆糖：中国古代发型-女子-十字发髻（附北魏陶俑说明）",
+     "https://m-2.duitang.com/blog/?id=141023139"
+    ],
+    [
+     "中新网：西安发现珍贵十六国墓，出土彩绘十字髻女侍俑",
+     "https://www.chinanews.com/cul/2011/11-28/3492532.shtml"
+    ],
+    [
+     "Wikimedia Commons: Northern Wei Painted Pottery Female Musician 01",
+     "https://commons.wikimedia.org/wiki/File:Northern_Wei_Painted_Pottery_Female_Musician_01.jpg"
+    ]
+   ],
+   "note": "十字髻缺少高清公开出土实物照，示意图与陶俑参考搭配使用；正式入库前建议再找《西安草厂坡北魏彩绘陶俑》清晰图。"
+  },
+  {
+   "id": "banfanji",
+   "name": "半翻髻（单刀 / 双刀半翻髻）",
+   "pinyin": "bàn fān jì",
+   "era": "隋唐",
+   "structure": "反绾式",
+   "status": "实物照片 + 线描图",
+   "desc": "头发向上梳拢至头顶，束成高髻后髻顶向前或向后翻卷，形如翻转荷叶或刀形，分单刀、双刀两种。初唐至盛唐流行，常为贵族妇女与高等侍女发式。",
+   "images": [
+    [
+     "03_banfanji.jpg",
+     "唐 三彩梳妆女俑，中国国家博物馆藏；高髻顶部翻卷，为单刀半翻髻样式。"
+    ],
+    [
+     "03b_tang_bun_chart.jpg",
+     "孙机《唐代妇女的服装与化妆》唐代发髻线描图（编号1为半翻髻，图示正面与侧面）。"
+    ],
+    [
+     "27_tang_musician.jpg",
+     "唐 彩绘女乐俑，高髻顶部扁平翻卷，可作半翻髻/高髻变体参考。"
+    ]
+   ],
+   "sources": [
+    [
+     "人民政协网《唐代女俑发型识别指南》",
+     "http://www.rmzxw.com.cn/c/2018-12-12/2239524.shtml"
+    ],
+    [
+     "孙机《唐代妇女的服装与化妆》（《文物》1984年第4期，丝路遗产转载）",
+     "https://www.silkroads.org.cn/article_22921_1.html"
+    ],
+    [
+     "Wikimedia Commons: Tang Female Pottery Musician",
+     "https://commons.wikimedia.org/wiki/File:Tang_Female_Pottery_Musician.jpg"
+    ]
+   ],
+   "note": "半翻髻的关键是“高髻顶端整片翻卷”，不要生成普通圆髻或松散高髻。",
+   "aliases": [
+    "半翻髻",
+    "单刀半翻髻",
+    "双刀半翻髻"
+   ]
+  },
+  {
+   "id": "shuanghuan",
+   "name": "双环望仙髻（双鬟望仙髻）",
+   "pinyin": "shuāng huán wàng xiān jì",
+   "era": "唐",
+   "structure": "结鬟式",
+   "status": "实物照片",
+   "desc": "头发中分，头顶左右各盘一个高耸的中空环形发鬟，左右对称上举，环内可用丝带或金属丝支撑，余发收于脑后。舞女与未婚少女常见。",
+   "images": [
+    [
+     "04_shuanghuan_guimet.jpg",
+     "唐 彩绘双环望仙髻女俑（法国吉美博物馆 MA 6101），正面可见两个高耸中空环鬟与额前饰物。"
+    ],
+    [
+     "04b_shuanghuanji_guobo.jpg",
+     "唐 彩绘双环髻女陶俑，中国国家博物馆藏；双环更贴近头顶盘绕。"
+    ]
+   ],
+   "sources": [
+    [
+     "Wikimedia Commons: Lady with double-ring bun seeing fairies-MA 6101-IMG 8701",
+     "https://commons.wikimedia.org/wiki/File:Lady_with_double-ring_bun_seeing_fairies-MA_6101-IMG_8701.JPG"
+    ],
+    [
+     "中国国家博物馆：彩绘双环髻女陶俑",
+     "https://www.chnmuseum.cn/zp/zpml/csp/202209/t20220901_257159.shtml"
+    ]
+   ],
+   "note": "注意“双环”是中空环鬟，不是两个实心丸子头。",
+   "aliases": [
+    "双环望仙髻",
+    "双鬟望仙髻",
+    "望仙髻"
+   ]
+  },
+  {
+   "id": "luoji",
+   "name": "螺髻（双螺髻 / 单螺髻）",
+   "pinyin": "luó jì",
+   "era": "唐（魏晋已有）",
+   "structure": "盘叠式",
+   "status": "实物照片",
+   "desc": "头发分股盘叠成螺旋状，双螺分置头顶两侧，单螺置于顶中；髻体盘绕纹理清晰，形似螺壳。",
+   "images": [
+    [
+     "05_luoji.jpg",
+     "唐 持腰鼓女俑，故宫博物院藏；双螺髻，盘绕纹理清晰。"
+    ],
+    [
+     "34_luoji_zhuangshu.jpg",
+     "现代复原：中国装束复原团队“螺髻美人”，盘叠成高耸螺壳状髻（网易文章图注）。"
+    ]
+   ],
+   "sources": [
+    [
+     "人民政协网《唐代女俑发型识别指南》",
+     "http://www.rmzxw.com.cn/c/2018-12-12/2239524.shtml"
+    ],
+    [
+     "网易·手望Sowarm《复原汉服十三年，这群年轻人让世界领略华夏服饰之美》（装束复原团队作品）",
+     "https://www.163.com/dy/article/EO8DURC20521Q75L.html"
+    ]
+   ],
+   "note": "双螺/单螺的判断以原物和复原图共同参考；图为现代复原，非出土实物。",
+   "aliases": [
+    "螺髻",
+    "单螺",
+    "双螺",
+    "双螺髻",
+    "百合螺"
+   ]
+  },
+  {
+   "id": "gaoji",
+   "name": "高髻（单球髻 / 双球髻 / 峨髻）",
+   "pinyin": "gāo jì",
+   "era": "唐",
+   "structure": "结椎 / 盘叠",
+   "status": "实物照片 + 绘画",
+   "desc": "头发高束于顶，盘成饱满高耸的单球或双球髻，可高出面庞；常插簪钗、梳篦、花钿、步摇。盛唐以后高髻愈加蓬松高大，有时使用假发垫衬。",
+   "images": [
+    [
+     "06_gaoji_danqiu.jpg",
+     "唐 三彩釉陶女坐俑，中国国家博物馆藏；单球高髻。"
+    ],
+    [
+     "06b_zanhua_gaoji.jpg",
+     "唐 周昉《簪花仕女图》局部；高髻上簪大朵花与步摇、梳篦。"
+    ],
+    [
+     "35_tang_wenzong.jpg",
+     "现代复原：中国装束复原团队“唐文宗时期仕女装束”，高髻插簪梳、金色花饰，可作晚唐高髻/义髻比例参考。"
+    ]
+   ],
+   "sources": [
+    [
+     "人民政协网《唐代女俑发型识别指南》",
+     "http://www.rmzxw.com.cn/c/2018-12-12/2239524.shtml"
+    ],
+    [
+     "Wikimedia Commons: Chou Fang 003 (簪花仕女图)",
+     "https://commons.wikimedia.org/wiki/File:Chou_Fang_003.jpg"
+    ],
+    [
+     "网易·手望Sowarm《复原汉服十三年，这群年轻人让世界领略华夏服饰之美》（装束复原团队作品）",
+     "https://www.163.com/dy/article/EO8DURC20521Q75L.html"
+    ]
+   ],
+   "note": "高髻是统称，具体形状应结合单球、双球、半翻、倭堕等具体名目；此条用作“高耸顶髻”总参考。",
+   "aliases": [
+    "高髻",
+    "峨髻"
+   ]
+  },
+  {
+   "id": "shuangchuiji",
+   "name": "双垂髻",
+   "pinyin": "shuāng chuí jì",
+   "era": "唐",
+   "structure": "双挂式",
+   "status": "实物照片 + 绘画",
+   "desc": "头发平分两侧，在耳旁或脸颊两侧各绾一个小髻，发髻向下垂挂，常见于侍女、舞女与少女。",
+   "images": [
+    [
+     "07_shuangchuiji.jpg",
+     "唐 捧物女俑，西安博物院藏；两侧耳旁垂髻。"
+    ],
+    [
+     "07b_daoliantu.jpg",
+     "唐 张萱《捣练图》局部；侍女梳双垂髻。"
+    ]
+   ],
+   "sources": [
+    [
+     "人民政协网《唐代女俑发型识别指南》",
+     "http://www.rmzxw.com.cn/c/2018-12-12/2239524.shtml"
+    ]
+   ],
+   "note": "双垂髻位置偏低，靠近耳侧，不是头顶双丸子。",
+   "aliases": [
+    "双垂髻"
+   ]
+  },
+  {
+   "id": "yaji",
+   "name": "丫髻（双丫髻）",
+   "pinyin": "yā jì",
+   "era": "唐",
+   "structure": "双挂式 / 结椎式",
+   "status": "实物照片",
+   "desc": "发髻小巧，形如树丫或“丫”字，可单可双，多在头顶两侧或顶部；多见于少女、侍女，俏皮轻巧。",
+   "images": [
+    [
+     "08_yaji.jpg",
+     "唐 画彩女射俑，故宫博物院藏；梳丫髻。"
+    ]
+   ],
+   "sources": [
+    [
+     "人民政协网《唐代女俑发型识别指南》",
+     "http://www.rmzxw.com.cn/c/2018-12-12/2239524.shtml"
+    ]
+   ],
+   "note": "丫髻体量小、位置偏高或偏侧；与双垂髻的区别是垂与不垂。",
+   "aliases": [
+    "丫髻",
+    "双丫髻",
+    "丱发"
+   ]
+  },
+  {
+   "id": "duomaji",
+   "name": "堕马髻（坠马髻）",
+   "pinyin": "duò mǎ jì",
+   "era": "汉—唐",
+   "structure": "结椎 / 偏侧",
+   "status": "实物照片 + 线描图",
+   "desc": "双鬓抱面，发髻不居头顶正中，而偏向头部一侧，低垂似堕非堕。汉代已有名（传孙寿所创），晚唐再度流行，常与“抛家髻”“倭堕髻”有分类交叉。",
+   "images": [
+    [
+     "09_duomaji.jpg",
+     "唐 女立俑，故宫博物院藏；发髻偏于一侧，呈似堕非堕状（原图注为唐代堕马髻女立俑）。"
+    ],
+    [
+     "09b_guoguo_duomaji.jpg",
+     "唐 《虢国夫人游春图》中梳堕马髻的女性形象。"
+    ],
+    [
+     "03b_tang_bun_chart.jpg",
+     "孙机唐代发髻线描图（编号13为堕马髻，另有编号8倭堕髻、编号14中晚唐式高髻可对比）。"
+    ]
+   ],
+   "sources": [
+    [
+     "人民政协网《唐代女俑发型识别指南》",
+     "http://www.rmzxw.com.cn/c/2018-12-12/2239524.shtml"
+    ],
+    [
+     "Wikimedia Commons: 虢国夫人游春图",
+     "https://commons.wikimedia.org/wiki/File:虢国夫人游春图.jpg"
+    ]
+   ],
+   "note": "“偏向一侧、低垂”是核心；不要生成左右对称正髻。",
+   "aliases": [
+    "堕马髻",
+    "坠马髻"
+   ]
+  },
+  {
+   "id": "paojiaji",
+   "name": "抛家髻",
+   "pinyin": "pāo jiā jì",
+   "era": "唐末",
+   "structure": "结椎 / 抱面",
+   "status": "实物照片",
+   "desc": "两鬓头发梳成饱满蓬松的弧形发卷抱拢脸颊两侧，头顶正中挽一个圆润高耸的发髻，余发收拢。",
+   "images": [
+    [
+     "10_paojiaji_guobo.jpg",
+     "唐 彩绘拱手女陶俑，中国国家博物馆藏；女俑梳一髻向左倾抛出，原图注“当为抛家髻”。"
+    ],
+    [
+     "10b_paojiaji_other.jpg",
+     "唐 女俑发式（两鬓抱面、顶部宽大）；可作抛家髻/抱面高髻的轮廓参考。"
+    ],
+    [
+     "sohu_32_paojiaji.png",
+     "搜狐文章抛家髻示意：两鬓抱面加头顶圆髻。"
+    ]
+   ],
+   "sources": [
+    [
+     "新浪收藏《盘点盛唐时期露胸坦荡的肥美文物女神》（含彩绘拱手女陶俑说明）",
+     "http://collection.sina.com.cn/cqyw/20150108/1024175740.shtml"
+    ],
+    [
+     "中国文物网同文",
+     "http://www.wenwuchina.com/a/17/232028.html"
+    ],
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ],
+   "note": "不同资料把同类偏侧抱面髻分别称为堕马髻/抛家髻，建议审核时决定是否合并为“堕马—抛家髻系”或保留两个别名条目。",
+   "aliases": [
+    "抛家髻",
+    "凤头",
+    "鬅鬓"
+   ]
+  },
+  {
+   "id": "woduojii",
+   "name": "倭堕髻（倭坠髻）",
+   "pinyin": "wō duò jì",
+   "era": "汉魏—唐",
+   "structure": "结椎 / 盘叠",
+   "status": "实物照片 + 线描图",
+   "desc": "双鬓抱面，发髻由后向前置于头顶，呈单个或多个低垂俯偃状，似堕非堕。盛唐女立俑常见，部分资料也把它与乌蛮髻对应。",
+   "images": [
+    [
+     "11_woduojii.jpg",
+     "唐 三彩载乐骆驼俑，中间女立俑梳倭堕髻（人民政协网图注）。"
+    ],
+    [
+     "11b_woduojii2.jpg",
+     "唐 女立俑，陕西历史博物馆藏；倭堕髻实例。"
+    ],
+    [
+     "03b_tang_bun_chart.jpg",
+     "孙机唐代发髻线描图（编号8倭堕髻）。"
+    ]
+   ],
+   "sources": [
+    [
+     "人民政协网《唐代女俑发型识别指南》",
+     "http://www.rmzxw.com.cn/c/2018-12-12/2239524.shtml"
+    ]
+   ],
+   "note": "与堕马髻区别：倭堕髻髻体较低、向前俯偃；堕马髻更偏一侧。",
+   "aliases": [
+    "倭堕髻",
+    "倭坠髻"
+   ]
+  },
+  {
+   "id": "wumanji",
+   "name": "乌蛮髻",
+   "pinyin": "wū mán jì",
+   "era": "唐",
+   "structure": "结椎 / 偏垂",
+   "status": "实物照片",
+   "desc": "鬓发抱面，发髻垂于额前或偏向一侧，造型饱满，可能受西南少数民族影响；与倭堕髻形态接近，部分学者认为二者有对应关系。",
+   "images": [
+    [
+     "12_wumanji.jpg",
+     "唐 三彩釉陶女俑，中国国家博物馆藏，1957年西安土门村出土；原图注为“乌蛮髻”。"
+    ]
+   ],
+   "sources": [
+    [
+     "新浪收藏《盘点盛唐时期露胸坦荡的肥美文物女神》",
+     "http://collection.sina.com.cn/cqyw/20150108/1024175740.shtml"
+    ]
+   ],
+   "note": "“乌蛮髻”与“倭堕髻”名实关系存在争议；正式入库时建议互设别名或只保留一种主名。"
+  },
+  {
+   "id": "fanwanji",
+   "name": "反绾髻",
+   "pinyin": "fǎn wǎn jì",
+   "era": "魏晋—唐",
+   "structure": "反绾式",
+   "status": "线描图",
+   "desc": "头发向后梳拢，或自两侧引出发束向脑后反绾，髻体紧收不蓬松下坠；初唐较流行。",
+   "images": [
+    [
+     "03b_tang_bun_chart.jpg",
+     "孙机唐代发髻线描图（编号4、5为反绾髻示意）。"
+    ]
+   ],
+   "sources": [
+    [
+     "人民政协网《唐代女俑发型识别指南》",
+     "http://www.rmzxw.com.cn/c/2018-12-12/2239524.shtml"
+    ],
+    [
+     "孙机《唐代妇女的服装与化妆》",
+     "https://www.silkroads.org.cn/article_22921_1.html"
+    ]
+   ],
+   "note": "仅找到线描参考；如需正式入库，建议再找唐墓壁画/女俑高清图。"
+  },
+  {
+   "id": "jinghuji",
+   "name": "惊鹄髻",
+   "pinyin": "jīng hú jì",
+   "era": "魏晋—唐",
+   "structure": "盘叠 / 结鬟",
+   "status": "线描图",
+   "desc": "高髻向两侧展开，形如鹄鸟受惊振翅欲飞，左右舒展；孙机认为永泰公主墓石椁线刻中“如鸟振双翼状”的髻式即惊鹄髻。",
+   "images": [
+    [
+     "03b_tang_bun_chart.jpg",
+     "孙机唐代发髻线描图（编号2为惊鹄髻）。"
+    ]
+   ],
+   "sources": [
+    [
+     "人民政协网《唐代女俑发型识别指南》",
+     "http://www.rmzxw.com.cn/c/2018-12-12/2239524.shtml"
+    ],
+    [
+     "孙机《唐代妇女的服装与化妆》",
+     "https://www.silkroads.org.cn/article_22921_1.html"
+    ]
+   ],
+   "note": "仅线描图；特征是左右展开如鸟翼，不是普通圆髻。",
+   "aliases": [
+    "惊鹄髻",
+    "惊鸿髻"
+   ]
+  },
+  {
+   "id": "naosao",
+   "name": "闹扫妆髻",
+   "pinyin": "nào sǎo zhuāng jì",
+   "era": "中晚唐",
+   "structure": "盘叠 / 繁复多髻",
+   "status": "线描图",
+   "desc": "中晚唐宫中及民间流行的繁复髻式，多个发髻重叠交错、杂饰繁多，似乱而有序；“闹扫妆”本有纷繁炫耀之意。",
+   "images": [
+    [
+     "03b_tang_bun_chart.jpg",
+     "孙机唐代发髻线描图（编号15、16为闹扫妆髻类示意图）。"
+    ]
+   ],
+   "sources": [
+    [
+     "人民政协网《唐代女俑发型识别指南》",
+     "http://www.rmzxw.com.cn/c/2018-12-12/2239524.shtml"
+    ],
+    [
+     "孙机《唐代妇女的服装与化妆》",
+     "https://www.silkroads.org.cn/article_22921_1.html"
+    ]
+   ],
+   "note": "仅线描图；具体形态学界有不同理解，建议正式条目注明“繁复叠髻、歧义较大”。"
+  },
+  {
+   "id": "congji",
+   "name": "丛髻（拔丛髻 / 丛梳百叶髻）",
+   "pinyin": "cóng jì",
+   "era": "中晚唐",
+   "structure": "盘叠 / 多髻",
+   "status": "线描图",
+   "desc": "多个小髻簇集满头，或发片层叠如百叶；孙机认为唐诗中“丛髻”“丛梳百叶髻”大体与图中繁复叠髻相当。",
+   "images": [
+    [
+     "03b_tang_bun_chart.jpg",
+     "孙机唐代发髻线描图（编号12为丛髻）。"
+    ]
+   ],
+   "sources": [
+    [
+     "孙机《唐代妇女的服装与化妆》",
+     "https://www.silkroads.org.cn/article_22921_1.html"
+    ]
+   ],
+   "note": "仅线描图，正式入库前需补图像。"
+  },
+  {
+   "id": "yiji",
+   "name": "义髻（假髻）",
+   "pinyin": "yì jì",
+   "era": "唐",
+   "structure": "假髻 / 附加",
+   "status": "实物照片",
+   "desc": "用纸、木、麻布等制成胎体，外覆真发或彩绘的高髻、假髻，可套戴于真发之外，用于快速塑造高大盘髻；唐墓多有出土，杨贵妃“常以假髻为首饰”。",
+   "images": [
+    [
+     "17_yiji.jpg",
+     "唐 木质义髻，新疆阿斯塔纳唐墓出土；可见假髻的胎体与髻形。"
+    ]
+   ],
+   "sources": [
+    [
+     "人民政协网《唐代女俑发型识别指南》",
+     "http://www.rmzxw.com.cn/c/2018-12-12/2239524.shtml"
+    ]
+   ],
+   "note": "义髻是假发构件/制作方式，不是独立髻形；做库时可作为“假髻/高髻”标签或说明。"
+  },
+  {
+   "id": "huaji",
+   "name": "花髻 / 簪花高髻",
+   "pinyin": "huā jì",
+   "era": "唐—五代",
+   "structure": "高髻 + 发饰",
+   "status": "绘画局部",
+   "desc": "在高髻上插戴大朵鲜花、绢花、花钿、步摇、梳篦等，是“以装饰命名”的发式；常见于贵族妇女与宫廷仕女。",
+   "images": [
+    [
+     "18_huaji_zanhua.jpg",
+     "唐 周昉《簪花仕女图》局部；高髻上簪花、步摇与梳篦。"
+    ]
+   ],
+   "sources": [
+    [
+     "Wikimedia Commons: Chou Fang 003（簪花仕女图）",
+     "https://commons.wikimedia.org/wiki/File:Chou_Fang_003.jpg"
+    ]
+   ],
+   "note": "花髻是发饰标签而非独立髻形，可与任意高髻组合；不要把花饰画成固定必选。"
+  },
+  {
+   "id": "song_baoji",
+   "name": "包髻",
+   "pinyin": "bāo jì",
+   "era": "宋辽金",
+   "structure": "包覆式",
+   "status": "壁画照片",
+   "desc": "将发髻盘于头顶或脑后，外以巾帕、布帛包裹并用带子束结，造型简洁朴素，宋辽金壁画、俑像中常见，多为日常或劳作女性发式。",
+   "images": [
+    [
+     "19_song_baoji.jpg",
+     "河南登封宋墓壁画中的女子，高髻外以巾带/布帛包裹并系红色带结；用作包髻/扎巾发髻的典型参考。"
+    ],
+    [
+     "19b_jinci_baoji.jpg",
+     "山西太原晋祠圣母殿宋代彩塑侍女像；晋祠博物院原页标注为“包头髻”，以红色布帛包裹高髻并打结，前额缀花钿。"
+    ]
+   ],
+   "sources": [
+    [
+     "Wikimedia Commons: Sung Dynasty Tomb Painting Found in Tengfeng City 3",
+     "https://commons.wikimedia.org/wiki/File:Sung_Dynasty_Tomb_Painting_Found_in_Tengfeng_City_3.jpg"
+    ],
+    [
+     "晋祠博物馆《从开年大片〈满江红〉中寻晋祠宋代侍女像的服饰魅力》",
+     "https://www.chinajinci.com/a/10243.html"
+    ]
+   ],
+   "note": "晋祠彩塑可确认“包头髻”实物造型（巾帕裹髻打结）；登封宋墓壁画可作日常包髻补充。正式入库前建议以晋祠博物院逐尊说明为准。"
+  },
+  {
+   "id": "song_gaoji",
+   "name": "宋代高髻（朝天髻 / 同心髻等参考）",
+   "pinyin": "sòng dài gāo jì",
+   "era": "宋",
+   "structure": "结椎 / 高髻",
+   "status": "绘画 + 线描图（近似参考）",
+   "desc": "宋代女子以高髻为美，常见朝天髻、同心髻、流苏髻、懒梳髻、芭蕉髻等名目；多数是将头发尽掠于顶，盘成单个圆形高髻或向前反绾成高髻，并常掺假发增高。",
+   "images": [
+    [
+     "20_song_gaoji.jpg",
+     "宋人绘画中的两位女子高髻（Wikimedia Commons: Song Women）。"
+    ],
+    [
+     "20b_song_gaoji_line.jpg",
+     "宋人线描仕女，头顶高髻/包髻轮廓（Song Women2）。"
+    ],
+    [
+     "20c_song_women_scene.jpg",
+     "宋代绘画中劳作女性的高髻群像（Song Women3）。"
+    ],
+    [
+     "20d_song_tingruan.jpg",
+     "宋人《听阮图》局部，仕女高髻插簪花、珠饰，可作宋代高髻/簪花高髻参考。"
+    ],
+    [
+     "36_song_chu.jpg",
+     "现代复原：中国装束复原团队“宋初服饰”，高髻呈双环/花瓣状，插长梳与金色饰物，可作宋初高髻轮廓参考。"
+    ]
+   ],
+   "sources": [
+    [
+     "Wikimedia Commons: Song Women",
+     "https://commons.wikimedia.org/wiki/File:Song_Women.jpg"
+    ],
+    [
+     "Wikimedia Commons: Song Women2",
+     "https://commons.wikimedia.org/wiki/File:Song_Women2.jpg"
+    ],
+    [
+     "Wikimedia Commons: Song Women3",
+     "https://commons.wikimedia.org/wiki/File:Song_Women3.jpg"
+    ],
+    [
+     "爱汉服《两宋时期的发型、发饰》",
+     "https://www.aihanfu.com/wen/2325/"
+    ],
+    [
+     "网易·手望Sowarm《复原汉服十三年，这群年轻人让世界领略华夏服饰之美》（装束复原团队作品）",
+     "https://www.163.com/dy/article/EO8DURC20521Q75L.html"
+    ]
+   ],
+   "note": "这些绘画可确认“宋代高髻/盘髻”总体形态，但未逐幅对应到朝天髻、同心髻等具体名目；正式入库时需要逐名考据或标注“近似参考”。"
+  },
+  {
+   "id": "song_guanshu",
+   "name": "宋代冠梳（团冠 / 花冠 / 冠梳）",
+   "pinyin": "guān shū",
+   "era": "宋",
+   "structure": "冠饰系统",
+   "status": "绘画",
+   "desc": "在发髻外加戴团冠、花冠、白角冠等，冠上插簪钗、珠翠、梳篦，为宋代贵族妇女标志性头饰；冠饰会遮挡或强化发髻轮廓。",
+   "images": [
+    [
+     "21_song_guanshu_tuanguan.jpg",
+     "宋 仁宗皇后与侍女像（Wikimedia Commons: Empress of Renzong of Song (1)）；皇后戴高大团冠，侍女戴花冠。"
+    ]
+   ],
+   "sources": [
+    [
+     "Wikimedia Commons: Empress of Renzong of Song (1)",
+     "https://commons.wikimedia.org/wiki/File:Empress_of_Renzong_of_Song_(1).jpg"
+    ]
+   ],
+   "note": "属于冠饰/首饰系统，建议与发髻分开做轴或标签，避免把冠当成头发形状。"
+  },
+  {
+   "id": "song_yueji",
+   "name": "宋代乐伎发式（高髻 / 花冠参考）",
+   "pinyin": "sòng dài yuè jì",
+   "era": "宋",
+   "structure": "高髻 + 花冠",
+   "status": "壁画照片",
+   "desc": "白沙宋墓壁画中的女乐队伍，发式多为高髻或花冠高髻，插花饰、簪钗，体现宋代乐伎/侍女盛装发式。",
+   "images": [
+    [
+     "22_song_yueji_mural.jpg",
+     "河南禹州白沙宋墓赵大翁墓壁画（1099年），乐伎群像发式参考。"
+    ]
+   ],
+   "sources": [
+    [
+     "Wikimedia Commons: Tombs of song dynasty at baisha (Zhao Daweng tomb mural)",
+     "https://commons.wikimedia.org/wiki/File:Tombs_of_song_dynasty_at_baisha9e0ba1fa7acc7682c251.jpg"
+    ]
+   ],
+   "note": "作为宋代高髻/花冠群像参考，不单独作为精确发髻名称条目。"
+  },
+  {
+   "id": "diji",
+   "name": "䯼髻（狄髻 / 鬏髻 / 荻髻）",
+   "pinyin": "dí jì",
+   "era": "明",
+   "structure": "发罩 / 假髻",
+   "status": "实物照片",
+   "desc": "明代已婚女子将头发盘于头顶后，外罩金丝、银丝、马鬃、头发或篾丝编成的网状发罩（罩顶圆拱、罩檐宽带，外覆皂纱），罩上插戴挑心、顶簪、分心、掩鬓、围髻等“头面”。䯼髻是已婚身份的重要标志。",
+   "images": [
+    [
+     "23_diji_wxmuseum.jpg",
+     "明 金丝发罩（金丝䯼髻），无锡博物院藏；可见罩顶旋卷纹与罩檐结构。"
+    ]
+   ],
+   "sources": [
+    [
+     "无锡博物院《奢华之美——明·金丝发罩特展》",
+     "https://www.wxmuseum.cn/News/Details/da9a199b-b8a3-46a9-9d9b-5b56967b2112"
+    ],
+    [
+     "上海博物馆：明 人物纹银鎏金䯼髻",
+     "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00004810"
+    ],
+    [
+     "中国国家博物馆：楼阁人物金簪",
+     "https://www.chnmuseum.cn/zp/zpml/kgfjp/202209/t20220905_257249.shtml"
+    ]
+   ],
+   "note": "䯼髻本体是发罩而非真发髻；生成时应表现为头顶圆拱网罩+皂纱+簪钗，不要画成普通丸子头。"
+  },
+  {
+   "id": "ming_gaoji_approx",
+   "name": "明代仕女高髻（牡丹头 / 桃心髻 / 挑心髻 / 松鬓扁髻近似参考）",
+   "pinyin": "míng dài gāo jì",
+   "era": "明",
+   "structure": "高髻 / 盘叠 / 挑心",
+   "status": "绘画局部（近似参考，未逐一定名）",
+   "desc": "明代中后期女子发髻趋于扁圆或高耸，常见牡丹头、桃心髻、桃尖顶髻、鹅胆心髻、挑心髻、松鬓扁髻等名目：牡丹头蓬松高大、髻后垂双绺；桃心髻扁圆、髻后叠小鬟；挑心髻髻顶饰宝石花朵；松鬓扁髻两鬓蓬松、髻扁。",
+   "images": [
+    [
+     "24_ming_woman1.jpg",
+     "明代绘画中的妇女高髻（Mingwoman1），可见高髻与髻上饰物。"
+    ],
+    [
+     "24_ming_woman2.jpg",
+     "明代绘画妇女，尖顶高髻轮廓（Mingwoman2），可作桃尖顶髻/桃心髻类参考。"
+    ],
+    [
+     "24_ming_woman3.jpg",
+     "明代绘画妇女，扁髻配白色系带、鬓发较松（Mingwoman3），可作松鬓扁髻类参考。"
+    ],
+    [
+     "24_ming_woman4.jpg",
+     "明代绘画妇女，高髻插戴花饰（Mingwoman4），可作挑心髻/牡丹头类参考。"
+    ]
+   ],
+   "sources": [
+    [
+     "Wikimedia Commons: Mingwoman1",
+     "https://commons.wikimedia.org/wiki/File:Mingwoman1.jpg"
+    ],
+    [
+     "Wikimedia Commons: Mingwoman2",
+     "https://commons.wikimedia.org/wiki/File:Mingwoman2.jpg"
+    ],
+    [
+     "Wikimedia Commons: Mingwoman3",
+     "https://commons.wikimedia.org/wiki/File:Mingwoman3.jpg"
+    ],
+    [
+     "Wikimedia Commons: Mingwoman4",
+     "https://commons.wikimedia.org/wiki/File:Mingwoman4.jpg"
+    ],
+    [
+     "趣历史《明朝服饰：明代女子的发型》（文字资料）",
+     "https://www.qulishi.com/news/201506/39872_3.html"
+    ]
+   ],
+   "note": "重要：这四张是明代仕女画中的高髻实例，但公开图源没有逐幅标注具体髻名；只能作为“明代女子高髻”近似参考，不能直接当作牡丹头/桃心髻/挑心髻的定名图。正式入库前建议再查《中国大百科全书·牡丹头》或明代版画、出土首饰明确对应图。"
+  },
+  {
+   "id": "ming_toumian",
+   "name": "明代头面（挑心 / 分心 / 顶簪 / 掩鬓 / 满冠）",
+   "pinyin": "tóu miàn",
+   "era": "明",
+   "structure": "发饰系统",
+   "status": "实物照片",
+   "desc": "明代已婚妇女围绕䯼髻插戴的整套簪钗：正中向上插入的“挑心”，其下“分心”，顶部“顶簪”，两侧成对“掩鬓”，脑后的“满冠”，以及围髻、钿儿等，统称头面。",
+   "images": [
+    [
+     "25_ming_toumian_jinzhan.jpg",
+     "明 楼阁人物金簪（益庄王墓出土），中国国家博物馆藏；可作明代头面工艺与题材参考。"
+    ]
+   ],
+   "sources": [
+    [
+     "中国国家博物馆：楼阁人物金簪",
+     "https://www.chnmuseum.cn/zp/zpml/kgfjp/202209/t20220905_257249.shtml"
+    ]
+   ],
+   "note": "属于发饰系统；建议古代库将“发髻本体”和“头面/发饰”分开，避免每个发髻固定同一套首饰。"
+  },
+  {
+   "id": "tang_group",
+   "name": "唐俑发式群像（对照参考）",
+   "pinyin": "táng yǒng fà shì",
+   "era": "唐",
+   "structure": "群像对照",
+   "status": "实物照片",
+   "desc": "巩义博物馆藏彩绘女俑组合，包含高髻、侧髻、双髻等不同唐俑发式，可用于对照唐代发髻的整体比例、鬓发贴面程度与发饰体量。",
+   "images": [
+    [
+     "26_tang_gongyi_figurines.jpg",
+     "巩义博物馆藏彩绘女俑，高髻向一侧翻卷/倾斜。"
+    ],
+    [
+     "26b_tang_gongyi_group.jpg",
+     "巩义博物馆藏彩绘女俑组合，多种唐代高髻并列。"
+    ]
+   ],
+   "sources": [
+    [
+     "Wikimedia Commons: 20250809 Gongyi Museum - Painted Female Figurine 01",
+     "https://commons.wikimedia.org/wiki/File:20250809_Gongyi_Museum_-_Painted_Female_Figurine_01.jpg"
+    ],
+    [
+     "Wikimedia Commons: 20250809 Gongyi Museum - Painted Female Figurine 02",
+     "https://commons.wikimedia.org/wiki/File:20250809_Gongyi_Museum_-_Painted_Female_Figurine_02.jpg"
+    ]
+   ],
+   "note": "作为比例与风格对照，不单独作为正式发型名。"
+  },
+  {
+   "id": "chaotianji",
+   "name": "朝天髻（晋祠宋代彩塑参考）",
+   "pinyin": "cháo tiān jì",
+   "era": "宋",
+   "structure": "反绾 / 高髻",
+   "status": "彩塑照片（部分资料对应）",
+   "desc": "头发全部向上梳至头顶，在头顶左右并排盘成两个圆润饱满的圆髻，双髻对称紧挨，髻体略向前倾。",
+   "images": [
+    [
+     "29_song_chaotianji_jinci.jpg",
+     "晋祠圣母殿宋代彩塑侍女像之一；头顶双髻高耸（晋祠博物院原页归在“朝天髻/包髻头”一节，未逐尊标名）。"
+    ],
+    [
+     "29b_song_jinci_group.png",
+     "晋祠宋代侍女像群像，可对比不同高髻、包髻轮廓。"
+    ],
+    [
+     "sohu_45_fanwan.png",
+     "搜狐文章反绾式图版含朝天髻示意与线描。"
+    ]
+   ],
+   "sources": [
+    [
+     "晋祠博物馆《从开年大片〈满江红〉中寻晋祠宋代侍女像的服饰魅力》",
+     "https://www.chinajinci.com/a/10243.html"
+    ],
+    [
+     "360doc《晋祠｜藏在千年侍女像中的秘密（2）》（称三尊侍女像梳朝天髻）",
+     "http://www.360doc.com/content/19/0307/23/46721948_819972641.shtml"
+    ],
+    [
+     "爱汉服《两宋时期的发型、发饰》",
+     "https://www.aihanfu.com/wen/2325/"
+    ],
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ],
+   "note": "晋祠博物院原页只逐尊标注了“包头髻”，朝天髻归属来自后续文章与研究者描述；需审核是否接受作为朝天髻参考图。",
+   "aliases": [
+    "朝天髻"
+   ]
+  },
+  {
+   "id": "huixinji",
+   "name": "回心髻",
+   "pinyin": "huí xīn jì",
+   "era": "魏晋南北朝（清画袭古）",
+   "structure": "拧旋式",
+   "status": "传世绘画（清代绘前代式样）",
+   "desc": "头发分股交拧，向后上方盘结回旋成圆润紧实的回旋状发髻，发股围绕中心盘绕成清晰螺旋纹，髻体扁圆。",
+   "images": [
+    [
+     "28_huixinji_candle.jpg",
+     "清 佚名《雍亲王题书堂深居图屏·烛下缝衣轴》（故宫博物院藏）；女子回心髻盘结于前额，发股拧旋纹理清晰。"
+    ],
+    [
+     "28b_huixinji_tea.jpg",
+     "清 佚名《雍亲王题书堂深居图屏·桐荫品茶轴》；回心髻盘叠于脑后，前额加饰头箍。"
+    ],
+    [
+     "sohu_46_xuanning.png",
+     "搜狐文章旋拧式图版含回心髻示意与线描。"
+    ]
+   ],
+   "sources": [
+    [
+     "故宫博物院「粉黛芳情」：胤禛妃行乐图赏析（回心髻说明）",
+     "https://www.dpm.org.cn/topic/makeup.html"
+    ],
+    [
+     "Wikimedia Commons: 雍亲王题书堂深居图屏•烛下缝衣轴",
+     "https://commons.wikimedia.org/wiki/File:雍亲王题书堂深居图屏•烛下缝衣轴.jpg"
+    ],
+    [
+     "Wikimedia Commons: 雍亲王题书堂深居图屏•桐荫品茶轴",
+     "https://commons.wikimedia.org/wiki/File:雍亲王题书堂深居图屏•桐荫品茶轴.jpg"
+    ],
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ],
+   "note": "图为清代宫廷绘画所绘汉装仕女发式，属于“清代袭古”而非魏晋南北朝直接实物；用于观察拧旋盘结结构与位置，不能据此认定所有细节为南北朝原貌。",
+   "aliases": [
+    "回心髻"
+   ]
+  },
+  {
+   "id": "song_sanyaji",
+   "name": "三丫髻（宋代女童）",
+   "pinyin": "sān yā jì",
+   "era": "宋",
+   "structure": "双挂 / 丫髻",
+   "status": "传世绘画",
+   "desc": "女童头发分束，在头顶梳成三个小髻或三小鬟，用垂珠头须（头绳）勒住，可插短钗；与双丫髻同属少女、女童发式。",
+   "images": [
+    [
+     "30_song_sanyaji_winter.jpg",
+     "南宋 苏汉臣《冬日戏婴图》局部；女童头顶三髻，系红罗头须并垂珠串。"
+    ],
+    [
+     "30b_song_sanya_full.jpg",
+     "《冬日戏婴图》全图（台北故宫博物院藏），可对照女童三丫髻与男童小髻造型。"
+    ]
+   ],
+   "sources": [
+    [
+     "爱汉服《两宋时期的发型、发饰》（引用苏汉臣《冬日戏婴图》）",
+     "https://www.aihanfu.com/wen/2325/"
+    ]
+   ],
+   "note": "《冬日戏婴图》女童为“三丫髻”，旁边男童为儿童小髻/总角类参考；不要把三丫髻套用到成年女性。"
+  },
+  {
+   "id": "song_shuanghuanji",
+   "name": "双鬟髻（宋代侍女参考）",
+   "pinyin": "shuāng huán jì",
+   "era": "宋",
+   "structure": "结鬟式",
+   "status": "传世绘画",
+   "desc": "头发中分，左右各盘成中空环形发鬟，垂于耳旁或两侧，鬟内有支撑物，可簪凤钗、花钿；为少女、侍女常见发式，与唐代双环望仙髻同属环鬟系统但更低垂。",
+   "images": [
+    [
+     "31_song_shuanghuanji_vimalakirti.jpg",
+     "传为宋 李公麟《维摩诘演教图》立轴局部；维摩诘身旁侍女梳双鬟髻，鬟内有梁支撑，簪凤钗、花钿。"
+    ]
+   ],
+   "sources": [
+    [
+     "爱汉服《两宋时期的发型、发饰》",
+     "https://www.aihanfu.com/wen/2325/"
+    ]
+   ],
+   "note": "绘画作者归属存在争议（传李公麟），但发式图像可作宋代双鬟髻参考。",
+   "aliases": [
+    "双鬟髻"
+   ]
+  },
+  {
+   "id": "xijin_zhuangfa",
+   "name": "西晋妆发（现代复原参考）",
+   "pinyin": "xī jìn zhuāng fà",
+   "era": "魏晋",
+   "structure": "高髻 / 盘叠",
+   "status": "现代复原照片（装束复原团队）",
+   "desc": "中国装束复原团队复原的西晋女子妆发：头发全部向后收拢于头顶，盘成多瓣圆环/花苞状高髻，两侧留细长鬓发垂于耳前，整体紧实高耸。可用于魏晋高髻、十字髻、撷子髻类造型参考。",
+   "images": [
+    [
+     "33_xijin_zhuangfa.jpg",
+     "现代复原：中国装束复原团队“西晋时期的妆发”（网易文章图注）。"
+    ]
+   ],
+   "sources": [
+    [
+     "网易·手望Sowarm《复原汉服十三年，这群年轻人让世界领略华夏服饰之美》",
+     "https://www.163.com/dy/article/EO8DURC20521Q75L.html"
+    ]
+   ],
+   "note": "现代复原照片，非出土实物；可与北魏彩绘陶俑、十字髻示意图配合使用，不能替代原物考据。"
+  },
+  {
+   "id": "lingyunji",
+   "name": "凌云髻（现代复原 / 示意参考）",
+   "pinyin": "líng yún jì",
+   "era": "魏晋南北朝—唐（文献）",
+   "structure": "结鬟 / 高髻",
+   "status": "现代复原照片 + AIGC示意图",
+   "desc": "头发全部向上拢结于顶，盘成单个巨大的椭圆形中空发环，高耸如凌空圆环，环心镂空，余发紧收于脑后。",
+   "images": [
+    [
+     "32_lingyunji_bili.jpg",
+     "现代复原：Bilibili 创作者“晋·撷子凌云髻”造型，头顶单环高髻，以发带束结，鬓发贴服。"
+    ],
+    [
+     "37_ming_infographic.jpg",
+     "现代AIGC示意图（新浪@黑科派《明代女子发型图鉴》第05项“凌云髻”），仅作高耸环髻轮廓参考，非考据原图。"
+    ],
+    [
+     "sohu_23_lingyun.jpeg",
+     "搜狐文章凌云髻示意：头顶单个巨大椭圆环。"
+    ],
+    [
+     "sohu_49_jiehuan.png",
+     "搜狐文章结鬟式图版，顶栏含凌云髻线描与示意图。"
+    ]
+   ],
+   "sources": [
+    [
+     "Bilibili 专栏/动态：发髻｜单钗饰带 100s 晋代风格 单鬟凌云髻·其一 撷子髻 双股飞天紒",
+     "https://www.bilibili.com/opus/718011243783258149"
+    ],
+    [
+     "新浪《明代女子发型图鉴》（现代AIGC示意图）",
+     "https://www.sina.cn/news/detail/5322033997284023.html"
+    ],
+    [
+     "中国新闻网《〈只此青绿〉舞者的发型是什么髻？》（凌云髻源流）",
+     "https://www.chinanews.com.cn/m/cul/2022/02-07/9670324.shtml"
+    ],
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ],
+   "note": "无早期出土实物可确证；现代复原以单环高髻为主，AIGC图仅用于轮廓参考，环数和发饰不要照搬。",
+   "aliases": [
+    "凌云髻"
+   ]
+  },
+  {
+   "id": "feixianji",
+   "name": "飞仙髻（现代AIGC示意参考）",
+   "pinyin": "fēi xiān jì",
+   "era": "汉—唐（文献）",
+   "structure": "结鬟式",
+   "status": "AIGC示意图（非考据原图）",
+   "desc": "头发中分向上，头顶左右各盘一个高耸宽大的环形发鬟，两环对称向外上方展开如双翼，底部相接，余发收于脑后。",
+   "images": [
+    [
+     "37_ming_infographic.jpg",
+     "现代AIGC示意图（新浪@黑科派《明代女子发型图鉴》第10项“飞仙髻”），可用于观察双环/飞动高髻的总体轮廓，非历史原图。"
+    ],
+    [
+     "sohu_22_feixian.jpeg",
+     "搜狐文章飞仙髻示意：左右两个对称大环向外展开。"
+    ],
+    [
+     "sohu_49_jiehuan.png",
+     "搜狐文章结鬟式图版含飞仙髻线描与示意。"
+    ]
+   ],
+   "sources": [
+    [
+     "新浪《明代女子发型图鉴》（现代AIGC示意图）",
+     "https://www.sina.cn/news/detail/5322033997284023.html"
+    ],
+    [
+     "中国新闻网《〈只此青绿〉舞者的发型是什么髻？》（飞仙髻记载）",
+     "https://www.chinanews.com.cn/m/cul/2022/02-07/9670324.shtml"
+    ],
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ],
+   "note": "现代AIGC图不是考据依据；建议以“高耸对称环髻、轻盈飞动”为形制约束，不要照搬图中的现代发饰与花冠。",
+   "aliases": [
+    "飞仙髻"
+   ]
+  },
+  {
+   "id": "mudantou",
+   "name": "牡丹头 / 牡丹髻（现代示意图 + 明代绘画参考）",
+   "pinyin": "mǔ dān tóu",
+   "era": "明末清初",
+   "structure": "高髻 / 盘叠",
+   "status": "AIGC示意图 + 明代绘画近似参考",
+   "desc": "头发向上收拢，在头顶和头部两侧盘成宽大蓬松的牡丹花形发髻，多个圆润弧形发瓣层层围绕排列，轮廓如盛开的牡丹花瓣。",
+   "images": [
+    [
+     "37_ming_infographic.jpg",
+     "现代AIGC示意图（新浪@黑科派《明代女子发型图鉴》第11项“牡丹髻”），可见高耸大髻配牡丹花饰的总体轮廓，非定名原图。"
+    ],
+    [
+     "24_ming_woman4.jpg",
+     "明代仕女画中的高髻插花形象（Mingwoman4），可作明代高髻轮廓近似参考。"
+    ],
+    [
+     "sohu_34_mudantou.jpeg",
+     "搜狐文章牡丹头示意：多瓣圆润发髻围绕头部。"
+    ]
+   ],
+   "sources": [
+    [
+     "新浪《明代女子发型图鉴》（现代AIGC示意图）",
+     "https://www.sina.cn/news/detail/5322033997284023.html"
+    ],
+    [
+     "趣历史《明朝服饰：明代女子的发型》（牡丹头文字描述）",
+     "https://www.qulishi.com/news/201506/39872_3.html"
+    ],
+    [
+     "中国大百科全书·牡丹头（文字条目）",
+     "https://www.zgbk.com/ecph/words?ID=340181&Preview=false&SiteID=1&Type=bkdzb"
+    ],
+    [
+     "微博·怣怣yoyo爱摄影“明代妆发复原 牡丹头”（现代妆造参考，可能需登录）",
+     "https://weibo.com/5172708454/HEf0upYfH"
+    ],
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ],
+   "note": "注意：AIGC示意图中的“牡丹髻”只是现代插画演绎，不能作为历史定名图；历史文字强调“高约六七寸、鬓蓬松、髻光润、髻后双绺发尾、假发衬垫”。正式入库前请审核是否仅用其轮廓。",
+   "aliases": [
+    "牡丹头",
+    "牡丹髻"
+   ]
+  },
+  {
+   "id": "lingsheji",
+   "name": "灵蛇髻",
+   "pinyin": "líng shé jì",
+   "era": "魏晋",
+   "structure": "拧旋式 / 高髻",
+   "status": "传世绘画（宋摹本）",
+   "desc": "头发掠至头顶，编成一股或双股，随形盘绕成蜿蜒环曲的髻形，如灵蛇游走，变化无常态。传为魏文帝甄后见绿蛇盘结而创；东晋顾恺之《洛神赋图》中洛神及侍女即梳此类高髻。",
+   "images": [
+    [
+     "38_lingsheji_luoshen.jpg",
+     "宋摹本《洛神赋图》局部（Freer Gallery of Art 藏）：仕女头顶挽高髻，发股盘成环曲状，可作为灵蛇髻/魏晋高髻参考。"
+    ],
+    [
+     "38b_luoshen_scroll.jpg",
+     "《洛神赋图》长卷局部，可见洛神及侍女群像的发髻轮廓。"
+    ]
+   ],
+   "sources": [
+    [
+     "Wikimedia Commons: Nymph of the Lo River (Detail), Southern Sung Copy after Ku K'ai-chih, Freer Gallery of Art",
+     "https://commons.wikimedia.org/wiki/File:Nymph_of_the_Lo_River_(Detail)._Southern_Sung_Copy_of_the_Original_Work_by_Ku_K%27ai-chih._Freer_Gallery_of_Art,_Washington_D.C.jpg"
+    ],
+    [
+     "Wikimedia Commons: B Gu Kaizhi. Nymph of the Luo River. (section) Southern Song Copy. Liaoning Provincial museum",
+     "https://commons.wikimedia.org/wiki/File:B_Gu_Kaizhi._Nymph_of_the_Luo_River._(section)_Southern_Song_Copy._Liaoning_Provincial_museum.jpg"
+    ],
+    [
+     "百度百科·灵蛇髻（源流与形制说明）",
+     "https://baike.baidu.com/item/%E7%81%B5%E8%9B%87%E9%AB%BB/7354480"
+    ]
+   ],
+   "note": "《洛神赋图》为宋摹本，画中髻式与“灵蛇髻”的对应关系来自传统著录与研究，不是西晋原迹；正式入库时可标“传顾恺之《洛神赋图》式”。",
+   "aliases": [
+    "灵蛇髻"
+   ]
+  },
+  {
+   "id": "baiheji",
+   "name": "百合髻（现代教程参考）",
+   "pinyin": "bǎi hé jì",
+   "era": "唐五代（文献）",
+   "structure": "盘叠 / 双髻",
+   "status": "现代教程照片",
+   "desc": "头发中分向上，头顶正中盘出左右对称的两片环形发瓣，两瓣中间相接，形如百合花瓣，余发紧收于脑后。",
+   "images": [
+    [
+     "39_baiheji_tutorial.jpg",
+     "现代网友“百合发髻”教程成品图（新浪时尚），头顶两侧各盘一个圆髻，可作百合髻/双髻结构参考；非出土文物。"
+    ],
+    [
+     "sohu_27_baihe.jpeg",
+     "搜狐文章百合髻示意：头顶左右两片环形发瓣。"
+    ],
+    [
+     "sohu_48_pandie.png",
+     "搜狐文章盘叠式图版含百合髻线描与示意。"
+    ]
+   ],
+   "sources": [
+    [
+     "新浪时尚《百合发髻樱桃唇 网友示范穿越唐朝仕女妆》",
+     "https://fashion.sina.cn/b/ha/2013-02-19/detail-ianfzhnh2665487.d.html"
+    ],
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ],
+   "note": "这是现代教程成品图，造型偏“双圆髻”，与古籍中百合髻的具体形制未必完全一致；请作为现代复原参考审核。",
+   "aliases": [
+    "百合髻",
+    "百合螺"
+   ]
+  },
+  {
+   "id": "feitianji",
+   "name": "飞天髻",
+   "pinyin": "fēi tiān jì",
+   "era": "魏晋—唐",
+   "structure": "结鬟式",
+   "status": "文章图鉴示意（现代复原示意）",
+   "desc": "头发向上收拢于头顶，盘出多个高低错落、向上舒展的环形发鬟，左右两侧发环向外上方翻卷，中间发环高耸，轻盈上扬如飞天飘带。",
+   "aliases": [
+    "飞天紒"
+   ],
+   "images": [
+    [
+     "sohu_21_feitian.jpeg",
+     "搜狐文章飞天髻示意：多组向上舒展的环形发鬟。"
+    ],
+    [
+     "sohu_49_jiehuan.png",
+     "搜狐文章结鬟式图版含飞天髻线描。"
+    ]
+   ],
+   "note": "形态依据搜狐文章图鉴；只记录发型本体，不捆绑发饰。",
+   "sources": [
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ]
+  },
+  {
+   "id": "chaoyunjinxiangji",
+   "name": "朝云近香髻",
+   "pinyin": "zhāo yún jìn xiāng jì",
+   "era": "隋唐",
+   "structure": "拧旋式",
+   "status": "文章图鉴示意（现代复原示意）",
+   "desc": "头发分股拧转盘叠成高髻，多层发股错落堆叠，顶部一束发股卷成柔和螺旋卷，髻体略向一侧倾斜，两侧留细长鬓发。",
+   "aliases": [
+    "近香髻"
+   ],
+   "images": [
+    [
+     "sohu_46_xuanning.png",
+     "搜狐文章旋拧式图版，底部为朝云近香髻示意与线描。"
+    ],
+    [
+     "sohu_46_chaoyun.jpg",
+     "朝云近香髻局部：多层拧转盘叠高髻。"
+    ]
+   ],
+   "note": "形态依据搜狐文章图鉴；只记录发型本体，不捆绑发饰。",
+   "sources": [
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ]
+  },
+  {
+   "id": "suiyunji",
+   "name": "随云髻",
+   "pinyin": "suí yún jì",
+   "era": "隋唐",
+   "structure": "拧旋式",
+   "status": "文章图鉴示意（现代复原示意）",
+   "desc": "头发向上收拢盘成高髻，髻体向一侧倾斜卷曲，顶部发股绕成松软卷环，如云朵随风舒卷，两侧留细鬓发。",
+   "aliases": [],
+   "images": [
+    [
+     "sohu_46_xuanning.png",
+     "搜狐文章旋拧式图版，顶栏为随云髻示意与线描。"
+    ],
+    [
+     "sohu_24_suiyun_lingxu.png",
+     "随云髻、凌虚髻线描图版。"
+    ]
+   ],
+   "note": "形态依据搜狐文章图鉴；只记录发型本体，不捆绑发饰。",
+   "sources": [
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ]
+  },
+  {
+   "id": "lingxuji",
+   "name": "凌虚髻",
+   "pinyin": "líng xū jì",
+   "era": "隋唐",
+   "structure": "拧旋式",
+   "status": "用户提供参考图 30（页面题名凌虚髻，图中题字朝天髻）",
+   "desc": "头发向后上方收拢，在头顶盘成单个高耸的环形发髻，发环向后上方盘卷挺立，环心镂空，顶部发环明显高出头顶，余发紧收于脑后，前额中分，两侧留细长鬓发。",
+   "aliases": [],
+   "images": [
+    [
+     "sohu_46_xuanning.png",
+     "搜狐文章旋拧式图版，第二栏为凌虚髻示意与线描。"
+    ],
+    [
+     "sohu_24_suiyun_lingxu.png",
+     "随云髻、凌虚髻线描图版。"
+    ]
+   ],
+   "note": "本轮按用户提供《古代女子发型图解》第30图生成三视图；按页面题名使用“凌虚髻”作为名称。参考图未复制进项目。",
+   "sources": [
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ],
+    [
+     "用户提供《古代女子发型图解》（豆瓣原帖，作者哎呀北冥鱼）",
+     "https://www.douban.com/note/729932324/"
+    ]
+   ]
+  },
+  {
+   "id": "panhuanji",
+   "name": "盘桓髻",
+   "pinyin": "pán huán jì",
+   "era": "唐",
+   "structure": "盘叠式",
+   "status": "文章图鉴示意（现代复原示意）",
+   "desc": "头发分股向上收拢，围绕头顶发芯层层横向盘绕成高耸圆髻，发股盘桓包裹，层次清晰。",
+   "aliases": [
+    "盘桓螺"
+   ],
+   "images": [
+    [
+     "sohu_48_pandie.png",
+     "搜狐文章盘叠式图版，底部为盘桓髻照片与线描。"
+    ],
+    [
+     "sohu_48_panhuan.jpg",
+     "盘桓髻局部：层层盘旋高髻。"
+    ]
+   ],
+   "note": "形态依据搜狐文章图鉴；只记录发型本体，不捆绑发饰。",
+   "sources": [
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ]
+  },
+  {
+   "id": "gaozhuiji",
+   "name": "高椎髻",
+   "pinyin": "gāo zhuī jì",
+   "era": "唐",
+   "structure": "结椎式",
+   "status": "文章图鉴示意（现代复原示意）",
+   "desc": "头发全部向上梳拢于头顶，盘卷成高耸直立的椎形发髻，上窄下宽，层层盘绕，髻腰略束。",
+   "aliases": [],
+   "images": [
+    [
+     "sohu_47_jiezhui.png",
+     "搜狐文章结椎式图版，高椎髻示意与线描。"
+    ]
+   ],
+   "note": "形态依据搜狐文章图鉴；只记录发型本体，不捆绑发饰。",
+   "sources": [
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ]
+  },
+  {
+   "id": "qingji",
+   "name": "倾髻",
+   "pinyin": "qīng jì",
+   "era": "晋—唐",
+   "structure": "结椎式",
+   "status": "文章图鉴示意（现代复原示意）",
+   "desc": "头发分股结椎，盘成偏向一侧的大髻，髻体倾斜俯侧、圆润饱满，另一侧头发顺滑抱面。",
+   "aliases": [],
+   "images": [
+    [
+     "sohu_31_qingji.png",
+     "搜狐文章倾髻示意：髻体向一侧倾斜。"
+    ]
+   ],
+   "note": "形态依据搜狐文章图鉴；只记录发型本体，不捆绑发饰。",
+   "sources": [
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ]
+  },
+  {
+   "id": "yuanbaoji",
+   "name": "元宝髻",
+   "pinyin": "yuán bǎo jì",
+   "era": "唐",
+   "structure": "反绾式",
+   "status": "文章图鉴示意（现代复原示意）",
+   "desc": "头发中分，头顶左右各盘一个圆润饱满的环状发髻，两髻对称并立、中间略低，轮廓如元宝。",
+   "aliases": [],
+   "images": [
+    [
+     "sohu_45_fanwan.png",
+     "搜狐文章反绾式图版，元宝髻线描与示意。"
+    ]
+   ],
+   "note": "形态依据搜狐文章图鉴；只记录发型本体，不捆绑发饰。",
+   "sources": [
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ]
+  },
+  {
+   "id": "chuiguaji",
+   "name": "垂挂髻",
+   "pinyin": "chuí guà jì",
+   "era": "宋—明",
+   "structure": "双挂式",
+   "status": "文章图鉴示意（现代复原示意）",
+   "desc": "头发中分，头顶左右各引出一股头发盘成细长环形发鬟，发鬟垂挂在脸颊两侧，环心镂空，左右对称。",
+   "aliases": [
+    "双挂髻"
+   ],
+   "images": [
+    [
+     "sohu_40_shuangping_guafa.png",
+     "搜狐文章双挂式线描图版，含垂挂髻。"
+    ],
+    [
+     "sohu_42_shuangyaji.jpeg",
+     "双丫髻示意（对照）；双挂式发环垂于两侧。"
+    ]
+   ],
+   "note": "形态依据搜狐文章图鉴；双挂髻作为双挂式泛称作别名，只记录发型本体，不捆绑发饰。",
+   "sources": [
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ]
+  },
+  {
+   "id": "shuangpingji",
+   "name": "双平髻",
+   "pinyin": "shuāng píng jì",
+   "era": "秦汉—近代",
+   "structure": "双挂式",
+   "status": "文章图鉴示意（现代复原示意）",
+   "desc": "少女发式，头发中分，头顶左右各盘一个横向伸展的圆环形发鬟，两环平展于头顶两侧，额前留轻薄碎刘海。",
+   "aliases": [],
+   "images": [
+    [
+     "sohu_41_shuangpingji.jpeg",
+     "搜狐文章双平髻示意：头顶两侧横向圆环。"
+    ],
+    [
+     "sohu_40_shuangping_guafa.png",
+     "双挂式线描图版含双平髻。"
+    ]
+   ],
+   "note": "形态依据搜狐文章图鉴；只记录发型本体，不捆绑发饰。",
+   "sources": [
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ]
+  },
+  {
+   "id": "yiwoosi",
+   "name": "一窝丝",
+   "pinyin": "yī wō sī",
+   "era": "明",
+   "structure": "盘叠式",
+   "status": "文献描述（暂无线描/实物图）",
+   "desc": "头发全部向上收拢于头顶，不编辫，整头青丝顺滑地盘卷成圆润蓬松的云朵状高髻，髻面光滑饱满。",
+   "aliases": [],
+   "images": [],
+   "note": "依据搜狐文章文字：明代流行，将满头青丝不编不束直接盘于头上，形如圆卷云朵；用丝网网住者称“缵”。只记录发型本体，不捆绑发饰。",
+   "sources": [
+    [
+     "搜狐《古代女子发髻图鉴：朝云近香髻、凌虚髻…原来古发髻这么多学问！》",
+     "https://www.sohu.com/a/339835507_120202424"
+    ]
+   ]
+  },
+  {
+   "id": "male_shufaji",
+   "name": "束发髻",
+   "pinyin": "shù fà jì",
+   "era": "先秦—明",
+   "structure": "束发式",
+   "status": "文献 + 图鉴示意（头巾下束发）",
+   "gender": "male",
+   "desc": "成年男性发式，头发全部向上梳拢至头顶，在头顶正中束成一个紧实圆润的小高髻，发根收紧，余发全部收进髻内，头顶轮廓干净利落。",
+   "aliases": [
+    "束发"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "360doc《你知道头发的那些事吗：垂髫 总角 及笄 束发 弱冠……》",
+     "http://www.360doc.com/content/20/1217/10/948285_951974220.shtml"
+    ],
+    [
+     "什么值得买《古人头顶的风雅：8款古代男子发型，藏着时代审美》",
+     "https://post.smzdm.com/p/aqrzrxwp/"
+    ],
+    [
+     "哔哩哔哩《中国古代男子发型变迁一览》",
+     "http://bilibili.com/read/mobile/3725398"
+    ]
+   ],
+   "note": "古代成年男子基础发式；外戴冠、巾、帻、幞头、网巾等首服另作首服层处理，不并入发型。"
+  },
+  {
+   "id": "male_zhuiji",
+   "name": "椎髻",
+   "pinyin": "zhuī jì",
+   "era": "周—汉",
+   "structure": "结椎式",
+   "status": "文物照片（椎髻形状参考）",
+   "gender": "male",
+   "desc": "成年男性发式，头发全部收拢至头顶，拧成一股盘成一个朴素的锤状椎髻，髻体略高、上窄下宽，表面光滑，余发收进髻内。",
+   "aliases": [
+    "锥髻"
+   ],
+   "images": [
+    [
+     "male_zhuiji_bronze.jpg",
+     "云南石寨山出土铜俑椎髻形状参考（原文标为女俑，仅作椎髻轮廓参考）。"
+    ]
+   ],
+   "sources": [
+    [
+     "搜狐《华服艺彩【第9期】｜秦汉女子妆发文化》",
+     "https://www.sohu.com/a/917201755_121106991"
+    ],
+    [
+     "哔哩哔哩《中国古代男子发型变迁一览》",
+     "http://bilibili.com/read/mobile/3725398"
+    ],
+    [
+     "360doc《你知道头发的那些事吗：垂髫 总角 及笄 束发 弱冠……》",
+     "http://www.360doc.com/content/20/1217/10/948285_951974220.shtml"
+    ]
+   ],
+   "note": "周汉平民、兵士常见朴素发式；“椎髻布衣”常用来指代平民。"
+  },
+  {
+   "id": "male_pianzhuiji",
+   "name": "偏椎髻",
+   "pinyin": "piān zhuī jì",
+   "era": "秦",
+   "structure": "圆锥形髻",
+   "status": "秦俑线描图 + 图鉴示意",
+   "gender": "male",
+   "desc": "秦代武士发式，头发向后梳拢，两鬓和后脑的头发编成细辫交错盘结于脑后，全部头发拢到头顶偏左侧（人物自身左侧，正面画面右侧），绾成一个高而挺立的圆锥形发髻，发髻明显偏离头顶中线。",
+   "aliases": [
+    "偏髻",
+    "圆锥形髻"
+   ],
+   "images": [
+    [
+     "male_03_qin_pianzhuiji.jpg",
+     "《古代男子经典发型图鉴》秦汉·偏椎髻示意。"
+    ],
+    [
+     "male_qin_yuanzhuixingji.jpg",
+     "秦俑发式线描：圆锥形髻侧面。"
+    ],
+    [
+     "male_qin_yuanzhuixingji_2.jpg",
+     "秦俑发式线描：圆锥形髻侧面。"
+    ],
+    [
+     "male_qin_yuanzhuixingji_3.jpg",
+     "秦俑发式线描：圆锥形髻。"
+    ]
+   ],
+   "sources": [
+    [
+     "搜狐《华服艺彩【第9期】｜秦汉女子妆发文化》",
+     "https://www.sohu.com/a/917201755_121106991"
+    ],
+    [
+     "西部网《秦兵马俑坑陶俑的发型和胡须》",
+     "http://m.cnwest.com/sxxw/a/2021/03/26/19581380.html"
+    ],
+    [
+     "新浪《秦兵马俑的发髻概括起来可以分为圆髻和扁髻两类》",
+     "https://www.sina.cn/news/detail/4450452056084997.html"
+    ]
+   ],
+   "note": "秦兵马俑步兵俑常见，发髻偏于头顶一侧，呈圆锥形；本条为便于区分，偏椎髻置于人物左侧，圆髻置于人物右侧。"
+  },
+  {
+   "id": "male_yuanji",
+   "name": "圆髻",
+   "pinyin": "yuán jì",
+   "era": "秦",
+   "structure": "圆髻",
+   "status": "文献 + 秦俑资料",
+   "gender": "male",
+   "desc": "秦代武士发式，头发向后梳拢，两鬓和后脑的头发编成细辫盘结于脑后，全部头发拢到头顶偏右侧（人物自身右侧，正面画面左侧、背面画面右侧），盘成一个圆润饱满的圆丘形发髻，顶部圆润无尖顶，发髻明显偏离头顶中线。",
+   "aliases": [
+    "圆丘髻"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "新浪《秦兵马俑的发髻概括起来可以分为圆髻和扁髻两类》",
+     "https://www.sina.cn/news/detail/4450452056084997.html"
+    ],
+    [
+     "西部网《秦兵马俑坑陶俑的发型和胡须》",
+     "http://m.cnwest.com/sxxw/a/2021/03/26/19581380.html"
+    ],
+    [
+     "搜狐《华服艺彩【第9期】｜秦汉女子妆发文化》",
+     "https://www.sohu.com/a/917201755_121106991"
+    ]
+   ],
+   "note": "秦兵马俑发髻分圆髻与扁髻两类；大多数陶俑在头顶右侧梳圆丘形发髻。本条圆髻置于人物右侧，与偏椎髻的圆锥形发髻相区别。"
+  },
+  {
+   "id": "male_bianji",
+   "name": "扁髻",
+   "pinyin": "biǎn jì",
+   "era": "秦—汉",
+   "structure": "扁髻",
+   "status": "秦俑线描图",
+   "gender": "male",
+   "desc": "秦代军吏发式，头发由前向后梳拢，在脑后编成一条扁平的宽发辫，再向上折起贴紧后脑，形成扁平贴服的发髻，头顶平顺，正面轮廓干净，无高髻。",
+   "aliases": [
+    "脑后扁束发"
+   ],
+   "images": [
+    [
+     "male_qin_bianji.jpg",
+     "秦俑扁髻线描正面示意（原图带“华服志”水印）。"
+    ],
+    [
+     "male_04_han_bianjishu.jpg",
+     "《古代男子经典发型图鉴》汉代·脑后扁束发示意。"
+    ]
+   ],
+   "sources": [
+    [
+     "搜狐《华服艺彩【第9期】｜秦汉女子妆发文化》",
+     "https://www.sohu.com/a/917201755_121106991"
+    ],
+    [
+     "西部网《秦兵马俑坑陶俑的发型和胡须》",
+     "http://m.cnwest.com/sxxw/a/2021/03/26/19581380.html"
+    ],
+    [
+     "什么值得买《古人头顶的风雅：8款古代男子发型，藏着时代审美》",
+     "https://post.smzdm.com/p/aqrzrxwp/"
+    ]
+   ],
+   "note": "秦俑军吏、御手、骑兵等常见；适合戴冠或头盔，汉代文士脑后扁束发与之形近。"
+  },
+  {
+   "id": "male_bianfa",
+   "name": "商周辫发",
+   "pinyin": "shāng zhōu biàn fà",
+   "era": "商周",
+   "structure": "辫发",
+   "status": "图鉴示意 + 文献",
+   "gender": "male",
+   "desc": "成年男性发式，头发全部向后梳拢，编成一条粗实的三股麻花辫，发辫从脑后自然垂落至肩背，发尾收拢整齐，头顶平顺。",
+   "aliases": [
+    "辫发"
+   ],
+   "images": [
+    [
+     "male_01_xianqin_bianshufa.jpg",
+     "《古代男子经典发型图鉴》先秦·辫束发示意。"
+    ]
+   ],
+   "sources": [
+    [
+     "什么值得买《古人头顶的风雅：8款古代男子发型，藏着时代审美》",
+     "https://post.smzdm.com/p/aqrzrxwp/"
+    ],
+    [
+     "国学网《说说中国古代的“辫发”史》",
+     "http://www.guoxue.com/?p=11483"
+    ],
+    [
+     "哔哩哔哩《中国古代男子发型变迁一览》",
+     "http://bilibili.com/read/mobile/3725398"
+    ]
+   ],
+   "note": "商代男子辫发常见；本文库收录的是垂于脑后的单条粗辫样式。"
+  },
+  {
+   "id": "male_zongjiao",
+   "name": "总角",
+   "pinyin": "zǒng jiǎo",
+   "era": "先秦—",
+   "structure": "双髻",
+   "status": "用户提供白模参考图（更新版）",
+   "gender": "male",
+   "desc": "总角：中分，头顶左右各一个圆润圆形发髻，左右对称；额前整齐平直齐刘海到眉上，两耳前各垂一缕细长鬓发到下颌以下，其余头发向后收拢。",
+   "aliases": [
+    "总角髻"
+   ],
+   "images": [
+    [
+     "sohu_40_shuangping_guafa.png",
+     "双挂式线描图版（含丱发等儿童双髻，总角形近参考）。"
+    ]
+   ],
+   "sources": [
+    [
+     "360doc《你知道头发的那些事吗：垂髫 总角 及笄 束发 弱冠……》",
+     "http://www.360doc.com/content/20/1217/10/948285_951974220.shtml"
+    ],
+    [
+     "360doc《“丱发”“随云髻”“高椎髻” 教你看懂〈芈月传〉里的古代发型》",
+     "https://www.360doc.cn/article/30108743_561224119.html"
+    ],
+    [
+     "哔哩哔哩《中国古代男子发型变迁一览》",
+     "http://bilibili.com/read/mobile/3725398"
+    ]
+   ],
+   "note": "按用户提供的白模发型参考图重新生成，已去除粉色发带蝴蝶结，只保留头发结构；参考图文件未复制进项目。"
+  },
+  {
+   "id": "male_guanfa",
+   "name": "丱发",
+   "pinyin": "guàn fà",
+   "era": "秦汉—",
+   "structure": "双髻",
+   "status": "线描图 + 文献",
+   "gender": "male",
+   "desc": "少年发型，头发平分两股，在头顶左右两侧各结成一个圆锥形发髻，左右对称，每个发髻下引出一小绺细发自然垂落，其余头发收拢。",
+   "aliases": [],
+   "images": [
+    [
+     "sohu_40_shuangping_guafa.png",
+     "双挂式线描图版：图362“双平髻、丱发”。"
+    ]
+   ],
+   "sources": [
+    [
+     "360doc《“丱发”“随云髻”“高椎髻” 教你看懂〈芈月传〉里的古代发型》",
+     "https://www.360doc.cn/article/30108743_561224119.html"
+    ],
+    [
+     "360doc《你知道头发的那些事吗：垂髫 总角 及笄 束发 弱冠……》",
+     "http://www.360doc.com/content/20/1217/10/948285_951974220.shtml"
+    ]
+   ],
+   "note": "儿童或未婚少年少女发式；头顶双椎，髻中引出一小绺垂发。"
+  },
+  {
+   "id": "male_pifa",
+   "name": "披发",
+   "pinyin": "pī fà",
+   "era": "先秦—魏晋",
+   "structure": "披发",
+   "status": "图鉴示意 + 文献",
+   "gender": "male",
+   "desc": "头发中分，全部自然披散在双肩和背后，发丝顺直，长度过肩，头顶平顺，无发髻。",
+   "aliases": [
+    "散发"
+   ],
+   "images": [
+    [
+     "male_06_weijin_pifa.jpg",
+     "《古代男子经典发型图鉴》魏晋·额带披发示意（图中额带属于首服，仅参考披发形态）。"
+    ]
+   ],
+   "sources": [
+    [
+     "什么值得买《古人头顶的风雅：8款古代男子发型，藏着时代审美》",
+     "https://post.smzdm.com/p/aqrzrxwp/"
+    ],
+    [
+     "哔哩哔哩《中国古代男子发型变迁一览》",
+     "http://bilibili.com/read/mobile/3725398"
+    ],
+    [
+     "360doc《你知道头发的那些事吗：垂髫 总角 及笄 束发 弱冠……》",
+     "http://www.360doc.com/content/20/1217/10/948285_951974220.shtml"
+    ]
+   ],
+   "note": "先秦早期、道士、魏晋名士及未成年男子常见；汉族成年男子正式场合多束发。"
+  },
+  {
+   "id": "male_banshufa",
+   "name": "半束发",
+   "pinyin": "bàn shù fà",
+   "era": "魏晋",
+   "structure": "半束式",
+   "status": "图鉴示意 + 文献",
+   "gender": "male",
+   "desc": "头发中分，上半部分头发向后收拢，在头顶上方束成一个小圆髻，下半部分长发自然披散在肩背，两侧留少量细长鬓发。",
+   "aliases": [
+    "半披发",
+    "半束垂发"
+   ],
+   "images": [
+    [
+     "male_05_weijin_banshu.jpg",
+     "《古代男子经典发型图鉴》魏晋·半束垂发示意。"
+    ]
+   ],
+   "sources": [
+    [
+     "什么值得买《古人头顶的风雅：8款古代男子发型，藏着时代审美》",
+     "https://post.smzdm.com/p/aqrzrxwp/"
+    ],
+    [
+     "哔哩哔哩《中国古代男子发型变迁一览》",
+     "http://bilibili.com/read/mobile/3725398"
+    ]
+   ],
+   "note": "魏晋名士风流造型，现代古偶/仙侠男装常见；无单一固定古称。"
+  },
+  {
+   "id": "male_kunfa",
+   "name": "髡发",
+   "pinyin": "kūn fà",
+   "era": "辽金元",
+   "structure": "髡发",
+   "status": "文献 + 图像资料（暂无本地图）",
+   "gender": "male",
+   "desc": "契丹式髡发，剃去头顶和两鬓的头发，前额留一排短而整齐的碎发，脑后留一束头发编成一条细辫垂在脑后，两耳露出。",
+   "aliases": [
+    "髡首"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "超星慕课《第六节 辽金元时期发式》",
+     "https://mooc1.chaoxing.com/mooc-ans/ztnodedetailcontroller/visitnodedetail?courseId=200371191&knowledgeId=107447692&_from_=&rtag="
+    ],
+    [
+     "国学网《说说中国古代的“辫发”史》",
+     "http://www.guoxue.com/?p=11483"
+    ],
+    [
+     "哔哩哔哩《中国古代男子发型变迁一览》",
+     "http://bilibili.com/read/mobile/3725398"
+    ]
+   ],
+   "note": "契丹、女真、西夏、蒙古等族皆有髡发习俗，具体剃留部位与编辫方式多样；本条以契丹式为例，头顶剃发、额前短发、脑后单辫。"
+  },
+  {
+   "id": "male_pojiao",
+   "name": "婆焦",
+   "pinyin": "pó jiāo",
+   "era": "元",
+   "structure": "髡发式",
+   "status": "文献记载",
+   "gender": "male",
+   "desc": "元代蒙古式婆焦发，剃去头顶大部分头发，前额留一小撮短发自然垂在额前，左右两侧各留一绺头发编成细长辫子垂在肩前，脑后头发收拢。",
+   "aliases": [
+    "不狼儿",
+    "三搭头"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "超星慕课《第六节 辽金元时期发式》",
+     "https://mooc1.chaoxing.com/mooc-ans/ztnodedetailcontroller/visitnodedetail?courseId=200371191&knowledgeId=107447692&_from_=&rtag="
+    ],
+    [
+     "国学网《说说中国古代的“辫发”史》",
+     "http://www.guoxue.com/?p=11483"
+    ],
+    [
+     "哔哩哔哩《中国古代男子发型变迁一览》",
+     "http://bilibili.com/read/mobile/3725398"
+    ]
+   ],
+   "note": "元代蒙古男子发式；《心史》称“三搭”，两侧垂辫或合辫为一。"
+  },
+  {
+   "id": "male_jinqianshuwei",
+   "name": "金钱鼠尾",
+   "pinyin": "jīn qián shǔ wěi",
+   "era": "清初",
+   "structure": "剃发留辫",
+   "status": "文献 / 史料描述",
+   "gender": "male",
+   "desc": "清代金钱鼠尾发式，整个头部四周和前额的头发全部剃光，仅在头顶偏后留一枚铜钱大小的一小撮头发，编成一条极细的短辫垂在脑后，辫子细如鼠尾。",
+   "aliases": [
+    "金钱鼠尾辫"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "搜狐《清朝人为什么留辫子？历史上真正的清朝男人发型图片》",
+     "https://www.sohu.com/a/757689619_121165407"
+    ],
+    [
+     "新浪《别被电视剧误导了，这才是清朝真正的辫子》",
+     "https://www.sina.cn/news/detail/5321057150179167.html"
+    ]
+   ],
+   "note": "清初剃发令标准发式；辫子需能穿过铜钱方孔。"
+  },
+  {
+   "id": "male_niuwei",
+   "name": "牛尾辫",
+   "pinyin": "niú wěi biàn",
+   "era": "清晚期",
+   "structure": "剃发留辫",
+   "status": "文献 / 史料描述",
+   "gender": "male",
+   "desc": "清代牛尾辫发式，前额和头顶前部头发剃光，脑后留长发，编成一条粗长的辫子垂在背后，辫子粗如牛尾，发辫编结纹理清晰，辫梢收拢。",
+   "aliases": [
+    "清代牛尾辫"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "搜狐《清朝人为什么留辫子？历史上真正的清朝男人发型图片》",
+     "https://www.sohu.com/a/757689619_121165407"
+    ],
+    [
+     "新浪《别被电视剧误导了，这才是清朝真正的辫子》",
+     "https://www.sina.cn/news/detail/5321057150179167.html"
+    ]
+   ],
+   "note": "清代晚期常见辫式；与清初金钱鼠尾、中期蛇尾辫相区别。"
+  },
+  {
+   "id": "xiaoliangbatou",
+   "name": "小两把头",
+   "pinyin": "",
+   "era": "清",
+   "structure": "双挂式",
+   "status": "用户提供参考图 06",
+   "gender": "female",
+   "desc": "清代小两把头：头发中分，左右两侧头发向上盘成两个横向伸展的扁平小髻，两髻对称位于头顶左右，形状像两个横放的抓髻，顶部平展、两端圆润，后脑头发平整收拢，无碎发。",
+   "aliases": [
+    "清代小两把头"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "用户提供《古代女子发型图解》（豆瓣原帖，作者哎呀北冥鱼）",
+     "https://www.douban.com/note/729932324/"
+    ]
+   ],
+   "note": "图 06；已去除参考图中的粉色花朵与饰物，只保留两侧横向小抓髻结构。 参考图文件未复制进项目。"
+  },
+  {
+   "id": "liangbatou",
+   "name": "两把头",
+   "pinyin": "",
+   "era": "清",
+   "structure": "双挂式",
+   "status": "用户提供参考图 07",
+   "gender": "female",
+   "desc": "清代两把头：头发中分向后梳拢，左右两侧头发横向展开盘成宽平的翼状发髻，左右对称，发髻横向延伸出头部两侧，脑后头发收拢平整，发髻线条平直圆润。",
+   "aliases": [
+    "清代两把头"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "用户提供《古代女子发型图解》（豆瓣原帖，作者哎呀北冥鱼）",
+     "https://www.douban.com/note/729932324/"
+    ]
+   ],
+   "note": "图 07；保留横向展开的翼状发髻，去除花朵与发饰，只记录头发结构。 参考图文件未复制进项目。"
+  },
+  {
+   "id": "qin_naohou_diji",
+   "name": "秦代·脑后低髻",
+   "pinyin": "",
+   "era": "秦",
+   "structure": "结椎式",
+   "status": "用户提供参考图 31",
+   "gender": "female",
+   "desc": "秦代脑后低髻：头发中分，全部头发顺滑向后梳拢，在脑后偏低位置盘成一个圆润饱满的低髻，发髻紧贴颈后，两侧鬓发贴服，前额光洁无刘海。",
+   "aliases": [
+    "秦代脑后低髻"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "用户提供《古代女子发型图解》（豆瓣原帖，作者哎呀北冥鱼）",
+     "https://www.douban.com/note/729932324/"
+    ]
+   ],
+   "note": "图 31 秦代插画；已去除花钗、耳饰、服装、妆容与题字。 参考图文件未复制进项目。"
+  },
+  {
+   "id": "han_dishuchuifa",
+   "name": "汉代·低束垂发",
+   "pinyin": "",
+   "era": "汉",
+   "structure": "垂发式",
+   "status": "用户提供参考图 32",
+   "gender": "female",
+   "desc": "汉代低束垂发：头发中分，全部长发披在背后成一整片连续密实的发帘，无分叉空隙；在后背正中靠近腰部的低位束紧，束结下方发束明显更小更收拢，只比束结略宽，下方垂一缕细长发丝。",
+   "aliases": [
+    "汉代低束垂发"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "用户提供《古代女子发型图解》（豆瓣原帖，作者哎呀北冥鱼）",
+     "https://www.douban.com/note/729932324/"
+    ]
+   ],
+   "note": "图 32 汉代插画；已去除服装、妆容与题字。 参考图文件未复制进项目。"
+  },
+  {
+   "id": "weijin_shuanghuan_gaoji",
+   "name": "魏晋·双环高髻",
+   "pinyin": "",
+   "era": "魏晋",
+   "structure": "结鬟式",
+   "status": "用户提供参考图 33",
+   "gender": "female",
+   "desc": "魏晋双环高髻：前额发际线干净圆润，没有中分线；前额、鬓角和头顶头发整体向后上方梳拢并汇入头顶高髻；从高髻根部左右各伸出一个横向大环形发鬟，双环对称、环心镂空；耳前各留一缕细长鬓发垂到胸前。",
+   "aliases": [
+    "魏晋双环高髻"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "用户提供《古代女子发型图解》（豆瓣原帖，作者哎呀北冥鱼）",
+     "https://www.douban.com/note/729932324/"
+    ]
+   ],
+   "note": "图 33 魏晋插画；已去除金冠、花钿、耳饰、服装、妆容与题字。 参考图文件未复制进项目。"
+  },
+  {
+   "id": "yuan_danyuanji",
+   "name": "元代·单圆髻",
+   "pinyin": "",
+   "era": "元",
+   "structure": "结椎式",
+   "status": "用户提供参考图 34",
+   "gender": "female",
+   "desc": "元代单圆髻：头发中分，全部头发向上梳拢至头顶正中，盘成一个圆润饱满的单个圆髻，髻体居中、表面光滑，两侧及脑后头发收拢贴服，前额中分无刘海。",
+   "aliases": [
+    "元代单圆髻"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "用户提供《古代女子发型图解》（豆瓣原帖，作者哎呀北冥鱼）",
+     "https://www.douban.com/note/729932324/"
+    ]
+   ],
+   "note": "图 34 元代插画；已去除金色发饰、耳饰、服装、妆容与题字。 参考图文件未复制进项目。"
+  },
+  {
+   "id": "ming_cening_gaoji",
+   "name": "明代·侧拧高髻",
+   "pinyin": "",
+   "era": "明",
+   "structure": "拧旋式",
+   "status": "用户提供参考图 35",
+   "gender": "female",
+   "desc": "明代侧拧高髻：无中分，头发向上梳拢；头顶饱满主髻，人物右侧下方连一个拧转侧卷，形成偏侧双叶髻；耳后颈侧只有一个很小的竖向低髻。",
+   "aliases": [
+    "明代侧拧高髻"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "用户提供《古代女子发型图解》（豆瓣原帖，作者哎呀北冥鱼）",
+     "https://www.douban.com/note/729932324/"
+    ]
+   ],
+   "note": "图 35 明代插画；已去除金饰、珠链、耳饰、服装、妆容与题字。 参考图文件未复制进项目。"
+  },
+  {
+   "id": "song_cechuiji",
+   "name": "宋代·侧垂髻",
+   "pinyin": "",
+   "era": "宋",
+   "structure": "偏侧式",
+   "status": "用户提供白模参考图（更新版）",
+   "gender": "female",
+   "desc": "宋代侧垂髻：中分，额前轻薄八字碎刘海，两侧长须发垂到下颌；头顶束小髻；左右耳后各一个圆润环形垂髻，左右对称；其余长直发披在肩前和背后，长度及腰。",
+   "aliases": [
+    "宋代侧垂髻"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "用户提供《古代女子发型图解》（豆瓣原帖，作者哎呀北冥鱼）",
+     "https://www.douban.com/note/729932324/"
+    ]
+   ],
+   "note": "按用户提供的白模发型参考图重新生成，已去除绿色蝴蝶结与发饰；参考图文件未复制进项目。"
+  },
+  {
+   "id": "tang_ceqing_gaoji",
+   "name": "唐代·侧倾高髻",
+   "pinyin": "",
+   "era": "唐",
+   "structure": "结椎式",
+   "status": "用户提供参考图 37",
+   "gender": "female",
+   "desc": "唐代侧倾高髻：前额发际线圆润，头发向后上方斜梳汇入头顶偏后的高髻；人物右侧太阳穴外侧垂下一大片光滑饱满的侧发卷，向外弯出后沿脸颊下垂在脸颊下方收成圆润弧形；左侧头发紧贴头部向后梳，耳朵露出。",
+   "aliases": [
+    "唐代侧倾高髻"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "用户提供《古代女子发型图解》（豆瓣原帖，作者哎呀北冥鱼）",
+     "https://www.douban.com/note/729932324/"
+    ]
+   ],
+   "note": "图 37 唐代插画；已去除金钗、花钿、耳饰、服装、妆容与题字。 参考图文件未复制进项目。"
+  },
+  {
+   "id": "qing_naohou_diji",
+   "name": "清代·脑后低髻",
+   "pinyin": "",
+   "era": "清",
+   "structure": "结椎式",
+   "status": "用户提供参考图 38",
+   "gender": "female",
+   "desc": "清代脑后低髻：头发中分，两侧平顺向后梳拢；后脑上部居中盘一个圆润圆形发髻；其下方颈后盘一个较收拢的倒梯形低髻，上窄下略宽但外扩幅度小，宽度约为后脑三分之一到五分之二，底缘圆润紧贴后颈。",
+   "aliases": [
+    "清代脑后低髻"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "用户提供《古代女子发型图解》（豆瓣原帖，作者哎呀北冥鱼）",
+     "https://www.douban.com/note/729932324/"
+    ]
+   ],
+   "note": "图 38 清代插画；已去除花朵发饰、流苏、耳饰、服装、妆容与题字。 参考图文件未复制进项目。"
+  },
+  {
+   "id": "minguo_shoutuibo_wen_duanfa",
+   "name": "民国·手推波纹短发",
+   "pinyin": "",
+   "era": "民国",
+   "structure": "短发",
+   "status": "用户提供参考图 39",
+   "gender": "female",
+   "desc": "民国手推波纹短发：齐下巴长度的短发，侧分，发丝做成规则流畅的手推波浪卷，波纹横向起伏贴合头部，发尾向内卷曲，两侧头发蓬松有光泽，后脑短发收拢贴合，无发髻。",
+   "aliases": [
+    "民国手推波纹短发"
+   ],
+   "images": [],
+   "sources": [
+    [
+     "用户提供《古代女子发型图解》（豆瓣原帖，作者哎呀北冥鱼）",
+     "https://www.douban.com/note/729932324/"
+    ]
+   ],
+   "note": "图 39 民国插画；已去除耳饰、服装、妆容与题字。 参考图文件未复制进项目。"
+  }
+ ],
+ "pending": [
+  {
+   "group": "秦汉—魏晋",
+   "names": "椎髻（可查绍兴博物馆青铜鸠杖跪坐俑，暂无高清公开图）、总角、丱发、垂髫、百合分髾髻、九环髻、望仙髻、参鸾髻、迎春髻、垂云髻、飞天髻、归真髻、随云髻、百花髻、芙蓉髻、盘桓髻：多为文献名目或仅有零散现代插画，暂未找到可确认的完整高清原图/可用复原图。"
+  },
+  {
+   "group": "隋",
+   "names": "九贞髻、八寰髻、翻荷髻、坐愁髻、侧髻、凌虚髻、祥云髻、朝云近香髻：隋代图像资料少，暂未找到可确认对应的高清原物图或现代复原图。"
+  },
+  {
+   "group": "唐五代",
+   "names": "乐游髻、愁来髻、归顺髻、回鹘髻、长乐髻、囚髻、偏髻、峨髻、圆鬟髻、高椎髻、双刀髻：仅文献或零散现代插画；峨髻/高椎髻可暂以高髻条目的唐俑、簪花仕女图、装束复原作品近似，不建议单列定名条目。"
+  },
+  {
+   "group": "宋辽金元",
+   "names": "流苏髻、懒梳髻、芭蕉髻、双蟠髻/龙蕊髻、走不落、大盘髻/小盘髻、盘福龙/便眼觉、元代婆焦（男）：暂未找到公开高清且可明确定名的原物或权威复原图；宋画《宫乐图》《听阮图》、白沙宋墓壁画可用于高髻/簪花总体参考。"
+  },
+  {
+   "group": "明",
+   "names": "桃心髻、桃尖顶髻、鹅胆心髻、挑心髻、松鬓扁髻、双螺髻/把子、盘龙髻、杜韦娘髻、额帕/头箍：按名称检索结果多为现代妆造教程、汉服写真或AIGC插画，缺少可确认“原物/原画+明确髻名”的公开图。另“挑心”更多指明代䯼髻正面的簪钗（头面部件），“挑心髻”作为独立发式名存在争议，建议归入明代头面系统。"
+  },
+  {
+   "group": "清（后续扩展）",
+   "names": "满族两把头、大拉翅、一字头/架子头；汉族苏州撅、元宝头、鹊尾、扇面头；男子剃发留辫：可另做清代专题，需单独找清宫绘画/老照片与博物馆服饰图。"
+  },
+  {
+   "group": "男子/儿童（后续单列）",
+   "names": "男子束发髻/发冠、道髻、婆焦、清代辫发：多数被冠巾遮盖或需单独服饰专题；本次已补三丫髻、双鬟髻、包髻、朝天髻、回心髻、凌云髻、飞仙髻、牡丹头等。"
+  }
+ ]
+}

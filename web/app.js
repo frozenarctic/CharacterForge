@@ -4,6 +4,8 @@ const STORAGE = 'human-id-atlas-v1';
 const A = Object.fromEntries(D.axes.map(a => [a.id, a]));
 const P = Object.fromEntries(D.prototypes.map(p => [p.id, p]));
 const MODERN_HAIR = D.hair_modern || {groups: [], lengths: [], styles: []};
+const ANCIENT_HAIR = D.hair_ancient || {styles: []};
+const POSE = D.pose || {groups: [], categories: [], angles: [], poses: []};
 const LEGACY_HAIR_STYLE_MAP = {
   buzz_cut: 25, round_buzz: 25, crew_cut: 26, flat_top: 26, pixie: 31, bob: 109, bob_inward: 73, bob_outward: 75,
   lob: 10, long_straight: 143, curtain_hair: 1, hime_cut: 59, mullet: 98, wolf_cut: 140, layered_medium: 13, feather_cut: 103, princess_cut: 59,
@@ -19,16 +21,25 @@ function freshState() {
     block: 'BASE', age: 20, gender: 'female', ethnicity: 'east_asian',
     appearance: {base: 'natural', primaryStyle: '', secondaryStyles: []}, alignments: [],
     selected: { iris_color: 'brown', iris_depth: 'dark' }, custom: {}, eyePreset: '', hairEra: 'modern',
-    hairFilters: {search: '', gender: 'all', length: 'all', tags: {}}, hairStyle: '', headRatio: 7, legProportion: 'balanced',
+    hairFilters: {search: '', gender: 'all', length: 'all', tags: {}}, hairStyle: '', hairAncientStyle: '', ancientFilters: {search: '', gender: 'all'}, hairColor: 'natural_dark_brown', poseId: '', poseAngle: '', poseDisplay: 'line', poseFilters: {search: '', group: 'all', category: 'all'}, headRatio: 7, legProportion: 'balanced',
     proportionMode: 'standard', shortStature: 'proportionate',
     faceIndex: '', presentation: 'underwear', language: 'zh', outputMode: 'natural', selectedPanel: 'full_front',
     shotRange: 'full_body', angle: 'front',
-    lens: 'portrait', depth: 'moderate', focus: 'eyes', cameraHeight: 'eye',
+    lens: 'portrait', projection: 'perspective', depth: 'moderate', focus: 'eyes', cameraHeight: 'eye',
     composition: 'centered', aspectRatio: '3:4', lightPattern: 'front_soft',
-    temperature: 'neutral_5600', layout: 'identity_six',
+    temperature: 'neutral_5600', layout: 'single', cardPurpose: 'production', visualStyle: 'realistic', visualStylePreviousProportion: '',
+    backgroundType: 'color', backgroundColor: '#808080', backgroundImageMeta: null,
   };
 }
 let state = freshState();
+let backgroundImageData = '';
+let characterCardResult = null;
+let characterCardBusy = false;
+let lightingNotice = '';
+const BackgroundStore = window.CharacterBackgroundStore || (() => {
+  const memory = new Map();
+  return {async put(id, value) { memory.set(id, value); }, async get(id) { return memory.get(id) || ''; }, async remove(id) { memory.delete(id); }};
+})();
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE) || 'null');
   if (saved) state = Object.assign(freshState(), saved);
@@ -36,9 +47,24 @@ try {
 state.appearance = Object.assign(freshState().appearance, state.appearance || {});
 state.appearance.secondaryStyles = Array.isArray(state.appearance.secondaryStyles) ? state.appearance.secondaryStyles : [];
 state.alignments = Array.isArray(state.alignments) ? state.alignments : [];
+if (!D.presentation_spec.layouts.some(layout => layout.id === state.layout)) state.layout = 'single';
+if (!D.presentation_spec.projections.some(item => item.id === state.projection)) state.projection = 'perspective';
+if (!D.presentation_spec.aspect_ratios.some(item => item.id === state.aspectRatio)) state.aspectRatio = currentLayout().default_aspect_ratio;
+if (!['production', 'display'].includes(state.cardPurpose)) state.cardPurpose = 'production';
+if (!D.presentation_spec.visual_styles.some(style => style.id === state.visualStyle)) state.visualStyle = 'realistic';
+if (state.visualStyle === 'chibi') state.proportionMode = 'chibi';
+state.backgroundColor = /^#[0-9a-fA-F]{6}$/.test(state.backgroundColor || '') ? state.backgroundColor.toUpperCase() : '#808080';
+state.backgroundType = state.backgroundType === 'image' && state.backgroundImageMeta ? 'image' : 'color';
+if (state.backgroundImageMeta && typeof state.backgroundImageMeta !== 'object') state.backgroundImageMeta = null;
 state.hairEra = state.hairEra === 'ancient' ? 'ancient' : 'modern';
 state.hairFilters = Object.assign({search: '', gender: 'all', length: 'all', tags: {}}, state.hairFilters || {});
 state.hairFilters.tags = state.hairFilters.tags && typeof state.hairFilters.tags === 'object' ? state.hairFilters.tags : {};
+state.hairAncientStyle = state.hairAncientStyle ? String(state.hairAncientStyle) : '';
+state.ancientFilters = Object.assign({search: '', gender: 'all'}, state.ancientFilters || {});
+state.poseId = state.poseId ? String(state.poseId) : '';
+state.poseAngle = state.poseAngle ? String(state.poseAngle) : '';
+state.poseDisplay = state.poseDisplay === 'depth' ? 'depth' : 'line';
+state.poseFilters = Object.assign({search: '', group: 'all', category: 'all'}, state.poseFilters || {});
 if (state.presentation !== 'nude') clearNudeSelections();
 function migrateNumericProportions() {
   state.headRatio = Math.min(10, Math.max(2, Math.round(Number(state.headRatio) || 7)));
@@ -183,6 +209,21 @@ function migrateLegacyHairSelection() {
     state.hairStyle = mapped && findModernHair(mapped) ? String(mapped) : '';
   }
   if (state.hairStyle && !findModernHair(state.hairStyle)) state.hairStyle = '';
+  if (state.hairAncientStyle && !findAncientHair(state.hairAncientStyle)) state.hairAncientStyle = '';
+  if (state.ancientFilters && typeof state.ancientFilters !== 'object') state.ancientFilters = {search: '', gender: 'all'};
+  if (state.ancientFilters && typeof state.ancientFilters.search !== 'string') state.ancientFilters.search = '';
+  if (state.ancientFilters && !['all', 'female', 'male'].includes(state.ancientFilters.gender)) state.ancientFilters.gender = 'all';
+  if (state.poseId && !findPose(state.poseId)) state.poseId = '';
+  if (state.poseId && (!state.poseAngle || !(selectedPose() || {}).angles || !selectedPose().angles[state.poseAngle])) {
+    const p = selectedPose();
+    state.poseAngle = p && p.angles ? (p.default_angle && p.angles[p.default_angle] ? p.default_angle : Object.keys(p.angles)[0] || '') : '';
+  }
+  if (!state.poseFilters || typeof state.poseFilters !== 'object') state.poseFilters = {search: '', group: 'all', category: 'all'};
+  if (typeof state.poseFilters.search !== 'string') state.poseFilters.search = '';
+  if (typeof state.poseFilters.group !== 'string') state.poseFilters.group = 'all';
+  if (typeof state.poseFilters.category !== 'string') state.poseFilters.category = 'all';
+  if (!['line', 'depth'].includes(state.poseDisplay)) state.poseDisplay = 'line';
+  if (!findHairColor(state.hairColor)) state.hairColor = defaultHairColorId();
   if (state.hairEra !== 'ancient') state.hairEra = 'modern';
   state.hairFilters = Object.assign({search: '', gender: 'all', length: 'all', tags: {}}, state.hairFilters || {});
   state.hairFilters.tags = state.hairFilters.tags && typeof state.hairFilters.tags === 'object' ? state.hairFilters.tags : {};
@@ -404,6 +445,109 @@ function findModernHair(id) {
   return modernHairStyles().find(style => String(style.id) === String(id)) || null;
 }
 function selectedModernHair() { return findModernHair(state.hairStyle); }
+function ancientHairStyles() { return ANCIENT_HAIR.styles || []; }
+function findAncientHair(id) {
+  if (id === '' || id === null || id === undefined) return null;
+  return ancientHairStyles().find(style => String(style.id) === String(id)) || null;
+}
+function selectedAncientHair() { return findAncientHair(state.hairAncientStyle); }
+function selectedHairStyle() { return state.hairEra === 'ancient' ? selectedAncientHair() : selectedModernHair(); }
+function ancientHairFilteredStyles() {
+  const filters = state.ancientFilters || {};
+  const query = String(filters.search || '').trim().toLowerCase();
+  let list = ancientHairStyles();
+  if (filters.gender === 'female') list = list.filter(style => style.gender === 'female' || style.gender === 'any');
+  else if (filters.gender === 'male') list = list.filter(style => style.gender === 'male' || style.gender === 'any');
+  if (query) list = list.filter(style => [style.name_zh, style.name_en, style.era, style.structure, style.prompt_zh, style.prompt_en, ...(style.aliases || [])].join(' ').toLowerCase().includes(query));
+  return list;
+}
+function poseStyles() { return POSE.poses || []; }
+function poseGroups() { return POSE.groups || []; }
+function findPose(id) { return poseStyles().find(p => String(p.id) === String(id)) || null; }
+function selectedPose() { return findPose(state.poseId); }
+function poseAngleSpec(angleId) { return (POSE.angles || []).find(a => a.id === angleId) || null; }
+function poseFilteredStyles() {
+  const f = state.poseFilters || {};
+  const q = String(f.search || '').trim().toLowerCase();
+  let list = poseStyles();
+  if (f.group && f.group !== 'all') list = list.filter(p => p.group === f.group);
+  if (f.category && f.category !== 'all') list = list.filter(p => p.category === f.category);
+  if (q) list = list.filter(p => [p.name_zh, p.name_en, p.category, p.prompt_zh, p.prompt_en, ...(p.tags || [])].join(' ').toLowerCase().includes(q));
+  return list;
+}
+function poseImagePath(pose, angleId, display = state.poseDisplay, original = false) {
+  if (!pose || !pose.angles) return '';
+  const a = pose.angles[angleId] || pose.angles[pose.default_angle] || Object.values(pose.angles)[0];
+  if (!a) return '';
+  if (display === 'depth') return original ? a.depth : a.depth_thumb;
+  return original ? a.line : a.line_thumb;
+}
+function poseShotRange(pose) {
+  if (!pose) return state.shotRange;
+  if (pose.framing === 'half' || pose.group === 'upper') return 'bust';
+  return 'full_body';
+}
+function applyPoseAngle(angleId) {
+  const pose = selectedPose();
+  if (!pose || !pose.angles || !pose.angles[angleId]) return;
+  state.poseAngle = angleId;
+  const spec = poseAngleSpec(angleId);
+  if (spec) {
+    if (spec.camera_angle) state.angle = spec.camera_angle;
+    if (spec.camera_height) state.cameraHeight = spec.camera_height;
+  }
+}
+function selectPose(poseId) {
+  const pose = findPose(poseId);
+  if (!pose) return;
+  if (String(state.poseId) === String(poseId)) {
+    state.poseId = ''; state.poseAngle = ''; render(); return;
+  }
+  state.poseId = String(poseId);
+  if ((pose.framing === 'half' || pose.group === 'upper') && layoutHasFullBody(currentLayout())) setLayout('single');
+  state.shotRange = poseShotRange(pose);
+  const keys = Object.keys(pose.angles || {});
+  const def = pose.default_angle && pose.angles && pose.angles[pose.default_angle] ? pose.default_angle : keys[0];
+  state.poseAngle = def || '';
+  applyPoseAngle(state.poseAngle);
+  render();
+}
+function posePromptText(lang = state.language) {
+  const pose = selectedPose();
+  if (!pose) return '';
+  return lang === 'zh' ? (pose.prompt_zh || pose.name_zh) : (pose.prompt_en || pose.name_en);
+}
+function hairColors() { return MODERN_HAIR.hair_colors || []; }
+function hairColorGroups() { return MODERN_HAIR.color_groups || []; }
+function defaultHairColorId() {
+  const fallback = MODERN_HAIR.default_color;
+  const colors = hairColors();
+  if (colors.some(color => color.id === fallback)) return fallback;
+  return colors.length ? colors[0].id : '';
+}
+function findHairColor(id) { return hairColors().find(color => color.id === id) || null; }
+function selectedHairColor() { return findHairColor(state.hairColor) || findHairColor(defaultHairColorId()); }
+const HAIR_PROPER_START = ['Japanese', 'French', 'Korean', 'Hollywood', 'Barbie', 'Dutch', 'A-line'];
+function capitalizeHairColor(value) {
+  return value ? `${value.charAt(0).toUpperCase()}${value.slice(1)}` : '';
+}
+function hairStyleEnglishForColor(value) {
+  const text = String(value || '');
+  if (!text) return '';
+  if (HAIR_PROPER_START.some(word => text.startsWith(word))) return text;
+  return `${text.charAt(0).toLowerCase()}${text.slice(1)}`;
+}
+function hairDescriptionText(lang = state.language) {
+  const style = selectedHairStyle();
+  if (!style) return '';
+  const color = selectedHairColor();
+  if (state.hairEra === 'ancient') {
+    if (lang === 'zh') return `${color ? color.prompt_zh : ''}头发梳成${style.name_zh}，${style.prompt_zh}`;
+    return `${color ? `${capitalizeHairColor(color.prompt_en)} ` : ''}hair styled in the ${style.name_en} style: ${style.prompt_en}`;
+  }
+  if (lang === 'zh') return `${color ? color.prompt_zh : ''}${style.prompt_zh}`;
+  return color ? `${capitalizeHairColor(color.prompt_en)} ${hairStyleEnglishForColor(style.prompt_en)}` : style.prompt_en;
+}
 function modernHairGenderLabel(gender) { return gender === 'female' ? '女' : gender === 'male' ? '男' : '中性'; }
 function modernHairFilteredStyles(ignoreGroupId) {
   const filters = state.hairFilters || {};
@@ -412,7 +556,7 @@ function modernHairFilteredStyles(ignoreGroupId) {
   if (filters.gender === 'female') list = list.filter(style => style.gender === 'female' || style.gender === 'any');
   else if (filters.gender === 'male') list = list.filter(style => style.gender === 'male' || style.gender === 'any');
   if (filters.length && filters.length !== 'all') list = list.filter(style => style.length === filters.length);
-  if (query) list = list.filter(style => [style.name_zh, style.name_en, style.prompt_zh, style.prompt_en, ...(style.tags || [])].join(' ').toLowerCase().includes(query));
+  if (query) list = list.filter(style => [style.name_zh, style.name_en, style.prompt_zh, style.prompt_en, ...(style.tags || []), ...(style.aliases || [])].join(' ').toLowerCase().includes(query));
   modernHairGroups().forEach(group => {
     if (group.id === ignoreGroupId) return;
     const selected = (filters.tags && filters.tags[group.id]) || [];
@@ -430,6 +574,13 @@ function modernHairCardSummary(style) {
   return [...new Set(parts)].slice(0, 3).join(' · ');
 }
 function selectHairStyle(styleId) {
+  if (state.hairEra === 'ancient') {
+    const style = findAncientHair(styleId);
+    if (!style) return;
+    state.hairAncientStyle = String(state.hairAncientStyle) === String(styleId) ? '' : String(styleId);
+    render();
+    return;
+  }
   const style = findModernHair(styleId);
   if (!style) return;
   state.hairStyle = String(state.hairStyle) === String(styleId) ? '' : String(styleId);
@@ -669,45 +820,258 @@ function specText(item, lang = state.language) {
 function viewSpec(viewId) {
   return D.presentation_spec.views.find(v => v.id === viewId);
 }
+function currentLayout() {
+  return D.presentation_spec.layouts.find(v => v.id === state.layout) || D.presentation_spec.layouts[0];
+}
+function currentLayoutVariant() {
+  const layout = currentLayout();
+  return (layout.variants || []).find(v => v.aspect_ratio === state.aspectRatio) || (layout.variants || [])[0] || {panels: []};
+}
+function currentVisualStyle() {
+  return D.presentation_spec.visual_styles.find(style => style.id === state.visualStyle) || D.presentation_spec.visual_styles[0];
+}
+function setVisualStyle(styleId) {
+  const style = D.presentation_spec.visual_styles.find(item => item.id === styleId);
+  if (!style) return;
+  if (styleId === 'chibi') {
+    if (state.visualStyle !== 'chibi') state.visualStylePreviousProportion = state.proportionMode;
+    state.proportionMode = 'chibi';
+  } else if (state.visualStyle === 'chibi' || state.proportionMode === 'chibi') {
+    state.proportionMode = state.visualStylePreviousProportion || 'standard';
+  }
+  state.visualStyle = styleId;
+}
+function promptContentProfile() {
+  if (state.layout === 'expression_six') return 'expression';
+  if (state.layout === 'single' && ['head', 'head_shoulders', 'bust'].includes(state.shotRange)) return 'head';
+  return state.layout === 'single' ? 'compact' : 'full';
+}
+function compactBodyText(lang) {
+  if (state.visualStyle === 'chibi' || state.proportionMode === 'chibi') {
+    return sentence(lang === 'zh' ? '她为Q版人物，头部比例较大，四肢简化，各视图比例统一。' : 'She is a chibi character with an enlarged head and simplified limbs, using consistent proportions across all views.', lang);
+  }
+  const shape = displayOption(option('body_shape', state.selected.body_shape) || {});
+  if (lang === 'zh') return sentence(`她整体为${shape.name_zh || '匀称'}身材，身体比例匀称。`, lang);
+  return sentence(`She has ${articlePhrase(shape.prompt_en || 'a balanced figure')} with balanced proportions.`, lang);
+}
+function compactSkinText(lang) {
+  const tone = selectedText('skin_tone', lang);
+  if (lang === 'zh') return sentence(`${tone ? `${tone}，` : ''}皮肤细腻，带自然光泽。`, lang);
+  return sentence(`${tone ? `${tone} and ` : 'Her skin has '}a refined natural texture and a subtle natural sheen.`, lang);
+}
+function styleAdjustedCore(core, lang) {
+  if (currentVisualStyle().camera_mode === 'photographic') return core;
+  return core.replaceAll('真实皮肤纹理', '自然面部特征').replaceAll('realistic skin texture', 'natural facial features')
+    .replaceAll('皮肤保留自然细纹理', '面部特征清晰').replaceAll('natural fine skin texture', 'clear facial features');
+}
+function isMultiLayout() { return state.layout !== 'single'; }
+function layoutHasFullBody(layout) {
+  if (layout.id === 'single') return false;
+  return (layout.variants || []).some(variant => variant.panels.some(panel => panel.view_id.startsWith('full_')));
+}
+function layoutCompatibleForPose(layout) {
+  const pose = selectedPose();
+  if (!pose || (pose.framing !== 'half' && pose.group !== 'upper')) return true;
+  return !layoutHasFullBody(layout);
+}
+function poseSupportKind() {
+  const pose = selectedPose();
+  if (!pose) return 'standing';
+  if (pose.framing === 'half' || pose.group === 'upper') return 'upper';
+  const text = `${pose.category || ''}${pose.name_zh || ''}`;
+  if (/坐/.test(text)) return 'sitting';
+  if (/跪/.test(text)) return 'kneeling';
+  if (/蹲/.test(text)) return 'squatting';
+  if (/卧|趴|躺/.test(text)) return 'lying';
+  return 'standing';
+}
+function poseAlignmentPrompt(lang = state.language) {
+  const kind = poseSupportKind();
+  const prompts = {
+    standing: ['', ''],
+    sitting: ['全身视图保持相同人物比例，臀部与支撑面的接触点及座椅位置一致，不要求脚底对齐。', 'Keep the same figure scale and consistent buttock-to-seat contact in every full-body view; foot alignment is not required for the sitting pose.'],
+    kneeling: ['全身视图保持相同人物比例，膝盖、小腿和脚掌与支撑面的接触关系一致，不要求站立基线。', 'Keep the same figure scale and consistent knee, calf and foot contact with the support surface, without imposing a standing baseline.'],
+    squatting: ['全身视图保持相同人物比例，脚掌接触点与蹲姿重心一致，不要求脚底同线。', 'Keep the same figure scale, foot contact and squatting center of gravity without forcing the feet onto one line.'],
+    lying: ['全身视图保持相同人物比例，身体与床面或地面的接触线一致，不使用站立基线。', 'Keep the same figure scale and body contact with the bed or ground, without a standing baseline.'],
+    upper: ['', ''],
+  };
+  return prompts[kind][lang === 'zh' ? 0 : 1];
+}
+function poseViewCompatibilityPrompt(lang = state.language) {
+  if (!selectedPose()) return '';
+  return lang === 'zh'
+    ? '【统一动作】三个全身视图沿用姿势设置中的同一动作，仅观察方向不同。'
+    : 'POSE: The three full-body views preserve the selected pose and differ only in viewing direction.';
+}
+function setLayout(layoutId) {
+  const layout = D.presentation_spec.layouts.find(item => item.id === layoutId);
+  if (!layout || !layoutCompatibleForPose(layout)) return;
+  state.layout = layoutId;
+  state.aspectRatio = currentLayout().default_aspect_ratio;
+  ensureCompatibleLighting();
+}
+function allowedLightPatterns() {
+  const angles = isMultiLayout() ? [...new Set(currentPanelViews().map(id => viewSpec(id).angle))] : [state.angle];
+  return D.presentation_spec.light_patterns.filter(light => !light.angles || angles.every(angle => light.angles.includes(angle)));
+}
+function ensureCompatibleLighting() {
+  const allowed = allowedLightPatterns();
+  if (allowed.some(light => light.id === state.lightPattern)) { lightingNotice = ''; return; }
+  const previous = D.presentation_spec.light_patterns.find(light => light.id === state.lightPattern);
+  const fallback = allowed.find(light => light.id === 'front_soft') || allowed[0];
+  if (fallback) {
+    lightingNotice = previous ? `「${previous.name_zh}」不覆盖当前全部视角，已切换为「${fallback.name_zh}」。` : '';
+    state.lightPattern = fallback.id;
+  }
+}
+function singleViewIds() { return D.presentation_spec.views.filter(v => !v.id.startsWith('expr_')).map(v => v.id); }
+function currentPanelViews() {
+  return isMultiLayout() ? currentLayoutVariant().panels.map(panel => panel.view_id) : [state.selectedPanel];
+}
+function viewCompileMode(shot, angleId) {
+  const headView = ['head', 'head_shoulders', 'bust'].includes(shot);
+  if (angleId === 'back') return 'back';
+  if (['profile', 'rear_three_quarter'].includes(angleId)) return headView ? 'profile_head' : 'profile';
+  if (angleId === 'three_quarter') return headView ? 'quarter_head' : 'quarter';
+  return headView ? 'head' : 'full';
+}
+function joinPrompt(parts, lang = state.language) {
+  const clean = parts.filter(Boolean).filter((text, index, array) => array.indexOf(text) === index);
+  if (state.outputMode === 'tags') return clean.join(lang === 'zh' ? '，' : ', ');
+  return clean.join(lang === 'zh' ? '' : ' ');
+}
+function compileLayoutPrompt(lang = state.language) {
+  const variant = currentLayoutVariant();
+  let text = specText(variant, lang);
+  if (state.aspectRatio !== variant.aspect_ratio) text = text.replaceAll(variant.aspect_ratio, state.aspectRatio);
+  if (!isMultiLayout() && state.shotRange === 'full_body') {
+    text += lang === 'zh'
+      ? '全身构图必须从头顶到足底完整入镜，头顶、双手和双脚均不得被画面边缘或背景参考图裁切，人物四周保留适当留白。'
+      : 'The full figure must be visible from the top of the head to the soles of the feet. Do not crop the hair, hands or feet at the image edges or when using a background reference; retain comfortable margins around the figure.';
+  }
+  if (isMultiLayout() && (variant.panels || []).some(panel => panel.view_id.startsWith('full_'))) {
+    if (poseSupportKind() !== 'standing') {
+      if (lang === 'zh') {
+        text = text.replaceAll('头顶高度与脚底基线一致', '人物比例与支撑关系一致')
+          .replaceAll('头顶与脚底基线对应', '支撑面一致')
+          .replaceAll('头顶与脚底对齐', '支撑关系一致')
+          .replaceAll('支撑脚底严格对齐同一水平线', '支撑点保持一致')
+          .replaceAll('脚底对齐', '支撑点对齐')
+          .replaceAll('脚底位于同一水平线', '支撑点保持一致');
+      } else {
+        text = text.replaceAll('ground line', 'support alignment')
+          .replaceAll('aligned feet', 'aligned support contacts')
+          .replaceAll('aligned head and ground levels', 'consistent scale and support contacts');
+      }
+    }
+    text += poseViewCompatibilityPrompt(lang);
+    text += poseAlignmentPrompt(lang);
+  }
+  if (isMultiLayout() && !selectedPose() && (variant.panels || []).some(panel => panel.view_id.startsWith('full_'))) {
+    text += lang === 'zh'
+      ? '【统一动作】三个全身视图双臂自然下垂，掌心朝向大腿，手指自然微屈并朝下，不翻腕。'
+      : 'POSE: In all three full-body views, both arms hang naturally with palms facing the thighs and fingers slightly curled downward, without rotating the wrists.';
+  }
+  const names = (variant.panels || []).map(panel => specText(viewSpec(panel.view_id), lang));
+  if (state.cardPurpose === 'display' && isMultiLayout()) {
+    text += lang === 'zh'
+      ? `仅允许在各区域下方添加简洁的视角标签：${names.join('、')}，不生成其他文字或装饰。`
+      : `Only small view labels are allowed below the corresponding panels: ${names.join(', ')}. Do not add other text or decoration.`;
+  } else {
+    text += lang === 'zh' ? '不生成文字、编号、标签或装饰边框。' : 'Do not generate text, numbers, labels or decorative borders.';
+  }
+  return state.outputMode === 'tags' ? text : sentence(text, lang);
+}
+function compileBackgroundPrompt(lang = state.language) {
+  const multi = isMultiLayout();
+  let text;
+  if (state.backgroundType === 'image' && state.backgroundImageMeta) {
+    text = lang === 'zh'
+      ? '使用附带的背景参考图作为画面背景，保留其主要场景结构、色彩和材质，人物与背景的透视、光照和色调相互匹配，背景参考图不作为角色身份参考'
+      : 'Use the attached background reference image for the scene, preserving its main spatial structure, colors and materials. Match the character to its perspective, lighting and color treatment, and do not use the background image as a character identity reference';
+    if (multi) text += lang === 'zh' ? '，所有面板共享一致的背景环境' : ', with a consistent background environment across all panels';
+  } else {
+    const color = D.presentation_spec.background_colors.find(item => item.hex === state.backgroundColor);
+    const name = color ? (lang === 'zh' ? color.name_zh : color.name_en) : (lang === 'zh' ? '自定义颜色' : 'custom color');
+    text = lang === 'zh'
+      ? `${multi ? '所有面板' : '画面'}使用平整均匀的${name}背景，背景色值为 ${state.backgroundColor}，无纹理、无渐变、无杂物，人物轮廓与背景清晰分离`
+      : `Use a flat, uniform ${name} background with hex value ${state.backgroundColor} ${multi ? 'across all panels' : 'for the image'}, without texture, gradients or clutter, keeping the character silhouette clearly separated from the background`;
+  }
+  return state.outputMode === 'tags' ? text : sentence(text, lang);
+}
+function compileCameraPrompt(lang = state.language, viewId = null) {
+  const lens = D.presentation_spec.lenses.find(x => x.id === state.lens);
+  const projection = D.presentation_spec.projections.find(x => x.id === state.projection);
+  const depth = D.presentation_spec.depths.find(x => x.id === state.depth);
+  const focus = D.presentation_spec.focuses.find(x => x.id === state.focus);
+  const composition = D.presentation_spec.compositions.find(x => x.id === state.composition);
+  const view = viewSpec(viewId || state.selectedPanel);
+  const selectedView = !view || view.id === state.selectedPanel;
+  const shot = selectedView ? state.shotRange : view.shot;
+  const angleId = selectedView ? state.angle : view.angle;
+  const heightId = !selectedView && view.camera_height ? view.camera_height : state.cameraHeight;
+  const height = D.presentation_spec.heights.find(x => x.id === heightId);
+  const range = D.presentation_spec.shot_ranges.find(x => x.id === shot);
+  const angle = D.presentation_spec.angles.find(x => x.id === angleId);
+  let focusText = specText(focus, lang);
+  if (isMultiLayout() && state.focus === 'eyes' && currentPanelViews().some(id => viewSpec(id)?.angle === 'back')) {
+    focusText = lang === 'zh' ? '所有视图主体清晰对焦，可见面部、发丝、手足与身体结构清楚' : 'sharp focus on the subject in every view, with visible facial features, hair, hands, feet and body structure clearly rendered';
+  }
+  const cameraMode = currentVisualStyle().camera_mode;
+  const lensText = cameraMode === 'photographic' ? specText(lens, lang) : (lang === 'zh' ? '平视构图，透视自然' : 'balanced eye-level composition with natural perspective');
+  const depthText = cameraMode === 'photographic' ? specText(depth, lang) : (cameraMode === 'lineart' ? (lang === 'zh' ? '无摄影景深效果' : 'no photographic depth-of-field effect') : '');
+  if (cameraMode !== 'photographic') focusText = lang === 'zh' ? '角色主体与细节清晰' : 'clear subject and detail rendering';
+  const shared = [lensText, specText(projection, lang), depthText, focusText, specText(height, lang)].filter(Boolean);
+  if (state.outputMode === 'tags') {
+    const parts = [];
+    if (!isMultiLayout()) parts.push(specText(range, lang), specText(angle, lang));
+    parts.push(...shared, specText(composition, lang), lang === 'zh' ? `画幅${state.aspectRatio}` : `${state.aspectRatio} aspect ratio`);
+    return parts.filter(Boolean).join(lang === 'zh' ? '，' : ', ');
+  }
+  if (isMultiLayout()) {
+    return lang === 'zh'
+      ? sentence(`全卡使用${shared.join('，')}，${specText(composition, lang)}，画幅${state.aspectRatio}`, lang)
+      : sentence(`The full card uses ${joinEn(shared)}, ${specText(composition, lang)} and a ${state.aspectRatio} aspect ratio`, lang);
+  }
+  const framing = view && view.id.startsWith('expr_') ? specText(view, lang) : `${specText(range, lang)}${lang === 'zh' ? '' : ' in '}${specText(angle, lang)}`;
+  if (lang === 'zh') return sentence(`画面为${framing}，${specText(composition, lang)}，画幅${state.aspectRatio}。使用${shared.join('，')}`, lang);
+  return sentence(`The image is ${articlePhrase(framing)}, with ${specText(composition, lang)} and a ${state.aspectRatio} aspect ratio. It is captured with ${joinEn(shared)}`, lang);
+}
+function compileLightingPrompt(lang = state.language) {
+  const light = D.presentation_spec.light_patterns.find(x => x.id === state.lightPattern);
+  const temperature = D.presentation_spec.temperatures.find(x => x.id === state.temperature);
+  if (state.outputMode === 'tags') return [specText(light, lang), specText(temperature, lang), isMultiLayout() ? (lang === 'zh' ? '所有面板照明一致' : 'consistent lighting across all panels') : ''].filter(Boolean).join(lang === 'zh' ? '，' : ', ');
+  let text = lang === 'zh' ? `照明采用${specText(light, lang)}，${specText(temperature, lang)}` : `Lighting uses ${specText(light, lang)} with ${specText(temperature, lang)}`;
+  if (isMultiLayout()) text += lang === 'zh' ? '，所有面板保持相同的照明方向、强度、柔硬程度、色温和色彩还原' : ', with the same direction, intensity, softness, color temperature and color rendering across all panels';
+  return sentence(text, lang);
+}
+function compileCameraPreview(lang = state.language) {
+  return joinPrompt([compileCameraPrompt(lang), compileBackgroundPrompt(lang)], lang);
+}
+function compileVisualStylePrompt(lang = state.language) {
+  const style = currentVisualStyle();
+  let text = specText(style, lang);
+  if (isMultiLayout()) text += lang === 'zh' ? '所有视图使用相同的线条、上色方式、材质处理和画风。' : 'All views use the same linework, shading, material treatment and visual style.';
+  return state.outputMode === 'tags' ? text : sentence(text, lang);
+}
 function renderViewPrompt(viewId, lang = state.language) {
   const view = viewSpec(viewId);
   const selectedView = viewId === state.selectedPanel;
   const shot = selectedView ? state.shotRange || view.shot : view.shot;
   const angleId = selectedView ? state.angle || view.angle : view.angle;
-  const range = D.presentation_spec.shot_ranges.find(x => x.id === shot);
-  const angle = D.presentation_spec.angles.find(x => x.id === angleId);
-  const headView = ['head', 'head_shoulders', 'bust'].includes(shot);
-  let mode = headView ? 'head' : 'full';
-  if (angleId === 'back') mode = 'back';
-  else if (['profile', 'rear_three_quarter'].includes(angleId)) mode = headView ? 'profile_head' : 'profile';
-  else if (angleId === 'three_quarter') mode = headView ? 'quarter_head' : 'quarter';
-  const core = compileGlobal(mode, lang, state.outputMode);
-  const lens = D.presentation_spec.lenses.find(x => x.id === state.lens);
-  const depth = D.presentation_spec.depths.find(x => x.id === state.depth);
-  const focus = D.presentation_spec.focuses.find(x => x.id === state.focus);
-  const height = D.presentation_spec.heights.find(x => x.id === state.cameraHeight);
-  const composition = D.presentation_spec.compositions.find(x => x.id === state.composition);
-  const light = D.presentation_spec.light_patterns.find(x => x.id === state.lightPattern);
-  const temperature = D.presentation_spec.temperatures.find(x => x.id === state.temperature);
-  if (state.outputMode === 'tags') {
-    return [core, specText(range, lang), specText(angle, lang), specText(lens, lang), specText(depth, lang),
-      specText(focus, lang), specText(height, lang), specText(composition, lang),
-      lang === 'zh' ? `画幅${state.aspectRatio}` : `${state.aspectRatio} aspect ratio`, specText(view, lang),
-      specText(light, lang), specText(temperature, lang)
-    ].filter(Boolean).filter((text, index, array) => array.indexOf(text) === index).join(lang === 'zh' ? '，' : ', ');
+  const profile = promptContentProfile();
+  const core = styleAdjustedCore(compileGlobal(viewCompileMode(shot, angleId), lang, state.outputMode, profile), lang);
+  return joinPrompt([core, compileVisualStylePrompt(lang), compileCameraPrompt(lang, viewId), compileBackgroundPrompt(lang), compileLightingPrompt(lang)], lang);
+}
+function renderCardPrompt(lang = state.language) {
+  const profile = promptContentProfile();
+  if (!isMultiLayout()) {
+    const view = viewSpec(state.selectedPanel);
+    const core = styleAdjustedCore(compileGlobal(viewCompileMode(state.shotRange || view.shot, state.angle || view.angle), lang, state.outputMode, profile), lang);
+    return joinPrompt([core, compileVisualStylePrompt(lang), compileLayoutPrompt(lang), compileCameraPrompt(lang, state.selectedPanel), compileBackgroundPrompt(lang), compileLightingPrompt(lang)], lang);
   }
-  const framing = viewId.startsWith('expr_') ? specText(view, lang) : `${specText(range, lang)}${lang === 'zh' ? '' : ' in '}${specText(angle, lang)}`;
-  const sentences = [core];
-  if (lang === 'zh') {
-    sentences.push(sentence(`画面为${framing}，${specText(composition, lang)}，画幅${state.aspectRatio}`, lang));
-    sentences.push(sentence(`使用${specText(lens, lang)}，${specText(depth, lang)}，${specText(focus, lang)}，${specText(height, lang)}`, lang));
-    sentences.push(sentence(`照明采用${specText(light, lang)}，${specText(temperature, lang)}`, lang));
-  } else {
-    sentences.push(sentence(`The image is ${articlePhrase(framing)}, with ${specText(composition, lang)} and a ${state.aspectRatio} aspect ratio`, lang));
-    sentences.push(sentence(`The image is captured with ${articlePhrase(specText(lens, lang))}, ${specText(depth, lang)}, ${specText(focus, lang)} and ${specText(height, lang)}`, lang));
-    sentences.push(sentence(`Lighting uses ${specText(light, lang)}; the color temperature is ${specText(temperature, lang)}`, lang));
-  }
-  return sentences.filter(Boolean).join(lang === 'zh' ? '' : ' ');
+  const core = styleAdjustedCore(compileGlobal('identity', lang, state.outputMode, profile), lang);
+  return joinPrompt([core, compileVisualStylePrompt(lang), compileLayoutPrompt(lang), compileCameraPrompt(lang), compileBackgroundPrompt(lang), compileLightingPrompt(lang)], lang);
 }
 function withLanguage(lang, fn) {
   const previous = state.language;
@@ -949,6 +1313,7 @@ function renderForm() {
       ${advanced.map(renderAxis).join('')}</details>`;
 }
 function renderHair() {
+  if (state.hairEra === 'ancient') { renderAncientHair(); return; }
   const filters = state.hairFilters;
   const styles = modernHairStyles();
   const selected = selectedModernHair();
@@ -959,26 +1324,40 @@ function renderHair() {
     const tagButtons = group.tags.map(tag => {
       const count = baseList.filter(style => (style.tags || []).includes(tag)).length;
       const active = selectedTags.includes(tag);
-      return `<button type="button" class="hair-tag ${active ? 'selected' : ''}" data-hair-tag-group="${group.id}" data-hair-tag="${esc(tag)}" ${count === 0 && !active ? 'disabled' : ''}>${esc(tag)}<small>${count}</small></button>`;
+      const tagAliases = (MODERN_HAIR.tag_aliases || {})[tag] || [];
+      const title = tagAliases.length ? ` title="${esc(tagAliases.join('、'))}"` : '';
+      return `<button type="button" class="hair-tag ${active ? 'selected' : ''}" data-hair-tag-group="${group.id}" data-hair-tag="${esc(tag)}"${title} ${count === 0 && !active ? 'disabled' : ''}>${esc(tag)}<small>${count}</small></button>`;
     }).join('');
     return `<details class="hair-filter-group" open><summary>${esc(group.name_zh)}${selectedTags.length ? `（已选 ${selectedTags.length}）` : ''}</summary><div class="hair-tags">${tagButtons}</div></details>`;
   }).join('');
   const genders = [['all', '全部'], ['female', '女'], ['male', '男']].map(([id, label]) => `<button type="button" class="${filters.gender === id ? 'selected' : ''}" data-hair-gender="${id}">${label}</button>`).join('');
   const lengths = ['all', ...(MODERN_HAIR.lengths || [])].map(value => `<button type="button" class="${filters.length === value ? 'selected' : ''}" data-hair-length="${esc(value)}">${value === 'all' ? '全部长度' : esc(value)}</button>`).join('');
-  const cards = visible.map(style => `
+  const cards = visible.map(style => {
+    const aliases = style.aliases || [];
+    const aliasHtml = aliases.length ? `<span class="hair-alias">${esc(aliases.join('、'))}</span>` : '';
+    return `
     <button type="button" class="card hair-card ${String(state.hairStyle) === String(style.id) ? 'selected' : ''}" data-hair-style="${style.id}" title="${esc(style.name_en || style.name_zh)}">
       <img src="../${esc(style.preview)}" alt="${esc(style.name_zh)}三视图预览" loading="lazy">
-      <span class="hair-info"><strong>${esc(style.name_zh)}</strong><small>${esc(modernHairCardSummary(style))}</small></span>
-    </button>`).join('');
-  const currentPrompt = state.language === 'zh' ? selected?.prompt_zh : selected?.prompt_en;
+      <span class="hair-info"><strong class="hair-card-title">${esc(style.name_zh)}${aliasHtml}</strong><small>${esc(modernHairCardSummary(style))}</small></span>
+    </button>`;
+  }).join('');
+  const currentPrompt = selected ? hairDescriptionText(state.language) : '';
+  const activeColor = selectedHairColor();
+  const colorHtml = `<section class="hair-color-section">
+      <div class="hair-color-head"><h3>头发颜色</h3><span class="hair-color-current"><i class="hair-color-dot" style="background:${esc(activeColor?.swatch || '#888888')}"></i>${esc(activeColor ? activeColor.name_zh : '未选择')}</span></div>
+      <p class="hair-color-hint">发色独立于发型；卡片预览图仅展示发型轮廓，最终提示词按所选发色与发型拼接。</p>
+      ${hairColorGroups().map(group => `<div class="hair-color-group"><span class="hair-color-group-title">${esc(group.name_zh)}</span><div class="hair-color-chips">${hairColors().filter(color => color.group === group.id).map(color => `<button type="button" class="hair-color-chip ${activeColor && color.id === activeColor.id ? 'selected' : ''}" data-hair-color="${esc(color.id)}" title="${esc(color.name_en || color.name_zh)}"><i style="background:${esc(color.swatch || '#888888')}"></i>${esc(color.name_zh)}</button>`).join('')}</div></div>`).join('')}
+    </section>`;
+  const selectedAliases = selected?.aliases || [];
+  const selectedAliasHtml = selectedAliases.length ? `<span class="hair-alias">${esc(selectedAliases.join('、'))}</span>` : '';
   const detail = selected ? `
     <section class="card hair-detail">
       <div class="hair-detail-head">
         <div>
-          <div class="hair-detail-title-row"><h3>${esc(selected.name_zh)}</h3><button type="button" class="hair-detail-cancel" data-hair-style="${selected.id}">取消选择</button></div>
+          <div class="hair-detail-title-row"><h3>${esc(selected.name_zh)}</h3>${selectedAliasHtml}<button type="button" class="hair-detail-cancel" data-hair-style="${selected.id}">取消选择</button></div>
           <small>${esc(selected.name_en || '')}</small>
         </div>
-        <div class="hair-detail-meta"><span class="hair-pill">${esc(modernHairGenderLabel(selected.gender))}</span><span class="hair-pill">${esc(selected.length)}</span></div>
+        <div class="hair-detail-meta"><span class="hair-pill hair-color-pill"><i class="hair-color-dot" style="background:${esc(activeColor?.swatch || '#888888')}"></i>${esc(activeColor ? activeColor.name_zh : '未选发色')}</span><span class="hair-pill">${esc(modernHairGenderLabel(selected.gender))}</span><span class="hair-pill">${esc(selected.length)}</span></div>
       </div>
       <div class="hair-detail-tags">${selected.tags.map(tag => `<span class="hair-pill">${esc(tag)}</span>`).join('')}</div>
       <div class="hair-detail-body">
@@ -989,10 +1368,11 @@ function renderHair() {
         </div>
       </div>
     </section>` : '';
-  $('panel').innerHTML = `<div class="hair-top-row"><h2>发型</h2><p class="hair-intro">同一标签组内多选为“或”，不同标签组之间为“且”。标签数量按当前筛选条件实时统计，灰色标签表示当前条件下无匹配。显示 ${visible.length} / ${styles.length} 款。</p></div>
-    <div class="hair-era-tabs"><button type="button" class="${state.hairEra === 'modern' ? 'selected' : ''}" data-hair-era="modern">现代</button><button type="button" disabled title="古代发型下一步实现">古代</button></div>
+  $('panel').innerHTML = `<div class="hair-top-row"><h2>发型</h2><p class="hair-intro">同一标签组内多选为“或”，不同标签组之间为“且”。标签数量按当前筛选条件实时统计，灰色标签表示当前条件下无匹配。显示 ${visible.length} / ${styles.length} 款。</p><a class="hair-studio-link" href="hair-studio.html" target="_blank" rel="noopener">制作发型</a></div>
+    <div class="hair-era-tabs"><button type="button" class="${state.hairEra === 'modern' ? 'selected' : ''}" data-hair-era="modern">现代</button><button type="button" class="${state.hairEra === 'ancient' ? 'selected' : ''}" data-hair-era="ancient">古代</button></div>
+    ${colorHtml}
     <div class="hair-toolbar">
-      <input id="hairSearch" type="search" placeholder="搜索发型名、标签或提示词" value="${esc(filters.search || '')}">
+      <input id="hairSearch" type="search" placeholder="搜索发型名、别名、标签或提示词" value="${esc(filters.search || '')}">
       <div class="hair-length-tabs">${lengths}</div>
       <div class="hair-gender-tabs">${genders}</div>
       <button type="button" data-hair-reset>清空筛选</button>
@@ -1000,6 +1380,58 @@ function renderHair() {
     <div class="hair-filters">${filterHtml}</div>
     ${detail}
     <div class="hair-grid">${cards || '<p class="panel-intro">没有符合条件的发型。</p>'}</div>`;
+}
+function renderAncientHair() {
+  const filters = state.ancientFilters || {search: ''};
+  const styles = ancientHairStyles();
+  const selected = selectedAncientHair();
+  const visible = ancientHairFilteredStyles();
+  const activeColor = selectedHairColor();
+  const colorHtml = `<section class="hair-color-section">
+      <div class="hair-color-head"><h3>头发颜色</h3><span class="hair-color-current"><i class="hair-color-dot" style="background:${esc(activeColor?.swatch || '#888888')}"></i>${esc(activeColor ? activeColor.name_zh : '未选择')}</span></div>
+      <p class="hair-color-hint">发色独立于发型；古代发髻默认自然深棕，最终提示词按所选发色、发髻名称与描述拼接。</p>
+      ${hairColorGroups().map(group => `<div class="hair-color-group"><span class="hair-color-group-title">${esc(group.name_zh)}</span><div class="hair-color-chips">${hairColors().filter(color => color.group === group.id).map(color => `<button type="button" class="hair-color-chip ${activeColor && color.id === activeColor.id ? 'selected' : ''}" data-hair-color="${esc(color.id)}" title="${esc(color.name_en || color.name_zh)}"><i style="background:${esc(color.swatch || '#888888')}"></i>${esc(color.name_zh)}</button>`).join('')}</div></div>`).join('')}
+    </section>`;
+  const cards = visible.map(style => {
+    const aliases = style.aliases || [];
+    const aliasHtml = aliases.length ? `<span class="hair-alias">${esc(aliases.join('、'))}</span>` : '';
+    return `<button type="button" class="card hair-card ${String(state.hairAncientStyle) === String(style.id) ? 'selected' : ''}" data-hair-style="${esc(style.id)}" title="${esc(style.name_en || style.name_zh)}">
+      <img src="../${esc(style.preview)}" alt="${esc(style.name_zh)}三视图预览" loading="lazy">
+      <span class="hair-info"><strong class="hair-card-title">${esc(style.name_zh)}${aliasHtml}</strong><small>${esc(style.era)} · ${esc(style.structure)}</small></span>
+    </button>`;
+  }).join('');
+  const currentPrompt = selected ? hairDescriptionText(state.language) : '';
+  const selectedAliases = selected?.aliases || [];
+  const selectedAliasHtml = selectedAliases.length ? `<span class="hair-alias">${esc(selectedAliases.join('、'))}</span>` : '';
+  const detail = selected ? `
+    <section class="card hair-detail">
+      <div class="hair-detail-head">
+        <div>
+          <div class="hair-detail-title-row"><h3>${esc(selected.name_zh)}</h3>${selectedAliasHtml}<button type="button" class="hair-detail-cancel" data-hair-style="${esc(selected.id)}">取消选择</button></div>
+          <small>${esc(selected.name_en || '')}</small>
+        </div>
+        <div class="hair-detail-meta"><span class="hair-pill hair-color-pill"><i class="hair-color-dot" style="background:${esc(activeColor?.swatch || '#888888')}"></i>${esc(activeColor ? activeColor.name_zh : '未选发色')}</span><span class="hair-pill">${esc(selected.era)}</span><span class="hair-pill">${esc(selected.structure)}</span></div>
+      </div>
+      <div class="hair-detail-tags"><span class="hair-pill">${esc(selected.gender === 'male' ? '男' : selected.gender === 'any' ? '中性' : '女')}</span>${(selected.aliases || []).map(alias => `<span class="hair-pill">${esc(alias)}</span>`).join('')}</div>
+      <div class="hair-detail-body">
+        <img class="hair-detail-preview" src="../${esc(selected.preview)}" alt="${esc(selected.name_zh)}三视图预览" data-hair-preview-open="1" title="点击查看原图">
+        <div class="hair-detail-text">
+          <div class="hair-prompt-head"><label for="hairPrompt">${state.language === 'zh' ? '描述提示词' : 'Prompt'}</label><button type="button" data-copy-hair="current">${state.language === 'zh' ? '复制提示词' : 'Copy prompt'}</button></div>
+          <textarea id="hairPrompt" rows="5" readonly>${esc(currentPrompt || '')}</textarea>
+        </div>
+      </div>
+    </section>` : '';
+  const ancientGenders = [['all', '全部'], ['female', '女'], ['male', '男']].map(([id, label]) => `<button type="button" class="${(filters.gender || 'all') === id ? 'selected' : ''}" data-ancient-gender="${id}">${label}</button>`).join('');
+  $('panel').innerHTML = `<div class="hair-top-row"><h2>发型</h2><p class="hair-intro">古代发髻 · 提示词自动带入发髻名称。显示 ${visible.length} / ${styles.length} 款。</p></div>
+    <div class="hair-era-tabs"><button type="button" class="${state.hairEra === 'modern' ? 'selected' : ''}" data-hair-era="modern">现代</button><button type="button" class="${state.hairEra === 'ancient' ? 'selected' : ''}" data-hair-era="ancient">古代</button></div>
+    ${colorHtml}
+    <div class="hair-toolbar">
+      <input id="ancientHairSearch" type="search" placeholder="搜索发髻名称、别名、朝代或结构" value="${esc(filters.search || '')}">
+      <div class="hair-gender-tabs">${ancientGenders}</div>
+      <button type="button" data-ancient-hair-reset>清空搜索</button>
+    </div>
+    ${detail}
+    <div class="hair-grid">${cards || '<p class="panel-intro">没有符合条件的古代发髻。</p>'}</div>`;
 }
 function isFantasySkinTone(valueId) {
   const tone = option('skin_tone', valueId);
@@ -1041,32 +1473,170 @@ function renderPanel() {
   else if (state.block === 'HAIR') renderHair();
   else if (state.block === 'SKIN') renderSkin();
   else if (state.block === 'BODY') renderBody();
+  else if (state.block === 'POSE') renderPose();
   else renderSettings();
 }
+function renderPose() {
+  const filters = state.poseFilters || {search: '', group: 'all', category: 'all'};
+  const groups = poseGroups();
+  const poses = poseStyles();
+  const selected = selectedPose();
+  const visible = poseFilteredStyles();
+  const display = state.poseDisplay === 'depth' ? 'depth' : 'line';
+  const groupTabs = [{id: 'all', name_zh: '全部'}, ...groups].map(g => `<button type="button" class="${(filters.group || 'all') === g.id ? 'selected' : ''}" data-pose-group="${esc(g.id)}">${esc(g.name_zh)}</button>`).join('');
+  const categoryOptions = ['all', ...(POSE.categories || [])].map(c => `<option value="${esc(c)}" ${(filters.category || 'all') === c ? 'selected' : ''}>${c === 'all' ? '全部分类' : esc(c)}</option>`).join('');
+  const displayTabs = `<button type="button" class="${display === 'line' ? 'selected' : ''}" data-pose-display="line">线稿</button><button type="button" class="${display === 'depth' ? 'selected' : ''}" data-pose-display="depth">深度</button>`;
+  const cards = visible.map(pose => {
+    const angleKeys = Object.keys(pose.angles || {});
+    const a = pose.default_angle && pose.angles[pose.default_angle] ? pose.default_angle : angleKeys[0];
+    const img = poseImagePath(pose, a, display, false);
+    const g = groups.find(x => x.id === pose.group);
+    const active = selected && String(selected.id) === String(pose.id);
+    return `<button type="button" class="card hair-card pose-card ${active ? 'selected' : ''}" data-pose-id="${esc(pose.id)}" title="${esc(pose.name_en || pose.name_zh)}">
+      <img src="../${esc(img)}" alt="${esc(pose.name_zh)}姿势预览" loading="lazy">
+      <span class="hair-info"><strong class="hair-card-title">${esc(pose.name_zh)}</strong><small>${esc((g ? g.name_zh : '') + ' · ' + (pose.category || ''))}</small></span>
+    </button>`;
+  }).join('');
+  let detail = '';
+  if (selected) {
+    const angleKeys = Object.keys(selected.angles || {});
+    const currentAngle = selected.angles && selected.angles[state.poseAngle] ? state.poseAngle : (selected.default_angle || angleKeys[0]);
+    const g = groups.find(x => x.id === selected.group);
+    const angleButtons = angleKeys.map(aid => {
+      const spec = poseAngleSpec(aid);
+      return `<button type="button" class="${state.poseAngle === aid ? 'selected' : ''}" data-pose-angle="${esc(aid)}">${esc(spec ? spec.name_zh : aid)}</button>`;
+    }).join('');
+    const preview = poseImagePath(selected, currentAngle, display, true);
+    const promptText = posePromptText(state.language);
+    const angleText = (() => {
+      const spec = poseAngleSpec(currentAngle);
+      const a = D.presentation_spec.angles.find(x => x.id === state.angle);
+      const h = D.presentation_spec.heights.find(x => x.id === state.cameraHeight);
+      const r = D.presentation_spec.shot_ranges.find(x => x.id === state.shotRange);
+      return `${spec ? spec.name_zh : currentAngle} → ${r ? r.name_zh : state.shotRange} / ${a ? a.name_zh : state.angle} / ${h ? h.name_zh : state.cameraHeight}`;
+    })();
+    detail = `<section class="card hair-detail">
+      <div class="hair-detail-head">
+        <div>
+          <div class="hair-detail-title-row"><h3>${esc(selected.name_zh)}</h3><button type="button" class="hair-detail-cancel" data-pose-id="${esc(selected.id)}">取消选择</button></div>
+          <small>${esc(selected.name_en || '')}</small>
+        </div>
+        <div class="hair-detail-meta"><span class="hair-pill">${esc(g ? g.name_zh : selected.group)}</span><span class="hair-pill">${esc(selected.category || '')}</span><span class="hair-pill">已同步拍摄：${esc(angleText)}</span></div>
+      </div>
+      <div class="hair-detail-tags"><div class="hair-gender-tabs">${angleButtons}</div><div class="hair-gender-tabs">${displayTabs}</div></div>
+      <div class="hair-detail-body pose-detail-body">
+        <img class="hair-detail-preview" src="../${esc(preview)}" alt="${esc(selected.name_zh)}${display === 'depth' ? '深度图' : '线稿图'}" data-pose-preview-open="1" title="点击查看原图">
+        <div class="hair-detail-text">
+          <div class="hair-prompt-head"><label for="posePrompt">${state.language === 'zh' ? '姿势提示词' : 'Pose prompt'}</label><button type="button" data-copy-pose="current">${state.language === 'zh' ? '复制提示词' : 'Copy prompt'}</button></div>
+          <textarea id="posePrompt" rows="5" readonly>${esc(promptText || '')}</textarea>
+        </div>
+      </div>
+    </section>`;
+  }
+  $('panel').innerHTML = `<div class="hair-top-row"><h2>姿势</h2><p class="hair-intro">选择姿势后会把姿势描述写入提示词；选择标注角度会同步更新画面拍摄角度与机位。显示 ${visible.length} / ${poses.length} 款。</p></div>
+    <div class="hair-toolbar">
+      <input id="poseSearch" type="search" placeholder="搜索姿势名称、分类或标签" value="${esc(filters.search || '')}">
+      <select id="poseCategory">${categoryOptions}</select>
+      <div class="hair-gender-tabs">${displayTabs}</div>
+      <button type="button" data-pose-reset>清空筛选</button>
+    </div>
+    <div class="hair-toolbar"><div class="hair-gender-tabs">${groupTabs}</div></div>
+    ${detail}
+    <div class="hair-grid">${cards || '<p class="panel-intro">没有符合条件的姿势。</p>'}</div>`;
+}
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(reader.error || new Error('读取图片失败'));
+    reader.readAsDataURL(file);
+  });
+}
+function imageDimensions(src) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve({width: image.naturalWidth, height: image.naturalHeight});
+    image.onerror = () => reject(new Error('图片格式无法读取'));
+    image.src = src;
+  });
+}
+async function handleBackgroundFile(file) {
+  if (!file) return;
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) { toast('背景图仅支持 JPEG、PNG、WebP'); return; }
+  if (file.size > 15 * 1024 * 1024) { toast('背景图不能超过 15 MB'); return; }
+  try {
+    const dataUrl = await readFileAsDataUrl(file);
+    const dimensions = await imageDimensions(dataUrl);
+    if (state.backgroundImageMeta?.id) await BackgroundStore.remove(state.backgroundImageMeta.id);
+    const id = `bg_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    await BackgroundStore.put(id, dataUrl);
+    backgroundImageData = dataUrl;
+    state.backgroundImageMeta = {id, name: file.name, size: file.size, type: file.type, ...dimensions};
+    state.backgroundType = 'image';
+    render();
+  } catch (error) { toast(error.message || '背景图读取失败'); }
+}
+async function restoreBackgroundImage() {
+  if (state.backgroundType !== 'image' || !state.backgroundImageMeta?.id) return;
+  backgroundImageData = await BackgroundStore.get(state.backgroundImageMeta.id);
+  if (!backgroundImageData) {
+    state.backgroundType = 'color';
+    state.backgroundImageMeta = null;
+  }
+  if (state.block === 'PRESENTATION') render();
+}
+async function removeBackgroundImage() {
+  if (state.backgroundImageMeta?.id) await BackgroundStore.remove(state.backgroundImageMeta.id);
+  backgroundImageData = '';
+  state.backgroundImageMeta = null;
+  state.backgroundType = 'color';
+  render();
+}
+function settingsPromptBlock(id, title) {
+  return `<section class="settings-prompt card"><div class="hair-prompt-head"><label for="${id}">${title}</label><button type="button" data-copy-settings="${id}">复制提示词</button></div><textarea id="${id}" rows="4" readonly></textarea></section>`;
+}
 function renderSettings() {
-  const groups = [
-    ['shot_ranges', '景别', 'shotRange', state.shotRange],
-    ['angles', '角度', 'angle', state.angle],
+  const groups = [];
+  if (!isMultiLayout()) {
+    groups.push(['shot_ranges', '景别', 'shotRange', state.shotRange], ['angles', '角度', 'angle', state.angle]);
+  }
+  groups.push(
     ['lenses', '镜头', 'lens', state.lens],
+    ['projections', '投影', 'projection', state.projection],
     ['depths', '景深', 'depth', state.depth],
     ['focuses', '对焦', 'focus', state.focus],
     ['heights', '机位', 'cameraHeight', state.cameraHeight],
     ['compositions', '构图', 'composition', state.composition],
     ['aspect_ratios', '画幅', 'aspectRatio', state.aspectRatio],
-  ];
-  $('panel').innerHTML = `<h2>画面设置</h2><p class="panel-intro">拍摄、照明和布局独立配置，角色身份不被修改。界面只预览当前选中的面板。</p>
-    <h3>拍摄</h3><div class="grid">${groups.map(([field, label, key, selected]) => `<div class="card field"><label>${label}</label><select id="${key}">${D.presentation_spec[field].map(v => `<option value="${v.id}" ${selected === v.id ? 'selected' : ''}>${v.name_zh}</option>`).join('')}</select></div>`).join('')}</div>
+    ['visual_styles', '画面风格', 'visualStyle', state.visualStyle],
+  );
+  const selectCard = ([field, label, key, selected]) => `<div class="card field"><label>${label}</label><select id="${key}">${D.presentation_spec[field].map(v => `<option value="${v.id}" ${selected === v.id ? 'selected' : ''}>${v.name_zh}</option>`).join('')}</select></div>`;
+  const colors = D.presentation_spec.background_colors.map(color => `<button type="button" class="background-color-chip ${state.backgroundColor === color.hex ? 'selected' : ''}" data-background-color="${color.hex}" title="${color.name_zh} ${color.hex}"><i style="background:${color.hex}"></i>${color.name_zh}</button>`).join('');
+  const meta = state.backgroundImageMeta;
+  const imagePreview = state.backgroundType === 'image' && meta ? `<div class="background-image-preview"><img src="${esc(backgroundImageData)}" alt="背景参考图"><div><strong>${esc(meta.name || '背景参考图')}</strong><small>${esc(meta.width || '?')}×${esc(meta.height || '?')} · ${esc(((meta.size || 0) / 1024 / 1024).toFixed(2))} MB</small><button type="button" data-background-remove>移除背景图</button></div></div>` : '';
+  const panelList = isMultiLayout() ? `<div class="card layout-panel-list"><span class="field-label">面板顺序 · 共 ${currentLayoutVariant().panels.length} 格</span><ol>${currentLayoutVariant().panels.map(panel => `<li>${esc(viewSpec(panel.view_id).name_zh)}</li>`).join('')}</ol></div>` : `<div class="card field"><label>单幅视角</label><select id="selectedPanel">${singleViewIds().map(id => `<option value="${id}" ${state.selectedPanel === id ? 'selected' : ''}>${viewSpec(id).name_zh}</option>`).join('')}</select></div>`;
+  $('panel').innerHTML = `<h2>画面设置</h2><p class="panel-intro">拍摄、照明和布局分别预览；最终提示词会合并全部角色设定与当前画面配置。</p>
+    <h3>拍摄</h3><div class="grid">${groups.map(selectCard).join('')}</div>
+    ${isMultiLayout() ? '<p class="settings-note">多视图的景别与角度由布局逐面板定义；镜头、投影、景深、对焦和机位作为全卡共享设置。</p>' : ''}
+    <div class="card background-field"><span class="field-label">背景</span><div class="background-type-row"><select id="backgroundType"><option value="color" ${state.backgroundType === 'color' ? 'selected' : ''}>纯色背景</option><option value="image" ${state.backgroundType === 'image' ? 'selected' : ''}>图像背景</option></select><input id="backgroundColorPicker" type="color" value="${state.backgroundColor}" title="自定义背景颜色"><input id="backgroundColor" type="text" value="${state.backgroundColor}" maxlength="7" aria-label="背景色 HEX"></div><div class="background-color-chips">${colors}</div><input id="backgroundImageFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="settings-note">图片仅作为背景参考；JPEG、PNG、WebP，最大 15 MB。</div>${imagePreview}</div>
+    ${settingsPromptBlock('visualStylePromptPreview', '风格提示词')}
+    ${settingsPromptBlock('cameraPromptPreview', '拍摄提示词')}
     <h3>照明</h3><div class="grid">
-      <div class="card field"><label>布光</label><select id="lightPattern">${D.presentation_spec.light_patterns.map(v => `<option value="${v.id}" ${state.lightPattern === v.id ? 'selected' : ''}>${v.name_zh}</option>`).join('')}</select></div>
+      <div class="card field"><label>布光</label><select id="lightPattern">${allowedLightPatterns().map(v => `<option value="${v.id}" ${state.lightPattern === v.id ? 'selected' : ''}>${v.name_zh}</option>`).join('')}</select></div>
       <div class="card field"><label>色温</label><select id="temperature">${D.presentation_spec.temperatures.map(v => `<option value="${v.id}" ${state.temperature === v.id ? 'selected' : ''}>${v.name_zh}</option>`).join('')}</select></div>
     </div>
+    ${lightingNotice ? `<p class="settings-note">${esc(lightingNotice)}</p>` : ''}
+    ${settingsPromptBlock('lightingPromptPreview', '照明提示词')}
     <h3>布局</h3><div class="grid">
-      <div class="card field"><label>角色卡布局</label><select id="layout">${D.presentation_spec.layouts.map(v => `<option value="${v.id}" ${state.layout === v.id ? 'selected' : ''}>${v.name_zh}</option>`).join('')}</select></div>
-      <div class="card field"><label>当前预览面板</label><select id="selectedPanel">${currentLayout().view_ids.map(id => `<option value="${id}" ${state.selectedPanel === id ? 'selected' : ''}>${viewSpec(id).name_zh}</option>`).join('')}</select></div>
-    </div>`;
-}
-function currentLayout() {
-  return D.presentation_spec.layouts.find(v => v.id === state.layout) || D.presentation_spec.layouts[0];
+      <div class="card field"><label>角色卡布局</label><select id="layout">${D.presentation_spec.layouts.map(v => `<option value="${v.id}" ${state.layout === v.id ? 'selected' : ''} ${layoutCompatibleForPose(v) ? '' : 'disabled'}>${v.name_zh}${layoutCompatibleForPose(v) ? '' : '（上半身姿势不适用）'}</option>`).join('')}</select></div>
+      <div class="card field"><label>角色卡用途</label><select id="cardPurpose">${D.presentation_spec.card_purposes.map(v => `<option value="${v.id}" ${state.cardPurpose === v.id ? 'selected' : ''}>${v.name_zh}</option>`).join('')}</select></div>
+      ${panelList}
+    </div><button type="button" data-layout-ratio>恢复推荐画幅 ${currentLayout().default_aspect_ratio}</button>
+    ${settingsPromptBlock('layoutPromptPreview', '布局提示词')}`;
+  $('visualStylePromptPreview').value = compileVisualStylePrompt();
+  $('cameraPromptPreview').value = compileCameraPreview();
+  $('lightingPromptPreview').value = compileLightingPrompt();
+  $('layoutPromptPreview').value = compileLayoutPrompt();
 }
 function stripSentence(value) {
   return String(value || '').trim().replace(/[。！？!.\s]+$/g, '');
@@ -1185,9 +1755,14 @@ function renderNose(specs, lang) {
   return (clauses.length ? [sentence(`${personPossessive(lang)}的${clauses.join('，')}`, lang)] : []).concat(customSentences(specs, lang));
 }
 function renderHairSemantic(specs, lang) {
-  const style = selectedModernHair();
-  if (!style) return [];
-  return [sentence(lang === 'zh' ? style.prompt_zh : style.prompt_en, lang)];
+  const style = selectedHairStyle();
+  const color = selectedHairColor();
+  if (!style) {
+    if (!color) return [];
+    if (lang === 'zh') return [sentence(`${personPossessive(lang)}的头发呈${color.prompt_zh}`, lang)];
+    return [sentence(`${personSubject(lang)} has ${color.prompt_en} hair`, lang)];
+  }
+  return [sentence(hairDescriptionText(lang), lang)];
 }
 function renderIntimateSemantic(specs, lang) {
   const normal = specs.filter(spec => !spec.custom);
@@ -1618,15 +2193,49 @@ function compileAlignments(mode, lang) {
 }
 function presentationText(lang) {
   const value = state.presentation === 'nude' ? 'nude' : 'underwear';
-  return lang === 'zh' ? D.presentation[value + '_zh'] : D.presentation[value];
+  let text = lang === 'zh' ? D.presentation[value + '_zh'] : D.presentation[value];
+  if (selectedPose() || ['head', 'expression'].includes(promptContentProfile())) {
+    if (lang === 'zh') text = text.replace('自然站姿，双臂自然下垂，肘部与手腕放松，掌心朝向大腿，手指自然微屈并朝向地面，', '');
+    else text = text.replace('neutral standing pose with both arms hanging naturally at the sides, relaxed elbows and wrists, palms facing the thighs, fingers naturally slightly curled and pointing downward, ', '');
+  }
+  if (state.layout === 'expression_six') {
+    if (lang === 'zh') text = text.replace('中性表情，', '');
+    else text = text.replace('neutral expression, ', '');
+  }
+  if (state.presentation === 'nude' && ['head', 'expression'].includes(promptContentProfile())) {
+    return lang === 'zh' ? '肩颈与胸部自然裸露' : 'bare shoulders and upper chest';
+  }
+  return text;
 }
-function compileNatural(mode, lang) {
+function poseAllowedForMode(mode) {
+  return !['head', 'quarter_head', 'profile_head'].includes(mode);
+}
+function poseText(lang) {
+  const pose = selectedPose();
+  if (!pose || ['expression_six', 'head_five'].includes(state.layout) || ['head', 'expression'].includes(promptContentProfile())) return '';
+  return posePromptText(lang);
+}
+function compileNatural(mode, lang, profile = 'full') {
   const sentences = compileNaturalLead(mode, lang);
   sentences.push(...compileAlignments(mode, lang));
   const groups = Object.entries(D.semantics.groups).sort((a, b) => a[1].order - b[1].order);
   groups.forEach(([groupId]) => {
-    if (groupId === 'skin') sentences.push(sentence(presentationText(lang), lang));
-    sentences.push(...renderSemanticGroup(groupId, groupSpecs(groupId, mode, lang), lang, mode));
+    if (groupId === 'skin') {
+      sentences.push(sentence(presentationText(lang), lang));
+      if (['head', 'expression'].includes(profile)) sentences.push(compactSkinText(lang));
+      else sentences.push(...renderSemanticGroup(groupId, groupSpecs(groupId, mode, lang), lang, mode));
+    } else if (groupId === 'body') {
+      if (['head', 'expression'].includes(profile)) return;
+      if (profile === 'compact') sentences.push(compactBodyText(lang));
+      else sentences.push(...renderSemanticGroup(groupId, groupSpecs(groupId, mode, lang), lang, mode));
+      if (poseAllowedForMode(mode)) {
+        const poseSentence = poseText(lang);
+        if (poseSentence) sentences.push(sentence(poseSentence, lang));
+      }
+    } else {
+      if (groupId === 'intimate' && ['head', 'expression'].includes(profile)) return;
+      sentences.push(...renderSemanticGroup(groupId, groupSpecs(groupId, mode, lang), lang, mode));
+    }
   });
   if (['full', 'head', 'quarter', 'quarter_head'].includes(mode) && state.faceIndex !== '' && state.faceIndex != null) {
     sentences.push(sentence(lang === 'zh' ? `面部形态指数约为${state.faceIndex}` : `a morphological facial index of approximately ${state.faceIndex}`, lang));
@@ -1637,7 +2246,7 @@ function compileNatural(mode, lang) {
   });
   return [...new Set(sentences.filter(Boolean))].join(lang === 'zh' ? '' : ' ');
 }
-function compileTags(mode, lang) {
+function compileTags(mode, lang, profile = 'full') {
   const parts = [];
   if (state.age !== '' && state.age != null) parts.push(ageIdentity(lang));
   const ethnicity = D.ethnicities.find(item => item.id === state.ethnicity);
@@ -1665,10 +2274,20 @@ function compileTags(mode, lang) {
   if (combinedIris) suppressed.add('iris_depth');
   let presentationAdded = false;
   D.axes.forEach(axis => {
+    if (['head', 'expression'].includes(profile) && axis.block === 'SKIN') {
+      if (!presentationAdded) {
+        parts.push(stripSentence(presentationText(lang)));
+        parts.push(stripSentence(compactSkinText(lang)));
+        presentationAdded = true;
+      }
+      return;
+    }
     if (!presentationAdded && axis.block === 'SKIN') {
       parts.push(stripSentence(presentationText(lang)));
       presentationAdded = true;
     }
+    if (['head', 'expression'].includes(profile) && (axis.block === 'BODY' || axis.nude_only)) return;
+    if (profile === 'compact' && axis.block === 'BODY') return;
     if (!axisAllowed(axis, mode) || suppressed.has(axis.id)) return;
     if (axis.id === 'iris_color') {
       if (hcSpecial) { parts.push(hcSpecial); return; }
@@ -1685,10 +2304,21 @@ function compileTags(mode, lang) {
   if (['full', 'head', 'quarter', 'quarter_head'].includes(mode) && state.faceIndex !== '' && state.faceIndex != null) {
     parts.push(lang === 'zh' ? `面部形态指数约${state.faceIndex}` : `morphological facial index approximately ${state.faceIndex}`);
   }
-  const modernHair = selectedModernHair();
-  if (modernHair) parts.push(stripSentence(lang === 'zh' ? modernHair.prompt_zh : modernHair.prompt_en));
-  if (!['head', 'quarter_head', 'profile_head'].includes(mode)) {
+  const hairStyle = selectedHairStyle();
+  const hairColor = selectedHairColor();
+  if (hairStyle && state.hairEra === 'ancient') {
+    parts.push(stripSentence(hairDescriptionText(lang)));
+  } else {
+    if (hairColor) parts.push(lang === 'zh' ? `${hairColor.prompt_zh}头发` : `${hairColor.prompt_en} hair`);
+    if (hairStyle) parts.push(stripSentence(lang === 'zh' ? hairStyle.prompt_zh : hairStyle.prompt_en));
+  }
+  if (profile === 'compact') parts.push(stripSentence(compactBodyText(lang)));
+  else if (!['head', 'quarter_head', 'profile_head'].includes(mode)) {
     parts.push(...bodyProportionParts(lang));
+  }
+  if (poseAllowedForMode(mode)) {
+    const poseSentence = poseText(lang);
+    if (poseSentence) parts.push(stripSentence(poseSentence));
   }
   if (!presentationAdded) parts.push(stripSentence(presentationText(lang)));
   return [...new Set(parts.filter(Boolean))].join(lang === 'zh' ? '，' : ', ');
@@ -1743,11 +2373,86 @@ function semanticWarnings() {
       && ['deep_brown', 'ebony'].includes(state.selected.skin_tone)) {
     warnings.push('皮肤提示：深肤色与清晰可见的青色血管可能不够协调');
   }
-  if (state.hairStyle && !selectedModernHair()) warnings.push(`未知发型：${state.hairStyle}`);
+  if (state.hairEra === 'ancient' ? (state.hairAncientStyle && !selectedAncientHair()) : (state.hairStyle && !selectedModernHair())) warnings.push(`未知发型：${state.hairEra === 'ancient' ? state.hairAncientStyle : state.hairStyle}`);
+  if (state.hairColor && !findHairColor(state.hairColor)) warnings.push(`未知发色：${state.hairColor}`);
   return [...new Set(warnings)];
 }
-function compileGlobal(mode = 'full', lang = state.language, outputMode = state.outputMode) {
-  return outputMode === 'tags' ? compileTags(mode, lang) : compileNatural(mode, lang);
+function compileGlobal(mode = 'full', lang = state.language, outputMode = state.outputMode, profile = 'full') {
+  return outputMode === 'tags' ? compileTags(mode, lang, profile) : compileNatural(mode, lang, profile);
+}
+function characterPanelsForRequest() {
+  if (!isMultiLayout()) return [{view_id: state.selectedPanel, reference_role: viewSpec(state.selectedPanel).reference_role || 'single', x: 0, y: 0, w: 1, h: 1}];
+  return currentLayoutVariant().panels.map(panel => ({
+    view_id: panel.view_id, reference_role: viewSpec(panel.view_id).reference_role || '',
+    x: panel.x, y: panel.y, w: panel.w, h: panel.h,
+  }));
+}
+async function generateCharacterCard() {
+  if (characterCardBusy) return;
+  if (state.backgroundType === 'image' && !backgroundImageData) { toast('请先上传背景参考图'); return; }
+  characterCardBusy = true;
+  characterCardResult = null;
+  renderOutput();
+  try {
+    const response = await fetch('/api/character-card/generate', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        prompt: renderCardPrompt(), aspect_ratio: state.aspectRatio,
+        layout_id: state.layout, layout_name: currentLayout().name_zh,
+        panels: characterPanelsForRequest(),
+        background_image: state.backgroundType === 'image' ? backgroundImageData : '',
+      }),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || `生成失败（HTTP ${response.status}）`);
+    characterCardResult = {...data, panels: data.panels.map(panel => ({...panel, crop: {x: panel.x, y: panel.y, w: panel.w, h: panel.h}}))};
+    toast('角色卡已生成');
+  } catch (error) {
+    characterCardResult = {error: error.message || '角色卡生成失败'};
+    toast(characterCardResult.error);
+  } finally {
+    characterCardBusy = false;
+    renderOutput();
+  }
+}
+function renderCharacterCardResult() {
+  if (characterCardBusy) return '<div class="character-card-meta">正在通过一次请求生成完整角色卡，请稍候…</div>';
+  if (!characterCardResult) return '';
+  if (characterCardResult.error) return `<div class="prompt-warnings">${esc(characterCardResult.error)}</div>`;
+  const result = characterCardResult;
+  const image = result.image || {};
+  return `<div class="character-card-preview"><img src="${esc(result.original_url)}" alt="${esc(result.layout_name || '角色卡')}"><div class="character-card-actions"><a class="hair-download" href="${esc(result.original_url)}" download="${esc(result.card_id)}.png">下载整卡</a></div><div class="character-card-meta">${esc(result.layout_name)} · ${esc(result.aspect_ratio)} · ${esc(image.width || '?')}×${esc(image.height || '?')} · ${esc(image.model || '')}</div><div class="character-crop-list">${result.panels.map(panel => `<div class="character-crop-item"><div class="character-crop-head"><strong>${esc(viewSpec(panel.view_id)?.name_zh || panel.view_id)}</strong><small>${esc(panel.reference_role || '')}</small></div><div class="character-crop-region">${['x', 'y', 'w', 'h'].map(key => `<label>${key.toUpperCase()}%<input type="number" min="0" max="100" step="0.1" value="${(panel.crop[key] * 100).toFixed(1)}" data-crop-panel="${esc(panel.view_id)}" data-crop-key="${key}"></label>`).join('')}</div><div class="character-card-actions"><button type="button" data-crop-download="${esc(panel.view_id)}">下载裁切</button><button type="button" data-crop-reset="${esc(panel.view_id)}">重置区域</button></div></div>`).join('')}</div></div>`;
+}
+function resetCharacterCrop(viewId) {
+  const panel = characterCardResult?.panels.find(item => item.view_id === viewId);
+  if (!panel) return;
+  panel.crop = {x: panel.x, y: panel.y, w: panel.w, h: panel.h};
+  renderOutput();
+}
+function downloadBlob(blob, filename) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob); link.download = filename; link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+function downloadCharacterCrop(viewId) {
+  if (!characterCardResult) return;
+  const panel = characterCardResult.panels.find(item => item.view_id === viewId);
+  if (!panel) return;
+  const image = new Image();
+  image.onload = () => {
+    const crop = panel.crop;
+    const sx = Math.max(0, Math.round(crop.x * image.naturalWidth));
+    const sy = Math.max(0, Math.round(crop.y * image.naturalHeight));
+    const width = Math.max(1, Math.min(image.naturalWidth - sx, Math.round(crop.w * image.naturalWidth)));
+    const height = Math.max(1, Math.min(image.naturalHeight - sy, Math.round(crop.h * image.naturalHeight)));
+    const canvas = document.createElement('canvas');
+    canvas.width = width; canvas.height = height;
+    const context = canvas.getContext('2d');
+    context.drawImage(image, sx, sy, width, height, 0, 0, width, height);
+    canvas.toBlob(blob => { if (blob) downloadBlob(blob, `${characterCardResult.card_id}_${viewId}.png`); }, 'image/png');
+  };
+  image.onerror = () => toast('原图读取失败，无法裁切');
+  image.src = characterCardResult.original_url;
 }
 function renderOutput() {
   const full = D.prototypes.filter(p => prototypeStatus(p) === 'full');
@@ -1765,9 +2470,10 @@ function renderOutput() {
   $('globalPrompt').value = compileGlobal('identity');
   const warnings = semanticWarnings();
   $('promptWarnings').textContent = warnings.length ? `编译检查：\n${warnings.join('\n')}` : '';
-  if (!currentLayout().view_ids.includes(state.selectedPanel)) state.selectedPanel = currentLayout().view_ids[0];
-  $('viewPrompts').innerHTML = `<section class="view-card"><label for="view-${state.selectedPanel}">${viewSpec(state.selectedPanel).name_zh}</label><textarea id="view-${state.selectedPanel}" data-view-prompt="${state.selectedPanel}" rows="7" spellcheck="false"></textarea></section>`;
-  $(`view-${state.selectedPanel}`).value = renderViewPrompt(state.selectedPanel);
+  if (!singleViewIds().includes(state.selectedPanel)) state.selectedPanel = 'full_front';
+  const profileLabels = {head: '头肩精简', compact: '单幅精简', expression: '表情精简', full: '完整设定'};
+  $('viewPrompts').innerHTML = `<section class="view-card"><div class="output-head"><label for="view-${state.selectedPanel}">最终角色卡提示词 · ${esc(currentLayout().name_zh)} · ${profileLabels[promptContentProfile()]}</label><button type="button" data-generate-card ${characterCardBusy ? 'disabled' : ''}>${characterCardBusy ? '正在生成…' : '生成角色卡'}</button></div><textarea id="view-${state.selectedPanel}" data-view-prompt="${state.selectedPanel}" rows="7" spellcheck="false"></textarea><div id="characterCardResult">${renderCharacterCardResult()}</div></section>`;
+  $(`view-${state.selectedPanel}`).value = renderCardPrompt();
   save();
 }
 function render() {
@@ -1801,13 +2507,22 @@ function lipImpressionInfo() {
 function configJSON() {
   const viewIds = [...new Set(D.presentation_spec.layouts.flatMap(layout => layout.view_ids))];
   return {
-    project: 'HumanIDAtlas', schema_version: 1,
+    project: 'HumanIDAtlas', schema_version: 2,
     age: state.age, gender: state.gender, ethnicity: state.ethnicity,
     appearance: state.appearance, alignments: state.alignments,
-    selected: state.selected, custom: state.custom, eyePreset: state.eyePreset, eye_preset_status: state.eyePreset ? featurePresetStatus(D.eye_presets.find(p => p.id === state.eyePreset) || {id: '', bindings: {}, identity_bindings: {}}) : 'off', hairStyle: state.hairStyle,
+    selected: state.selected, custom: state.custom, eyePreset: state.eyePreset, eye_preset_status: state.eyePreset ? featurePresetStatus(D.eye_presets.find(p => p.id === state.eyePreset) || {id: '', bindings: {}, identity_bindings: {}}) : 'off', hairStyle: state.hairStyle, hairEra: state.hairEra, hairAncientStyle: state.hairAncientStyle, hairColor: state.hairColor,
+    poseId: state.poseId, poseAngle: state.poseAngle, poseDisplay: state.poseDisplay,
     lip_impression: lipImpressionInfo(),
     headRatio: state.headRatio, legProportion: state.legProportion, proportionMode: state.proportionMode,
     shortStature: state.shortStature, faceIndex: state.faceIndex, presentation: state.presentation,
+    presentation_settings: {
+      shotRange: state.shotRange, angle: state.angle, lens: state.lens, projection: state.projection,
+      depth: state.depth, focus: state.focus, cameraHeight: state.cameraHeight, composition: state.composition,
+      aspectRatio: state.aspectRatio, lightPattern: state.lightPattern, temperature: state.temperature,
+      layout: state.layout, cardPurpose: state.cardPurpose, visualStyle: state.visualStyle, contentProfile: promptContentProfile(),
+      background: {type: state.backgroundType, color: state.backgroundColor, imageMeta: state.backgroundImageMeta, imageData: state.backgroundType === 'image' ? backgroundImageData : ''},
+    },
+    card_prompt: {zh: withLanguage('zh', () => renderCardPrompt('zh')), en: withLanguage('en', () => renderCardPrompt('en'))},
     output_mode: state.outputMode, warnings: semanticWarnings(),
     prototypes: Object.fromEntries(D.prototypes.map(p => [p.id, prototypeStatus(p)])),
     identity_prompts: {
@@ -1833,35 +2548,51 @@ async function copyText(text, message) {
   toast(message);
 }
 
-function openHairImageModal() {
-  const style = selectedModernHair();
+function openImageModal(src, titleText, filename, altText) {
   const modal = $('hairImageModal');
   const img = $('hairImageModalImg');
   const title = $('hairImageModalTitle');
   const download = $('hairImageDownload');
-  if (!style || !modal || !img) return;
-  img.src = `../${style.original}`;
-  img.alt = `${style.name_zh}原始三视图`;
-  if (title) title.textContent = style.name_zh;
+  if (!modal || !img) return;
+  img.src = src;
+  img.alt = altText || titleText || '';
+  if (title) title.textContent = titleText || '';
   if (download) {
-    download.href = `../${style.original}`;
-    download.download = style.original.split('/').pop();
+    download.href = src;
+    download.download = filename || '';
   }
+  modal.dataset.copySrc = src;
   modal.hidden = false;
+}
+function openHairImageModal() {
+  const style = selectedHairStyle();
+  if (!style) return;
+  openImageModal(`../${style.original}`, style.name_zh, style.original.split('/').pop(), `${style.name_zh}原始三视图`);
+}
+function openPoseImageModal() {
+  const pose = selectedPose();
+  if (!pose) return;
+  const angleKeys = Object.keys(pose.angles || {});
+  const currentAngle = pose.angles && pose.angles[state.poseAngle] ? state.poseAngle : (pose.default_angle || angleKeys[0]);
+  const path = poseImagePath(pose, currentAngle, state.poseDisplay, true);
+  if (!path) return;
+  const label = state.poseDisplay === 'depth' ? '深度图' : '线稿图';
+  openImageModal(`../${path}`, `${pose.name_zh} · ${label}`, path.split('/').pop(), `${pose.name_zh}${label}`);
 }
 function closeHairImageModal() {
   const modal = $('hairImageModal');
   if (modal) modal.hidden = true;
 }
 async function copyHairOriginalImage() {
-  const style = selectedModernHair();
-  if (!style) return;
+  const modal = $('hairImageModal');
+  const src = modal && modal.dataset.copySrc ? modal.dataset.copySrc : (selectedHairStyle() ? `../${selectedHairStyle().original}` : '');
+  if (!src) return;
   if (typeof ClipboardItem === 'undefined' || !navigator.clipboard || !navigator.clipboard.write) {
     toast('当前浏览器不支持复制图片');
     return;
   }
   try {
-    const response = await fetch(`../${style.original}`);
+    const response = await fetch(src);
     const blob = await response.blob();
     await navigator.clipboard.write([new ClipboardItem({[blob.type || 'image/png']: blob})]);
     toast('原图已复制');
@@ -1874,6 +2605,17 @@ $('blocks').addEventListener('click', event => {
   if (button) { state.block = button.dataset.block; render(); }
 });
 $('panel').addEventListener('click', event => {
+  const copySettings = event.target.closest('[data-copy-settings]');
+  if (copySettings) { copyText($(copySettings.dataset.copySettings).value, '提示词已复制'); return; }
+  const backgroundColor = event.target.closest('[data-background-color]');
+  if (backgroundColor) { state.backgroundType = 'color'; state.backgroundColor = backgroundColor.dataset.backgroundColor; render(); return; }
+  if (event.target.closest('[data-background-remove]')) { removeBackgroundImage(); return; }
+  if (event.target.closest('[data-layout-ratio]')) { state.aspectRatio = currentLayout().default_aspect_ratio; render(); return; }
+  if (event.target.closest('[data-generate-card]')) { generateCharacterCard(); return; }
+  const cropDownload = event.target.closest('[data-crop-download]');
+  if (cropDownload) { downloadCharacterCrop(cropDownload.dataset.cropDownload); return; }
+  const cropReset = event.target.closest('[data-crop-reset]');
+  if (cropReset) { resetCharacterCrop(cropReset.dataset.cropReset); return; }
   const heterochromiaToggle = event.target.closest('[data-heterochromia-toggle]');
   if (heterochromiaToggle) { toggleHeterochromia(); return; }
   const featurePreset = event.target.closest('[data-feature-preset]');
@@ -1894,21 +2636,41 @@ $('panel').addEventListener('click', event => {
   if (custom) { applyCustom(custom.dataset.applyCustom); return; }
   const hairEra = event.target.closest('[data-hair-era]');
   if (hairEra) { state.hairEra = hairEra.dataset.hairEra; render(); return; }
+  const hairColorButton = event.target.closest('[data-hair-color]');
+  if (hairColorButton) { state.hairColor = hairColorButton.dataset.hairColor; render(); return; }
   const hairGender = event.target.closest('[data-hair-gender]');
   if (hairGender) { state.hairFilters.gender = hairGender.dataset.hairGender; render(); return; }
   const hairTag = event.target.closest('[data-hair-tag]');
   if (hairTag) { toggleHairFilterTag(hairTag.dataset.hairTagGroup, hairTag.dataset.hairTag); return; }
   const hairReset = event.target.closest('[data-hair-reset]');
   if (hairReset) { resetHairFilters(); return; }
+  const poseGroup = event.target.closest('[data-pose-group]');
+  if (poseGroup) { state.poseFilters.group = poseGroup.dataset.poseGroup; render(); return; }
+  const poseDisplay = event.target.closest('[data-pose-display]');
+  if (poseDisplay) { state.poseDisplay = poseDisplay.dataset.poseDisplay === 'depth' ? 'depth' : 'line'; render(); return; }
+  const poseReset = event.target.closest('[data-pose-reset]');
+  if (poseReset) { state.poseFilters = {search: '', group: 'all', category: 'all'}; render(); return; }
+  const poseAngle = event.target.closest('[data-pose-angle]');
+  if (poseAngle) { applyPoseAngle(poseAngle.dataset.poseAngle); render(); return; }
+  const posePreview = event.target.closest('[data-pose-preview-open]');
+  if (posePreview) { openPoseImageModal(); return; }
+  const copyPose = event.target.closest('[data-copy-pose]');
+  if (copyPose) { const text = posePromptText(state.language); if (text) copyText(text, state.language === 'zh' ? '姿势提示词已复制' : 'Pose prompt copied'); return; }
+  const poseStyle = event.target.closest('[data-pose-id]');
+  if (poseStyle) { selectPose(poseStyle.dataset.poseId); return; }
+  const ancientHairReset = event.target.closest('[data-ancient-hair-reset]');
+  if (ancientHairReset) { state.ancientFilters = {search: '', gender: 'all'}; render(); return; }
+  const ancientGender = event.target.closest('[data-ancient-gender]');
+  if (ancientGender) { state.ancientFilters.gender = ancientGender.dataset.ancientGender; render(); return; }
   const hairPreview = event.target.closest('[data-hair-preview-open]');
   if (hairPreview) { openHairImageModal(); return; }
   const hairLength = event.target.closest('[data-hair-length]');
   if (hairLength) { state.hairFilters.length = hairLength.dataset.hairLength; render(); return; }
   const copyHair = event.target.closest('[data-copy-hair]');
   if (copyHair) {
-    const modernHair = selectedModernHair();
-    if (modernHair) {
-      const text = state.language === 'zh' ? modernHair.prompt_zh : modernHair.prompt_en;
+    const hairStyle = selectedHairStyle();
+    if (hairStyle) {
+      const text = hairDescriptionText(state.language);
       copyText(text, state.language === 'zh' ? '提示词已复制' : 'Prompt copied');
     }
     return;
@@ -1919,10 +2681,19 @@ $('panel').addEventListener('click', event => {
   if (presentation) { setPresentation(presentation.dataset.presentation); }
 });
 $('panel').addEventListener('input', event => {
-  if (event.target.id === 'hairSearch') {
-    state.hairFilters.search = event.target.value;
+  if (event.target.id === 'poseSearch') {
+    state.poseFilters.search = event.target.value;
     render();
-    const input = document.getElementById('hairSearch');
+    const input = document.getElementById('poseSearch');
+    if (input) { input.focus(); if (typeof input.setSelectionRange === 'function') input.setSelectionRange(input.value.length, input.value.length); }
+    return;
+  }
+  if (event.target.id === 'hairSearch' || event.target.id === 'ancientHairSearch') {
+    const ancient = event.target.id === 'ancientHairSearch';
+    if (ancient) state.ancientFilters.search = event.target.value;
+    else state.hairFilters.search = event.target.value;
+    render();
+    const input = document.getElementById(event.target.id);
     if (input) {
       input.focus();
       if (typeof input.setSelectionRange === 'function') input.setSelectionRange(input.value.length, input.value.length);
@@ -1933,13 +2704,28 @@ $('panel').addEventListener('change', event => {
   const map = {age: 'age', gender: 'gender', ethnicity: 'ethnicity',
     headRatio: 'headRatio', legProportion: 'legProportion', proportionMode: 'proportionMode', shortStature: 'shortStature',
     faceIndex: 'faceIndex', shotRange: 'shotRange', angle: 'angle',
-    lens: 'lens', depth: 'depth', focus: 'focus', cameraHeight: 'cameraHeight',
+    lens: 'lens', projection: 'projection', depth: 'depth', focus: 'focus', cameraHeight: 'cameraHeight',
     composition: 'composition', aspectRatio: 'aspectRatio', lightPattern: 'lightPattern',
-    temperature: 'temperature', layout: 'layout', selectedPanel: 'selectedPanel'};
+    temperature: 'temperature', layout: 'layout', cardPurpose: 'cardPurpose', selectedPanel: 'selectedPanel', backgroundType: 'backgroundType', visualStyle: 'visualStyle'};
   const id = event.target.id;
   if (id === 'hairSearch') { state.hairFilters.search = event.target.value; render(); return; }
+  if (id === 'poseCategory') { state.poseFilters.category = event.target.value; render(); return; }
+  if (id === 'ancientHairSearch') { state.ancientFilters.search = event.target.value; render(); return; }
+  if (id === 'backgroundImageFile') { handleBackgroundFile(event.target.files && event.target.files[0]); return; }
+  if (id === 'backgroundColorPicker') { state.backgroundType = 'color'; state.backgroundColor = event.target.value.toUpperCase(); render(); return; }
+  if (id === 'backgroundColor') {
+    if (!/^#[0-9a-fA-F]{6}$/.test(event.target.value)) { toast('请输入 6 位 HEX 颜色，例如 #808080'); return; }
+    state.backgroundType = 'color'; state.backgroundColor = event.target.value.toUpperCase(); render(); return;
+  }
   if (map[id]) {
     state[id] = ['age', 'headRatio', 'faceIndex'].includes(id) ? Number(event.target.value) : event.target.value;
+    if (id === 'layout') setLayout(state.layout);
+    if (id === 'visualStyle') setVisualStyle(state.visualStyle);
+    if (id === 'selectedPanel') {
+      const view = viewSpec(state.selectedPanel);
+      state.shotRange = view.shot; state.angle = view.angle; state.cameraHeight = view.camera_height || 'eye';
+    }
+    if (['angle', 'selectedPanel'].includes(id)) ensureCompatibleLighting();
     if (id === 'headRatio' && state.headRatio === 2) state.proportionMode = 'chibi';
     if (id === 'faceIndex' && event.target.value === '') state[id] = '';
     if (id === 'ethnicity') {
@@ -1947,15 +2733,30 @@ $('panel').addEventListener('change', event => {
       render();
       return;
     }
-    if (['layout', 'proportionMode'].includes(id)) render(); else renderOutput();
+    if (['layout', 'proportionMode', 'aspectRatio', 'selectedPanel', 'shotRange', 'angle', 'lens', 'projection', 'depth', 'focus', 'cameraHeight', 'composition', 'lightPattern', 'temperature', 'cardPurpose', 'visualStyle'].includes(id)) render(); else renderOutput();
   }
+});
+$('viewPrompts').addEventListener('click', event => {
+  if (event.target.closest('[data-generate-card]')) { generateCharacterCard(); return; }
+  const download = event.target.closest('[data-crop-download]');
+  if (download) { downloadCharacterCrop(download.dataset.cropDownload); return; }
+  const reset = event.target.closest('[data-crop-reset]');
+  if (reset) { resetCharacterCrop(reset.dataset.cropReset); }
+});
+$('viewPrompts').addEventListener('input', event => {
+  const input = event.target.closest('[data-crop-panel]');
+  if (!input || !characterCardResult) return;
+  const panel = characterCardResult.panels.find(item => item.view_id === input.dataset.cropPanel);
+  if (!panel) return;
+  const value = Number(input.value);
+  if (Number.isFinite(value)) panel.crop[input.dataset.cropKey] = Math.min(1, Math.max(0, value / 100));
 });
 $('copyGlobal').onclick = () => copyText($('globalPrompt').value, '锁定段已复制');
 if ($('hairImageClose')) $('hairImageClose').onclick = closeHairImageModal;
 if ($('hairImageCopy')) $('hairImageCopy').onclick = copyHairOriginalImage;
 if ($('hairImageModal')) $('hairImageModal').onclick = event => { if (event.target && event.target.id === 'hairImageModal') closeHairImageModal(); };
 if (document.addEventListener) document.addEventListener('keydown', event => { if (event.key === 'Escape') closeHairImageModal(); });
-$('copyAll').onclick = () => copyText($(`view-${state.selectedPanel}`).value, '当前面板指令已复制');
+$('copyAll').onclick = () => copyText($(`view-${state.selectedPanel}`).value, '最终提示词已复制');
 $('download').onclick = () => {
   const blob = new Blob([JSON.stringify(configJSON(), null, 2)], {type: 'application/json'});
   const link = document.createElement('a');
@@ -1964,6 +2765,9 @@ $('download').onclick = () => {
 };
 $('clear').onclick = () => {
   if (!confirm('清空全部角色选择？')) return;
+  if (state.backgroundImageMeta?.id) BackgroundStore.remove(state.backgroundImageMeta.id);
+  backgroundImageData = '';
+  characterCardResult = null;
   state = freshState(); render();
 };
 $('outputMode').value = state.outputMode;
@@ -1977,4 +2781,6 @@ $('language').addEventListener('change', event => {
   render();
 });
 
+ensureCompatibleLighting();
 render();
+restoreBackgroundImage();
