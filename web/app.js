@@ -2832,7 +2832,7 @@ function characterDownloadName(result) {
   return result.number ? `${result.group_name || '角色'}_${String(result.number).padStart(3, '0')}` : result.card_id;
 }
 function renderGenerationHistory() {
-  return `<details class="generation-history"><summary>生成记录 <span>${generationHistory.length}</span></summary><div class="generation-history-actions"><button type="button" data-history-refresh>刷新记录</button><button type="button" data-open-card-root>打开图片目录</button></div>${generationHistory.length ? `<div class="generation-history-grid">${generationHistory.map(record => `<article class="generation-history-item ${characterCardResult?.card_id === record.card_id ? 'selected' : ''}"><button class="generation-history-preview" type="button" data-history-select="${esc(record.card_id)}" title="查看 ${esc(record.group_name)} ${esc(record.number || '')}"><img src="${esc(record.original_url)}" alt="${esc(record.layout_name || '角色卡')}" loading="lazy"><span>${esc(record.group_name || '未分组')} · ${record.number ? String(record.number).padStart(3, '0') : '旧版'}</span></button><small>${esc(record.layout_name || '')} · ${esc((record.created_at || '').replace('T', ' '))}</small><div><button type="button" data-history-open="${esc(record.card_id)}">打开目录</button><button class="danger" type="button" data-history-delete="${esc(record.card_id)}">删除</button></div></article>`).join('')}</div>` : '<p class="character-card-meta">暂无生成记录。</p>'}</details>`;
+  return `<details class="generation-history"><summary>生成记录 <span>${generationHistory.length}</span></summary><div class="generation-history-actions"><button type="button" data-history-refresh>刷新记录</button><button type="button" data-open-card-root>打开图片目录</button></div>${generationHistory.length ? `<div class="generation-history-grid">${generationHistory.map(record => `<article class="generation-history-item ${characterCardResult?.card_id === record.card_id ? 'selected' : ''}"><button class="generation-history-preview" type="button" data-history-select="${esc(record.card_id)}" title="查看 ${esc(record.group_name)} ${esc(record.number || '')}"><img src="${esc(record.original_url)}" alt="${esc(record.layout_name || '角色卡')}" loading="lazy"><span>${esc(record.group_name || '未分组')} · ${record.number ? String(record.number).padStart(3, '0') : '旧版'}</span></button><small>${esc(record.layout_name || '')} · ${esc((record.created_at || '').replace('T', ' '))}</small><div><button type="button" data-history-reuse="${esc(record.card_id)}">复用设置</button><button type="button" data-history-open="${esc(record.card_id)}">目录</button><button class="danger" type="button" data-history-delete="${esc(record.card_id)}">删除</button></div></article>`).join('')}</div>` : '<p class="character-card-meta">暂无生成记录。</p>'}</details>`;
 }
 async function loadGenerationHistory() {
   if (typeof fetch !== 'function') return;
@@ -2860,6 +2860,62 @@ function selectGenerationRecord(cardId) {
   renderOutput();
   const panel = $('panel');
   if (panel && typeof panel.scrollTo === 'function') panel.scrollTo({top: 0, behavior: 'smooth'});
+}
+function restoreCharacterSnapshot(snapshot) {
+  if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) return false;
+  const defaults = freshState();
+  const allowed = Object.fromEntries(Object.entries(snapshot).filter(([key]) => Object.prototype.hasOwnProperty.call(defaults, key)));
+  state = Object.assign(defaults, allowed);
+  state.appearance = Object.assign(freshState().appearance, state.appearance || {});
+  state.appearance.secondaryStyles = Array.isArray(state.appearance.secondaryStyles) ? state.appearance.secondaryStyles : [];
+  state.alignments = Array.isArray(state.alignments) ? state.alignments : [];
+  state.selected = state.selected && typeof state.selected === 'object' ? state.selected : {};
+  state.custom = state.custom && typeof state.custom === 'object' ? state.custom : {};
+  state.wardrobe = Object.assign(freshState().wardrobe, state.wardrobe || {});
+  state.wardrobe.details = state.wardrobe.details && typeof state.wardrobe.details === 'object' ? state.wardrobe.details : {};
+  state.wardrobe.surface = state.wardrobe.surface && typeof state.wardrobe.surface === 'object' ? state.wardrobe.surface : {};
+  state.wardrobe.custom = Object.assign({zh: '', en: ''}, state.wardrobe.custom || {});
+  state.wardrobe.accessories = Array.isArray(state.wardrobe.accessories) ? state.wardrobe.accessories : [];
+  state.promptPrefixes = Object.assign(freshState().promptPrefixes, state.promptPrefixes || {});
+  if (!D.presentation_spec.layouts.some(layout => layout.id === state.layout)) state.layout = 'single';
+  if (!D.presentation_spec.aspect_ratios.some(item => item.id === state.aspectRatio)) state.aspectRatio = currentLayout().default_aspect_ratio;
+  if (!D.presentation_spec.visual_styles.some(style => style.id === state.visualStyle)) state.visualStyle = 'realistic';
+  return true;
+}
+async function reuseGenerationRecord(cardId) {
+  try {
+    const response = await fetch(`/api/character-card/detail?card_id=${encodeURIComponent(cardId)}`, {cache: 'no-store'});
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || '记录设置读取失败');
+    const record = data.record;
+    const hasSnapshot = restoreCharacterSnapshot(record.character_state);
+    if (!hasSnapshot) {
+      if (D.presentation_spec.layouts.some(layout => layout.id === record.layout_id)) state.layout = record.layout_id;
+      if (D.presentation_spec.aspect_ratios.some(item => item.id === record.aspect_ratio)) state.aspectRatio = record.aspect_ratio;
+    }
+    state.block = 'RENDER';
+    backgroundImageData = '';
+    characterCardResult = normalizeCharacterCard(record);
+    cropEditorOpen = false;
+    cropGuidesVisible = false;
+    activeCropViewId = '';
+    await loadGenerationProviders();
+    let providerMissing = false;
+    if (record.provider_id) {
+      if (generationProviders.some(provider => provider.id === record.provider_id)) generationSettings.provider = record.provider_id;
+      else providerMissing = generationProviders.length > 0;
+    }
+    if (record.image?.tier) generationSettings.tier = record.image.tier;
+    ensureCompatibleLighting();
+    await restoreBackgroundImage();
+    render();
+    loadGenerationStatus();
+    let message = hasSnapshot ? '已复用该记录的全部角色与画面设置' : '旧记录未保存人物快照，已复用布局、画幅与渲染档位';
+    if (providerMissing) message += '；原 API 配置不存在，沿用当前配置';
+    toast(message);
+  } catch (error) {
+    toast(error.message || '复用设置失败');
+  }
 }
 async function deleteGenerationRecord(cardId) {
   const record = generationHistory.find(item => item.card_id === cardId) || characterCardResult;
@@ -2961,6 +3017,7 @@ async function generateCharacterCard() {
       body: JSON.stringify({
         prompt: renderCardPrompt(), aspect_ratio: state.aspectRatio,
         character_group: characterGroupName(),
+        character_state: state,
         layout_id: state.layout, layout_name: currentLayout().name_zh,
         panels: characterPanelsForRequest(),
         provider_id: generationSettings.provider,
@@ -3297,6 +3354,8 @@ $('panel').addEventListener('click', event => {
   if (event.target.closest('[data-history-refresh]')) { loadGenerationHistory(); return; }
   const historySelect = event.target.closest('[data-history-select]');
   if (historySelect) { selectGenerationRecord(historySelect.dataset.historySelect); return; }
+  const historyReuse = event.target.closest('[data-history-reuse]');
+  if (historyReuse) { reuseGenerationRecord(historyReuse.dataset.historyReuse); return; }
   const historyOpen = event.target.closest('[data-history-open]');
   if (historyOpen) { openCharacterCardFolder(historyOpen.dataset.historyOpen); return; }
   const historyDelete = event.target.closest('[data-history-delete]');

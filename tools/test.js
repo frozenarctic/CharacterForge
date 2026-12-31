@@ -1518,8 +1518,18 @@ run("generationManagerOpen = true; providerEditor = {}; renderPanel()");
 const providerEditorHtml = run("document.getElementById('panel').innerHTML");
 assert(providerEditorHtml.includes('id="providerApiKey" type="password"'));
 assert(providerEditorHtml.includes('data-provider-save') && providerEditorHtml.includes('新增 API 配置'));
+assert(providerEditorHtml.includes('data-history-reuse="history-1"'));
 assert(!providerEditorHtml.includes('main-secret'));
 run("providerEditor = null; generationManagerOpen = false; characterCardResult = null; generationHistory = []");
+run("state = freshState(); const reusableSnapshot = freshState(); reusableSnapshot.age = 32; reusableSnapshot.hairStyle = '19'; reusableSnapshot.layout = 'four_panel'; reusableSnapshot.aspectRatio = '16:9'; reusableSnapshot.promptDetail = 'brief'; reusableSnapshot.selected.eye_shape = 'round'; restoreCharacterSnapshot(reusableSnapshot)");
+assert.strictEqual(run('state.age'), 32);
+assert.strictEqual(run('state.hairStyle'), '19');
+assert.strictEqual(run('state.layout'), 'four_panel');
+assert.strictEqual(run('state.promptDetail'), 'brief');
+assert.strictEqual(run('state.selected.eye_shape'), 'round');
+assert.strictEqual(run('restoreCharacterSnapshot(null)'), false);
+assert(fs.readFileSync(path.join(root, 'web/app.js'), 'utf8').includes('character_state: state'));
+console.log('PASS 生成记录角色快照恢复与请求保存');
 console.log('PASS 人物分组命名、API 编辑界面、生成记录与图片管理');
 
 run("state = freshState(); state.language = 'zh'; D.presentation_spec.layouts.filter(layout => layout.id !== 'single').forEach(layout => { state.layout = layout.id; if (!compileLayoutPrompt().includes('连续无接缝') && !compileLayoutPrompt().includes('无缝连续')) throw new Error('Missing seamless prompt: ' + layout.id); })");
@@ -1560,3 +1570,44 @@ run("state = freshState(); state.presentation = 'nude'; renderOutput()");
 assert.strictEqual(run("D.presentation.nude_zh"), '自然站姿，双臂自然下垂，肘部与手腕放松，掌心朝向大腿，手指自然微屈并朝向地面，中性表情，全身赤裸，胸部（含乳头）与私处完全裸露，没有任何衣物、内衣、泳衣或布料遮挡身体任何部位');
 assert(run("compileGlobal('identity').includes('全身赤裸，胸部（含乳头）与私处完全裸露')"));
 console.log('PASS 服装面板、完整套装、细节组合、视图过滤、自定义与裸身原文');
+
+context.fetch = async url => {
+  let data;
+  if (url.startsWith('/api/character-card/detail')) {
+    const old = url.includes('reuse-old');
+    data = {ok: true, record: old ? {
+      card_id: 'reuse-old', layout_id: 'five_panel', aspect_ratio: '3:2', image: {tier: '2K'}, panels: [],
+    } : {
+      card_id: 'reuse-new', provider_id: 'seedream-main', layout_id: 'four_panel', aspect_ratio: '16:9', image: {tier: '1K'}, panels: [],
+      character_state: {...run('freshState()'), age: 35, hairStyle: '19', layout: 'four_panel', aspectRatio: '16:9', selected: {iris_color: 'brown', iris_depth: 'dark', eye_shape: 'round'}},
+    }};
+  } else if (url === '/api/generation/providers') {
+    data = {ok: true, default_id: 'seedream-main', providers: [{...defaultProviderForTest()}]};
+  } else if (url.startsWith('/api/character-card/status')) {
+    data = {ok: true, model: 'doubao-seedream-5-5-261028', tiers: ['1K', '1.5K', '2K'], default_tier: '2K', credential_ref: 'VOLCENGINE_API_KEY', api_key_available: true};
+  } else throw new Error('Unexpected fetch: ' + url);
+  return {ok: true, json: async () => data};
+};
+function defaultProviderForTest() {
+  return {id: 'seedream-main', name: 'Seedream 主账号', model: 'doubao-seedream-5-5-261028', tiers: ['1K', '1.5K', '2K'], default_tier: '2K', enabled: true, credential_ref: 'VOLCENGINE_API_KEY', has_key: true};
+}
+run("state = freshState(); state.age = 18; reuseGenerationRecord('reuse-new')")
+  .then(() => {
+    assert.strictEqual(run('state.age'), 35);
+    assert.strictEqual(run('state.hairStyle'), '19');
+    assert.strictEqual(run('state.layout'), 'four_panel');
+    assert.strictEqual(run('state.block'), 'RENDER');
+    assert.strictEqual(run('generationSettings.provider'), 'seedream-main');
+    assert.strictEqual(run('generationSettings.tier'), '1K');
+    assert.strictEqual(run('characterCardResult.card_id'), 'reuse-new');
+    return run("reuseGenerationRecord('reuse-old')");
+  })
+  .then(() => {
+    assert.strictEqual(run('state.age'), 35);
+    assert.strictEqual(run('state.selected.eye_shape'), 'round');
+    assert.strictEqual(run('state.layout'), 'five_panel');
+    assert.strictEqual(run('state.aspectRatio'), '3:2');
+    assert.strictEqual(run('generationSettings.tier'), '2K');
+    console.log('PASS 历史记录完整复用与旧记录降级恢复');
+  })
+  .catch(error => { console.error(error); process.exitCode = 1; });

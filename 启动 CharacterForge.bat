@@ -21,7 +21,7 @@ echo Close this window to stop the local server.
 echo.
 
 start "" "http://localhost:8899/web/index.html"
-%PYTHON% tools\hair_studio_server.py --host 127.0.0.1 --port 8899
+%PYTHON% tools\server.py --host 127.0.0.1 --port 8899
 
 if errorlevel 1 (
     echo.

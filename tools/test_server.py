@@ -13,7 +13,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from tools import hair_studio_server as server
+from tools import server
 
 
 class CharacterCardServerTest(unittest.TestCase):
@@ -49,6 +49,7 @@ class CharacterCardServerTest(unittest.TestCase):
             "panels": [{"view_id": "head_front", "x": 0, "y": 0, "w": 0.3, "h": 0.5}],
             "background_image": background,
             "character_group": "20岁_年轻女性_惊艳_狐系",
+            "character_state": {"age": 20, "layout": "five_panel", "selected": {"eye_shape": "almond"}},
             "tier": "1.5K",
         }
         data.update(overrides)
@@ -89,9 +90,12 @@ class CharacterCardServerTest(unittest.TestCase):
         self.assertEqual(metadata["panels"][0]["view_id"], "head_front")
         self.assertEqual(metadata["aspect_ratio"], "16:9")
         self.assertEqual(metadata["image"]["tier"], "1.5K")
+        self.assertEqual(metadata["character_state"]["selected"]["eye_shape"], "almond")
         self.assertEqual(metadata["relative_path"].replace("\\", "/").split("/")[-2:], ["20岁_年轻女性_惊艳_狐系", "001.png"])
         with self.assertRaises(server.ApiError):
             server.generate_card_image(self.payload(tier="3K"))
+        with self.assertRaises(server.ApiError):
+            server.generate_card_image(self.payload(character_state="not-an-object"))
 
     def test_failed_generation_cleans_reserved_files(self):
         failed = type("Result", (), {"returncode": 1, "stdout": "", "stderr": "failed"})()
@@ -177,14 +181,19 @@ class CharacterCardServerTest(unittest.TestCase):
         current = server.CARDS_DIR / "20岁_狐系"
         current.mkdir(parents=True)
         (current / "001.png").write_bytes(b"current")
-        (current / "001.json").write_text(json.dumps({"card_id": "cnew", "created_at": "2026-01-02", "number": 1, "panels": []}), encoding="utf-8")
+        (current / "001.json").write_text(json.dumps({"card_id": "cnew", "created_at": "2026-01-02", "number": 1, "panels": [], "character_state": {"age": 20, "hairStyle": "19"}}), encoding="utf-8")
         (current / "002.json").write_text(json.dumps({"card_id": "missing"}), encoding="utf-8")
 
         records = server.list_character_cards()["records"]
         self.assertEqual([item["card_id"] for item in records], ["cnew", "clegacy"])
         self.assertTrue(records[0]["relative_path"].endswith("/20岁_狐系/001.png"))
         self.assertTrue(records[1]["relative_path"].endswith("/clegacy/original.png"))
-        self.assertTrue(all("prompt" not in item for item in records))
+        self.assertTrue(all("prompt" not in item and "character_state" not in item for item in records))
+        detail = server.get_character_card("cnew")["record"]
+        self.assertEqual(detail["character_state"]["hairStyle"], "19")
+        self.assertEqual(server.get_character_card("clegacy")["record"]["prompt"], "private prompt")
+        with self.assertRaises(server.ApiError):
+            server.get_character_card("missing")
 
         (current / "002.json").unlink()
         server.delete_character_card({"relative_path": records[0]["relative_path"]})

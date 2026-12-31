@@ -90,7 +90,7 @@ DEFAULT_PROVIDER_ID = "seedream-main"
 
 
 def log(message: str) -> None:
-    print(f"[hair-studio] {message}", flush=True)
+    print(f"[character-forge] {message}", flush=True)
 
 
 def read_data() -> dict:
@@ -852,6 +852,12 @@ def generate_card_image(data: dict) -> dict:
         raise ApiError("布局编号不合法")
     layout_name = clean_text(data.get("layout_name"), "布局名称", max_len=100)
     panels = clean_panels(data.get("panels") or [])
+    character_state = data.get("character_state")
+    if character_state is not None:
+        if not isinstance(character_state, dict):
+            raise ApiError("角色设置快照格式不正确")
+        if len(json.dumps(character_state, ensure_ascii=False)) > 200000:
+            raise ApiError("角色设置快照过大", 413)
     provider_id = clean_text(data.get("provider_id"), "API 配置编号", max_len=60)
     provider = get_provider(provider_id)
     tier = clean_text(data.get("tier"), "分辨率档位", max_len=8) or provider["default_tier"]
@@ -922,6 +928,7 @@ def generate_card_image(data: dict) -> dict:
             "aspect_ratio": ratio,
             "prompt": prompt,
             "panels": panels,
+            "character_state": character_state,
             "background_file": background_path.name if background_path else None,
             "image": {
                 "width": size[0] if size else None,
@@ -971,9 +978,29 @@ def list_character_cards() -> dict:
             record = card_record(metadata, path.parent, path)
             if record:
                 record.pop("prompt", None)
+                record.pop("character_state", None)
                 records.append(record)
     records.sort(key=lambda item: item.get("created_at", ""), reverse=True)
     return {"ok": True, "records": records[:100]}
+
+
+def get_character_card(card_id: str) -> dict:
+    card_id = clean_text(card_id, "角色卡编号", required=True, max_len=80)
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", card_id):
+        raise ApiError("角色卡编号不合法")
+    if CARDS_DIR.is_dir():
+        for path in CARDS_DIR.rglob("*.json"):
+            if path.name != "card.json" and not re.fullmatch(r"\d+\.json", path.name):
+                continue
+            try:
+                metadata = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if isinstance(metadata, dict) and metadata.get("card_id") == card_id:
+                record = card_record(metadata, path.parent, path)
+                if record:
+                    return {"ok": True, "record": record}
+    raise ApiError("生成记录不存在", 404)
 
 
 def delete_character_card(data: dict) -> dict:
@@ -1042,7 +1069,7 @@ def open_card_directory(data: dict) -> dict:
 
 
 class Handler(SimpleHTTPRequestHandler):
-    server_version = "CharacterForgeHairStudio/1.0"
+    server_version = "CharacterForgeServer/1.0"
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
@@ -1113,6 +1140,10 @@ class Handler(SimpleHTTPRequestHandler):
                 if method == "DELETE":
                     self.send_json(delete_provider(provider_id))
                     return True
+            if method == "GET" and path == "/api/character-card/detail":
+                card_id = parse_qs(parsed.query).get("card_id", [""])[0]
+                self.send_json(get_character_card(card_id))
+                return True
             if method == "GET" and path == "/api/character-card/list":
                 self.send_json(list_character_cards())
                 return True
