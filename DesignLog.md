@@ -710,3 +710,9 @@ E:\HumanIDAtlas
 
 - 创建公开仓库 `https://github.com/frozenarctic/CharacterForge`，将本地 `origin` 切换到新地址并推送 `main`。远端提交与本地 `ca0f4399954bf02089acc527e3c48c30d6e6d2ff` 一致，README 与项目内容通过 API 验证可读取。
 - 按用户明确指示删除旧 `Character-Design`（私有）、`CharaterParaAtlas`（公开）和 `HumanIDAtlas`（公开）仓库。三个删除请求均返回 HTTP 204，随后逐一查询均返回 HTTP 404；新 CharacterForge 仓库保持 HTTP 200。
+
+
+2026-12-31 顶栏控件与标题精简：
+
+- 顶栏语言、格式和详略下拉框禁止 flex 压缩，增加水平内边距、40px 最小高度及 112px 最小宽度；语言框为 96px，确保选项文字和下拉箭头完整显示。
+- 页面副标题改为「人物角色设定工厂」，删除左侧导航「基底」上方的「角色核心」分组文字及不再使用的小标题样式。

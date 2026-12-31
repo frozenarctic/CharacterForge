@@ -19,12 +19,13 @@ button.primary { background: #1f64b5; border-color: #2c7bd5; }
 .topbar { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--line); background: #101722; white-space: nowrap; }
 h1 { margin: 0; font-size: 21px; white-space: nowrap; } h1 span { color: var(--muted); font-size: 13px; font-weight: 400; margin-left: 10px; }
 .topbar p { display: none; }
-.top-actions { display: flex; gap: 7px; flex-wrap: nowrap; overflow-x: auto; }
+.top-actions { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; align-items: center; }
+.top-actions select { flex: 0 0 auto; width: auto; min-width: 112px; min-height: 40px; padding: 8px 30px 8px 12px; white-space: nowrap; }
+.top-actions #language { min-width: 96px; }
 .workspace { display: grid; grid-template-columns: 180px minmax(480px, 1fr) minmax(360px, 34vw); min-height: calc(100vh - 79px); }
 .blocks { border-right: 1px solid var(--line); padding: 16px 10px; }
 .blocks button { width: 100%; text-align: left; margin-bottom: 6px; padding: 12px; background: transparent; border-color: transparent; }
 .blocks button.active { background: var(--accent-bg); border-color: #2c68a5; color: #cde5ff; }
-.blocks small { display: block; color: var(--muted); margin: 16px 8px 8px; }
 .panel { padding: 20px; max-width: 1080px; }
 .panel h2 { margin: 0 0 6px; font-size: 22px; }
 .panel h3 { margin: 24px 0 10px; font-size: 16px; }
@@ -142,7 +143,6 @@ textarea { resize: vertical; line-height: 1.5; }
   .workspace { display: block; }
   .blocks { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
   .blocks button { min-width: 100px; }
-  .blocks small { display: none; }
   .topbar { align-items: flex-start; flex-direction: column; }
   .panel { padding: 14px; }
 }

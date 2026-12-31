@@ -1242,7 +1242,7 @@ function withLanguage(lang, fn) {
   return result;
 }
 function renderBlocks() {
-  $('blocks').innerHTML = '<small>角色核心</small>' + D.blocks.map(block =>
+  $('blocks').innerHTML = D.blocks.map(block =>
     `<button data-block="${block.id}" class="${state.block === block.id ? 'active' : ''}">${block.name_zh}</button>`).join('');
 }
 function axisCard(axis) {
