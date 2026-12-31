@@ -565,8 +565,8 @@ function literaryHairColorText(color, lang) {
   if (!color) return '';
   const prose = state.promptDetail === 'detailed' && state.outputMode === 'natural'
     ? D.prose?.hair_colors?.[color.id]?.[lang] : '';
-  if (prose) return lang === 'zh' ? `${prose}，` : `${prose},`;
-  return lang === 'zh' ? color.prompt_zh : color.prompt_en;
+  if (prose) return prose;
+  return lang === 'zh' ? `${color.prompt_zh}头发` : `${color.prompt_en} hair`;
 }
 function hairDescriptionText(lang = state.language) {
   const style = selectedHairStyle();
@@ -575,11 +575,11 @@ function hairDescriptionText(lang = state.language) {
   const colorText = literaryHairColorText(color, lang);
   const styleText = specText(style, lang);
   if (state.hairEra === 'ancient') {
-    if (lang === 'zh') return `${colorText}头发梳成${style.name_zh}，${styleText}`;
-    return `${colorText ? `${capitalizeHairColor(colorText)} ` : ''}hair styled in the ${style.name_en} style: ${styleText}`;
+    if (lang === 'zh') return `${colorText}，梳成${style.name_zh}，${styleText}`;
+    return colorText ? `${capitalizeHairColor(colorText)}, styled in the ${style.name_en} style: ${styleText}` : styleText;
   }
-  if (lang === 'zh') return `${colorText}${styleText}`;
-  return colorText ? `${capitalizeHairColor(colorText)} ${hairStyleEnglishForColor(styleText)}` : styleText;
+  if (lang === 'zh') return `${colorText}，${styleText}`;
+  return colorText ? `${capitalizeHairColor(colorText)}, ${hairStyleEnglishForColor(styleText)}` : styleText;
 }
 function modernHairGenderLabel(gender) { return gender === 'female' ? '女' : gender === 'male' ? '男' : '中性'; }
 function modernHairFilteredStyles(ignoreGroupId) {
@@ -995,12 +995,6 @@ function poseAlignmentPrompt(lang = state.language) {
   };
   return prompts[kind][lang === 'zh' ? 0 : 1];
 }
-function poseViewCompatibilityPrompt(lang = state.language) {
-  if (!selectedPose()) return '';
-  return lang === 'zh'
-    ? '【统一动作】三个全身视图沿用姿势设置中的同一动作，仅观察方向不同。'
-    : 'POSE: The three full-body views preserve the selected pose and differ only in viewing direction.';
-}
 function setLayout(layoutId) {
   const layout = D.presentation_spec.layouts.find(item => item.id === layoutId);
   if (!layout || !layoutCompatibleForPose(layout)) return;
@@ -1075,13 +1069,7 @@ function compileLayoutPrompt(lang = state.language) {
           .replaceAll('aligned head and ground levels', 'consistent scale and support contacts');
       }
     }
-    text += poseViewCompatibilityPrompt(lang);
     text += poseAlignmentPrompt(lang);
-  }
-  if (isMultiLayout() && !selectedPose() && (variant.panels || []).some(panel => panel.view_id.startsWith('full_'))) {
-    text += lang === 'zh'
-      ? '【统一动作】三个全身视图双臂自然下垂，掌心朝向大腿，手指自然微屈并朝下，不翻腕。'
-      : 'POSE: In all three full-body views, both arms hang naturally with palms facing the thighs and fingers slightly curled downward, without rotating the wrists.';
   }
   if (isMultiLayout() && !text.includes('连续无接缝') && !text.includes('无缝连续') && !text.includes('continuous seamless')) {
     if (lang === 'zh') {
@@ -1192,9 +1180,7 @@ function compileCameraPreview(lang = state.language) {
   return joinPrompt([compileCameraPrompt(lang), compileBackgroundPrompt(lang)], lang);
 }
 function compileVisualStylePrompt(lang = state.language) {
-  const style = currentVisualStyle();
-  let text = stripSentence(specText(style, lang));
-  if (isMultiLayout()) text += lang === 'zh' ? (state.promptDetail === 'brief' ? '，各视图画风一致' : '，所有视图使用相同的线条、上色方式、材质处理和画风') : (state.promptDetail === 'brief' ? ' Use a consistent visual style across all views' : ' All views use the same linework, shading, material treatment and visual style');
+  const text = stripSentence(specText(currentVisualStyle(), lang));
   return state.outputMode === 'tags' ? text : sentence(text, lang);
 }
 function renderViewPrompt(viewId, lang = state.language) {
@@ -2563,9 +2549,10 @@ function compileLiteraryLead(mode, lang) {
     let lead = `一位${age}${ethnicityName}${ageStage('zh')}`;
     const protoTexts = prototypes.map(proto => protoEntry(proto)?.lead_zh || `${proto.name_zh}容貌`);
     if (protoTexts.length) lead += `，${protoTexts.join('；')}`;
+    const prototypeHasTemperament = protoTexts.some(text => text.includes('气质'));
     styles.forEach((goal, index) => {
       const text = appearanceEntry(goal)?.lead_zh || goal.prompt_zh;
-      lead += `${index === 0 ? '，气质' : '，兼有'}${text}`;
+      lead += `${index === 0 ? (prototypeHasTemperament ? '，' : '，气质') : '，兼有'}${text}`;
     });
     const sentences = [sentence(lead, lang)];
     const baseText = base ? appearanceEntry(base)?.lead_zh || base.prompt_zh : '';

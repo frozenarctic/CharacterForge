@@ -5,7 +5,7 @@
     {"id": "meiqingmuxiu", "family": "beauty", "group_zh": "清雅秀丽", "name_zh": "眉清目秀", "prompt_zh": "眉清目秀，眉形清楚，眼神明净，五官秀丽", "prompt_en": "delicate features, well-defined brows, clear bright eyes and a pleasing refined face"},
     {"id": "xiuli", "family": "beauty", "group_zh": "清雅秀丽", "name_zh": "秀丽", "prompt_zh": "秀丽雅致，五官协调，轮廓柔和而有精神", "prompt_en": "graceful and beautiful, harmonious features, soft contours and a lively but elegant presence"},
     {"id": "qingli", "family": "beauty", "group_zh": "清雅秀丽", "name_zh": "清丽", "prompt_zh": "清丽淡雅，五官清晰秀美，神态安静，气质含蓄", "prompt_en": "fresh graceful beauty, clear delicate features and a quiet understated expression"},
-    {"id": "qingyan", "family": "beauty", "group_zh": "清雅秀丽", "name_zh": "清艳", "prompt_zh": "清丽中带明艳，五官秀美，视觉色彩更鲜明", "prompt_en": "clean yet vivid beauty, delicate features with a brighter and more striking visual presence"},
+    {"id": "qingyan", "family": "beauty", "group_zh": "清雅秀丽", "name_zh": "清艳", "prompt_zh": "容貌清丽而明艳，五官秀美，眉目清晰而有神采", "prompt_en": "fresh luminous beauty with delicate features and clear expressive eyes"},
     {"id": "junxiu", "family": "beauty", "group_zh": "清雅秀丽", "name_zh": "俊秀", "prompt_zh": "俊秀清爽，五官细致，轮廓端正而显年轻", "prompt_en": "delicate and handsome, refined features, well-balanced contours and a youthful appearance"},
     {"id": "juanxiu", "family": "beauty", "group_zh": "清雅秀丽", "name_zh": "娟秀", "prompt_zh": "娟秀柔美，五官细小精致，神态温柔含蓄", "prompt_en": "delicate graceful beauty, fine petite features and a gentle restrained expression"},
     {"id": "lingxiu", "family": "beauty", "group_zh": "清雅秀丽", "name_zh": "灵秀", "prompt_zh": "灵秀聪慧，眉目清秀，眼神灵活而有生气", "prompt_en": "delicate intelligent-looking features, refined brows and eyes, and a lively expressive gaze"},
@@ -94,7 +94,7 @@
     "rabbit": "甜美幼态，清纯可爱",
     "fox": "魅惑精致，神秘迷人",
     "deer": "清澈灵动，纯净自然",
-    "snake": "冷艳危险，克制而有压迫感",
+    "snake": "冷艳克制，冷静而专注",
     "wolf": "强势冷静，有领袖感",
     "bird": "机灵活跃，轻盈警觉",
     "catfish": "疏离时尚，编辑感",
@@ -103,7 +103,7 @@
     "dragon": "雍容华贵，从容权威，安静的力量",
     "horse": "贵族精英，克制自律",
     "monkey": "机灵叛逆，活泼敏捷",
-    "eagle": "专注冷峻，富有压迫感",
+    "eagle": "专注冷峻，沉稳而集中",
     "leopard": "敏捷克制，神秘有力"
   }
 }

@@ -707,8 +707,8 @@
     {
      "id": "upturned",
      "name_zh": "微翘",
-     "prompt_zh": "嘴角自然微微上扬，静态时也带微笑感",
-     "prompt_en": "naturally upturned mouth corners with a faint resting smile"
+     "prompt_zh": "嘴角自然微微上扬",
+     "prompt_en": "naturally slightly upturned mouth corners"
     },
     {
      "id": "downturned",

@@ -1550,72 +1550,72 @@
    "name_zh": "写实摄影",
    "name_en": "Photorealistic photography",
    "camera_mode": "photographic",
-   "prompt_zh": "写实人像摄影，自然皮肤纹理，清晰对焦。",
-   "prompt_en": "Photorealistic portrait photography with natural skin texture and sharp focus."
+   "prompt_zh": "写实人像摄影，真实细腻的皮肤、发丝与织物纹理，明暗层次自然，色彩清透克制，细节丰富而不过度锐化。",
+   "prompt_en": "Photorealistic portrait photography with finely detailed natural skin, hair and fabric textures, natural tonal transitions, clear restrained colors and rich detail without excessive sharpening."
   },
   {
    "id": "cinematic",
    "name_zh": "电影写实",
    "name_en": "Cinematic realism",
    "camera_mode": "photographic",
-   "prompt_zh": "电影写实影像，柔和影调，轻微胶片颗粒，克制的明暗对比。",
-   "prompt_en": "Cinematic realism with soft tonal rendering, subtle film grain and restrained contrast."
+   "prompt_zh": "电影写实影像，细腻肤色与材质还原，柔和连续的影调过渡，轻微胶片颗粒，高光柔润，阴影层次清楚，明暗对比克制。",
+   "prompt_en": "Cinematic realism with nuanced skin and material rendering, smooth tonal transitions, subtle film grain, soft highlights, clearly layered shadows and restrained contrast."
   },
   {
    "id": "cg_3d",
    "name_zh": "3D CG",
    "name_en": "3D CG render",
    "camera_mode": "photographic",
-   "prompt_zh": "3D角色渲染，PBR材质，光线追踪，清晰几何结构。",
-   "prompt_en": "3D character rendering with PBR materials, ray tracing and clean geometry."
+   "prompt_zh": "高精度3D角色渲染，PBR材质，光线追踪，清晰几何结构，皮肤次表面散射，发丝与织物材质分明，反射柔和真实。",
+   "prompt_en": "High-fidelity 3D character rendering with PBR materials, ray tracing, clean geometry, subsurface skin scattering, distinct hair and fabric materials, and soft realistic reflections."
   },
   {
    "id": "anime",
    "name_zh": "日系动漫",
    "name_en": "Japanese anime",
    "camera_mode": "illustration",
-   "prompt_zh": "日系二维动画，干净线稿，赛璐璐上色，避免3D CGI外观。",
-   "prompt_en": "Japanese 2D anime with clean linework and cel shading, avoiding a 3D CGI appearance."
+   "prompt_zh": "日系二维动画，干净流畅且粗细有致的线稿，细腻赛璐璐上色，明暗色阶清楚，眼睛与发丝细节精致，色彩柔和统一，避免3D CGI外观。",
+   "prompt_en": "Japanese 2D anime with clean flowing linework of varied weight, refined cel shading, clear tonal steps, delicate eye and hair detail, and a soft unified palette, avoiding a 3D CGI appearance."
   },
   {
    "id": "guoman",
    "name_zh": "国漫",
    "name_en": "Chinese animation",
    "camera_mode": "illustration",
-   "prompt_zh": "国漫插画，精致线稿，分层赛璐璐阴影。",
-   "prompt_en": "Chinese animation illustration with refined linework and layered cel-shaded shadows."
+   "prompt_zh": "国风精品动画插画，精致流畅线稿，分层赛璐璐阴影，细腻面部刻画，衣料纹理与装饰细节清楚，色彩典雅，层次丰富。",
+   "prompt_en": "Refined Chinese animation illustration with elegant flowing linework, layered cel-shaded shadows, delicate facial rendering, clear fabric and ornamental detail, and an elegant richly layered palette."
   },
   {
    "id": "manhwa",
    "name_zh": "韩漫",
    "name_en": "Korean webtoon",
    "camera_mode": "illustration",
-   "prompt_zh": "韩漫插画，纤细线稿，柔和赛璐璐上色。",
-   "prompt_en": "Korean webtoon illustration with fine linework and soft cel shading."
+   "prompt_zh": "韩漫精品插画，纤细干净线稿，柔和赛璐璐上色，细腻渐变与柔润肤色，五官精致，发丝分组清晰，色彩清雅。",
+   "prompt_en": "Polished Korean webtoon illustration with fine clean linework, soft cel shading, delicate gradients and supple skin tones, refined facial features, clearly grouped strands and an elegant palette."
   },
   {
    "id": "watercolor",
    "name_zh": "水彩插画",
    "name_en": "Watercolor illustration",
    "camera_mode": "illustration",
-   "prompt_zh": "透明水彩，柔和晕染，纸张纹理，自然渗色。",
-   "prompt_en": "Transparent watercolor with soft washes, paper texture and natural pigment bleeding."
+   "prompt_zh": "透明水彩插画，柔和晕染与自然渗色，细腻纸张纹理，颜料浓淡层次分明，边缘虚实相间，保留清透留白。",
+   "prompt_en": "Transparent watercolor illustration with soft washes, natural pigment bleeding, fine paper texture, layered pigment density, varied soft and crisp edges, and clear luminous negative space."
   },
   {
    "id": "painterly",
    "name_zh": "厚涂插画",
    "name_en": "Painterly illustration",
    "camera_mode": "illustration",
-   "prompt_zh": "厚涂绘画，可见笔触，丰富体积感，统一色块。",
-   "prompt_en": "Painterly illustration with visible brushwork, rich volume and unified color blocks."
+   "prompt_zh": "厚涂插画，可见而有序的笔触，色块统一且过渡丰富，形体体积感明确，皮肤与织物材质细腻，光影层次柔和。",
+   "prompt_en": "Painterly illustration with visible controlled brushwork, unified color masses and rich transitions, clear dimensional forms, nuanced skin and fabric textures, and softly layered light and shadow."
   },
   {
    "id": "lineart",
    "name_zh": "线稿",
    "name_en": "Clean line art",
    "camera_mode": "lineart",
-   "prompt_zh": "单色线稿，闭合轮廓线，极少阴影。",
-   "prompt_en": "Monochrome line art with closed contours and minimal shading."
+   "prompt_zh": "高精度单色线稿，闭合轮廓线，线条粗细与疏密富有节奏，五官、发丝和衣褶结构清楚，极少阴影，画面干净。",
+   "prompt_en": "High-precision monochrome line art with closed contours, rhythmic line weight and density, clear facial, hair and garment-fold structures, minimal shading and a clean finish."
   },
   {
    "id": "chibi",
@@ -1623,8 +1623,8 @@
    "name_en": "Chibi character design",
    "camera_mode": "illustration",
    "proportion_mode": "chibi",
-   "prompt_zh": "Q版比例，较大头部，简化五官与四肢，统一轮廓。",
-   "prompt_en": "Chibi proportions with an enlarged head, simplified facial features and limbs, and a consistent silhouette."
+   "prompt_zh": "精致Q版插画，较大头部与简化五官、四肢，轮廓圆润统一，线条干净，色块柔和，眼睛与发型细节清晰，材质表现简洁。",
+   "prompt_en": "Polished chibi illustration with an enlarged head, simplified facial features and limbs, a rounded cohesive silhouette, clean lines, soft color blocks, clear eye and hairstyle detail, and restrained material rendering."
   }
  ]
 }
