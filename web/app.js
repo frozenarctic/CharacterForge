@@ -1,4 +1,4 @@
-const D = window.HUMAN_ID_ATLAS;
+const D = window.CHARACTER_FORGE;
 const $ = id => document.getElementById(id);
 const STORAGE = 'human-id-atlas-v1';
 const A = Object.fromEntries(D.axes.map(a => [a.id, a]));
@@ -23,7 +23,8 @@ function freshState() {
     selected: { iris_color: 'brown', iris_depth: 'dark' }, custom: {}, eyePreset: '', hairEra: 'modern',
     hairFilters: {search: '', gender: 'all', length: 'all', tags: {}}, hairStyle: '', hairAncientStyle: '', ancientFilters: {search: '', gender: 'all'}, hairColor: 'natural_dark_brown', poseId: '', poseAngle: '', poseDisplay: 'line', poseFilters: {search: '', group: 'all', category: 'all'}, headRatio: 7, legProportion: 'balanced',
     proportionMode: 'standard', shortStature: 'proportionate',
-    faceIndex: '', presentation: 'underwear', language: 'zh', outputMode: 'natural', selectedPanel: 'full_front',
+    faceIndex: '', presentation: 'unspecified', language: 'zh', outputMode: 'natural', promptDetail: 'detailed', selectedPanel: 'full_front',
+    wardrobe: {outfitId: '', garment_type: '', color_scheme: '', material: '', details: {}, surface: {}, accessories: [], custom: {zh: '', en: ''}},
     shotRange: 'full_body', angle: 'front',
     lens: 'portrait', projection: 'perspective', depth: 'moderate', focus: 'eyes', cameraHeight: 'eye',
     composition: 'centered', aspectRatio: '3:4', lightPattern: 'front_soft',
@@ -36,6 +37,16 @@ let state = freshState();
 let backgroundImageData = '';
 let characterCardResult = null;
 let characterCardBusy = false;
+let cropEditorOpen = false;
+let cropGuidesVisible = false;
+let activeCropViewId = '';
+let generationSettings = {provider: 'seedream-main', tier: '2K'};
+let generationServerStatus = {state: 'unknown', model: 'doubao-seedream-5-5-261028', tiers: ['1K', '1.5K', '2K'], apiKeyAvailable: null};
+let generationProviders = [];
+let generationDefaultProvider = 'seedream-main';
+let generationManagerOpen = false;
+let providerEditor = null;
+let generationHistory = [];
 let lightingNotice = '';
 const BackgroundStore = window.CharacterBackgroundStore || (() => {
   const memory = new Map();
@@ -46,6 +57,11 @@ try {
   if (saved) state = Object.assign(freshState(), saved);
 } catch (_) {}
 state.appearance = Object.assign(freshState().appearance, state.appearance || {});
+state.wardrobe = Object.assign(freshState().wardrobe, state.wardrobe || {});
+state.wardrobe.details = state.wardrobe.details && typeof state.wardrobe.details === 'object' ? state.wardrobe.details : {};
+state.wardrobe.surface = state.wardrobe.surface && typeof state.wardrobe.surface === 'object' ? state.wardrobe.surface : {};
+state.wardrobe.custom = Object.assign({zh: '', en: ''}, state.wardrobe.custom || {});
+state.wardrobe.accessories = Array.isArray(state.wardrobe.accessories) ? state.wardrobe.accessories : [];
 state.appearance.secondaryStyles = Array.isArray(state.appearance.secondaryStyles) ? state.appearance.secondaryStyles : [];
 state.alignments = Array.isArray(state.alignments) ? state.alignments : [];
 if (!D.presentation_spec.layouts.some(layout => layout.id === state.layout)) state.layout = 'single';
@@ -59,6 +75,9 @@ state.backgroundType = state.backgroundType === 'image' && state.backgroundImage
 if (state.backgroundImageMeta && typeof state.backgroundImageMeta !== 'object') state.backgroundImageMeta = null;
 state.promptPrefixes = Object.assign({visualStyle: false, identity: false, framing: false, backgroundLighting: false}, state.promptPrefixes || {});
 state.promptSectioned = state.promptSectioned !== false;
+if (!['detailed', 'brief'].includes(state.promptDetail)) state.promptDetail = 'detailed';
+if (state.presentation === 'underwear') state.presentation = 'unspecified';
+if (!['unspecified', 'outfit', 'nude'].includes(state.presentation)) state.presentation = 'unspecified';
 state.hairEra = state.hairEra === 'ancient' ? 'ancient' : 'modern';
 state.hairFilters = Object.assign({search: '', gender: 'all', length: 'all', tags: {}}, state.hairFilters || {});
 state.hairFilters.tags = state.hairFilters.tags && typeof state.hairFilters.tags === 'object' ? state.hairFilters.tags : {};
@@ -518,7 +537,7 @@ function selectPose(poseId) {
 function posePromptText(lang = state.language) {
   const pose = selectedPose();
   if (!pose) return '';
-  return lang === 'zh' ? (pose.prompt_zh || pose.name_zh) : (pose.prompt_en || pose.name_en);
+  return specText(pose, lang) || (lang === 'zh' ? pose.name_zh : pose.name_en);
 }
 function hairColors() { return MODERN_HAIR.hair_colors || []; }
 function hairColorGroups() { return MODERN_HAIR.color_groups || []; }
@@ -540,16 +559,25 @@ function hairStyleEnglishForColor(value) {
   if (HAIR_PROPER_START.some(word => text.startsWith(word))) return text;
   return `${text.charAt(0).toLowerCase()}${text.slice(1)}`;
 }
+function literaryHairColorText(color, lang) {
+  if (!color) return '';
+  const prose = state.promptDetail === 'detailed' && state.outputMode === 'natural'
+    ? D.prose?.hair_colors?.[color.id]?.[lang] : '';
+  if (prose) return lang === 'zh' ? `${prose}，` : `${prose},`;
+  return lang === 'zh' ? color.prompt_zh : color.prompt_en;
+}
 function hairDescriptionText(lang = state.language) {
   const style = selectedHairStyle();
   if (!style) return '';
   const color = selectedHairColor();
+  const colorText = literaryHairColorText(color, lang);
+  const styleText = specText(style, lang);
   if (state.hairEra === 'ancient') {
-    if (lang === 'zh') return `${color ? color.prompt_zh : ''}头发梳成${style.name_zh}，${style.prompt_zh}`;
-    return `${color ? `${capitalizeHairColor(color.prompt_en)} ` : ''}hair styled in the ${style.name_en} style: ${style.prompt_en}`;
+    if (lang === 'zh') return `${colorText}头发梳成${style.name_zh}，${styleText}`;
+    return `${colorText ? `${capitalizeHairColor(colorText)} ` : ''}hair styled in the ${style.name_en} style: ${styleText}`;
   }
-  if (lang === 'zh') return `${color ? color.prompt_zh : ''}${style.prompt_zh}`;
-  return color ? `${capitalizeHairColor(color.prompt_en)} ${hairStyleEnglishForColor(style.prompt_en)}` : style.prompt_en;
+  if (lang === 'zh') return `${colorText}${styleText}`;
+  return colorText ? `${capitalizeHairColor(colorText)} ${hairStyleEnglishForColor(styleText)}` : styleText;
 }
 function modernHairGenderLabel(gender) { return gender === 'female' ? '女' : gender === 'male' ? '男' : '中性'; }
 function modernHairFilteredStyles(ignoreGroupId) {
@@ -811,14 +839,77 @@ function selectedSpec(axisId, lang = state.language) {
   const found = option(axisId, valueId);
   if (!found) return null;
   const shown = displayOption(found);
-  return {...shown, axisId, valueId, custom: false, text: lang === 'zh' ? shown.prompt_zh || shown.name_zh : shown.prompt_en};
+  return {...shown, axisId, valueId, custom: false, text: specText(shown, lang)};
 }
 function selectedText(axisId, lang = state.language) {
   return selectedSpec(axisId, lang)?.text || '';
 }
 function specText(item, lang = state.language) {
   if (!item) return '';
+  if (state.promptDetail === 'brief') return lang === 'zh' ? (item.brief_zh || item.prompt_zh || item.name_zh) : (item.brief_en || item.prompt_en);
   return lang === 'zh' ? (item.prompt_zh || item.name_zh) : item.prompt_en;
+}
+function wardrobeEntry(group, id) {
+  return (D.wardrobe?.[group] || []).find(entry => entry.id === id) || null;
+}
+function wardrobeText(lang, angleId) {
+  if (state.presentation !== 'outfit') return '';
+  const wardrobe = state.wardrobe;
+  const profile = promptContentProfile();
+  if (['head', 'expression'].includes(profile)) {
+    const visible = [];
+    const neckline = wardrobeEntry('design_details', wardrobe.details.neckline);
+    if (neckline) visible.push(specText(neckline, lang));
+    wardrobe.accessories.filter(id => ['hairpin', 'hairband', 'crown', 'veil', 'necklace'].includes(id)).forEach(id => {
+      const entry = wardrobeEntry('accessories', id);
+      if (entry) visible.push(specText(entry, lang));
+    });
+    const custom = wardrobe.custom[lang] || wardrobe.custom[lang === 'zh' ? 'en' : 'zh'];
+    if (custom) visible.push(custom);
+    return visible.filter(Boolean).join(lang === 'zh' ? '，' : ', ');
+  }
+  if (angleId === 'back') {
+    const visible = [];
+    const type = wardrobeEntry('garment_types', wardrobe.garment_type);
+    const material = wardrobeEntry('materials', wardrobe.material);
+    if (type) visible.push(specText(type, lang));
+    if (material) visible.push(specText(material, lang));
+    const back = wardrobeEntry('design_details', wardrobe.details.back);
+    if (back) visible.push(specText(back, lang));
+    if (wardrobe.surface.technique && ['back', 'all_over'].includes(wardrobe.surface.coverage)) {
+      const technique = wardrobeEntry('surface_decorations', wardrobe.surface.technique);
+      if (technique) visible.push(specText(technique, lang));
+      const coverage = wardrobeEntry('surface_decorations', wardrobe.surface.coverage);
+      if (coverage) visible.push(specText(coverage, lang));
+    }
+    wardrobe.accessories.filter(id => ['cape', 'silk_sash', 'waist_belt', 'jade_pendant', 'bracers'].includes(id)).forEach(id => {
+      const entry = wardrobeEntry('accessories', id);
+      if (entry) visible.push(specText(entry, lang));
+    });
+    return visible.filter(Boolean).join(lang === 'zh' ? '，' : ', ');
+  }
+  const parts = [];
+  const type = wardrobeEntry('garment_types', wardrobe.garment_type);
+  const color = wardrobeEntry('color_schemes', wardrobe.color_scheme);
+  const material = wardrobeEntry('materials', wardrobe.material);
+  if (color) parts.push(specText(color, lang));
+  if (type) parts.push(specText(type, lang));
+  if (material) parts.push(specText(material, lang));
+  ['technique', 'coverage', 'density', 'color'].forEach(slot => {
+    const entry = wardrobeEntry('surface_decorations', wardrobe.surface[slot]);
+    if (entry) parts.push(specText(entry, lang));
+  });
+  ['neckline', 'closure', 'sleeve', 'decoration', 'waist', 'back', 'length'].forEach(slot => {
+    const entry = wardrobeEntry('design_details', wardrobe.details[slot]);
+    if (entry) parts.push(specText(entry, lang));
+  });
+  wardrobe.accessories.forEach(id => {
+    const entry = wardrobeEntry('accessories', id);
+    if (entry) parts.push(specText(entry, lang));
+  });
+  const custom = wardrobe.custom[lang] || wardrobe.custom[lang === 'zh' ? 'en' : 'zh'];
+  if (custom) parts.push(custom);
+  return parts.filter(Boolean).join(lang === 'zh' ? '，' : ', ');
 }
 function viewSpec(viewId) {
   return D.presentation_spec.views.find(v => v.id === viewId);
@@ -855,7 +946,7 @@ function compactBodyText(lang) {
   }
   const shape = displayOption(option('body_shape', state.selected.body_shape) || {});
   if (lang === 'zh') return sentence(`她整体为${shape.name_zh || '匀称'}身材，身体比例匀称。`, lang);
-  return sentence(`She has ${articlePhrase(shape.prompt_en || 'a balanced figure')} with balanced proportions.`, lang);
+  return sentence(`She has ${articlePhrase(state.promptDetail === 'brief' ? shape.brief_en || shape.prompt_en || 'a balanced figure' : shape.prompt_en || 'a balanced figure')} with balanced proportions.`, lang);
 }
 function compactSkinText(lang) {
   const tone = selectedText('skin_tone', lang);
@@ -865,7 +956,8 @@ function compactSkinText(lang) {
 function styleAdjustedCore(core, lang) {
   if (currentVisualStyle().camera_mode === 'photographic') return core;
   return core.replaceAll('真实皮肤纹理', '自然面部特征').replaceAll('realistic skin texture', 'natural facial features')
-    .replaceAll('皮肤保留自然细纹理', '面部特征清晰').replaceAll('natural fine skin texture', 'clear facial features');
+    .replaceAll('皮肤保留自然细纹理', '面部特征清晰').replaceAll('natural fine skin texture', 'clear facial features')
+    .replaceAll('发丝质感真实自然', '发丝轮廓清晰').replaceAll('realistic individual strands', 'clear hair detail');
 }
 function isMultiLayout() { return state.layout !== 'single'; }
 function layoutHasFullBody(layout) {
@@ -880,6 +972,7 @@ function layoutCompatibleForPose(layout) {
 function poseSupportKind() {
   const pose = selectedPose();
   if (!pose) return 'standing';
+  if (pose.support_kind) return pose.support_kind;
   if (pose.framing === 'half' || pose.group === 'upper') return 'upper';
   const text = `${pose.category || ''}${pose.name_zh || ''}`;
   if (/坐/.test(text)) return 'sitting';
@@ -943,9 +1036,21 @@ function joinPrompt(parts, lang = state.language) {
   if (state.outputMode === 'tags') return clean.join(lang === 'zh' ? '，' : ', ');
   return clean.join(lang === 'zh' ? '' : ' ');
 }
+function withoutClothingReferences(text, lang) {
+  if (state.presentation !== 'unspecified') return text;
+  if (lang === 'zh') {
+    return text.replaceAll('肤色与服装颜色自然', '肤色自然')
+      .replaceAll('、服装', '')
+      .replaceAll('与服装。', '。')
+      .replaceAll('与服装，', '，');
+  }
+  return text.replaceAll('natural skin and garment colors', 'natural skin colors')
+    .replaceAll(', outfit', '')
+    .replaceAll(' and outfit', '');
+}
 function compileLayoutPrompt(lang = state.language) {
   const variant = currentLayoutVariant();
-  let text = specText(variant, lang);
+  let text = lang === 'zh' ? variant.prompt_zh : variant.prompt_en;
   if (state.aspectRatio !== variant.aspect_ratio) text = text.replaceAll(variant.aspect_ratio, state.aspectRatio);
   text = text.replace(/^一张\d+:\d+的/, '').replace(/^A \d+:\d+ /, '').replace(/^A single \d+:\d+ /, 'A single ');
   if (!isMultiLayout() && state.shotRange === 'full_body') {
@@ -976,18 +1081,45 @@ function compileLayoutPrompt(lang = state.language) {
       ? '【统一动作】三个全身视图双臂自然下垂，掌心朝向大腿，手指自然微屈并朝下，不翻腕。'
       : 'POSE: In all three full-body views, both arms hang naturally with palms facing the thighs and fingers slightly curled downward, without rotating the wrists.';
   }
-  const names = (variant.panels || []).map(panel => specText(viewSpec(panel.view_id), lang));
+  if (isMultiLayout() && !text.includes('连续无接缝') && !text.includes('无缝连续') && !text.includes('continuous seamless')) {
+    if (lang === 'zh') {
+      const marker = '单张画面内等比四列幅视图——';
+      const seamless = '所有视图共用连续无接缝的统一影棚背景，无分割线、边框或卡片间隙，仅保留自然人物间距；';
+      if (text.includes(marker)) text = text.replace(marker, `${marker}${seamless}`);
+      else if (text.includes('【画面布局】')) text = text.replace('【画面布局】', `【画面布局】${seamless}`);
+      else text = seamless + text;
+    } else {
+      const marker = 'LAYOUT: One image with four equal columns:';
+      const seamless = 'All views share one continuous seamless studio background with no dividers, borders or panel gaps, only natural figure spacing. ';
+      if (text.includes(marker)) text = text.replace(marker, `${marker}${seamless}`);
+      else if (text.includes('LAYOUT: ')) text = text.replace('LAYOUT: ', `LAYOUT: ${seamless}`);
+      else text = seamless + text;
+    }
+  }
+  text = withoutClothingReferences(text, lang);
+  if (lang === 'en') text = text.replace(/([.!?])(?=[A-Z])/g, '$1 ');
+  return state.outputMode === 'tags' ? text : sentence(text, lang);
+}
+function outputConstraintsPrompt(lang) {
+  const variant = currentLayoutVariant();
   if (state.cardPurpose === 'display' && isMultiLayout()) {
-    text += lang === 'zh'
+    const names = (variant.panels || []).map(panel => specText(viewSpec(panel.view_id), lang));
+    return lang === 'zh'
       ? `仅允许在各区域下方添加简洁的视角标签：${names.join('、')}，不生成其他文字或装饰。`
       : `Only small view labels are allowed below the corresponding panels: ${names.join(', ')}. Do not add other text or decoration.`;
-  } else {
-    text += lang === 'zh' ? '不生成文字、编号、标签或装饰边框。' : 'Do not generate text, numbers, labels or decorative borders.';
   }
-  return state.outputMode === 'tags' ? text : sentence(text, lang);
+  return lang === 'zh' ? '不生成文字、编号、标签或装饰边框。' : 'Do not generate text, numbers, labels or decorative borders.';
 }
 function compileBackgroundPrompt(lang = state.language) {
   const multi = isMultiLayout();
+  if (state.promptDetail === 'brief') {
+    if (state.backgroundType === 'image' && state.backgroundImageMeta) {
+      return sentence(lang === 'zh' ? `使用附带的背景参考图，匹配人物透视与照明${multi ? '，各视图场景一致' : ''}` : `Use the attached background reference and match the character's perspective and lighting${multi ? ', with a consistent scene across views' : ''}`, lang);
+    }
+    const color = D.presentation_spec.background_colors.find(item => item.hex === state.backgroundColor);
+    const name = color ? (lang === 'zh' ? color.name_zh : color.name_en) : (lang === 'zh' ? '自定义颜色' : 'custom color');
+    return sentence(lang === 'zh' ? `${multi ? '各视图' : '画面'}使用${name}纯色背景，色值 ${state.backgroundColor}，人物轮廓清晰分离` : `Use a flat ${name} background with hex value ${state.backgroundColor}${multi ? ' across all views' : ''}, keeping the character silhouette clearly separated`, lang);
+  }
   let text;
   if (state.backgroundType === 'image' && state.backgroundImageMeta) {
     text = lang === 'zh'
@@ -1019,7 +1151,7 @@ function compileCameraPrompt(lang = state.language, viewId = null) {
   const angle = D.presentation_spec.angles.find(x => x.id === angleId);
   let focusText = specText(focus, lang);
   if (isMultiLayout() && state.focus === 'eyes' && currentPanelViews().some(id => viewSpec(id)?.angle === 'back')) {
-    focusText = lang === 'zh' ? '所有视图主体清晰对焦，可见面部、发丝、手足与身体结构清楚' : 'sharp focus on the subject in every view, with visible facial features, hair, hands, feet and body structure clearly rendered';
+    focusText = lang === 'zh' ? (state.promptDetail === 'brief' ? '所有视图主体清晰对焦' : '所有视图主体清晰对焦，可见面部、发丝、手足与身体结构清楚') : (state.promptDetail === 'brief' ? 'sharp focus on the subject in every view' : 'sharp focus on the subject in every view, with visible facial features, hair, hands, feet and body structure clearly rendered');
   }
   const cameraMode = currentVisualStyle().camera_mode;
   const lensText = cameraMode === 'photographic' ? specText(lens, lang) : (lang === 'zh' ? '平视构图，透视自然' : 'balanced eye-level composition with natural perspective');
@@ -1031,6 +1163,11 @@ function compileCameraPrompt(lang = state.language, viewId = null) {
     if (!isMultiLayout()) parts.push(specText(range, lang), specText(angle, lang));
     parts.push(...shared, specText(composition, lang), lang === 'zh' ? `画幅${state.aspectRatio}` : `${state.aspectRatio} aspect ratio`);
     return parts.filter(Boolean).join(lang === 'zh' ? '，' : ', ');
+  }
+  if (state.promptDetail === 'brief') {
+    if (isMultiLayout()) return sentence(lang === 'zh' ? `全卡使用${shared.join('，')}，${specText(composition, lang)}，画幅${state.aspectRatio}` : `The full card uses ${joinEn(shared)}, ${specText(composition, lang)} and a ${state.aspectRatio} aspect ratio`, lang);
+    const framing = view && view.id.startsWith('expr_') ? specText(view, lang) : `${specText(range, lang)}${lang === 'zh' ? '' : ' in '}${specText(angle, lang)}`;
+    return sentence(lang === 'zh' ? `${framing}，${shared.join('，')}，${specText(composition, lang)}，画幅${state.aspectRatio}` : `${framing}, ${joinEn(shared)}, ${specText(composition, lang)} and a ${state.aspectRatio} aspect ratio`, lang);
   }
   if (isMultiLayout()) {
     return lang === 'zh'
@@ -1044,18 +1181,18 @@ function compileCameraPrompt(lang = state.language, viewId = null) {
 function compileLightingPrompt(lang = state.language) {
   const light = D.presentation_spec.light_patterns.find(x => x.id === state.lightPattern);
   const temperature = D.presentation_spec.temperatures.find(x => x.id === state.temperature);
-  if (state.outputMode === 'tags') return [specText(light, lang), specText(temperature, lang), isMultiLayout() ? (lang === 'zh' ? '所有面板照明一致' : 'consistent lighting across all panels') : ''].filter(Boolean).join(lang === 'zh' ? '，' : ', ');
+  if (state.outputMode === 'tags') return withoutClothingReferences([specText(light, lang), specText(temperature, lang), isMultiLayout() ? (lang === 'zh' ? '所有面板照明一致' : 'consistent lighting across all panels') : ''].filter(Boolean).join(lang === 'zh' ? '，' : ', '), lang);
   let text = lang === 'zh' ? `照明采用${specText(light, lang)}，${specText(temperature, lang)}` : `Lighting uses ${specText(light, lang)} with ${specText(temperature, lang)}`;
-  if (isMultiLayout()) text += lang === 'zh' ? '，所有面板保持相同的照明方向、强度、柔硬程度、色温和色彩还原' : ', with the same direction, intensity, softness, color temperature and color rendering across all panels';
-  return sentence(text, lang);
+  if (isMultiLayout()) text += lang === 'zh' ? (state.promptDetail === 'brief' ? '，各视图照明一致' : '，所有面板保持相同的照明方向、强度、柔硬程度、色温和色彩还原') : (state.promptDetail === 'brief' ? ', with consistent lighting across all views' : ', with the same direction, intensity, softness, color temperature and color rendering across all panels');
+  return sentence(withoutClothingReferences(text, lang), lang);
 }
 function compileCameraPreview(lang = state.language) {
   return joinPrompt([compileCameraPrompt(lang), compileBackgroundPrompt(lang)], lang);
 }
 function compileVisualStylePrompt(lang = state.language) {
   const style = currentVisualStyle();
-  let text = specText(style, lang);
-  if (isMultiLayout()) text += lang === 'zh' ? '所有视图使用相同的线条、上色方式、材质处理和画风。' : 'All views use the same linework, shading, material treatment and visual style.';
+  let text = stripSentence(specText(style, lang));
+  if (isMultiLayout()) text += lang === 'zh' ? (state.promptDetail === 'brief' ? '，各视图画风一致' : '，所有视图使用相同的线条、上色方式、材质处理和画风') : (state.promptDetail === 'brief' ? ' Use a consistent visual style across all views' : ' All views use the same linework, shading, material treatment and visual style');
   return state.outputMode === 'tags' ? text : sentence(text, lang);
 }
 function renderViewPrompt(viewId, lang = state.language) {
@@ -1064,7 +1201,7 @@ function renderViewPrompt(viewId, lang = state.language) {
   const shot = selectedView ? state.shotRange || view.shot : view.shot;
   const angleId = selectedView ? state.angle || view.angle : view.angle;
   const profile = promptContentProfile();
-  const core = styleAdjustedCore(compileGlobal(viewCompileMode(shot, angleId), lang, state.outputMode, profile), lang);
+  const core = styleAdjustedCore(compileGlobal(viewCompileMode(shot, angleId), lang, state.outputMode, profile, angleId), lang);
   return joinPrompt([core, compileVisualStylePrompt(lang), compileCameraPrompt(lang, viewId), compileBackgroundPrompt(lang), compileLightingPrompt(lang)], lang);
 }
 function compilePromptSections(lang = state.language) {
@@ -1072,13 +1209,14 @@ function compilePromptSections(lang = state.language) {
   const mode = isMultiLayout() ? 'identity' : viewCompileMode(state.shotRange || viewSpec(state.selectedPanel).shot, state.angle || viewSpec(state.selectedPanel).angle);
   const identity = styleAdjustedCore(compileGlobal(mode, lang, state.outputMode, profile), lang);
   const framing = joinPrompt([compileLayoutPrompt(lang), compileCameraPrompt(lang, state.selectedPanel)], lang);
-  const backgroundLighting = joinPrompt([compileBackgroundPrompt(lang), compileLightingPrompt(lang)], lang);
-  return [
+  const backgroundLighting = joinPrompt([compileBackgroundPrompt(lang), compileLightingPrompt(lang), outputConstraintsPrompt(lang)], lang);
+  const sections = [
     {id: 'visualStyle', content: compileVisualStylePrompt(lang)},
     {id: 'identity', content: identity},
     {id: 'framing', content: framing},
     {id: 'backgroundLighting', content: backgroundLighting},
-  ].filter(section => section.content);
+  ];
+  return sections.filter(section => section.content);
 }
 function renderCardPrompt(lang = state.language) {
   const labels = {
@@ -1198,10 +1336,7 @@ function renderBase() {
     <h4>风格气质</h4>${goalGroupsMarkup(goals.filter(goal => goal.role === 'style'), 'style')}
     <h3>正邪倾向</h3><p class="panel-intro">独立于美丑，可选择最多 2 项，用于定义角色的道德与神态倾向。当前：${alignments.map(goal => goal.name_zh).join('、') || '未选择'}。</p>
     ${goalGroupsMarkup(D.alignment_goals, 'alignment')}
-    <h3>设定卡形式</h3><div class="values">
-      <button data-presentation="underwear" class="${state.presentation === 'underwear' ? 'selected' : ''}">灰色比基尼泳衣</button>
-      <button data-presentation="nude" class="${state.presentation === 'nude' ? 'selected' : ''}">裸身体型检查版</button>
-    </div>${state.presentation === 'nude' ? '<p class="panel-intro">裸身模式已开启：私处与体毛轴位于「体型」面板最下方。</p>' : ''}`;
+    ${state.presentation === 'nude' ? '<p class="panel-intro">裸身模式已开启：私处与体毛轴位于「体型」面板最下方。</p>' : ''}`;
 }
 function isEyePreset(preset) {
   return Boolean(preset?.identity_bindings) && D.eye_presets.some(item => item.id === preset.id);
@@ -1331,7 +1466,7 @@ function renderForm() {
     <details class="advanced-face"><summary>颈长、颈围、肌肉与喉部高级微调</summary>${neckAdvanced.map(renderAxis).join('')}</details>
     <h3>五官与局部微调</h3>${local.map(renderAxis).join('')}
     <h3>高级颅面</h3><details class="advanced-face"><summary>展开高级颅面与数值比例</summary>
-      <div class="card field"><label>面部形态指数（可选）</label><input id="faceIndex" type="number" min="60" max="120" step="0.1" value="${state.faceIndex}"><small>形态面高 ÷ 颧宽 × 100；仅作为比例约束</small></div>
+      <div class="card field"><label>面部形态指数（可选，分析记录）</label><input id="faceIndex" type="number" min="60" max="120" step="0.1" value="${state.faceIndex}"><small>形态面高 ÷ 颧宽 × 100；仅作分析元数据，不进入出图提示词</small></div>
       ${advanced.map(renderAxis).join('')}</details>`;
 }
 function renderHair() {
@@ -1486,9 +1621,75 @@ function renderBody() {
       ${state.proportionMode === 'short' ? `<div class="card field"><label>短身材结构</label><select id="shortStature"><option value="proportionate" ${state.shortStature === 'proportionate' ? 'selected' : ''}>等比短身材</option><option value="disproportionate" ${state.shortStature === 'disproportionate' ? 'selected' : ''}>四肢相对缩短型</option><option value="achondroplasia" ${state.shortStature === 'achondroplasia' ? 'selected' : ''}>软骨发育不全体型</option></select></div>` : ''}
     </div>
     ${details.map(axisCard).join('')}
-    ${state.presentation === 'nude' && nudeAxes.length ? `<h3>私处与体毛（裸身模式）</h3><p class="panel-intro">仅在裸身体型检查版中生效；切换回比基尼泳衣会清空这些选择。</p>${nudeAxes.map(axisCard).join('')}` : ''}`;
+    ${state.presentation === 'nude' && nudeAxes.length ? `<h3>私处与体毛（裸身模式）</h3><p class="panel-intro">仅在裸身体型检查版中生效；切换为其他设定卡形式会清空这些选择。</p>${nudeAxes.map(axisCard).join('')}` : ''}`;
+}
+function wardrobeSelect(group, current, label, slot = '') {
+  const id = slot ? `wardrobe-${slot}` : `wardrobe-${group}`;
+  const entries = D.wardrobe?.[group] || [];
+  return `<div class="card field"><label>${label}</label><select id="${id}"><option value="">不指定</option>${entries.map(entry => `<option value="${esc(entry.id)}" ${current === entry.id ? 'selected' : ''}>${esc(entry.name_zh)}</option>`).join('')}</select></div>`;
+}
+function applyOutfit(outfitId) {
+  const outfit = wardrobeEntry('outfits', outfitId);
+  if (!outfit) return;
+  const values = JSON.parse(JSON.stringify(outfit.values));
+  state.wardrobe = {...state.wardrobe, ...values, outfitId, custom: state.wardrobe.custom};
+  setPresentation('outfit');
+}
+function renderWardrobe() {
+  const wardrobe = state.wardrobe;
+  const detailLabels = {neckline: '领口', closure: '闭合方式', sleeve: '袖型', decoration: '装饰结构', waist: '腰部', back: '背部', length: '衣长'};
+  const surfaceLabels = {technique: '表面工艺', coverage: '装饰位置', density: '分布密度', color: '图案颜色'};
+  const detailGroups = Object.fromEntries(Object.keys(detailLabels).map(slot => [slot, D.wardrobe.design_details.filter(entry => entry.slot === slot)]));
+  const surfaceGroups = Object.fromEntries(Object.keys(surfaceLabels).map(slot => [slot, D.wardrobe.surface_decorations.filter(entry => (entry.slot || 'technique') === slot)]));
+  $('panel').innerHTML = `<h2>服装</h2><p class="panel-intro">先选类型，再按需要添加色彩、面料、结构、表面装饰和配饰。未指定的内容交由模型发挥。</p>
+    <div class="values">
+      <button data-presentation="unspecified" class="${state.presentation === 'unspecified' ? 'selected' : ''}">不指定</button>
+      <button data-presentation="outfit" class="${state.presentation === 'outfit' ? 'selected' : ''}">完整套装</button>
+      <button data-wardrobe-mode="details" class="${state.presentation === 'outfit' && !wardrobe.outfitId ? 'selected' : ''}">细节组合</button>
+      <button data-presentation="nude" class="${state.presentation === 'nude' ? 'selected' : ''}">裸身</button>
+    </div>
+    ${state.presentation === 'nude' ? '<p class="panel-intro">裸身模式使用原有裸身提示词，私处与体毛轴位于「体型」面板最下方。</p>' : ''}
+    ${state.presentation === 'outfit' ? `
+      <h3>完整套装</h3><div class="values">${D.wardrobe.outfits.map(outfit => `<button data-outfit-id="${esc(outfit.id)}" class="${wardrobe.outfitId === outfit.id ? 'selected' : ''}" title="${esc((outfit.tags || []).join('、'))}">${esc(outfit.name_zh)}</button>`).join('')}</div>
+      <h3>类型与色彩</h3><div class="grid">${wardrobeSelect('garment_types', wardrobe.garment_type, '衣服类型')}${wardrobeSelect('color_schemes', wardrobe.color_scheme, '色彩搭配')}${wardrobeSelect('materials', wardrobe.material, '面料与质感')}</div>
+      <h3>设计细节</h3><div class="grid">${Object.entries(detailGroups).map(([slot, entries]) => entries.length ? wardrobeSelect('design_details', wardrobe.details[slot] || '', detailLabels[slot], slot) : '').join('')}</div>
+      <h3>表面装饰</h3><div class="grid">${Object.entries(surfaceGroups).map(([slot, entries]) => entries.length ? wardrobeSelect('surface_decorations', wardrobe.surface[slot] || '', surfaceLabels[slot], slot) : '').join('')}</div>
+      <h3>配饰与鞋履</h3><div class="values">${D.wardrobe.accessories.map(entry => `<button data-wardrobe-accessory="${esc(entry.id)}" class="${wardrobe.accessories.includes(entry.id) ? 'selected' : ''}">${esc(entry.name_zh)}</button>`).join('')}</div>
+      <h3>自定义补充</h3><div class="grid"><div class="card field"><label>中文描述</label><textarea id="wardrobeCustomZh" rows="3">${esc(wardrobe.custom.zh)}</textarea></div><div class="card field"><label>英文描述</label><textarea id="wardrobeCustomEn" rows="3">${esc(wardrobe.custom.en)}</textarea></div></div>
+      <div class="character-card-actions"><button data-wardrobe-custom-apply>应用自定义</button><button data-wardrobe-reset>清空服装选择</button></div>
+      <h3>服装提示词预览</h3><div class="card settings-prompt"><textarea rows="4" readonly>${esc(wardrobeText(state.language, state.angle))}</textarea></div>` : ''}`;
+}
+function renderGenerationPanel() {
+  const status = generationServerStatus;
+  let serviceText = {
+    unknown: '状态待检测',
+    checking: '检测中…',
+    ready: '服务正常',
+    error: '服务异常',
+  }[status.state] || '状态未知';
+  if (status.state === 'ready') serviceText += status.apiKeyAvailable ? ' · 密钥已配置' : ' · 缺少密钥';
+  const keyText = status.apiKeyAvailable === true ? 'API Key 已配置' : status.apiKeyAvailable === false ? `未检测到 ${status.credentialRef || 'VOLCENGINE_API_KEY'}` : '密钥状态待检测';
+  const backgroundText = state.backgroundType === 'image' && state.backgroundImageMeta
+    ? `背景参考：${state.backgroundImageMeta.name || '已上传图片'}`
+    : '文本生成';
+  $('panel').innerHTML = `<h2>渲染</h2>
+    <div class="generation-toolbar">
+      <span class="generation-service ${status.state}" title="${esc(keyText)}">${serviceText}</span>
+      <select id="generationProvider" aria-label="生成后端">${(generationProviders.length ? generationProviders : [{id: 'seedream-main', name: 'Seedream API'}]).map(provider => `<option value="${esc(provider.id)}" ${generationSettings.provider === provider.id ? 'selected' : ''}>${esc(provider.name)}</option>`).join('')}</select>
+      <input id="generationModel" value="${esc(status.model)}" aria-label="生成模型" readonly>
+      <select id="generationTier" aria-label="分辨率档位">${status.tiers.map(tier => `<option value="${tier}" ${generationSettings.tier === tier ? 'selected' : ''}>${tier}</option>`).join('')}</select>
+      <button type="button" data-generation-refresh ${status.state === 'checking' ? 'disabled' : ''}>重新检测</button>
+      <button type="button" data-provider-manager>${generationManagerOpen ? '收起 API 管理' : '管理 API'}</button>
+      <button type="button" class="primary" data-generate-card ${characterCardBusy ? 'disabled' : ''}>${characterCardBusy ? '正在渲染…' : '开始渲染'}</button>
+    </div>
+    <div class="generation-context"><span>${esc(currentLayout().name_zh)} · ${esc(state.aspectRatio)} · ${characterPanelsForRequest().length} 个视图 · ${backgroundText}</span><button type="button" data-open-card-root>打开图片目录</button></div>
+    <div id="generationResult">${renderCharacterCardResult()}</div>
+    <div id="generationHistory">${renderGenerationHistory()}</div>
+    ${renderGenerationManager()}`;
 }
 function renderPanel() {
+  if (state.block === 'RENDER') { renderGenerationPanel(); return; }
+  if (state.block === 'WARDROBE') { renderWardrobe(); return; }
   if (state.block === 'BASE') renderBase();
   else if (state.block === 'FORM') renderForm();
   else if (state.block === 'FEATURES') renderFeatures();
@@ -1637,7 +1838,7 @@ function renderSettings() {
   const meta = state.backgroundImageMeta;
   const imagePreview = state.backgroundType === 'image' && meta ? `<div class="background-image-preview"><img src="${esc(backgroundImageData)}" alt="背景参考图"><div><strong>${esc(meta.name || '背景参考图')}</strong><small>${esc(meta.width || '?')}×${esc(meta.height || '?')} · ${esc(((meta.size || 0) / 1024 / 1024).toFixed(2))} MB</small><button type="button" data-background-remove>移除背景图</button></div></div>` : '';
   const panelList = isMultiLayout() ? `<div class="card layout-panel-list"><span class="field-label">面板顺序 · 共 ${currentLayoutVariant().panels.length} 格</span><ol>${currentLayoutVariant().panels.map(panel => `<li>${esc(viewSpec(panel.view_id).name_zh)}</li>`).join('')}</ol></div>` : `<div class="card field"><label>单幅视角</label><select id="selectedPanel">${singleViewIds().map(id => `<option value="${id}" ${state.selectedPanel === id ? 'selected' : ''}>${viewSpec(id).name_zh}</option>`).join('')}</select></div>`;
-  $('panel').innerHTML = `<h2>画面设置</h2><p class="panel-intro">拍摄、照明和布局分别预览；最终提示词会合并全部角色设定与当前画面配置。</p>
+  $('panel').innerHTML = `<h2>画面</h2><p class="panel-intro">拍摄、照明和布局分别预览；最终提示词会合并全部角色设定与当前画面配置。</p>
     <h3>拍摄</h3><div class="grid">${groups.map(selectCard).join('')}</div>
     ${isMultiLayout() ? '<p class="settings-note">多视图的景别与角度由布局逐面板定义；镜头、投影、景深、对焦和机位作为全卡共享设置。</p>' : ''}
     <div class="card background-field"><span class="field-label">背景</span><div class="background-type-row"><select id="backgroundType"><option value="color" ${state.backgroundType === 'color' ? 'selected' : ''}>纯色背景</option><option value="image" ${state.backgroundType === 'image' ? 'selected' : ''}>图像背景</option></select><input id="backgroundColorPicker" type="color" value="${state.backgroundColor}" title="自定义背景颜色"><input id="backgroundColor" type="text" value="${state.backgroundColor}" maxlength="7" aria-label="背景色 HEX"></div><div class="background-color-chips">${colors}</div><input id="backgroundImageFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="settings-note">图片仅作为背景参考；JPEG、PNG、WebP，最大 15 MB。</div>${imagePreview}</div>
@@ -1678,7 +1879,7 @@ function joinEn(items) {
 function joinZhDescriptors(items) {
   const values = items.filter(Boolean);
   if (values.length < 2) return values[0] || '';
-  return `${values.slice(0, -1).join('、')}而${values.at(-1)}`;
+  return values.join('；');
 }
 function articlePhrase(value) {
   const text = String(value || '').trim();
@@ -1709,7 +1910,9 @@ function axisAllowed(axis, mode) {
   return true;
 }
 function naturalValue(spec, lang) {
-  return D.semantics.value_phrases[spec.axisId]?.[spec.valueId]?.[lang] || (lang === 'zh' ? spec.name_zh : spec.prompt_en);
+  if (spec[`prose_${lang}`]) return spec[`prose_${lang}`];
+  if (state.promptDetail === 'brief') return specText(spec, lang);
+  return D.semantics.value_phrases[spec.axisId]?.[spec.valueId]?.[lang] || specText(spec, lang);
 }
 function groupSpecs(groupId, mode, lang) {
   return D.axes.filter(axis => D.semantics.axis_map[axis.id]?.group === groupId && axisAllowed(axis, mode))
@@ -1722,9 +1925,11 @@ function customSentences(specs, lang) {
 function zhAxisClause(spec) {
   const name = spec.name_zh;
   const value = naturalValue(spec, 'zh');
+  const text = specText(spec, 'zh');
   switch (spec.axisId) {
-    case 'face_shape': return spec.prompt_zh || `脸型为${name}`;
-    case 'face_ratio': return spec.prompt_zh || `面部${name}`;
+    case 'face_shape': return state.promptDetail === 'brief' ? `面部呈${text}` : text || `脸型为${name}`;
+    case 'eye_shape': return state.promptDetail === 'brief' ? `眼形为${text}` : text || value;
+    case 'face_ratio': return text || `面部${name}`;
     case 'cheekbone_projection': return value;
     case 'cheekbone_width': return `颧骨${name}`;
     case 'jaw_width': return `下颌${name}`;
@@ -1732,24 +1937,24 @@ function zhAxisClause(spec) {
     case 'chin_shape': return `下巴${name.replace('下巴', '')}`;
     case 'buccal_fullness': return `面颊${name}`;
     case 'face_volume': return `面部软组织${name}`;
-    case 'nose_dorsum': return spec.prompt_zh || `鼻背${name}`;
+    case 'nose_dorsum': return text || `鼻背${name}`;
     case 'nose_tip_definition': return `鼻尖${name}`;
-    case 'lip_shape': return spec.prompt_zh || value;
-    case 'lip_projection': return spec.prompt_zh || `唇部${name}`;
-    case 'mouth_corners': return spec.prompt_zh || `嘴角${name}`;
-    case 'mouth_width': return spec.prompt_zh || `嘴宽${name}`;
+    case 'lip_shape': return state.promptDetail === 'brief' ? `唇形为${text}` : text || value;
+    case 'lip_projection': return text || `唇部${name}`;
+    case 'mouth_corners': return text || `嘴角${name}`;
+    case 'mouth_width': return text || `嘴宽${name}`;
     case 'ear_protrusion': return value;
-    case 'neck': return spec.prompt_zh || `颈部${name}`;
-    case 'body_shape': return spec.prompt_zh || `身形${name}`;
+    case 'neck': return text || `颈部${name}`;
+    case 'body_shape': return text || `身形${name}`;
     case 'body_composition': return `体态${name}`;
     case 'frame_size': return `骨架${name.replace('骨架', '')}`;
-    default: return spec.prompt_zh || value;
+    default: return text || value;
   }
 }
 function englishNounGroup(specs, lang) {
-  const normal = specs.filter(spec => !spec.custom && spec.prompt_en);
+  const normal = specs.filter(spec => !spec.custom && specText(spec, 'en'));
   const sentences = [];
-  if (normal.length) sentences.push(sentence(`${personSubject(lang)} has ${joinEn(normal.map(spec => articlePhrase(spec.prompt_en)))}`, lang));
+  if (normal.length) sentences.push(sentence(`${personSubject(lang)} has ${joinEn(normal.map(spec => articlePhrase(specText(spec, 'en'))))}`, lang));
   return sentences.concat(customSentences(specs, lang));
 }
 function renderNose(specs, lang) {
@@ -1759,11 +1964,11 @@ function renderNose(specs, lang) {
     const width = normal.find(spec => spec.axisId === 'nose_bridge_width');
     const items = [];
     if (height || width) {
-      const descriptors = [height, width].filter(Boolean).map(spec => spec.prompt_en.replace(/ nose bridge.*$/, '').replace('low gentle', 'low, gentle'));
-      items.push(`a ${joinEn(descriptors)} nose bridge`);
+      const descriptors = [height, width].filter(Boolean).map(spec => specText(spec, 'en').replace(/ nose bridge.*$/, '').replace('low gentle', 'low, gentle'));
+      items.push(`${articlePhrase(joinEn(descriptors))} nose bridge`);
     }
     normal.filter(spec => spec !== height && spec !== width).forEach(spec => {
-      items.push(articlePhrase(spec.prompt_en));
+      items.push(articlePhrase(specText(spec, 'en')));
     });
     return (items.length ? [sentence(`${personSubject(lang)} has ${joinEn(items)}`, lang)] : []).concat(customSentences(specs, lang));
   }
@@ -1791,9 +1996,9 @@ function renderIntimateSemantic(specs, lang) {
   const sentences = [];
   if (normal.length) {
     if (lang === 'zh') {
-      sentences.push(sentence(`${personPossessive(lang)}的${normal.map(spec => spec.prompt_zh || spec.name_zh).join('，')}`, lang));
+      sentences.push(sentence(`${personPossessive(lang)}的${normal.map(spec => specText(spec, 'zh')).join('，')}`, lang));
     } else {
-      sentences.push(sentence(`${personSubject(lang)} has ${joinEn(normal.map(spec => spec.prompt_en))}`, lang));
+      sentences.push(sentence(`${personSubject(lang)} has ${joinEn(normal.map(spec => specText(spec, 'en')))}`, lang));
     }
   }
   return sentences.concat(customSentences(specs, lang));
@@ -1827,7 +2032,7 @@ function renderSkinSemantic(specs, lang) {
     if (lang === 'zh') {
       sentences.push(sentence(`${personPossessive(lang)}的${others.map(spec => naturalValue(spec, 'zh')).join('，')}`, lang));
     } else {
-      sentences.push(sentence(`${personSubject(lang)} has ${joinEn(others.map(spec => articlePhrase(spec.prompt_en)))}`, lang));
+      sentences.push(sentence(`${personSubject(lang)} has ${joinEn(others.map(spec => articlePhrase(specText(spec, 'en'))))}`, lang));
     }
   }
   return sentences.concat(customSentences(specs, lang));
@@ -1908,18 +2113,18 @@ function renderBodySemantic(specs, lang, mode) {
     if (spec.custom || spec.valueId !== 'thick' || !['arm_build', 'leg_build'].includes(spec.axisId)) return spec;
     const zh = bodyLimbText(spec.axisId, spec.valueId, 'zh');
     const en = bodyLimbText(spec.axisId, spec.valueId, 'en');
-    return (zh || en) ? {...spec, prompt_zh: zh || spec.prompt_zh, prompt_en: en || spec.prompt_en} : spec;
+    return (zh || en) ? {...spec, prompt_zh: zh || spec.prompt_zh, prompt_en: en || spec.prompt_en, brief_zh: zh || spec.brief_zh, brief_en: en || spec.brief_en} : spec;
   });
   const normal = basic.filter(spec => !spec.custom);
   const sentences = [];
   const standard = effectiveProportionMode() === 'standard';
   if (normal.length) {
     if (lang === 'zh') {
-      const clauses = normal.map(spec => spec.summary_zh || spec.prompt_zh);
+      const clauses = normal.map(spec => state.promptDetail === 'brief' ? specText(spec, 'zh') : spec.summary_zh || spec.prompt_zh);
       if (showProportions && standard) clauses.push(bodyProportionClause(lang));
       sentences.push(sentence(`${personSubject(lang)}整体为${clauses.join('，')}`, lang));
     } else {
-      const items = normal.map(spec => spec.summary_en || spec.prompt_en);
+      const items = normal.map(spec => state.promptDetail === 'brief' ? specText(spec, 'en') : spec.summary_en || spec.prompt_en);
       let text = `${personSubject(lang)} has ${joinEn(items)}`;
       if (showProportions && standard) text += `, and is ${bodyProportionClause(lang)}`;
       sentences.push(sentence(text, lang));
@@ -1946,8 +2151,8 @@ function renderProfileSemantic(specs, lang) {
     const normal = selected.filter(spec => !spec.custom);
     if (normal.length) {
       sentences.push(sentence(lang === 'zh'
-        ? `${personPossessive(lang)}的${normal.map(spec => spec.prompt_zh).join('，')}`
-        : `${personSubject(lang)} has ${joinEn(normal.map(spec => articlePhrase(spec.prompt_en)))}`, lang));
+        ? `${personPossessive(lang)}的${normal.map(spec => specText(spec, 'zh')).join('，')}`
+        : `${personSubject(lang)} has ${joinEn(normal.map(spec => articlePhrase(specText(spec, 'en'))))}`, lang));
     }
     sentences.push(...customSentences(selected, lang));
   });
@@ -1962,7 +2167,7 @@ function renderAxisClusters(specs, clusters, lang) {
     if (normal.length) {
       sentences.push(sentence(lang === 'zh'
         ? `${personPossessive(lang)}的${normal.map(zhAxisClause).join('，')}`
-        : `${personSubject(lang)} has ${joinEn(normal.map(spec => articlePhrase(spec.prompt_en)))}`, lang));
+        : `${personSubject(lang)} has ${joinEn(normal.map(spec => articlePhrase(specText(spec, 'en'))))}`, lang));
     }
     sentences.push(...customSentences(selected, lang));
   });
@@ -1983,9 +2188,9 @@ function renderEyeOutlineGroup(specs, lang) {
   const shape = normal.find(spec => spec.axisId === 'eye_shape');
   const size = normal.find(spec => spec.axisId === 'eye_size');
   if (lang === 'en' && shape && size) {
-    const merged = `${size.prompt_en.replace(/ eyes$/, '')} ${shape.prompt_en}`;
+    const merged = `${specText(size, 'en').replace(/ eyes$/, '')} ${specText(shape, 'en')}`;
     const rest = normal.filter(spec => spec !== shape && spec !== size);
-    const items = [merged, ...rest.map(spec => articlePhrase(spec.prompt_en))];
+    const items = [merged, ...rest.map(spec => articlePhrase(specText(spec, 'en')))];
     return [sentence(`${personSubject(lang)} has ${joinEn(items)}`, lang)].concat(customSentences(specs, lang));
   }
   return renderAxisClusters(specs, [specs.map(spec => spec.axisId)], lang);
@@ -2105,7 +2310,7 @@ function renderEyesSemantic(specs, lang) {
   const outline = remaining.filter(spec => ['eye_shape', 'eye_size', 'eye_tilt', 'eye_opening_height', 'eye_canthus', 'outer_canthus', 'epicanthal_fold', 'eye_lid_coverage', 'eyelid_crease', 'eyelid_fullness', 'upper_iris_coverage'].includes(spec.axisId));
   const whiteSpecs = remaining.filter(spec => ['sclera_base', 'sclera_redness', 'sclera_vessels', 'sclera_vessel_distribution'].includes(spec.axisId));
   const sentences = [];
-  if (preset) sentences.push(sentence(lang === 'zh' ? `${personPossessive(lang)}的${preset.prompt_zh}` : preset.prompt_en, lang));
+  if (preset) sentences.push(sentence(lang === 'zh' ? (state.promptDetail === 'brief' ? `${personPossessive(lang)}的眼形为${specText(preset, 'zh')}` : `${personPossessive(lang)}的${specText(preset, 'zh')}`) : specText(preset, 'en'), lang));
   sentences.push(...renderEyeOutlineGroup(outline, lang));
   sentences.push(...renderAxisClusters(remaining, [
     ['eye_spacing', 'eye_socket', 'eye_symmetry'],
@@ -2162,7 +2367,24 @@ function compileNaturalLead(mode, lang) {
   const pronoun = state.gender === 'female' ? '她' : '他';
   const ethnicity = D.ethnicities.find(item => item.id === state.ethnicity);
   const prototypes = mode === 'back' ? [] : D.prototypes.filter(proto => prototypeStatus(proto) === 'full');
-  const appearances = mode === 'back' ? [] : selectedAppearanceGoals().map(goal => D.semantics.appearance[goal.id]).filter(Boolean);
+  if (state.promptDetail === 'brief') {
+    const typeName = lang === 'zh'
+      ? `${prototypes.map(proto => proto.name_zh).join('与')}${prototypes.length > 1 ? '混合' : ''}脸型`
+      : prototypes.length > 1 ? `${joinEn(prototypes.map(proto => prototypeArchetype(proto)))} facial type` : prototypes[0]?.label_en || '';
+    const prototypeText = prototypes.length ? [typeName, ...prototypes.map(proto => (lang === 'zh' ? proto.brief_zh || D.prototype_modifiers_zh[proto.id] : proto.brief_en || proto.modifier_en)).filter(Boolean)] : [];
+    const appearanceText = mode === 'back' ? [] : selectedAppearanceGoals().map(goal => specText(goal, lang)).filter(Boolean);
+    const descriptors = [...new Set([...prototypeText, ...appearanceText])];
+    if (lang === 'zh') {
+      const age = state.age !== '' && state.age != null ? `${state.age}岁的` : '';
+      const ethnicityName = ethnicity?.prompt_en ? ethnicity.name_zh : '';
+      return [sentence(`${pronoun}是一位${age}${ethnicityName}${ageStage('zh')}${descriptors.length ? `，${descriptors.join('，')}` : ''}`, lang)];
+    }
+    const ageNumber = Number(state.age);
+    const ageArticle = [8, 11, 18].includes(ageNumber) || (ageNumber >= 80 && ageNumber < 90) ? 'an' : 'a';
+    const age = state.age !== '' && state.age != null ? `${state.age}-year-old ` : '';
+    return [sentence(`${personSubject(lang)} is ${ageArticle} ${age}${ethnicity?.prompt_en ? `${ethnicity.prompt_en} ` : ''}${ageStage('en')}${descriptors.length ? `, ${joinEn(descriptors)}` : ''}`, lang)];
+  }
+  const appearances = mode === 'back' ? [] : selectedAppearanceGoals().map(goal => ({descriptors: [{concept: D.semantics.appearance[goal.id]?.descriptors?.at(-1)?.concept || goal.id, zh: goal.prompt_zh, en: goal.prompt_en}]}));
   const descriptors = [];
   const concepts = new Set();
   [...appearances.flatMap(appearance => appearance.descriptors || []), ...prototypes.flatMap(proto => D.semantics.prototype_aura[proto.id] || [])].forEach(item => {
@@ -2193,9 +2415,9 @@ function compileNaturalLead(mode, lang) {
   if (prototypes.length) {
     const typeNames = prototypes.map(proto => prototypeArchetype(proto));
     const facePhrase = prototypes.length > 1 ? `a blended ${joinEn(typeNames)} facial type` : `a ${typeNames[0]} face`;
-    if (descriptors.length) sentences.push(sentence(`${personSubject(lang)} has ${facePhrase}, and ${personPossessive(lang).toLowerCase()} overall presence is ${joinEn(descriptors.map(item => item.en))}`, lang));
+    if (descriptors.length) sentences.push(sentence(`${personSubject(lang)} has ${facePhrase}, and ${personPossessive(lang).toLowerCase()} overall presence is ${descriptors.map(item => item.en).join('; ')}`, lang));
     else sentences.push(sentence(`${personSubject(lang)} has ${facePhrase}`, lang));
-  } else if (descriptors.length) sentences.push(sentence(`${personPossessive(lang)} overall presence is ${joinEn(descriptors.map(item => item.en))}`, lang));
+  } else if (descriptors.length) sentences.push(sentence(`${personPossessive(lang)} overall presence is ${descriptors.map(item => item.en).join('; ')}`, lang));
   appearances.forEach(appearance => {
     if (!appearance.statement_en) return;
     const statement = state.gender === 'male' ? appearance.statement_en.replace(/^Her/, 'His') : appearance.statement_en;
@@ -2213,21 +2435,50 @@ function compileAlignments(mode, lang) {
     return sentence(text, lang);
   });
 }
-function presentationText(lang) {
-  const value = state.presentation === 'nude' ? 'nude' : 'underwear';
-  let text = lang === 'zh' ? D.presentation[value + '_zh'] : D.presentation[value];
+function implicitSingleViewPoseText(lang, angleId = state.angle) {
+  if (selectedPose() || state.layout !== 'single') return '';
+  const poses = {
+    zh: {
+      front: '头部与身体正对镜头，目光直视镜头',
+      three_quarter: '头部与身体朝向同一侧，呈四分之三侧面，视线随头部朝向自然平视',
+      profile: '头部与身体朝向同一侧，呈90度正侧面，目光平视前方',
+      rear_three_quarter: '头部与身体朝向同一侧，呈后四分之三侧面，视线随头部朝向自然平视',
+      back: '头部与身体背对镜头，目光平视前方',
+    },
+    en: {
+      front: 'head and body facing the camera directly, gaze looking straight into the camera',
+      three_quarter: 'head and body turned in the same direction in a three-quarter pose, gaze naturally level in the direction the head faces',
+      profile: 'head and body turned in the same direction in a 90-degree side pose, gaze looking straight ahead',
+      rear_three_quarter: 'head and body turned away in the same direction in a rear three-quarter pose',
+      back: 'head and body facing away from the camera, gaze looking straight ahead',
+    },
+  };
+  return poses[lang][angleId] || poses[lang].front;
+}
+function presentationText(lang, angleId) {
+  const value = state.presentation === 'nude' ? 'nude' : 'unspecified';
+  const brief = state.promptDetail === 'brief';
+  const key = brief ? `${value}_brief_${lang}` : (lang === 'zh' ? `${value}_zh` : value);
+  let text = D.presentation[key] || (lang === 'zh' ? D.presentation[`${value}_zh`] : D.presentation[value]);
   if (selectedPose() || ['head', 'expression'].includes(promptContentProfile())) {
-    if (lang === 'zh') text = text.replace('自然站姿，双臂自然下垂，肘部与手腕放松，掌心朝向大腿，手指自然微屈并朝向地面，', '');
-    else text = text.replace('neutral standing pose with both arms hanging naturally at the sides, relaxed elbows and wrists, palms facing the thighs, fingers naturally slightly curled and pointing downward, ', '');
+    if (lang === 'zh') {
+      text = text.replace('自然站姿，双臂自然下垂，肘部与手腕放松，掌心朝向大腿，手指自然微屈并朝向地面，', '');
+      text = text.replace('自然站立，双臂自然下垂，', '');
+    } else {
+      text = text.replace('neutral standing pose with both arms hanging naturally at the sides, relaxed elbows and wrists, palms facing the thighs, fingers naturally slightly curled and pointing downward, ', '');
+      text = text.replace('natural standing pose with arms relaxed at the sides, ', '');
+    }
   }
-  if (state.layout === 'expression_six') {
-    if (lang === 'zh') text = text.replace('中性表情，', '');
-    else text = text.replace('neutral expression, ', '');
+  if (state.layout === 'expression_six' || selectedAlignments().length) {
+    if (lang === 'zh') text = text.replace('中性表情，', '').replace('中性表情', '').replace(/^[，\s]+|[，\s]+$/g, '');
+    else text = text.replace('neutral expression, ', '').replace('neutral expression', '').replace(/^[,\s]+|[,\s]+$/g, '');
   }
+  const implicitPose = implicitSingleViewPoseText(lang, angleId);
+  const clothing = wardrobeText(lang, angleId);
   if (state.presentation === 'nude' && ['head', 'expression'].includes(promptContentProfile())) {
-    return lang === 'zh' ? '肩颈与胸部自然裸露' : 'bare shoulders and upper chest';
+    return [lang === 'zh' ? '肩颈与胸部自然裸露' : 'bare shoulders and upper chest', implicitPose].filter(Boolean).join(lang === 'zh' ? '，' : ', ');
   }
-  return text;
+  return [text, implicitPose, clothing].filter(Boolean).join(lang === 'zh' ? '，' : ', ');
 }
 function poseAllowedForMode(mode) {
   return !['head', 'quarter_head', 'profile_head'].includes(mode);
@@ -2237,13 +2488,143 @@ function poseText(lang) {
   if (!pose || ['expression_six', 'head_five'].includes(state.layout) || ['head', 'expression'].includes(promptContentProfile())) return '';
   return posePromptText(lang);
 }
-function compileNatural(mode, lang, profile = 'full') {
+function literarySpec(spec) {
+  const entry = D.prose?.axis_options?.[`${spec.axisId}.${spec.valueId}`];
+  if (!entry || spec.custom) return spec;
+  return {
+    ...spec,
+    prompt_zh: entry.zh, prompt_en: entry.en,
+    summary_zh: entry.zh, summary_en: entry.en,
+    prose_zh: entry.zh, prose_en: entry.en,
+  };
+}
+function literaryGroupParts(groupId, mode, lang) {
+  const specs = groupSpecs(groupId, mode, lang).map(literarySpec);
+  const normal = specs.filter(spec => !spec.custom);
+  return {
+    normal: renderSemanticGroup(groupId, normal, lang, mode),
+    custom: customSentences(specs, lang),
+  };
+}
+function literaryGaze(mode) {
+  if (mode === 'back') return null;
+  const prototype = D.prototypes.find(proto => prototypeStatus(proto) === 'full');
+  const entry = prototype
+    ? D.prose?.prototypes?.[prototype.id]
+    : D.prose?.appearance?.[state.appearance.primaryStyle];
+  return entry?.gaze_zh && entry?.gaze_en ? {zh: entry.gaze_zh, en: entry.gaze_en} : null;
+}
+function literaryPortrait(groupIds, mode, lang, gaze = null) {
+  const groups = groupIds.map(groupId => literaryGroupParts(groupId, mode, lang));
+  const normal = groups.flatMap(group => group.normal);
+  const custom = groups.flatMap(group => group.custom);
+  if (lang === 'en') {
+    const gazeSentence = normal.length && gaze ? sentence(`${personPossessive(lang).toLowerCase()} gaze is ${gaze.en}`, lang) : '';
+    return [...normal, gazeSentence, ...custom].filter(Boolean);
+  }
+  const clauses = normal.map(text => stripSentence(text).replace(/^(她|他)的/, '').replace(/^(她|他)(?=整体|约|采用)/, ''));
+  if (clauses.length && gaze) clauses.push(gaze.zh);
+  const portrait = clauses.length ? sentence(`${personPossessive(lang)}的${clauses.join('；')}`, lang) : '';
+  return [portrait, ...custom].filter(Boolean);
+}
+function compileLiteraryLead(mode, lang) {
+  const ethnicity = D.ethnicities.find(item => item.id === state.ethnicity);
+  const prototypes = mode === 'back' ? [] : D.prototypes.filter(proto => prototypeStatus(proto) === 'full');
+  const base = mode === 'back' ? null : D.appearance_goals.find(goal => goal.id === state.appearance.base);
+  const styles = mode === 'back' ? [] : [state.appearance.primaryStyle, ...state.appearance.secondaryStyles]
+    .map(id => D.appearance_goals.find(goal => goal.id === id)).filter(Boolean);
+  const protoEntry = proto => D.prose?.prototypes?.[proto.id];
+  const appearanceEntry = goal => D.prose?.appearance?.[goal.id];
+  if (lang === 'zh') {
+    const age = state.age !== '' && state.age != null ? `${state.age}岁的` : '';
+    const ethnicityName = ethnicity?.prompt_en ? ethnicity.name_zh : '';
+    let lead = `一位${age}${ethnicityName}${ageStage('zh')}`;
+    const protoTexts = prototypes.map(proto => protoEntry(proto)?.lead_zh || `${proto.name_zh}容貌`);
+    if (protoTexts.length) lead += `，${protoTexts.join('；')}`;
+    styles.forEach((goal, index) => {
+      const text = appearanceEntry(goal)?.lead_zh || goal.prompt_zh;
+      lead += `${index === 0 ? '，气质' : '，兼有'}${text}`;
+    });
+    const sentences = [sentence(lead, lang)];
+    const baseText = base ? appearanceEntry(base)?.lead_zh || base.prompt_zh : '';
+    if (baseText) sentences.push(sentence(baseText, lang));
+    return sentences;
+  }
+  const ageNumber = Number(state.age);
+  const ageArticle = [8, 11, 18].includes(ageNumber) || (ageNumber >= 80 && ageNumber < 90) ? 'An' : 'A';
+  const age = state.age !== '' && state.age != null ? `${state.age}-year-old ` : '';
+  const lead = `${ageArticle} ${age}${ethnicity?.prompt_en ? `${ethnicity.prompt_en} ` : ''}${ageStage('en')}`;
+  const sentences = [sentence(lead, lang)];
+  const prototypeText = prototypes.map(proto => protoEntry(proto)?.lead_en || proto.label_en);
+  if (prototypeText.length) sentences.push(sentence(`${personSubject(lang)} has ${joinEn(prototypeText)}`, lang));
+  const styleText = styles.map(goal => appearanceEntry(goal)?.lead_en || goal.prompt_en);
+  if (styleText.length) sentences.push(sentence(`${personPossessive(lang)} presence is ${styleText[0]}`, lang));
+  if (styleText.length > 1) sentences.push(sentence(`${personSubject(lang)} also appears ${joinEn(styleText.slice(1))}`, lang));
+  const baseText = base ? appearanceEntry(base)?.lead_en || base.prompt_en : '';
+  if (baseText) sentences.push(sentence(baseText, lang));
+  return sentences;
+}
+function compileLiteraryIdentity(mode, lang, profile = 'full', angleId = state.angle) {
+  const sentences = compileLiteraryLead(mode, lang);
+  sentences.push(...compileAlignments(mode, lang));
+  const hairParts = literaryGroupParts('hair', mode, lang);
+  sentences.push(...hairParts.normal, ...hairParts.custom);
+  const gaze = literaryGaze(mode);
+  const portraitOne = literaryPortrait(['face_contour', 'brows', 'eyes'], mode, lang, gaze);
+  const portraitTwo = literaryPortrait(['nose', 'lips', 'ears_neck', 'neck'], mode, lang);
+  const groups = Object.entries(D.semantics.groups).sort((a, b) => a[1].order - b[1].order);
+  groups.forEach(([groupId]) => {
+    if (groupId === 'face_contour') {
+      sentences.push(...portraitOne);
+      return;
+    }
+    if (['brows', 'eyes'].includes(groupId)) return;
+    if (groupId === 'nose') {
+      sentences.push(...portraitTwo);
+      return;
+    }
+    if (['lips', 'ears_neck', 'neck'].includes(groupId)) return;
+    if (groupId === 'hair') return;
+    if (groupId === 'skin') {
+      sentences.push(sentence(presentationText(lang, angleId), lang));
+      if (['head', 'expression'].includes(profile)) sentences.push(compactSkinText(lang));
+      else {
+        const parts = literaryGroupParts(groupId, mode, lang);
+        sentences.push(...parts.normal, ...parts.custom);
+      }
+      return;
+    }
+    if (groupId === 'body') {
+      if (['head', 'expression'].includes(profile)) return;
+      if (profile === 'compact') sentences.push(compactBodyText(lang));
+      else {
+        const parts = literaryGroupParts(groupId, mode, lang);
+        sentences.push(...parts.normal, ...parts.custom);
+      }
+      if (poseAllowedForMode(mode)) {
+        const poseSentence = poseText(lang);
+        if (poseSentence) sentences.push(sentence(poseSentence, lang));
+      }
+      return;
+    }
+    if (groupId === 'intimate' && ['head', 'expression'].includes(profile)) return;
+    const parts = literaryGroupParts(groupId, mode, lang);
+    sentences.push(...parts.normal, ...parts.custom);
+  });
+  D.axes.filter(axis => !D.semantics.axis_map[axis.id] && axisAllowed(axis, mode)).forEach(axis => {
+    const text = selectedText(axis.id, lang);
+    if (text) sentences.push(sentence(text, lang));
+  });
+  return [...new Set(sentences.filter(Boolean))].join(lang === 'zh' ? '' : ' ');
+}
+function compileNatural(mode, lang, profile = 'full', angleId = state.angle) {
+  if (state.promptDetail === 'detailed') return compileLiteraryIdentity(mode, lang, profile, angleId);
   const sentences = compileNaturalLead(mode, lang);
   sentences.push(...compileAlignments(mode, lang));
   const groups = Object.entries(D.semantics.groups).sort((a, b) => a[1].order - b[1].order);
   groups.forEach(([groupId]) => {
     if (groupId === 'skin') {
-      sentences.push(sentence(presentationText(lang), lang));
+      sentences.push(sentence(presentationText(lang, angleId), lang));
       if (['head', 'expression'].includes(profile)) sentences.push(compactSkinText(lang));
       else sentences.push(...renderSemanticGroup(groupId, groupSpecs(groupId, mode, lang), lang, mode));
     } else if (groupId === 'body') {
@@ -2259,16 +2640,13 @@ function compileNatural(mode, lang, profile = 'full') {
       sentences.push(...renderSemanticGroup(groupId, groupSpecs(groupId, mode, lang), lang, mode));
     }
   });
-  if (['full', 'head', 'quarter', 'quarter_head'].includes(mode) && state.faceIndex !== '' && state.faceIndex != null) {
-    sentences.push(sentence(lang === 'zh' ? `面部形态指数约为${state.faceIndex}` : `a morphological facial index of approximately ${state.faceIndex}`, lang));
-  }
   D.axes.filter(axis => !D.semantics.axis_map[axis.id] && axisAllowed(axis, mode)).forEach(axis => {
     const text = selectedText(axis.id, lang);
     if (text) sentences.push(sentence(text, lang));
   });
   return [...new Set(sentences.filter(Boolean))].join(lang === 'zh' ? '' : ' ');
 }
-function compileTags(mode, lang, profile = 'full') {
+function compileTags(mode, lang, profile = 'full', angleId = state.angle) {
   const parts = [];
   if (state.age !== '' && state.age != null) parts.push(ageIdentity(lang));
   const ethnicity = D.ethnicities.find(item => item.id === state.ethnicity);
@@ -2298,14 +2676,14 @@ function compileTags(mode, lang, profile = 'full') {
   D.axes.forEach(axis => {
     if (['head', 'expression'].includes(profile) && axis.block === 'SKIN') {
       if (!presentationAdded) {
-        parts.push(stripSentence(presentationText(lang)));
+        parts.push(stripSentence(presentationText(lang, angleId)));
         parts.push(stripSentence(compactSkinText(lang)));
         presentationAdded = true;
       }
       return;
     }
     if (!presentationAdded && axis.block === 'SKIN') {
-      parts.push(stripSentence(presentationText(lang)));
+      parts.push(stripSentence(presentationText(lang, angleId)));
       presentationAdded = true;
     }
     if (['head', 'expression'].includes(profile) && (axis.block === 'BODY' || axis.nude_only)) return;
@@ -2323,9 +2701,6 @@ function compileTags(mode, lang, profile = 'full') {
     const text = selectedText(axis.id, lang);
     if (text) parts.push(text);
   });
-  if (['full', 'head', 'quarter', 'quarter_head'].includes(mode) && state.faceIndex !== '' && state.faceIndex != null) {
-    parts.push(lang === 'zh' ? `面部形态指数约${state.faceIndex}` : `morphological facial index approximately ${state.faceIndex}`);
-  }
   const hairStyle = selectedHairStyle();
   const hairColor = selectedHairColor();
   if (hairStyle && state.hairEra === 'ancient') {
@@ -2342,7 +2717,7 @@ function compileTags(mode, lang, profile = 'full') {
     const poseSentence = poseText(lang);
     if (poseSentence) parts.push(stripSentence(poseSentence));
   }
-  if (!presentationAdded) parts.push(stripSentence(presentationText(lang)));
+  if (!presentationAdded) parts.push(stripSentence(presentationText(lang, angleId)));
   return [...new Set(parts.filter(Boolean))].join(lang === 'zh' ? '，' : ', ');
 }
 function semanticWarnings() {
@@ -2399,8 +2774,17 @@ function semanticWarnings() {
   if (state.hairColor && !findHairColor(state.hairColor)) warnings.push(`未知发色：${state.hairColor}`);
   return [...new Set(warnings)];
 }
-function compileGlobal(mode = 'full', lang = state.language, outputMode = state.outputMode, profile = 'full') {
-  return outputMode === 'tags' ? compileTags(mode, lang, profile) : compileNatural(mode, lang, profile);
+function compileGlobal(mode = 'full', lang = state.language, outputMode = state.outputMode, profile = 'full', angleId = state.angle) {
+  return outputMode === 'tags' ? compileTags(mode, lang, profile, angleId) : compileNatural(mode, lang, profile, angleId);
+}
+function characterGroupName() {
+  const parts = [`${state.age}岁`, ageStage('zh')];
+  selectedAppearanceGoals().forEach(goal => parts.push(goal.name_zh));
+  D.prototypes.filter(proto => prototypeStatus(proto) === 'full').forEach(proto => parts.push(proto.name_zh));
+  if (activeEyePreset()) parts.push(activeEyePreset().name_zh);
+  const outfit = wardrobeEntry('outfits', state.wardrobe?.outfitId);
+  if (outfit) parts.push(outfit.name_zh);
+  return [...new Set(parts.filter(Boolean))].join('_') || '未命名角色';
 }
 function characterPanelsForRequest() {
   if (!isMultiLayout()) return [{view_id: state.selectedPanel, reference_role: viewSpec(state.selectedPanel).reference_role || 'single', x: 0, y: 0, w: 1, h: 1}];
@@ -2408,6 +2792,162 @@ function characterPanelsForRequest() {
     view_id: panel.view_id, reference_role: viewSpec(panel.view_id).reference_role || '',
     x: panel.x, y: panel.y, w: panel.w, h: panel.h,
   }));
+}
+async function loadGenerationProviders() {
+  if (typeof fetch !== 'function') return;
+  try {
+    const response = await fetch('/api/generation/providers', {cache: 'no-store'});
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || 'API 配置读取失败');
+    generationProviders = data.providers || [];
+    generationDefaultProvider = data.default_id || 'seedream-main';
+    if (!generationProviders.some(provider => provider.id === generationSettings.provider)) generationSettings.provider = generationDefaultProvider;
+  } catch (error) {
+    toast(error.message || 'API 配置读取失败');
+  }
+  if (state.block === 'RENDER') renderPanel();
+}
+function renderProviderEditor() {
+  if (!providerEditor) return '';
+  const provider = providerEditor;
+  return `<div class="provider-editor card"><h3>${provider.id ? '编辑 API 配置' : '新增 API 配置'}</h3><div class="grid">
+    <div class="card field"><label>配置名称</label><input id="providerName" value="${esc(provider.name || '')}" placeholder="例如：Seedream 备用账号"></div>
+    <div class="card field"><label>模型 ID</label><input id="providerModel" value="${esc(provider.model || 'doubao-seedream-5-5-261028')}"></div>
+    <div class="card field"><label>接口地址</label><input id="providerBaseUrl" value="${esc(provider.base_url || 'https://ark.cn-beijing.volces.com/api/v3/images/generations')}"></div>
+    <div class="card field"><label>密钥变量名</label><input id="providerCredentialRef" value="${esc(provider.credential_ref || '')}" placeholder="留空自动生成"></div>
+    <div class="card field"><label>API Key</label><input id="providerApiKey" type="password" value="" autocomplete="new-password" placeholder="${provider.id ? '留空保留现有密钥' : '请输入密钥'}"></div>
+    <div class="card field"><label>可选档位</label><input id="providerTiers" value="${esc((provider.tiers || ['1K', '1.5K', '2K']).join(','))}"></div>
+    <div class="card field"><label>默认档位</label><select id="providerDefaultTier">${['1K', '1.5K', '2K'].map(tier => `<option value="${tier}" ${(provider.default_tier || '2K') === tier ? 'selected' : ''}>${tier}</option>`).join('')}</select></div>
+    <label class="provider-enabled"><input id="providerEnabled" type="checkbox" ${provider.enabled === false ? '' : 'checked'}>启用该配置</label>
+  </div><p class="settings-note">密钥只写入本地 .env；配置与密钥状态可读取，密钥内容不会回传到页面。</p><div class="character-card-actions"><button class="primary" data-provider-save>保存配置</button><button data-provider-cancel>取消</button></div></div>`;
+}
+function renderGenerationManager() {
+  if (!generationManagerOpen) return '';
+  return `<section class="generation-manager card"><div class="output-head"><h3>API 配置管理</h3><div class="character-card-actions"><button data-provider-add>新增 API</button><button data-provider-manager-close>收起</button></div></div>${generationProviders.map(provider => `<div class="provider-item ${provider.enabled === false ? 'disabled' : ''}"><div><strong>${esc(provider.name)}</strong><small>${esc(provider.model)} · ${esc(provider.credential_ref)} · ${provider.has_key ? '已配置密钥' : '未配置密钥'}${provider.id === generationDefaultProvider ? ' · 默认' : ''}${provider.enabled === false ? ' · 已停用' : ''}</small></div><div class="character-card-actions"><button data-provider-edit="${esc(provider.id)}">编辑</button><button data-provider-default="${esc(provider.id)}" ${provider.id === generationDefaultProvider ? 'disabled' : ''}>设为默认</button><button data-provider-test="${esc(provider.id)}">检查</button>${provider.id !== 'seedream-main' ? `<button class="danger" data-provider-delete="${esc(provider.id)}">删除</button>` : ''}</div></div>`).join('')}${renderProviderEditor()}</section>`;
+}
+function normalizeCharacterCard(record) {
+  return {...record, panels: (record.panels || []).map(panel => ({...panel, crop: {x: panel.x, y: panel.y, w: panel.w, h: panel.h}}))};
+}
+function characterDownloadName(result) {
+  return result.number ? `${result.group_name || '角色'}_${String(result.number).padStart(3, '0')}` : result.card_id;
+}
+function renderGenerationHistory() {
+  return `<details class="generation-history"><summary>生成记录 <span>${generationHistory.length}</span></summary><div class="generation-history-actions"><button type="button" data-history-refresh>刷新记录</button><button type="button" data-open-card-root>打开图片目录</button></div>${generationHistory.length ? `<div class="generation-history-grid">${generationHistory.map(record => `<article class="generation-history-item ${characterCardResult?.card_id === record.card_id ? 'selected' : ''}"><button class="generation-history-preview" type="button" data-history-select="${esc(record.card_id)}" title="查看 ${esc(record.group_name)} ${esc(record.number || '')}"><img src="${esc(record.original_url)}" alt="${esc(record.layout_name || '角色卡')}" loading="lazy"><span>${esc(record.group_name || '未分组')} · ${record.number ? String(record.number).padStart(3, '0') : '旧版'}</span></button><small>${esc(record.layout_name || '')} · ${esc((record.created_at || '').replace('T', ' '))}</small><div><button type="button" data-history-open="${esc(record.card_id)}">打开目录</button><button class="danger" type="button" data-history-delete="${esc(record.card_id)}">删除</button></div></article>`).join('')}</div>` : '<p class="character-card-meta">暂无生成记录。</p>'}</details>`;
+}
+async function loadGenerationHistory() {
+  if (typeof fetch !== 'function') return;
+  try {
+    const response = await fetch('/api/character-card/list', {cache: 'no-store'});
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || '生成记录读取失败');
+    generationHistory = data.records || [];
+  } catch (error) {
+    toast(error.message || '生成记录读取失败');
+  }
+  updateGenerationHistory();
+}
+function updateGenerationHistory() {
+  const container = $('generationHistory');
+  if (container) container.innerHTML = renderGenerationHistory();
+}
+function selectGenerationRecord(cardId) {
+  const record = generationHistory.find(item => item.card_id === cardId);
+  if (!record) return;
+  characterCardResult = normalizeCharacterCard(record);
+  cropEditorOpen = false;
+  cropGuidesVisible = false;
+  activeCropViewId = '';
+  renderOutput();
+  const panel = $('panel');
+  if (panel && typeof panel.scrollTo === 'function') panel.scrollTo({top: 0, behavior: 'smooth'});
+}
+async function deleteGenerationRecord(cardId) {
+  const record = generationHistory.find(item => item.card_id === cardId) || characterCardResult;
+  if (!record || !confirm(`确定删除「${record.group_name || record.card_id} ${record.number ? String(record.number).padStart(3, '0') : ''}」的图片与元数据吗？`)) return;
+  try {
+    const response = await fetch('/api/character-card/delete', {
+      method: 'DELETE', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({card_id: record.card_id, relative_path: record.relative_path || ''}),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || '图片删除失败');
+    if (characterCardResult?.card_id === cardId) characterCardResult = null;
+    await loadGenerationHistory();
+    renderOutput();
+    toast('生成图片已删除');
+  } catch (error) {
+    toast(error.message || '图片删除失败');
+  }
+}
+async function saveProviderEditor() {
+  const existingId = providerEditor?.id || '';
+  const data = {
+    name: $('providerName').value, model: $('providerModel').value,
+    base_url: $('providerBaseUrl').value, credential_ref: $('providerCredentialRef').value,
+    api_key: $('providerApiKey').value, tiers: $('providerTiers').value,
+    default_tier: $('providerDefaultTier').value, enabled: $('providerEnabled').checked,
+  };
+  try {
+    const response = await fetch(`/api/generation/providers${existingId ? `/${encodeURIComponent(existingId)}` : ''}`, {
+      method: existingId ? 'PUT' : 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw new Error(result.error || 'API 配置保存失败');
+    providerEditor = null;
+    await loadGenerationProviders();
+    await loadGenerationStatus();
+    toast('API 配置已保存');
+  } catch (error) { toast(error.message || 'API 配置保存失败'); }
+}
+async function setDefaultProvider(providerId) {
+  const provider = generationProviders.find(item => item.id === providerId);
+  if (!provider) return;
+  try {
+    const response = await fetch(`/api/generation/providers/${encodeURIComponent(providerId)}`, {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({...provider, make_default: true})});
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || '默认配置切换失败');
+    generationSettings.provider = providerId;
+    await loadGenerationProviders();
+    await loadGenerationStatus();
+  } catch (error) { toast(error.message || '默认配置切换失败'); }
+}
+async function testProvider(providerId) {
+  try {
+    const response = await fetch(`/api/generation/providers/${encodeURIComponent(providerId)}/test`, {method: 'POST'});
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || '配置测试失败');
+    toast(data.message || '配置读取正常');
+  } catch (error) { toast(error.message || '配置测试失败'); }
+}
+async function deleteProviderConfig(providerId) {
+  if (!confirm('确定删除这个 API 配置及其本地密钥吗？')) return;
+  try {
+    const response = await fetch(`/api/generation/providers/${encodeURIComponent(providerId)}`, {method: 'DELETE'});
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || 'API 配置删除失败');
+    if (generationSettings.provider === providerId) generationSettings.provider = generationDefaultProvider;
+    await loadGenerationProviders();
+    await loadGenerationStatus();
+    toast('API 配置已删除');
+  } catch (error) { toast(error.message || 'API 配置删除失败'); }
+}
+async function loadGenerationStatus() {
+  if (typeof fetch !== 'function') return;
+  generationServerStatus.state = 'checking';
+  if (state.block === 'RENDER') renderPanel();
+  try {
+    const response = await fetch(`/api/character-card/status?provider_id=${encodeURIComponent(generationSettings.provider)}`, {cache: 'no-store'});
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || `状态检测失败（HTTP ${response.status}）`);
+    generationServerStatus = {
+      state: 'ready', model: data.model, tiers: data.tiers || ['1K', '1.5K', '2K'], credentialRef: data.credential_ref,
+      apiKeyAvailable: Boolean(data.api_key_available),
+    };
+    if (!generationServerStatus.tiers.includes(generationSettings.tier)) generationSettings.tier = data.default_tier || '2K';
+  } catch (_) {
+    generationServerStatus.state = 'error';
+  }
+  if (state.block === 'RENDER') renderPanel();
 }
 async function generateCharacterCard() {
   if (characterCardBusy) return;
@@ -2420,14 +2960,18 @@ async function generateCharacterCard() {
       method: 'POST', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({
         prompt: renderCardPrompt(), aspect_ratio: state.aspectRatio,
+        character_group: characterGroupName(),
         layout_id: state.layout, layout_name: currentLayout().name_zh,
         panels: characterPanelsForRequest(),
+        provider_id: generationSettings.provider,
+        tier: generationSettings.tier,
         background_image: state.backgroundType === 'image' ? backgroundImageData : '',
       }),
     });
     const data = await response.json();
     if (!response.ok || !data.ok) throw new Error(data.error || `生成失败（HTTP ${response.status}）`);
-    characterCardResult = {...data, panels: data.panels.map(panel => ({...panel, crop: {x: panel.x, y: panel.y, w: panel.w, h: panel.h}}))};
+    characterCardResult = normalizeCharacterCard(data);
+    await loadGenerationHistory();
     toast('角色卡已生成');
   } catch (error) {
     characterCardResult = {error: error.message || '角色卡生成失败'};
@@ -2437,13 +2981,46 @@ async function generateCharacterCard() {
     renderOutput();
   }
 }
+function characterCropGuides(result) {
+  if (!cropEditorOpen || !cropGuidesVisible) return '';
+  return `<svg class="crop-guides" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${result.panels.map(panel => `<rect id="crop-guide-${esc(panel.view_id)}" class="crop-guide ${panel.view_id === activeCropViewId ? 'active' : ''}" x="${panel.crop.x * 100}" y="${panel.crop.y * 100}" width="${panel.crop.w * 100}" height="${panel.crop.h * 100}" data-crop-view="${esc(panel.view_id)}"><title>${esc(viewSpec(panel.view_id)?.name_zh || panel.view_id)}</title></rect>`).join('')}</svg>`;
+}
+function characterCropEditor(result) {
+  if (!cropEditorOpen || !result.panels.length) return '';
+  const panel = result.panels.find(item => item.view_id === activeCropViewId) || result.panels[0];
+  return `<div class="crop-editor"><div class="crop-editor-tools"><label><input id="cropGuidesToggle" type="checkbox" ${cropGuidesVisible ? 'checked' : ''}>显示裁切线</label><select id="cropViewSelect" aria-label="裁切视图">${result.panels.map(item => `<option value="${esc(item.view_id)}" ${item.view_id === panel.view_id ? 'selected' : ''}>${esc(viewSpec(item.view_id)?.name_zh || item.view_id)}</option>`).join('')}</select></div><div class="character-crop-region">${['x', 'y', 'w', 'h'].map(key => `<label>${key.toUpperCase()}%<input type="number" min="0" max="100" step="0.1" value="${(panel.crop[key] * 100).toFixed(1)}" data-crop-panel="${esc(panel.view_id)}" data-crop-key="${key}"></label>`).join('')}</div><div class="character-card-actions"><button type="button" data-crop-download="${esc(panel.view_id)}">下载裁切</button><button type="button" data-crop-reset="${esc(panel.view_id)}">重置区域</button></div></div>`;
+}
+async function openCharacterCardFolder(cardId = '') {
+  const result = cardId ? generationHistory.find(item => item.card_id === cardId) : characterCardResult;
+  try {
+    const response = await fetch('/api/character-card/open', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({card_id: result?.card_id || '', relative_path: result?.relative_path || ''}),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || '打开目录失败');
+    toast(`已打开目录：${data.path}`);
+  } catch (error) {
+    toast(error.message || '打开目录失败');
+  }
+}
 function renderCharacterCardResult() {
   if (characterCardBusy) return '<div class="character-card-meta">正在通过一次请求生成完整角色卡，请稍候…</div>';
-  if (!characterCardResult) return '';
+  if (!characterCardResult) return '<div class="character-card-meta">尚未渲染。确认右侧提示词后，点击「开始渲染」。</div>';
   if (characterCardResult.error) return `<div class="prompt-warnings">${esc(characterCardResult.error)}</div>`;
   const result = characterCardResult;
   const image = result.image || {};
-  return `<div class="character-card-preview"><img src="${esc(result.original_url)}" alt="${esc(result.layout_name || '角色卡')}"><div class="character-card-actions"><a class="hair-download" href="${esc(result.original_url)}" download="${esc(result.card_id)}.png">下载整卡</a></div><div class="character-card-meta">${esc(result.layout_name)} · ${esc(result.aspect_ratio)} · ${esc(image.width || '?')}×${esc(image.height || '?')} · ${esc(image.model || '')}</div><div class="character-crop-list">${result.panels.map(panel => `<div class="character-crop-item"><div class="character-crop-head"><strong>${esc(viewSpec(panel.view_id)?.name_zh || panel.view_id)}</strong><small>${esc(panel.reference_role || '')}</small></div><div class="character-crop-region">${['x', 'y', 'w', 'h'].map(key => `<label>${key.toUpperCase()}%<input type="number" min="0" max="100" step="0.1" value="${(panel.crop[key] * 100).toFixed(1)}" data-crop-panel="${esc(panel.view_id)}" data-crop-key="${key}"></label>`).join('')}</div><div class="character-card-actions"><button type="button" data-crop-download="${esc(panel.view_id)}">下载裁切</button><button type="button" data-crop-reset="${esc(panel.view_id)}">重置区域</button></div></div>`).join('')}</div></div>`;
+  const directory = result.relative_path ? result.relative_path.split('/').slice(0, -1).join('/') : `images/character-cards/${result.card_id}`;
+  const active = result.panels.find(panel => panel.view_id === activeCropViewId) || result.panels[0];
+  activeCropViewId = active?.view_id || '';
+  return `<div class="character-card-preview"><div class="character-card-image-frame"><img src="${esc(result.original_url)}" alt="${esc(result.layout_name || '角色卡')}">${characterCropGuides(result)}</div><div class="character-card-actions"><a class="hair-download" href="${esc(result.original_url)}" download="${esc(characterDownloadName(result))}.png">下载整卡</a><button type="button" data-open-card-folder>打开所在文件夹</button><button type="button" class="danger" data-current-card-delete>删除图片</button>${result.panels.length ? `<button type="button" data-crop-toggle>${cropEditorOpen ? '收起裁切' : '面板裁切与下载 ▾'}</button>` : ''}</div><div class="character-card-meta">${esc(result.layout_name)} · ${esc(result.aspect_ratio)} · ${esc(image.width || '?')}×${esc(image.height || '?')} · ${esc(image.model || '')}${image.tier ? ` · ${esc(image.tier)}` : ''}</div><div class="character-card-meta">保存位置：${esc(directory)}/</div>${characterCropEditor(result)}</div>`;
+}
+function syncCropGuide(viewId) {
+  const panel = characterCardResult?.panels.find(item => item.view_id === viewId);
+  const rect = $(`crop-guide-${viewId}`);
+  if (!panel || !rect || typeof rect.setAttribute !== 'function') return;
+  const values = {x: panel.crop.x * 100, y: panel.crop.y * 100, width: panel.crop.w * 100, height: panel.crop.h * 100};
+  Object.entries(values).forEach(([key, value]) => rect.setAttribute(key, value));
 }
 function resetCharacterCrop(viewId) {
   const panel = characterCardResult?.panels.find(item => item.view_id === viewId);
@@ -2476,6 +3053,10 @@ function downloadCharacterCrop(viewId) {
   image.onerror = () => toast('原图读取失败，无法裁切');
   image.src = characterCardResult.original_url;
 }
+function updateGenerationResult() {
+  const container = $('generationResult');
+  if (container) container.innerHTML = renderCharacterCardResult();
+}
 function renderOutput() {
   const full = D.prototypes.filter(p => prototypeStatus(p) === 'full');
   const mixed = D.prototypes.filter(p => prototypeStatus(p) === 'mixed');
@@ -2495,13 +3076,18 @@ function renderOutput() {
   if (!singleViewIds().includes(state.selectedPanel)) state.selectedPanel = 'full_front';
   const profileLabels = {head: '头肩精简', compact: '单幅精简', expression: '表情精简', full: '完整设定'};
   const prefixControls = `<div class="prompt-prefix-controls"><span>提示词前缀</span>${[['visualStyle', '画面风格'], ['identity', '人物'], ['framing', '景别与构图'], ['backgroundLighting', '背景与照明']].map(([id, label]) => `<label><input type="checkbox" data-prefix="${id}" ${state.promptPrefixes[id] ? 'checked' : ''}>${label}</label>`).join('')}<label><input id="promptSectioned" type="checkbox" ${state.promptSectioned ? 'checked' : ''}>分段显示</label></div>`;
-  $('viewPrompts').innerHTML = `<section class="view-card"><div class="output-head"><label for="view-${state.selectedPanel}">最终角色卡提示词 · ${esc(currentLayout().name_zh)} · ${profileLabels[promptContentProfile()]}</label><button type="button" data-generate-card ${characterCardBusy ? 'disabled' : ''}>${characterCardBusy ? '正在生成…' : '生成角色卡'}</button></div>${prefixControls}<textarea id="view-${state.selectedPanel}" data-view-prompt="${state.selectedPanel}" rows="7" spellcheck="false"></textarea><div id="characterCardResult">${renderCharacterCardResult()}</div></section>`;
+  $('globalSection').hidden = state.block === 'RENDER';
+  const action = state.block === 'RENDER' ? '' : '<button type="button" data-open-render>去渲染 →</button>';
+  $('viewPrompts').innerHTML = `<section class="view-card"><div class="output-head"><label for="view-${state.selectedPanel}">最终角色卡提示词 · ${esc(currentLayout().name_zh)} · ${profileLabels[promptContentProfile()]}</label>${action}</div>${prefixControls}<textarea id="view-${state.selectedPanel}" data-view-prompt="${state.selectedPanel}" rows="7" spellcheck="false"></textarea></section>`;
   $(`view-${state.selectedPanel}`).value = renderCardPrompt();
+  updateGenerationResult();
+  updateGenerationHistory();
   save();
 }
 function render() {
   $('language').value = state.language;
   $('outputMode').value = state.outputMode;
+  $('promptDetail').value = state.promptDetail;
   renderBlocks();
   renderPanel();
   renderOutput();
@@ -2530,14 +3116,14 @@ function lipImpressionInfo() {
 function configJSON() {
   const viewIds = [...new Set(D.presentation_spec.layouts.flatMap(layout => layout.view_ids))];
   return {
-    project: 'HumanIDAtlas', schema_version: 2,
+    project: 'CharacterForge', schema_version: 2,
     age: state.age, gender: state.gender, ethnicity: state.ethnicity,
     appearance: state.appearance, alignments: state.alignments,
     selected: state.selected, custom: state.custom, eyePreset: state.eyePreset, eye_preset_status: state.eyePreset ? featurePresetStatus(D.eye_presets.find(p => p.id === state.eyePreset) || {id: '', bindings: {}, identity_bindings: {}}) : 'off', hairStyle: state.hairStyle, hairEra: state.hairEra, hairAncientStyle: state.hairAncientStyle, hairColor: state.hairColor,
     poseId: state.poseId, poseAngle: state.poseAngle, poseDisplay: state.poseDisplay,
     lip_impression: lipImpressionInfo(),
     headRatio: state.headRatio, legProportion: state.legProportion, proportionMode: state.proportionMode,
-    shortStature: state.shortStature, faceIndex: state.faceIndex, presentation: state.presentation,
+    shortStature: state.shortStature, faceIndex: state.faceIndex, presentation: state.presentation, wardrobe: state.wardrobe,
     presentation_settings: {
       shotRange: state.shotRange, angle: state.angle, lens: state.lens, projection: state.projection,
       depth: state.depth, focus: state.focus, cameraHeight: state.cameraHeight, composition: state.composition,
@@ -2547,7 +3133,7 @@ function configJSON() {
       background: {type: state.backgroundType, color: state.backgroundColor, imageMeta: state.backgroundImageMeta, imageData: state.backgroundType === 'image' ? backgroundImageData : ''},
     },
     card_prompt: {zh: withLanguage('zh', () => renderCardPrompt('zh')), en: withLanguage('en', () => renderCardPrompt('en'))},
-    output_mode: state.outputMode, warnings: semanticWarnings(),
+    output_mode: state.outputMode, prompt_detail: state.promptDetail, warnings: semanticWarnings(),
     prototypes: Object.fromEntries(D.prototypes.map(p => [p.id, prototypeStatus(p)])),
     identity_prompts: {
       zh: withLanguage('zh', () => compileGlobal('identity', 'zh')),
@@ -2626,7 +3212,11 @@ async function copyHairOriginalImage() {
 }
 $('blocks').addEventListener('click', event => {
   const button = event.target.closest('[data-block]');
-  if (button) { state.block = button.dataset.block; render(); }
+  if (button) {
+    state.block = button.dataset.block;
+    render();
+    if (state.block === 'RENDER') { loadGenerationProviders(); loadGenerationStatus(); loadGenerationHistory(); }
+  }
 });
 $('panel').addEventListener('click', event => {
   const copySettings = event.target.closest('[data-copy-settings]');
@@ -2701,10 +3291,71 @@ $('panel').addEventListener('click', event => {
   }
   const style = event.target.closest('[data-hair-style]');
   if (style) { selectHairStyle(style.dataset.hairStyle); return; }
+  if (event.target.closest('[data-generate-card]')) { generateCharacterCard(); return; }
+  if (event.target.closest('[data-open-card-folder]')) { openCharacterCardFolder(); return; }
+  if (event.target.closest('[data-open-card-root]')) { openCharacterCardFolder(); return; }
+  if (event.target.closest('[data-history-refresh]')) { loadGenerationHistory(); return; }
+  const historySelect = event.target.closest('[data-history-select]');
+  if (historySelect) { selectGenerationRecord(historySelect.dataset.historySelect); return; }
+  const historyOpen = event.target.closest('[data-history-open]');
+  if (historyOpen) { openCharacterCardFolder(historyOpen.dataset.historyOpen); return; }
+  const historyDelete = event.target.closest('[data-history-delete]');
+  if (historyDelete) { deleteGenerationRecord(historyDelete.dataset.historyDelete); return; }
+  if (event.target.closest('[data-current-card-delete]')) { deleteGenerationRecord(characterCardResult?.card_id); return; }
+  if (event.target.closest('[data-crop-toggle]')) { cropEditorOpen = !cropEditorOpen; updateGenerationResult(); return; }
+  const cropView = event.target.closest('[data-crop-view]');
+  if (cropView) { activeCropViewId = cropView.dataset.cropView; updateGenerationResult(); return; }
+  if (event.target.closest('[data-wardrobe-mode]')) { state.wardrobe.outfitId = ''; setPresentation('outfit'); return; }
+  const outfit = event.target.closest('[data-outfit-id]');
+  if (outfit) { applyOutfit(outfit.dataset.outfitId); return; }
+  const accessory = event.target.closest('[data-wardrobe-accessory]');
+  if (accessory) {
+    const id = accessory.dataset.wardrobeAccessory;
+    state.wardrobe.accessories = state.wardrobe.accessories.includes(id)
+      ? state.wardrobe.accessories.filter(item => item !== id)
+      : [...state.wardrobe.accessories, id];
+    render();
+    return;
+  }
+  if (event.target.closest('[data-wardrobe-custom-apply]')) {
+    state.wardrobe.custom = {zh: $('wardrobeCustomZh').value.trim(), en: $('wardrobeCustomEn').value.trim()};
+    render();
+    return;
+  }
+  if (event.target.closest('[data-wardrobe-reset]')) { state.wardrobe = freshState().wardrobe; setPresentation('outfit'); return; }
+  const generationCropDownload = event.target.closest('[data-crop-download]');
+  if (generationCropDownload) { downloadCharacterCrop(generationCropDownload.dataset.cropDownload); return; }
+  const generationCropReset = event.target.closest('[data-crop-reset]');
+  if (generationCropReset) { resetCharacterCrop(generationCropReset.dataset.cropReset); return; }
+  if (event.target.closest('[data-generation-refresh]')) { loadGenerationStatus(); return; }
+  if (event.target.closest('[data-provider-manager]')) { generationManagerOpen = !generationManagerOpen; renderPanel(); loadGenerationProviders(); return; }
+  if (event.target.closest('[data-provider-manager-close]')) { generationManagerOpen = false; providerEditor = null; renderPanel(); return; }
+  if (event.target.closest('[data-provider-add]')) { providerEditor = {}; renderPanel(); return; }
+  const providerEdit = event.target.closest('[data-provider-edit]');
+  if (providerEdit) { providerEditor = {...generationProviders.find(item => item.id === providerEdit.dataset.providerEdit)}; renderPanel(); return; }
+  const providerDefault = event.target.closest('[data-provider-default]');
+  if (providerDefault) { setDefaultProvider(providerDefault.dataset.providerDefault); return; }
+  const providerTest = event.target.closest('[data-provider-test]');
+  if (providerTest) { testProvider(providerTest.dataset.providerTest); return; }
+  const providerDelete = event.target.closest('[data-provider-delete]');
+  if (providerDelete) { deleteProviderConfig(providerDelete.dataset.providerDelete); return; }
+  if (event.target.closest('[data-provider-save]')) { saveProviderEditor(); return; }
+  if (event.target.closest('[data-provider-cancel]')) { providerEditor = null; renderPanel(); return; }
   const presentation = event.target.closest('[data-presentation]');
   if (presentation) { setPresentation(presentation.dataset.presentation); }
 });
 $('panel').addEventListener('input', event => {
+  const cropInput = event.target.closest('[data-crop-panel]');
+  if (cropInput && characterCardResult) {
+    const panel = characterCardResult.panels.find(item => item.view_id === cropInput.dataset.cropPanel);
+    if (!panel) return;
+    const value = Number(cropInput.value);
+    if (Number.isFinite(value)) {
+      panel.crop[cropInput.dataset.cropKey] = Math.min(1, Math.max(0, value / 100));
+      syncCropGuide(cropInput.dataset.cropPanel);
+    }
+    return;
+  }
   if (event.target.id === 'poseSearch') {
     state.poseFilters.search = event.target.value;
     render();
@@ -2732,6 +3383,18 @@ $('panel').addEventListener('change', event => {
     composition: 'composition', aspectRatio: 'aspectRatio', lightPattern: 'lightPattern',
     temperature: 'temperature', layout: 'layout', cardPurpose: 'cardPurpose', selectedPanel: 'selectedPanel', backgroundType: 'backgroundType', visualStyle: 'visualStyle'};
   const id = event.target.id;
+  if (id.startsWith('wardrobe-')) {
+    const group = id.slice(9);
+    if (['garment_types', 'color_schemes', 'materials'].includes(group)) state.wardrobe[group] = event.target.value;
+    else if (['neckline', 'closure', 'sleeve', 'decoration', 'waist', 'back', 'length'].includes(group)) state.wardrobe.details[group] = event.target.value;
+    else if (['technique', 'coverage', 'density', 'color'].includes(group)) state.wardrobe.surface[group] = event.target.value;
+    render();
+    return;
+  }
+  if (id === 'cropGuidesToggle') { cropGuidesVisible = event.target.checked; updateGenerationResult(); return; }
+  if (id === 'cropViewSelect') { activeCropViewId = event.target.value; updateGenerationResult(); return; }
+  if (id === 'generationProvider') { generationSettings.provider = event.target.value; renderPanel(); loadGenerationStatus(); return; }
+  if (id === 'generationTier') { generationSettings.tier = event.target.value; renderPanel(); return; }
   if (id === 'hairSearch') { state.hairFilters.search = event.target.value; render(); return; }
   if (id === 'poseCategory') { state.poseFilters.category = event.target.value; render(); return; }
   if (id === 'ancientHairSearch') { state.ancientFilters.search = event.target.value; render(); return; }
@@ -2761,6 +3424,7 @@ $('panel').addEventListener('change', event => {
   }
 });
 $('viewPrompts').addEventListener('click', event => {
+  if (event.target.closest('[data-open-render]')) { state.block = 'RENDER'; render(); loadGenerationProviders(); loadGenerationStatus(); loadGenerationHistory(); return; }
   if (event.target.closest('[data-generate-card]')) { generateCharacterCard(); return; }
   const download = event.target.closest('[data-crop-download]');
   if (download) { downloadCharacterCrop(download.dataset.cropDownload); return; }
@@ -2796,7 +3460,7 @@ $('copyAll').onclick = () => copyText($(`view-${state.selectedPanel}`).value, '�
 $('download').onclick = () => {
   const blob = new Blob([JSON.stringify(configJSON(), null, 2)], {type: 'application/json'});
   const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob); link.download = 'human-id-atlas-character.json'; link.click();
+  link.href = URL.createObjectURL(blob); link.download = 'character-forge-character.json'; link.click();
   URL.revokeObjectURL(link.href);
 };
 $('clear').onclick = () => {
@@ -2811,6 +3475,11 @@ $('outputMode').addEventListener('change', event => {
   state.outputMode = event.target.value;
   renderOutput();
 });
+$('promptDetail').value = state.promptDetail;
+$('promptDetail').addEventListener('change', event => {
+  state.promptDetail = event.target.value === 'brief' ? 'brief' : 'detailed';
+  renderOutput();
+});
 $('language').value = state.language;
 $('language').addEventListener('change', event => {
   state.language = event.target.value;
@@ -2820,3 +3489,4 @@ $('language').addEventListener('change', event => {
 ensureCompatibleLighting();
 render();
 restoreBackgroundImage();
+if (state.block === 'RENDER') { loadGenerationProviders(); loadGenerationStatus(); loadGenerationHistory(); }

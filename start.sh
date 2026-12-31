@@ -29,7 +29,7 @@ open_browser() {
   fi
 }
 
-echo "Starting HumanIDAtlas..."
+echo "Starting CharacterForge..."
 echo "URL: $URL"
 echo "Press Ctrl+C to stop the local server."
 

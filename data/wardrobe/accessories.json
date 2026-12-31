@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {"id":"silk_sash","slot":"waist","parent":"accessory","name_zh":"丝绦","name_en":"Silk sash","prompt_zh":"腰系丝绦","prompt_en":"a silk sash at the waist","brief_zh":"丝绦","brief_en":"silk sash"},
+    {"id":"waist_belt","slot":"waist","parent":"accessory","name_zh":"皮质腰带","name_en":"Leather belt","prompt_zh":"皮质腰带","prompt_en":"a leather belt","brief_zh":"皮腰带","brief_en":"leather belt"},
+    {"id":"jade_pendant","slot":"waist","parent":"accessory","name_zh":"玉佩","name_en":"Jade pendant","prompt_zh":"腰间玉佩","prompt_en":"a jade pendant at the waist","brief_zh":"玉佩","brief_en":"jade pendant"},
+    {"id":"hairpin","slot":"head","parent":"accessory","name_zh":"发簪","name_en":"Hairpin","prompt_zh":"发簪点缀","prompt_en":"a decorative hairpin","brief_zh":"发簪","brief_en":"hairpin"},
+    {"id":"hairband","slot":"head","parent":"accessory","name_zh":"发带","name_en":"Hairband","prompt_zh":"发带束发","prompt_en":"a hairband securing the hair","brief_zh":"发带","brief_en":"hairband"},
+    {"id":"crown","slot":"head","parent":"accessory","name_zh":"头冠","name_en":"Crown","prompt_zh":"精致头冠","prompt_en":"a delicate crown","brief_zh":"头冠","brief_en":"crown"},
+    {"id":"veil","slot":"head","parent":"accessory","name_zh":"面纱","name_en":"Veil","prompt_zh":"轻薄面纱","prompt_en":"a lightweight veil","brief_zh":"面纱","brief_en":"veil"},
+    {"id":"necklace","slot":"neck","parent":"accessory","name_zh":"项链","name_en":"Necklace","prompt_zh":"细项链","prompt_en":"a delicate necklace","brief_zh":"项链","brief_en":"necklace"},
+    {"id":"cape","slot":"shoulder","parent":"accessory","name_zh":"披风","name_en":"Cape","prompt_zh":"披风自然垂落","prompt_en":"a cape falling naturally from the shoulders","brief_zh":"披风","brief_en":"cape"},
+    {"id":"bracers","slot":"arms","parent":"accessory","name_zh":"护腕","name_en":"Bracers","prompt_zh":"分段护腕","prompt_en":"segmented bracers","brief_zh":"护腕","brief_en":"bracers"},
+    {"id":"gloves","slot":"arms","parent":"accessory","name_zh":"手套","name_en":"Gloves","prompt_zh":"手套","prompt_en":"gloves","brief_zh":"手套","brief_en":"gloves"},
+    {"id":"stiletto_heels","slot":"footwear","parent":"footwear","name_zh":"浅银色细高跟鞋","name_en":"Light silver stiletto heels","prompt_zh":"浅银色细高跟鞋","prompt_en":"light silver stiletto heels","brief_zh":"浅银细高跟","brief_en":"light silver stilettos"},
+    {"id":"boots","slot":"footwear","parent":"footwear","name_zh":"长靴","name_en":"Boots","prompt_zh":"长靴","prompt_en":"boots","brief_zh":"长靴","brief_en":"boots"},
+    {"id":"sandals","slot":"footwear","parent":"footwear","name_zh":"凉鞋","name_en":"Sandals","prompt_zh":"凉鞋","prompt_en":"sandals","brief_zh":"凉鞋","brief_en":"sandals"},
+    {"id":"sword","slot":"prop","parent":"accessory","name_zh":"佩剑","name_en":"Sword","prompt_zh":"腰间佩剑","prompt_en":"a sword at the waist","brief_zh":"佩剑","brief_en":"sword"},
+    {"id":"fan","slot":"prop","parent":"accessory","name_zh":"折扇","name_en":"Folding fan","prompt_zh":"手持折扇","prompt_en":"a folding fan in hand","brief_zh":"折扇","brief_en":"folding fan"}
+  ]
+}

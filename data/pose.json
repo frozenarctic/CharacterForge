@@ -636,7 +636,7 @@
     }
    },
    "default_angle": "front",
-   "prompt_zh": "头部向自身右侧倾斜，视线落向自身侧下方。肩线随躯干向自身右侧扭转，腰段向后拱起，骨盆向自身右侧顶出，躯干形成扭转的舒展曲线。自身左侧手臂向上完全伸直，双手在头顶正上方位置十指相扣紧握。自身右侧手臂向上完全伸直，双手在头顶正上方位置十指相扣紧握。自身左侧腿部向身体外侧打开，膝盖伸直，脚跟踮起，前脚掌着地。自身左侧腿部向身体外侧打开，膝盖伸直，脚跟踮起，前脚掌着地，双腿共同承接全身重量。",
+   "prompt_zh": "头部向自身右侧倾斜，视线落向自身侧下方。肩线随躯干向自身右侧扭转，腰段向后拱起，骨盆向自身右侧顶出，躯干形成扭转的舒展曲线。自身左侧手臂向上完全伸直，双手在头顶正上方位置十指相扣紧握。自身右侧手臂向上完全伸直，双手在头顶正上方位置十指相扣紧握。自身右侧腿部向身体外侧打开，膝盖伸直，脚跟踮起，前脚掌着地。自身左侧腿部向身体外侧打开，膝盖伸直，脚跟踮起，前脚掌着地，双腿共同承接全身重量。",
    "prompt_en": "The head tilts to its own right side, and the line of sight falls to the lower lateral side of the body. The shoulder line twists to its own right side along with the torso, the lower back arches backward, the pelvis tilts out to its own right side, forming a twisted and stretched curve of the torso. The left arm extends fully upward, and both hands are clasped with interlocked fingers directly above the top of the head. The right arm extends fully upward, and both hands are clasped with interlocked fingers directly above the top of the head. The left leg spreads outward to the side of the body, the knee is fully extended, the heel lifts, and the forefoot touches the ground. The left leg spreads outward to the side of the body, the knee is fully extended, the heel lifts, and the forefoot touches the ground, with both legs bearing the full body weight together.",
    "tags": [
     "全身单人・性感系",
@@ -832,7 +832,7 @@
     }
    },
    "default_angle": "front",
-   "prompt_zh": "头部向自身正前方抬起，头部微微后仰，视线朝向斜上方。肩线向两侧微微外展，胸部向前挺起，腰部向后弯曲，骨盆向身体侧方顶出。自身右臂肘部向外弯曲抬起，右手放置在右侧腰胯位置，手指自然分开贴住腰侧；自身左臂肘部向外弯曲抬起，右手放置在左侧腰胯位置，手指自然分开贴住腰侧。自身右腿直立支撑地面，膝盖向内收拢微屈，前脚掌踮起触地；自身左腿直立支撑地面，膝盖完全伸直，脚掌完全贴地，重心分散在双腿之间。",
+   "prompt_zh": "头部向自身正前方抬起，头部微微后仰，视线朝向斜上方。肩线向两侧微微外展，胸部向前挺起，腰部向后弯曲，骨盆向身体侧方顶出。自身右臂肘部向外弯曲抬起，右手放置在右侧腰胯位置，手指自然分开贴住腰侧；自身左臂肘部向外弯曲抬起，左手放置在左侧腰胯位置，手指自然分开贴住腰侧。自身右腿直立支撑地面，膝盖向内收拢微屈，前脚掌踮起触地；自身左腿直立支撑地面，膝盖完全伸直，脚掌完全贴地，重心分散在双腿之间。",
    "prompt_en": "The head lifts straight toward its own front, tilts slightly backward, and the line of sight faces diagonally upward. The shoulder lines spread slightly outward to both sides, the chest pushes forward, the waist bends backward, and the pelvis juts out to the side of the body. The right arm bends and lifts outward at the elbow, the right hand is placed on the right hip, fingers spread naturally against the waist side; the left arm bends and lifts outward at the elbow, the left hand is placed on the left hip, fingers spread naturally against the waist side. The right leg stands to support the ground, the knee draws inward and bends slightly, the forefoot touches the ground on tiptoe; the left leg stands to support the ground, the knee is fully extended, the sole of the foot is completely flat on the ground, and the weight is distributed between the two legs.",
    "tags": [
     "全身单人・性感系",
@@ -4954,7 +4954,7 @@
     }
    },
    "default_angle": "front",
-   "prompt_zh": "头部向自身右侧转动，头部微微低下，视线落向自身右下方。躯干肩线向自身左侧倾斜，胸部挺起，腰腹向自身右侧轻拧，骨盆向自身左侧顶出。自身右侧手臂自然垂落于右腿外侧，肘部微屈，左手掌轻贴左腿上部，五指自然舒展。自身右侧手臂自然垂落于左腿外侧，肘部微屈，右手放松下垂，五指自然分开。自身右侧腿向自身右侧跨出，膝盖微直，右脚完全贴地，承担部分重心。自身左侧腿直立支撑，左脚完全贴地，承担主要重心。",
+   "prompt_zh": "头部向自身右侧转动，头部微微低下，视线落向自身右下方。躯干肩线向自身左侧倾斜，胸部挺起，腰腹向自身右侧轻拧，骨盆向自身左侧顶出。自身左侧手臂自然垂落于左腿外侧，肘部微屈，左手掌轻贴左腿上部，五指自然舒展。自身右侧手臂自然垂落于右腿外侧，肘部微屈，右手放松下垂，五指自然分开。自身右侧腿向自身右侧跨出，膝盖微直，右脚完全贴地，承担部分重心。自身左侧腿直立支撑，左脚完全贴地，承担主要重心。",
    "prompt_en": "The head turns to its own right side, tilts slightly downward, and the line of sight falls to its own lower right. The shoulder line of the torso tilts to its own left side, the chest is held up, the waist and abdomen twist slightly to its own right side, and the pelvis juts out to its own left side. The right arm hangs naturally outside the right leg, the elbow is slightly bent, the left palm rests lightly on the upper part of the left leg, with five fingers naturally extended. The right arm hangs naturally outside the left leg, the elbow is slightly bent, the right hand hangs down loosely, with five fingers naturally separated. The right leg steps out to its own right side, the knee is nearly straight, the right foot is fully on the ground and bears part of the weight. The left leg stands upright for support, the left foot is fully on the ground and bears the main weight.",
    "tags": [
     "全身单人・标准系",
@@ -17142,7 +17142,7 @@
     }
    },
    "default_angle": "front",
-   "prompt_zh": "头部向自身右侧微转，视线朝向斜下方。肩线向自身右侧微沉，胸腔朝向正前方，腰腹向内收拢，骨盆落座在圆凳凳面上。自身右臂向上弯曲，小臂竖直抬起，手掌托住自身下颌与颈部下方，五根手指自然舒展搭在颈侧。自身左臂向前弯曲，小臂横搭在自身右小臂下方，手掌轻放在自身右侧大腿上，五根手指完全舒展向下。自身左腿向前伸出屈膝，小腿竖直向下，左脚脚掌朝向地面。自身左腿向前伸出屈膝，叠在自身右腿前方，左脚悬在半空，臀部完全落座在圆凳上，圆凳的凳面与人物臀部形成接触支撑。",
+   "prompt_zh": "头部向自身右侧微转，视线朝向斜下方。肩线向自身右侧微沉，胸腔朝向正前方，腰腹向内收拢，骨盆落座在圆凳凳面上。自身右臂向上弯曲，小臂竖直抬起，手掌托住自身下颌与颈部下方，五根手指自然舒展搭在颈侧。自身左臂向前弯曲，小臂横搭在自身右小臂下方，手掌轻放在自身右侧大腿上，五根手指完全舒展向下。自身左腿向前伸出屈膝，小腿竖直向下，左脚脚掌朝向地面。自身右腿向前伸出屈膝，叠在自身左腿前方，右脚悬在半空，臀部完全落座在圆凳上，圆凳的凳面与人物臀部形成接触支撑。",
    "prompt_en": "The head turns slightly toward her right side, and the line of sight faces obliquely downward. The shoulder line sinks slightly toward her right side, the chest cavity faces straight ahead, the waist and abdomen retract inward, and the pelvis sits on the round stool surface. Her right arm bends upward, the forearm lifts vertically, the palm supports the underside of her jaw and neck, and the five fingers stretch out naturally and rest on the side of the neck. Her left arm bends forward, the forearm lies horizontally under her right forearm, the palm gently rests on her right thigh, and all five fingers stretch out fully downward. Her left leg extends forward and bends at the knee, the calf extends vertically downward, and the sole of the left foot faces the ground. Her left leg extends forward and bends at the knee, overlapping in front of her right leg, the left foot hangs in mid-air, the buttocks sit fully on the round stool, and the stool surface makes contact with and supports the person's hips.",
    "tags": [
     "形象照女",
@@ -20744,7 +20744,7 @@
     }
    },
    "default_angle": "front",
-   "prompt_zh": "头部无侧倾俯仰，视线朝向正前方，肩线保持水平，胸腰骨盆沿身体中垂线对齐。自身左手臂横叠在身前，左前臂搭在右臂外侧，左手四指并拢弯曲搭在右侧腰腹位置；自身右手臂横叠在身前，右前臂收在左臂下方，右手握住左上臂外侧。自身右腿伸直作为支撑腿，右脚全掌接触地面；自身右腿从脚踝处交叉搭在左腿前侧，左脚脚尖自然下垂，重心落在右腿上。",
+   "prompt_zh": "头部无侧倾俯仰，视线朝向正前方，肩线保持水平，胸腰骨盆沿身体中垂线对齐。自身左手臂横叠在身前，左前臂搭在右臂外侧，左手四指并拢弯曲搭在右侧腰腹位置；自身右手臂横叠在身前，右前臂收在左臂下方，右手握住左上臂外侧。自身右腿伸直作为支撑腿，右脚全掌接触地面；自身左腿从脚踝处交叉搭在右腿前侧，左脚脚尖自然下垂，重心落在右腿上。",
    "prompt_en": "The head has no tilt, pitch or roll, and the line of sight faces straight ahead. The shoulder line stays horizontal, and the chest, waist and pelvis align along the body's central vertical line. The subject's left arm crosses in front of the torso, with the left forearm resting on the outer side of the right arm, and the four fingers of the left hand bend together to rest on the right waist and abdomen. The subject's right arm crosses in front of the torso, with the right forearm tucked under the left arm, and the right hand grips the outer side of the left upper arm. The subject's right leg extends straight as the supporting leg, with the entire sole of the right foot touching the ground. The subject's right leg crosses in front of the left leg at the ankle, the toes of the left foot hang down naturally, and the center of gravity rests on the right leg.",
    "tags": [
     "形象照男",

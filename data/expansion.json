@@ -107,11 +107,11 @@
         ],
         [
           "eye_tilt",
-          "level"
+          "slight_upturned"
         ],
         [
           "nose_bridge_height",
-          "average"
+          "high"
         ],
         [
           "jaw_angle_definition",
@@ -120,6 +120,10 @@
         [
           "face_volume",
           "balanced"
+        ],
+        [
+          "lip_shape",
+          "full"
         ],
         [
           "neck",
@@ -461,8 +465,8 @@
       "family": "mood",
       "group_zh": "柔弱与忧郁",
       "name_zh": "破碎感",
-      "prompt_zh": "带有破碎感，神情脆弱而防备，像藏着未愈合的伤口",
-      "prompt_en": "an emotionally fragile, quietly wounded presence with a guarded vulnerable gaze"
+      "prompt_zh": "带有破碎感，眼眶微红，目光脆弱而防备，嘴角轻压，像藏着未愈合的伤口",
+      "prompt_en": "a quietly wounded fragile presence with reddened eyes, a guarded gaze and softly pressed lips"
     },
     {
       "id": "enduring",

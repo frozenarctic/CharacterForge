@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {"id":"chiffon","parent":"light","name_zh":"雪纺","name_en":"Chiffon","prompt_zh":"轻薄雪纺，质地柔软垂坠","prompt_en":"lightweight chiffon with a soft flowing drape","brief_zh":"轻薄雪纺","brief_en":"lightweight chiffon"},
+    {"id":"gauze","parent":"light","name_zh":"轻纱","name_en":"Light gauze","prompt_zh":"轻薄纱质，带自然柔光","prompt_en":"light gauze with a soft natural sheen","brief_zh":"轻薄纱质","brief_en":"light gauze"},
+    {"id":"silk_satin","parent":"smooth","name_zh":"丝缎","name_en":"Silk satin","prompt_zh":"丝缎，表面光滑有光泽","prompt_en":"silk satin with a smooth lustrous surface","brief_zh":"丝缎","brief_en":"silk satin"},
+    {"id":"cotton_linen","parent":"natural","name_zh":"棉麻","name_en":"Cotton and linen","prompt_zh":"棉麻面料，哑光自然","prompt_en":"cotton and linen with a natural matte texture","brief_zh":"棉麻","brief_en":"cotton and linen"},
+    {"id":"lace","parent":"decorative","name_zh":"蕾丝","name_en":"Lace","prompt_zh":"蕾丝面料，带精细镂空纹理","prompt_en":"lace with fine openwork texture","brief_zh":"蕾丝","brief_en":"lace"},
+    {"id":"knit","parent":"soft","name_zh":"针织","name_en":"Knit fabric","prompt_zh":"柔软针织，表面细腻","prompt_en":"soft knit fabric with a fine surface texture","brief_zh":"针织","brief_en":"knit fabric"},
+    {"id":"velvet","parent":"rich","name_zh":"丝绒","name_en":"Velvet","prompt_zh":"厚实丝绒，光泽柔和","prompt_en":"plush velvet with a soft rich sheen","brief_zh":"丝绒","brief_en":"velvet"},
+    {"id":"denim","parent":"casual","name_zh":"牛仔布","name_en":"Denim","prompt_zh":"挺括牛仔布，带自然纹理","prompt_en":"structured denim with a natural woven texture","brief_zh":"牛仔布","brief_en":"denim"},
+    {"id":"leather","parent":"structured","name_zh":"皮革","name_en":"Leather","prompt_zh":"挺括皮革，带低饱和光泽","prompt_en":"structured leather with a subdued sheen","brief_zh":"皮革","brief_en":"leather"},
+    {"id":"wool","parent":"warm","name_zh":"呢绒","name_en":"Woolen fabric","prompt_zh":"厚实呢绒，表面细腻","prompt_en":"warm woolen fabric with a fine dense surface","brief_zh":"呢绒","brief_en":"woolen fabric"},
+    {"id":"technical","parent":"functional","name_zh":"科技功能面料","name_en":"Technical fabric","prompt_zh":"防水透气的科技功能面料","prompt_en":"water-resistant breathable technical fabric","brief_zh":"科技面料","brief_en":"technical fabric"},
+    {"id":"steel_plate","parent":"armor","name_zh":"钢制甲片","name_en":"Steel plates","prompt_zh":"钢制甲片，边缘清晰，表面带冷光","prompt_en":"steel armor plates with defined edges and a cool metallic sheen","brief_zh":"钢制甲片","brief_en":"steel plates"},
+    {"id":"bronze_plate","parent":"armor","name_zh":"青铜甲片","name_en":"Bronze plates","prompt_zh":"青铜甲片，带古朴金属质感","prompt_en":"bronze armor plates with an antique metallic texture","brief_zh":"青铜甲片","brief_en":"bronze plates"},
+    {"id":"dark_steel","parent":"armor","name_zh":"黑钢甲片","name_en":"Dark steel plates","prompt_zh":"黑钢甲片，表面哑光","prompt_en":"dark steel armor plates with a matte finish","brief_zh":"黑钢甲片","brief_en":"dark steel plates"},
+    {"id":"chainmail_metal","parent":"armor","name_zh":"金属锁环","name_en":"Metal rings","prompt_zh":"细密金属锁环，呈连续柔性纹理","prompt_en":"fine interlocking metal rings forming a flexible texture","brief_zh":"金属锁环","brief_en":"metal rings"},
+    {"id":"crystal_metal","parent":"fantasy","name_zh":"晶石与幻想金属","name_en":"Crystal and fantasy metal","prompt_zh":"晶石嵌件与幻想金属，带克制的冷色辉光","prompt_en":"crystal inlays and fantasy metal with a restrained cool glow","brief_zh":"晶石幻想金属","brief_en":"crystal and fantasy metal"}
+  ]
+}

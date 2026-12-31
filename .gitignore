@@ -3,3 +3,5 @@ __pycache__/
 images/hair/modern/drafts/
 images/character-cards/
 build/card-validation/
+.env
+config/providers.local.json

@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HumanIDAtlas · 角色设定指令</title>
-<link rel="stylesheet" href="style.css?v=20261225">
+<title>CharacterForge · 角色设定指令</title>
+<link rel="stylesheet" href="style.css?v=20261231-characterforge-1">
 </head>
 <body>
 <header class="topbar">
   <div>
-    <h1>HumanIDAtlas <span>人物角色核心特征设定工厂</span></h1>
+    <h1>CharacterForge <span>人物角色核心特征设定工厂</span></h1>
   </div>
   <div class="top-actions">
     <select id="outputMode" aria-label="提示词格式">
       <option value="natural">自然语言</option>
       <option value="tags">标签模式</option>
+    </select>
+    <select id="promptDetail" aria-label="描述详略">
+      <option value="detailed">详尽描述</option>
+      <option value="brief">简略描述</option>
     </select>
     <select id="language" aria-label="提示词语言">
       <option value="en">English</option>
@@ -56,8 +60,8 @@
   </div>
 </div>
 <div id="toast" class="toast" role="status"></div>
-<script src="background-store.js?v=20261225"></script>
-<script src="data/core.js?v=20261225"></script>
-<script src="app.js?v=20261225"></script>
+<script src="background-store.js?v=20261231-characterforge-1"></script>
+<script src="data/core.js?v=20261231-characterforge-1"></script>
+<script src="app.js?v=20261231-characterforge-1"></script>
 </body>
 </html>

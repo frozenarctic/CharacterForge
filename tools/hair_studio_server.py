@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""HumanIDAtlas 本地服务、角色卡生成与发型制作工作台后端。
+"""CharacterForge 本地服务、角色卡生成与发型制作工作台后端。
 
 提供：
 - 项目静态文件（/web/index.html 等）；
 - 发型分类、草稿生成、质检确认入库 API；
-- 单幅或多视图角色卡单次生成、背景参考附件与生成元数据；
-- 通过 tools/seedream-draw/scripts/generate_image.py 调用 Seedream 5.5。
+- 单幅或多视图角色卡单次生成、分组编号、背景附件与生成记录管理；
+- 通过 tools/seedream-draw/scripts/generate_image.py 调用可配置的方舟图像 API。
 
-只绑定本机回环地址，API Key 仅从环境变量读取，不落盘、不写日志。
+只绑定本机回环地址，API Key 从 .env 或环境变量读取，不写日志、不回传前端。
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ import uuid
 from datetime import datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "hair_modern.json"
@@ -80,8 +80,13 @@ LENGTH_HINTS = [
 ]
 
 _key_lock = threading.Lock()
-_key_cache: str | None = None
+_key_cache: dict[str, str] = {}
 _publish_lock = threading.Lock()
+_card_path_lock = threading.Lock()
+_provider_lock = threading.Lock()
+ENV_FILE = ROOT / ".env"
+PROVIDERS_FILE = ROOT / "config" / "providers.local.json"
+DEFAULT_PROVIDER_ID = "seedream-main"
 
 
 def log(message: str) -> None:
@@ -101,13 +106,61 @@ def write_json_atomic(path: Path, data: dict) -> None:
 # ---------------------------------------------------------------- API Key
 
 
-def find_api_key() -> str | None:
-    """按进程环境 → Windows 环境变量（WSL 下经 powershell.exe）解析，不落盘。"""
-    global _key_cache
+def read_env_value(name: str) -> str:
+    if not ENV_FILE.is_file():
+        return ""
+    values = {}
+    for raw in ENV_FILE.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        values[key.strip()] = value.strip().strip('"').strip("'")
+    return values.get(name, "").strip()
+
+
+def write_env_value(name: str, value: str) -> None:
+    if not re.fullmatch(r"[A-Z][A-Z0-9_]*", name):
+        raise ApiError("密钥变量名不合法")
+    if "\n" in value or "\r" in value or len(value) > 8192:
+        raise ApiError("密钥内容不合法")
+    lines = ENV_FILE.read_text(encoding="utf-8").splitlines() if ENV_FILE.is_file() else []
+    found = False
+    output = []
+    for raw in lines:
+        if re.match(rf"^\s*{re.escape(name)}\s*=", raw):
+            found = True
+            if value:
+                output.append(f"{name}={value}")
+        else:
+            output.append(raw)
+    if not found and value:
+        output.append(f"{name}={value}")
+    temp = ENV_FILE.with_name(f".env.tmp.{os.getpid()}.{threading.get_ident()}")
+    temp.write_text("\n".join(output) + ("\n" if output else ""), encoding="utf-8")
+    try:
+        temp.chmod(0o600)
+        os.replace(temp, ENV_FILE)
+    finally:
+        if temp.exists():
+            temp.unlink()
+    if value:
+        os.environ[name] = value
+    else:
+        os.environ.pop(name, None)
     with _key_lock:
-        if _key_cache:
-            return _key_cache
-        key = (os.environ.get("VOLCENGINE_API_KEY") or "").strip()
+        _key_cache.pop(name, None)
+
+
+def find_api_key(env_name: str = "VOLCENGINE_API_KEY") -> str | None:
+    """按 .env → 进程环境 → Windows 环境变量解析，不输出密钥。"""
+    global _key_cache
+    if not re.fullmatch(r"[A-Z][A-Z0-9_]*", env_name):
+        raise ApiError("密钥变量名不合法")
+    with _key_lock:
+        if env_name in _key_cache:
+            return _key_cache[env_name]
+        key = (read_env_value(env_name) or os.environ.get(env_name) or "").strip()
         if not key and os.name == "nt":
             try:
                 import winreg
@@ -118,7 +171,7 @@ def find_api_key() -> str | None:
                 ):
                     try:
                         with winreg.OpenKey(hive, sub) as handle:
-                            value, _ = winreg.QueryValueEx(handle, "VOLCENGINE_API_KEY")
+                            value, _ = winreg.QueryValueEx(handle, env_name)
                         if value:
                             key = str(value).strip()
                             break
@@ -130,8 +183,8 @@ def find_api_key() -> str | None:
             exe = shutil.which("powershell.exe") or "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
             if Path(exe).exists():
                 command = (
-                    "$v=[Environment]::GetEnvironmentVariable('VOLCENGINE_API_KEY','User');"
-                    "if(-not $v){$v=[Environment]::GetEnvironmentVariable('VOLCENGINE_API_KEY','Machine')};"
+                    f"$v=[Environment]::GetEnvironmentVariable('{env_name}','User');"
+                    f"if(-not $v){{$v=[Environment]::GetEnvironmentVariable('{env_name}','Machine')}};"
                     "if($v){$v}"
                 )
                 try:
@@ -146,9 +199,144 @@ def find_api_key() -> str | None:
                 except (OSError, subprocess.SubprocessError):
                     pass
         if key:
-            _key_cache = key
+            _key_cache[env_name] = key
             return key
         return None
+
+
+def default_provider() -> dict:
+    return {
+        "id": DEFAULT_PROVIDER_ID,
+        "name": "Seedream 主账号",
+        "type": "ark_images",
+        "base_url": "https://ark.cn-beijing.volces.com/api/v3/images/generations",
+        "model": MODEL_ID,
+        "enabled": True,
+        "tiers": ["1K", "1.5K", "2K"],
+        "default_tier": "2K",
+        "credential_ref": "VOLCENGINE_API_KEY",
+    }
+
+
+def read_providers() -> dict:
+    providers = [default_provider()]
+    default_id = DEFAULT_PROVIDER_ID
+    if PROVIDERS_FILE.is_file():
+        try:
+            data = json.loads(PROVIDERS_FILE.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            raise ApiError("API 配置无法读取", 500)
+        if not isinstance(data, dict) or not isinstance(data.get("providers"), list):
+            raise ApiError("API 配置格式不正确", 500)
+        providers = data["providers"]
+        default_id = data.get("default_id") or DEFAULT_PROVIDER_ID
+    if not any(provider.get("id") == DEFAULT_PROVIDER_ID for provider in providers):
+        providers.insert(0, default_provider())
+    if not any(provider.get("id") == default_id for provider in providers):
+        default_id = DEFAULT_PROVIDER_ID
+    return {"providers": providers, "default_id": default_id}
+
+
+def write_providers(data: dict) -> None:
+    PROVIDERS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    write_json_atomic(PROVIDERS_FILE, data)
+
+
+def public_provider(provider: dict) -> dict:
+    return {**provider, "has_key": bool(find_api_key(provider.get("credential_ref", "VOLCENGINE_API_KEY")))}
+
+
+def validate_provider(data: dict, existing: dict | None = None) -> dict:
+    provider_id = existing["id"] if existing else clean_text(data.get("id"), "配置编号", max_len=60)
+    if not provider_id:
+        provider_id = f"provider-{uuid.uuid4().hex[:8]}"
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", provider_id):
+        raise ApiError("配置编号不合法")
+    base = existing or {**default_provider(), "credential_ref": ""}
+    provider = {**base}
+    provider["id"] = provider_id
+    provider["name"] = clean_text(data.get("name", base.get("name")), "配置名称", required=True, max_len=100)
+    provider["type"] = clean_text(data.get("type", base.get("type")), "API 类型", required=True, max_len=40)
+    if provider["type"] != "ark_images":
+        raise ApiError("当前仅支持方舟图像 API")
+    provider["base_url"] = clean_text(data.get("base_url", base.get("base_url")), "接口地址", required=True, max_len=500)
+    parsed = urlparse(provider["base_url"])
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        raise ApiError("接口地址必须是 HTTP 或 HTTPS 地址")
+    if parsed.scheme == "http" and parsed.hostname not in ("localhost", "127.0.0.1", "::1"):
+        raise ApiError("非本机接口必须使用 HTTPS")
+    provider["model"] = clean_text(data.get("model", base.get("model")), "模型 ID", required=True, max_len=200)
+    tiers = clean_list(data.get("tiers", base.get("tiers")), "分辨率档位")
+    if not tiers or any(tier not in ("1K", "1.5K", "2K") for tier in tiers):
+        raise ApiError("分辨率档位仅支持 1K、1.5K、2K")
+    provider["tiers"] = tiers
+    provider["default_tier"] = clean_text(data.get("default_tier", base.get("default_tier", "2K")), "默认档位", max_len=8)
+    if provider["default_tier"] not in tiers:
+        raise ApiError("默认档位必须包含在可选档位中")
+    provider["enabled"] = bool(data.get("enabled", base.get("enabled", True)))
+    credential_ref = clean_text(data.get("credential_ref", base.get("credential_ref")), "密钥变量", max_len=80)
+    if not credential_ref:
+        credential_ref = "KEY_" + re.sub(r"[^A-Za-z0-9]+", "_", provider_id).upper()
+    if not re.fullmatch(r"[A-Z][A-Z0-9_]*", credential_ref):
+        raise ApiError("密钥变量名不合法")
+    provider["credential_ref"] = credential_ref
+    return provider
+
+
+def get_provider(provider_id: str = "", enabled: bool = True) -> dict:
+    data = read_providers()
+    selected_id = provider_id or data["default_id"]
+    provider = next((item for item in data["providers"] if item.get("id") == selected_id), None)
+    if not provider:
+        raise ApiError("API 配置不存在", 404)
+    if enabled and not provider.get("enabled"):
+        raise ApiError("API 配置已停用")
+    return provider
+
+
+def save_provider(data: dict, provider_id: str = "") -> dict:
+    with _provider_lock:
+        book = read_providers()
+        existing = next((item for item in book["providers"] if item.get("id") == provider_id), None) if provider_id else None
+        if provider_id and not existing:
+            raise ApiError("API 配置不存在", 404)
+        provider = validate_provider(data, existing)
+        if not existing and any(item.get("id") == provider["id"] for item in book["providers"]):
+            raise ApiError("配置编号已存在")
+        api_key = data.get("api_key", "")
+        if not isinstance(api_key, str):
+            raise ApiError("密钥必须是文本")
+        if api_key.strip():
+            write_env_value(provider["credential_ref"], api_key.strip())
+        if existing:
+            book["providers"] = [provider if item.get("id") == provider_id else item for item in book["providers"]]
+        else:
+            book["providers"].append(provider)
+        if data.get("make_default"):
+            book["default_id"] = provider["id"]
+        write_providers(book)
+        if existing and existing.get("credential_ref") != provider["credential_ref"]:
+            old_ref = existing.get("credential_ref", "")
+            if old_ref and not any(item.get("credential_ref") == old_ref for item in book["providers"]):
+                write_env_value(old_ref, "")
+        return public_provider(provider)
+
+
+def delete_provider(provider_id: str) -> dict:
+    with _provider_lock:
+        book = read_providers()
+        if provider_id == DEFAULT_PROVIDER_ID:
+            raise ApiError("默认 Seedream 配置不能删除，可修改或停用")
+        if not any(item.get("id") == provider_id for item in book["providers"]):
+            raise ApiError("API 配置不存在", 404)
+        provider = get_provider(provider_id, enabled=False)
+        book["providers"] = [item for item in book["providers"] if item.get("id") != provider_id]
+        if book["default_id"] == provider_id:
+            book["default_id"] = DEFAULT_PROVIDER_ID
+        write_providers(book)
+        if not any(item.get("credential_ref") == provider["credential_ref"] for item in book["providers"]):
+            write_env_value(provider["credential_ref"], "")
+        return {"ok": True, "default_id": book["default_id"]}
 
 
 # ---------------------------------------------------------------- 校验
@@ -630,6 +818,30 @@ def clean_panels(value) -> list[dict]:
     return result
 
 
+def safe_group_name(value) -> str:
+    text = clean_text(value, "人物目录", max_len=120)
+    text = re.sub(r"[\\/:*?\"<>|\x00-\x1f]+", "_", text)
+    text = re.sub(r"\s+", "_", text)
+    text = re.sub(r"_+", "_", text).strip(" ._")
+    return (text[:80].rstrip(" ._") or "未命名角色")
+
+
+def allocate_card_path(group_name: str) -> tuple[Path, Path, int]:
+    with _card_path_lock:
+        directory = CARDS_DIR / group_name
+        directory.mkdir(parents=True, exist_ok=True)
+        numbers = [int(match.group(1)) for path in directory.iterdir() if (match := re.fullmatch(r"(\d+)\.(?:png|json)", path.name))]
+        number = max(numbers, default=0) + 1
+        target = directory / f"{number:03d}.png"
+        while True:
+            try:
+                target.touch(exist_ok=False)
+                return directory, target, number
+            except FileExistsError:
+                number += 1
+                target = directory / f"{number:03d}.png"
+
+
 def generate_card_image(data: dict) -> dict:
     prompt = clean_text(data.get("prompt"), "最终提示词", required=True, max_len=MAX_CARD_PROMPT)
     ratio = clean_text(data.get("aspect_ratio"), "画幅", required=True, max_len=12)
@@ -640,85 +852,197 @@ def generate_card_image(data: dict) -> dict:
         raise ApiError("布局编号不合法")
     layout_name = clean_text(data.get("layout_name"), "布局名称", max_len=100)
     panels = clean_panels(data.get("panels") or [])
-    key = find_api_key()
+    provider_id = clean_text(data.get("provider_id"), "API 配置编号", max_len=60)
+    provider = get_provider(provider_id)
+    tier = clean_text(data.get("tier"), "分辨率档位", max_len=8) or provider["default_tier"]
+    if tier not in provider["tiers"]:
+        raise ApiError("当前 API 配置不支持该分辨率档位")
+    key = find_api_key(provider["credential_ref"])
     if not key:
-        raise ApiError("未找到 VOLCENGINE_API_KEY。请先设置方舟 API Key，然后重新启动服务。", 500)
+        raise ApiError(f"未找到 {provider['credential_ref']}。请在 API 管理中配置密钥。", 500)
     if not GEN_SCRIPT.is_file():
         raise ApiError("缺少出图脚本 tools/seedream-draw/scripts/generate_image.py", 500)
 
     card_id = f"c{time.strftime('%Y%m%d%H%M%S')}{uuid.uuid4().hex[:6]}"
-    directory = CARDS_DIR / card_id
-    directory.mkdir(parents=True, exist_ok=True)
+    group_name = safe_group_name(data.get("character_group"))
+    directory, target, number = allocate_card_path(group_name)
     background_path = None
-    data_url = data.get("background_image")
-    if data_url:
-        if not isinstance(data_url, str):
-            raise ApiError("背景图格式不正确")
-        match = re.fullmatch(r"data:image/(png|jpeg|webp);base64,([A-Za-z0-9+/=\r\n]+)", data_url)
-        if not match:
-            raise ApiError("背景图必须是 JPEG、PNG 或 WebP")
-        try:
-            content = base64.b64decode(match.group(2), validate=True)
-        except (binascii.Error, ValueError):
-            raise ApiError("背景图编码无法解析")
-        if len(content) > MAX_BACKGROUND_BYTES:
-            raise ApiError("背景图不能超过 15 MB", 413)
-        suffix = {"png": ".png", "jpeg": ".jpg", "webp": ".webp"}[match.group(1)]
-        background_path = directory / f"background{suffix}"
-        background_path.write_bytes(content)
+    try:
+        data_url = data.get("background_image")
+        if data_url:
+            if not isinstance(data_url, str):
+                raise ApiError("背景图格式不正确")
+            match = re.fullmatch(r"data:image/(png|jpeg|webp);base64,([A-Za-z0-9+/=\r\n]+)", data_url)
+            if not match:
+                raise ApiError("背景图必须是 JPEG、PNG 或 WebP")
+            try:
+                content = base64.b64decode(match.group(2), validate=True)
+            except (binascii.Error, ValueError):
+                raise ApiError("背景图编码无法解析")
+            if len(content) > MAX_BACKGROUND_BYTES:
+                raise ApiError("背景图不能超过 15 MB", 413)
+            suffix = {"png": ".png", "jpeg": ".jpg", "webp": ".webp"}[match.group(1)]
+            background_path = directory / f"background-{number:03d}{suffix}"
+            background_path.write_bytes(content)
 
-    target = directory / "original.png"
-    env = os.environ.copy()
-    env["VOLCENGINE_API_KEY"] = key
-    env["PYTHONIOENCODING"] = "utf-8"
-    env["PYTHONUTF8"] = "1"
-    command = [sys.executable, str(GEN_SCRIPT), "--prompt", prompt, "--ratio", ratio, "--tier", TIER,
-               "--model", MODEL_ID, "--out", str(target), "--out-dir", str(directory), "--format", "png"]
-    if background_path:
-        command.extend(["--ref", str(background_path)])
-    started = time.time()
-    try:
-        proc = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace", timeout=360, cwd=str(ROOT), env=env)
-    except subprocess.TimeoutExpired:
-        raise ApiError("角色卡生成超时（360 秒），请稍后重试", 504)
-    if proc.returncode != 0:
-        detail = (proc.stderr or proc.stdout or "").strip()
-        raise ApiError(f"角色卡生成失败：{detail[-600:]}", 502)
-    try:
-        summary = json.loads(proc.stdout)
-    except json.JSONDecodeError:
-        raise ApiError("出图脚本返回无法解析的结果", 502)
-    if not target.is_file():
-        raise ApiError("生成完成但未找到角色卡图片", 502)
-    size = image_size(target)
-    metadata = {
-        "card_id": card_id,
-        "created_at": datetime.now().isoformat(timespec="seconds"),
-        "layout_id": layout_id,
-        "layout_name": layout_name,
-        "aspect_ratio": ratio,
-        "prompt": prompt,
-        "panels": panels,
-        "background_file": background_path.name if background_path else None,
-        "image": {
-            "width": size[0] if size else None,
-            "height": size[1] if size else None,
-            "bytes": target.stat().st_size,
-            "model": summary.get("model", MODEL_ID),
-            "size": summary.get("actual_size"),
-            "elapsed_s": round(time.time() - started, 2),
-        },
-    }
-    write_json_atomic(directory / "card.json", metadata)
-    stamp = int(time.time())
-    return {"ok": True, **metadata, "original_url": f"/images/character-cards/{card_id}/original.png?t={stamp}"}
+        env = os.environ.copy()
+        env["VOLCENGINE_API_KEY"] = key
+        env["PYTHONIOENCODING"] = "utf-8"
+        env["PYTHONUTF8"] = "1"
+        command = [sys.executable, str(GEN_SCRIPT), "--prompt", prompt, "--ratio", ratio, "--tier", tier,
+                   "--model", provider["model"], "--endpoint", provider["base_url"],
+                   "--out", str(target), "--out-dir", str(directory), "--format", "png"]
+        if background_path:
+            command.extend(["--ref", str(background_path)])
+        started = time.time()
+        try:
+            proc = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace", timeout=360, cwd=str(ROOT), env=env)
+        except subprocess.TimeoutExpired:
+            raise ApiError("角色卡生成超时（360 秒），请稍后重试", 504)
+        if proc.returncode != 0:
+            detail = (proc.stderr or proc.stdout or "").strip()
+            raise ApiError(f"角色卡生成失败：{detail[-600:]}", 502)
+        try:
+            summary = json.loads(proc.stdout)
+        except json.JSONDecodeError:
+            raise ApiError("出图脚本返回无法解析的结果", 502)
+        if not target.is_file() or target.stat().st_size == 0:
+            raise ApiError("生成完成但未找到角色卡图片", 502)
+        size = image_size(target)
+        metadata = {
+            "card_id": card_id,
+            "provider_id": provider["id"],
+            "provider_name": provider["name"],
+            "group_name": group_name,
+            "number": number,
+            "relative_path": f"images/character-cards/{group_name}/{target.name}",
+            "created_at": datetime.now().isoformat(timespec="seconds"),
+            "layout_id": layout_id,
+            "layout_name": layout_name,
+            "aspect_ratio": ratio,
+            "prompt": prompt,
+            "panels": panels,
+            "background_file": background_path.name if background_path else None,
+            "image": {
+                "width": size[0] if size else None,
+                "height": size[1] if size else None,
+                "bytes": target.stat().st_size,
+                "model": summary.get("model", provider["model"]),
+                "tier": tier,
+                "size": summary.get("actual_size"),
+                "elapsed_s": round(time.time() - started, 2),
+            },
+        }
+        write_json_atomic(directory / f"{number:03d}.json", metadata)
+        stamp = int(time.time())
+        return {"ok": True, **metadata, "original_url": f"/images/character-cards/{quote(group_name)}/{quote(target.name)}?t={stamp}"}
+    except Exception:
+        target.unlink(missing_ok=True)
+        if background_path:
+            background_path.unlink(missing_ok=True)
+        (directory / f"{number:03d}.json").unlink(missing_ok=True)
+        raise
+
+
+def card_record(metadata: dict, directory: Path, metadata_path: Path) -> dict | None:
+    image = directory / ("original.png" if metadata_path.name == "card.json" else metadata_path.with_suffix(".png").name)
+    root = CARDS_DIR.resolve()
+    resolved = image.resolve()
+    if root not in resolved.parents or not resolved.is_file():
+        return None
+    relative_path = resolved.relative_to(ROOT).as_posix()
+    original_url = "/" + "/".join(quote(part) for part in relative_path.split("/"))
+    group_name = metadata.get("group_name") or (directory.name if directory != root else "未分组")
+    return {**metadata, "group_name": group_name, "relative_path": relative_path, "original_url": original_url}
+
+
+def list_character_cards() -> dict:
+    records = []
+    if not CARDS_DIR.is_dir():
+        return {"ok": True, "records": []}
+    for path in CARDS_DIR.rglob("*.json"):
+        if path.name != "card.json" and not re.fullmatch(r"\d+\.json", path.name):
+            continue
+        try:
+            metadata = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(metadata, dict) and metadata.get("card_id"):
+            record = card_record(metadata, path.parent, path)
+            if record:
+                record.pop("prompt", None)
+                records.append(record)
+    records.sort(key=lambda item: item.get("created_at", ""), reverse=True)
+    return {"ok": True, "records": records[:100]}
+
+
+def delete_character_card(data: dict) -> dict:
+    relative_path = clean_text(data.get("relative_path"), "角色卡路径", max_len=500)
+    card_id = clean_text(data.get("card_id"), "角色卡编号", required=not relative_path, max_len=80)
+    root = CARDS_DIR.resolve()
+    if relative_path:
+        target = (ROOT / relative_path).resolve()
+        if root not in target.parents or target.suffix.lower() != ".png":
+            raise ApiError("角色卡路径不合法", 403)
+        if not target.is_file():
+            raise ApiError("角色卡图片不存在", 404)
+        target.unlink()
+        metadata = target.with_suffix(".json")
+        if metadata.is_file():
+            metadata.unlink()
+        for background in target.parent.glob(f"background-{target.stem}.*"):
+            background.unlink()
+        if target.parent.is_dir() and not any(target.parent.iterdir()) and target.parent != root:
+            target.parent.rmdir()
+    else:
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", card_id):
+            raise ApiError("角色卡编号不合法")
+        directory = (root / card_id).resolve()
+        if root not in directory.parents or not directory.is_dir():
+            raise ApiError("角色卡目录不存在", 404)
+        shutil.rmtree(directory)
+    return {"ok": True, "card_id": card_id}
+
+
+def open_card_directory(data: dict) -> dict:
+    card_id = clean_text(data.get("card_id"), "角色卡编号", max_len=80)
+    relative_path = clean_text(data.get("relative_path"), "角色卡路径", max_len=500)
+    if card_id and not re.fullmatch(r"[A-Za-z0-9_-]+", card_id):
+        raise ApiError("角色卡编号不合法")
+    CARDS_DIR.mkdir(parents=True, exist_ok=True)
+    root = CARDS_DIR.resolve()
+    if relative_path:
+        target = (ROOT / relative_path).resolve()
+        if target != root and root not in target.parents:
+            raise ApiError("角色卡目录不合法", 403)
+        directory = target if target.is_dir() else target.parent
+    else:
+        directory = (root / card_id).resolve() if card_id else root
+    if directory != root and root not in directory.parents:
+        raise ApiError("角色卡目录不合法", 403)
+    if not directory.is_dir():
+        raise ApiError("角色卡目录不存在", 404)
+    if os.name == "nt":
+        os.startfile(str(directory))
+    elif os.environ.get("WSL_DISTRO_NAME"):
+        if not shutil.which("explorer.exe") or not shutil.which("wslpath"):
+            raise ApiError("未找到 Windows 资源管理器打开工具", 500)
+        result = subprocess.run(["wslpath", "-w", str(directory)], capture_output=True, text=True, check=True)
+        subprocess.Popen(["explorer.exe", result.stdout.strip()], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    elif shutil.which("open"):
+        subprocess.Popen(["open", str(directory)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    elif shutil.which("xdg-open"):
+        subprocess.Popen(["xdg-open", str(directory)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    else:
+        raise ApiError("未找到系统目录打开工具", 500)
+    return {"ok": True, "path": directory.relative_to(ROOT).as_posix()}
 
 
 # ---------------------------------------------------------------- HTTP
 
 
 class Handler(SimpleHTTPRequestHandler):
-    server_version = "HumanIDAtlasHairStudio/1.0"
+    server_version = "CharacterForgeHairStudio/1.0"
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
@@ -769,6 +1093,40 @@ class Handler(SimpleHTTPRequestHandler):
         if not path.startswith("/api/"):
             return False
         try:
+            if path == "/api/generation/providers" and method == "GET":
+                book = read_providers()
+                self.send_json({"ok": True, "default_id": book["default_id"], "providers": [public_provider(provider) for provider in book["providers"]]})
+                return True
+            if path == "/api/generation/providers" and method == "POST":
+                self.send_json({"ok": True, "provider": save_provider(self.read_body())})
+                return True
+            if path.startswith("/api/generation/providers/"):
+                provider_id = unquote(path[len("/api/generation/providers/"):])
+                if provider_id.endswith("/test") and method == "POST":
+                    selected_id = provider_id[:-5]
+                    provider = public_provider(get_provider(selected_id, enabled=False))
+                    self.send_json({"ok": True, "provider": provider, "message": "配置读取正常" if provider["has_key"] else "配置存在，但密钥未配置"})
+                    return True
+                if method == "PUT":
+                    self.send_json({"ok": True, "provider": save_provider(self.read_body(), provider_id)})
+                    return True
+                if method == "DELETE":
+                    self.send_json(delete_provider(provider_id))
+                    return True
+            if method == "GET" and path == "/api/character-card/list":
+                self.send_json(list_character_cards())
+                return True
+            if method == "DELETE" and path == "/api/character-card/delete":
+                self.send_json(delete_character_card(self.read_body()))
+                return True
+            if method == "POST" and path == "/api/character-card/open":
+                self.send_json(open_card_directory(self.read_body()))
+                return True
+            if method == "GET" and path == "/api/character-card/status":
+                provider_id = clean_text(parse_qs(parsed.query).get("provider_id", [""])[0], "API 配置编号", max_len=60)
+                provider = get_provider(provider_id, enabled=False)
+                self.send_json({"ok": True, "provider": "seedream", "provider_id": provider["id"], "provider_name": provider["name"], "model": provider["model"], "tiers": provider["tiers"], "default_tier": provider["default_tier"], "credential_ref": provider["credential_ref"], "api_key_available": bool(find_api_key(provider["credential_ref"]))})
+                return True
             if method == "POST" and path == "/api/character-card/generate":
                 self.send_json(generate_card_image(self.read_body()))
                 return True
@@ -893,7 +1251,16 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_json({"ok": False, "error": f"服务器内部错误：{type(exc).__name__}: {exc}"}, 500)
         return True
 
+    def private_static_request(self) -> bool:
+        parts = unquote(urlparse(self.path).path).split("/")
+        if ".env" in parts or ".git" in parts or "providers.local.json" in parts:
+            self.send_error(404)
+            return True
+        return False
+
     def do_GET(self):
+        if self.private_static_request():
+            return
         parsed = urlparse(self.path)
         if parsed.path == "/":
             self.send_response(302)
@@ -909,10 +1276,20 @@ class Handler(SimpleHTTPRequestHandler):
             return
         self.send_error(405)
 
+    def do_PUT(self):
+        if self.handle_api("PUT"):
+            return
+        self.send_error(405)
+
     def do_DELETE(self):
         if self.handle_api("DELETE"):
             return
         self.send_error(405)
+
+    def do_HEAD(self):
+        if self.private_static_request():
+            return
+        super().do_HEAD()
 
 
 class Server(ThreadingHTTPServer):
@@ -921,7 +1298,7 @@ class Server(ThreadingHTTPServer):
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="HumanIDAtlas 本地服务（含发型制作工作台）")
+    parser = argparse.ArgumentParser(description="CharacterForge 本地服务（含发型制作工作台）")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8899)
     args = parser.parse_args()

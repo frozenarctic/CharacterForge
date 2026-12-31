@@ -185,7 +185,7 @@
     try {
       response = await fetch(path, options);
     } catch (_) {
-      throw new Error('无法连接本地服务。请通过 start.sh 或「启动 HumanIDAtlas.bat」启动后访问本页面。');
+      throw new Error('无法连接本地服务。请通过 start.sh 或「启动 CharacterForge.bat」启动后访问本页面。');
     }
     let data = null;
     try {

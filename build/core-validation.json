@@ -1,7 +1,7 @@
 {
   "errors": [],
   "counts": {
-    "blocks": 8,
+    "blocks": 10,
     "prototypes": 23,
     "axes": 118,
     "values": 510,
@@ -17,6 +17,9 @@
     "mapped_axes": 118,
     "brow_presets": 8,
     "eye_presets": 11,
-    "eye_axes": 30
+    "eye_axes": 30,
+    "brief_entries": 1594,
+    "prose_entries": 90,
+    "wardrobe_entries": 134
   }
 }

@@ -1,0 +1,30 @@
+{
+  "entries": [
+    {"id":"lotus_embroidery","parent":"embroidery","name_zh":"莲花刺绣","name_en":"Lotus embroidery","prompt_zh":"莲花刺绣","prompt_en":"lotus embroidery","brief_zh":"莲花刺绣","brief_en":"lotus embroidery"},
+    {"id":"cloud_embroidery","parent":"embroidery","name_zh":"云纹刺绣","name_en":"Cloud-pattern embroidery","prompt_zh":"云纹刺绣","prompt_en":"cloud-pattern embroidery","brief_zh":"云纹刺绣","brief_en":"cloud embroidery"},
+    {"id":"gold_thread","parent":"embroidery","name_zh":"金银线刺绣","name_en":"Gold and silver thread embroidery","prompt_zh":"金银线刺绣","prompt_en":"gold and silver thread embroidery","brief_zh":"金银线刺绣","brief_en":"metallic-thread embroidery"},
+    {"id":"small_floral_print","parent":"print","name_zh":"小碎花印花","name_en":"Small floral print","prompt_zh":"散布的小碎花印花","prompt_en":"scattered small floral prints","brief_zh":"小碎花印花","brief_en":"small floral print"},
+    {"id":"geometric_print","parent":"print","name_zh":"几何印花","name_en":"Geometric print","prompt_zh":"几何图案印花","prompt_en":"geometric patterned prints","brief_zh":"几何印花","brief_en":"geometric print"},
+    {"id":"landscape_print","parent":"print","name_zh":"山水印花","name_en":"Landscape print","prompt_zh":"山水图案印花","prompt_en":"landscape-inspired prints","brief_zh":"山水印花","brief_en":"landscape print"},
+    {"id":"jacquard","parent":"woven","name_zh":"提花","name_en":"Jacquard","prompt_zh":"提花纹理","prompt_en":"jacquard patterns woven into the fabric","brief_zh":"提花","brief_en":"jacquard"},
+    {"id":"brocade","parent":"woven","name_zh":"织锦","name_en":"Brocade","prompt_zh":"织锦纹样，带丰富层次","prompt_en":"richly layered brocade patterns","brief_zh":"织锦","brief_en":"brocade"},
+    {"id":"sequins","parent":"embellishment","name_zh":"亮片装饰","name_en":"Sequin embellishment","prompt_zh":"零星亮片装饰","prompt_en":"scattered sequin embellishments","brief_zh":"亮片","brief_en":"sequins"},
+    {"id":"pearls","parent":"embellishment","name_zh":"珍珠装饰","name_en":"Pearl embellishment","prompt_zh":"细小珍珠点缀","prompt_en":"small pearl embellishments","brief_zh":"珍珠点缀","brief_en":"pearl accents"},
+    {"id":"foil","parent":"surface_finish","name_zh":"烫金","name_en":"Gold foil","prompt_zh":"局部烫金纹样","prompt_en":"localized gold-foil patterns","brief_zh":"烫金","brief_en":"gold foil"},
+    {"id":"lace_trim","parent":"embellishment","name_zh":"蕾丝镶边","name_en":"Lace trim","prompt_zh":"蕾丝镶边","prompt_en":"lace trim along the edges","brief_zh":"蕾丝镶边","brief_en":"lace trim"},
+    {"id":"relief_cloud","parent":"armor","name_zh":"云纹浮雕","name_en":"Cloud-pattern relief","prompt_zh":"云纹浮雕","prompt_en":"cloud-pattern relief ornamentation","brief_zh":"云纹浮雕","brief_en":"cloud relief"}
+    ,
+    {"id":"all_over","slot":"coverage","parent":"coverage","name_zh":"全身分布","name_en":"All over","prompt_zh":"全身分布","prompt_en":"distributed throughout the garment","brief_zh":"全身","brief_en":"all over"},
+    {"id":"collar_cuffs_hem","slot":"coverage","parent":"coverage","name_zh":"领口袖口下摆","name_en":"Collar, cuffs and hem","prompt_zh":"领口、袖口与下摆","prompt_en":"along the collar, cuffs and hem","brief_zh":"领口袖口下摆","brief_en":"collar, cuffs and hem"},
+    {"id":"chest","slot":"coverage","parent":"coverage","name_zh":"胸前","name_en":"Chest","prompt_zh":"胸前","prompt_en":"across the chest","brief_zh":"胸前","brief_en":"chest"},
+    {"id":"back","slot":"coverage","parent":"coverage","name_zh":"后背","name_en":"Back","prompt_zh":"后背","prompt_en":"across the back","brief_zh":"后背","brief_en":"back"},
+    {"id":"border","slot":"coverage","parent":"coverage","name_zh":"边缘","name_en":"Borders","prompt_zh":"衣襟与下摆边缘","prompt_en":"along the front edges and hem","brief_zh":"边缘","brief_en":"borders"},
+    {"id":"sparse","slot":"density","parent":"density","name_zh":"稀疏点缀","name_en":"Sparse accents","prompt_zh":"稀疏精致","prompt_en":"sparse and delicate","brief_zh":"稀疏","brief_en":"sparse"},
+    {"id":"moderate","slot":"density","parent":"density","name_zh":"适度分布","name_en":"Moderate distribution","prompt_zh":"适度分布","prompt_en":"moderately distributed","brief_zh":"适度","brief_en":"moderate"},
+    {"id":"dense","slot":"density","parent":"density","name_zh":"密集满铺","name_en":"Dense all-over coverage","prompt_zh":"密集满铺","prompt_en":"densely covered","brief_zh":"密集","brief_en":"dense"},
+    {"id":"tonal","slot":"color","parent":"color","name_zh":"同色暗纹","name_en":"Tonal pattern","prompt_zh":"同色暗纹","prompt_en":"tonal patterns in matching colors","brief_zh":"同色暗纹","brief_en":"tonal"},
+    {"id":"contrast","slot":"color","parent":"color","name_zh":"对比色图案","name_en":"Contrasting pattern","prompt_zh":"对比色图案","prompt_en":"contrasting patterns","brief_zh":"对比色","brief_en":"contrasting"},
+    {"id":"metallic","slot":"color","parent":"color","name_zh":"金银线点缀","name_en":"Metallic accents","prompt_zh":"金银线点缀","prompt_en":"gold and silver accents","brief_zh":"金银点缀","brief_en":"metallic accents"},
+    {"id":"multicolor","slot":"color","parent":"color","name_zh":"多彩图案","name_en":"Multicolor pattern","prompt_zh":"多彩图案","prompt_en":"multicolor patterns","brief_zh":"多彩","brief_en":"multicolor"}
+  ]
+}

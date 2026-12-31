@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把 CharacterDesign 姿势库导入 HumanIDAtlas。
+"""把 CharacterDesign 姿势库导入 CharacterForge。
 
 源目录默认 D:\ComfyUI_windows_portable\ComfyUI\models\CharacterDesign
 （WSL: /mnt/d/ComfyUI_windows_portable/ComfyUI/models/CharacterDesign）。

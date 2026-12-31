@@ -1,0 +1,94 @@
+{
+  "entries": [
+    {
+      "id": "mint_chiffon_dress",
+      "parent": "modern",
+      "name_zh": "浅薄荷绿挂脖露背雪纺连衣裙",
+      "name_en": "Pale mint halter chiffon dress with open back",
+      "tags": ["现代", "连衣裙", "雪纺", "挂脖", "露背"],
+      "values": {
+        "garment_type": "dress",
+        "color_scheme": "pale_mint",
+        "material": "chiffon",
+        "details": {"neckline": "tie_halter", "decoration": "layered_ruffles", "waist": "cinched_waist", "back": "open_back", "length": "mid_calf"},
+        "surface": {},
+        "accessories": ["stiletto_heels"]
+      }
+    },
+    {
+      "id": "moonwhite_ruqun",
+      "parent": "chinese_traditional",
+      "name_zh": "月白齐胸襦裙",
+      "name_en": "Moon-white chest-high ruqun",
+      "tags": ["汉服", "齐胸襦裙", "月白", "莲花刺绣"],
+      "values": {
+        "garment_type": "hanfu_qixiong_ruqun",
+        "color_scheme": "moonwhite_daiblue_silver",
+        "material": "gauze",
+        "details": {"neckline": "cross_collar", "sleeve": "wide_sleeve", "waist": "high_waist", "back": "overlap_back", "length": "ankle_length"},
+        "surface": {"technique": "lotus_embroidery", "coverage": "collar_cuffs_hem", "density": "sparse", "color": "metallic"},
+        "accessories": ["silk_sash", "jade_pendant"]
+      }
+    },
+    {
+      "id": "dark_lamellar",
+      "parent": "armor",
+      "name_zh": "玄色云纹札甲",
+      "name_en": "Dark lamellar armor with cloud relief",
+      "tags": ["盔甲", "札甲", "黑钢", "云纹"],
+      "values": {
+        "garment_type": "chinese_lamellar",
+        "color_scheme": "black_red_gold",
+        "material": "dark_steel",
+        "details": {"neckline": "standing_collar"},
+        "surface": {"technique": "relief_cloud", "coverage": "chest", "density": "sparse", "color": "metallic"},
+        "accessories": ["waist_belt", "bracers", "boots"]
+      }
+    },
+    {
+      "id": "urban_commuter",
+      "parent": "modern",
+      "name_zh": "藏蓝通勤分件套装",
+      "name_en": "Navy commuter separates",
+      "tags": ["现代", "通勤", "分件", "棉麻"],
+      "values": {
+        "garment_type": "separates",
+        "color_scheme": "navy_burgundy_bronze",
+        "material": "cotton_linen",
+        "details": {"neckline": "round_neck", "sleeve": "long_sleeve", "waist": "natural_waist"},
+        "surface": {},
+        "accessories": ["waist_belt", "boots"]
+      }
+    },
+    {
+      "id": "white_shirt_denim",
+      "parent": "modern",
+      "name_zh": "白衬衫与牛仔裤",
+      "name_en": "White shirt and denim jeans",
+      "tags": ["现代", "休闲", "衬衫", "牛仔"],
+      "values": {
+        "garment_type": "separates",
+        "color_scheme": "white_gold",
+        "material": "denim",
+        "details": {"closure": "button_closure", "sleeve": "long_sleeve", "waist": "natural_waist"},
+        "surface": {},
+        "accessories": ["waist_belt"]
+      }
+    },
+    {
+      "id": "black_plate_armor",
+      "parent": "armor",
+      "name_zh": "黑钢欧洲板甲",
+      "name_en": "Blackened steel plate armor",
+      "tags": ["盔甲", "板甲", "黑钢", "欧洲"],
+      "values": {
+        "garment_type": "plate_armor",
+        "color_scheme": "black_red_gold",
+        "material": "steel_plate",
+        "details": {"neckline": "standing_collar"},
+        "surface": {},
+        "accessories": ["waist_belt", "bracers", "boots"]
+      }
+    }
+  ]
+}

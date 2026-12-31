@@ -245,7 +245,7 @@ def image_pixel_size(path: Path) -> tuple[int, int] | None:
 # ---------------------------------------------------------------- 网络请求
 
 
-def _post(payload: dict, key: str, retries: int = 2, timeout: int = 180) -> dict:
+def _post(endpoint: str, payload: dict, key: str, retries: int = 2, timeout: int = 180) -> dict:
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     headers = {
         "Content-Type": "application/json",
@@ -253,7 +253,7 @@ def _post(payload: dict, key: str, retries: int = 2, timeout: int = 180) -> dict
     }
     last_error = ""
     for attempt in range(retries + 1):
-        request = urllib.request.Request(ENDPOINT, data=body, method="POST", headers=headers)
+        request = urllib.request.Request(endpoint, data=body, method="POST", headers=headers)
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 return json.loads(response.read().decode("utf-8"))
@@ -354,6 +354,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out-dir", default=None, help="输出目录；默认 <项目根>/images，也可用环境变量 SEEDREAM_OUT_DIR 指定")
     p.add_argument("--ref", action="append", default=None, help="参考图，可重复；本地路径或 URL 均可")
     p.add_argument("--model", default=DEFAULT_MODEL, help=f"模型 ID，默认 {DEFAULT_MODEL}")
+    p.add_argument("--endpoint", default=ENDPOINT, help="方舟图像 API 地址")
     p.add_argument("--format", default="png", choices=("png", "jpeg"), help="输出格式，默认 png")
     p.add_argument("--dry-run", action="store_true", help="只打印将要发送的尺寸与请求体，不调用接口")
     return p
@@ -477,7 +478,7 @@ def main(argv: list[str] | None = None) -> int:
 
     key = resolve_api_key()
     started = time.time()
-    result = _post(payload, key)
+    result = _post(args.endpoint, payload, key)
     elapsed = time.time() - started
 
     items = result.get("data") or []

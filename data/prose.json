@@ -1,0 +1,163 @@
+{
+  "axis_options": {
+    "face_shape.oval": {
+      "zh": "面部呈椭圆轮廓，面长略大于面宽，颧部柔润而最宽，下颌顺着柔和的曲线圆润渐收",
+      "en": "an oval face slightly longer than wide, with softly widest cheekbones and a jaw that tapers along a gentle rounded curve"
+    },
+    "face_shape.round": {
+      "zh": "面部呈圆形轮廓，长宽接近，侧缘连续弯曲，圆润的面颊与下巴让轮廓显得柔和亲近",
+      "en": "a round face with nearly equal length and width, continuously curved sides, and softly rounded cheeks and chin lending an approachable softness"
+    },
+    "face_shape.square": {
+      "zh": "面部呈方形轮廓，额头、颧部与下颌宽度接近，偏直的侧缘和清楚的下颌角勾出端正有力的线条",
+      "en": "a square face with similar forehead, cheekbone and jaw widths, straight sides and defined jaw angles creating a regular, forceful outline"
+    },
+    "face_shape.rectangle": {
+      "zh": "面部呈长方形轮廓，面长明显大于面宽，三个横向宽度较接近，笔直的侧缘与下颌转角显得清醒利落",
+      "en": "a rectangular face noticeably longer than wide, with similar horizontal widths, straight sides and an angular jaw creating a crisp, alert outline"
+    },
+    "face_shape.oblong": {
+      "zh": "面部呈长椭圆轮廓，面长明显大于面宽，颧部相对最宽，修长的侧缘弯曲着向下颌渐收",
+      "en": "an oblong face noticeably longer than wide, with relatively wide cheekbones and long curved sides tapering gently toward the jaw"
+    },
+    "face_shape.inverted_triangle": {
+      "zh": "面部呈心形倒三角轮廓，较宽的上半脸向下明显收窄，下巴尖而窄，收束出精致鲜明的轮廓",
+      "en": "a heart-shaped inverted-triangle face with a broad upper face narrowing toward a narrow pointed chin, creating a refined distinctive finish"
+    },
+    "face_shape.diamond": {
+      "zh": "面部呈菱形轮廓，明显宽阔的颧部与较窄的额头、下颌形成对照，尖下巴和清楚的转折让轮廓富有立体感",
+      "en": "a diamond face contrasting prominently wide cheekbones with a narrower forehead and jaw, its pointed chin and crisp transitions giving the outline sculpted definition"
+    },
+    "face_shape.pear": {
+      "zh": "面部呈梨形正三角轮廓，较窄的额头向下过渡到最宽的下颌，较丰满的下半脸带来沉稳厚实的观感",
+      "en": "a pear-shaped triangular face moving from a narrower forehead to a widest jaw, with a fuller lower face lending a grounded, substantial presence"
+    },
+    "eye_shape.almond": {
+      "zh": "眼形呈长宽协调的杏核状轮廓，眼角自然收束，目光显得清亮",
+      "en": "balanced almond-shaped eyes with naturally tapered corners, giving the gaze a clear brightness"
+    },
+    "eye_shape.round": {
+      "zh": "眼形轮廓偏圆，柔和的线条让神态自然显得亲近",
+      "en": "round eye contours whose soft lines lend the expression an approachable warmth"
+    },
+    "eye_shape.long": {
+      "zh": "眼形细长，清晰收束的轮廓让目光显得含蓄而有方向感",
+      "en": "long narrow eyes with clearly tapered contours, giving the gaze a restrained sense of direction"
+    },
+    "eye_shape.wide": {
+      "zh": "眼形宽长，舒展的轮廓让眉眼间留有开阔感",
+      "en": "wide elongated eyes with an open, expansive contour"
+    },
+    "eye_shape.angular": {
+      "zh": "眼形轮廓折角清楚，利落的线条让目光更显锋芒",
+      "en": "angular eyes with clearly defined corners, their crisp lines giving the gaze a sharper edge"
+    },
+    "lip_shape.standard": {
+      "zh": "唇形为标准唇，厚薄适中，上唇略薄于下唇，清晰的唇线与唇峰勾出端正匀称、自然端庄的轮廓",
+      "en": "standard lips with balanced thickness, the upper lip slightly thinner than the lower lip, a crisp lip line and defined cupid's bow, an even and balanced contour, lending a naturally poised expression"
+    },
+    "lip_shape.m_shaped": {
+      "zh": "唇形为M型唇，上唇缘与上唇内侧有明显M字转折，唇峰高于唇珠，轮廓分明，显得精致而利落",
+      "en": "M-shaped lips with a clearly defined M-shaped turn along the upper lip edge and inner line, cupid's bow peaks higher than the central lip bead, crisp contour, lending refined precision"
+    },
+    "lip_shape.smiling": {
+      "zh": "唇形为微笑唇，嘴唇厚薄适中，唇形轮廓紧凑清晰，唇线干净，静态神色也带着温和笑意",
+      "en": "smiling lips with moderate thickness, a compact and clearly defined lip contour and a clean lip line, giving even a resting expression a gentle suggestion of a smile"
+    },
+    "lip_shape.petal": {
+      "zh": "唇形为花瓣唇，上唇呈明显M字，下唇饱满且正中央有微微凹陷，形似两片花瓣，为神色添了一点柔软",
+      "en": "petal lips with a distinct M-shaped upper lip and full lower lip with a subtle central dip, resembling two petals, adding softness to the expression"
+    },
+    "lip_shape.pouty": {
+      "zh": "唇形为嘟嘟唇，嘴型偏小巧，上下唇圆润饱满，立体唇珠与下唇中央的轻微凹沟带来可爱而无辜的观感",
+      "en": "pouty cherry lips, small and rounded with plump upper and lower lips, a prominent three-dimensional central lip bead and a subtly indented lower lip, creating a cute innocent impression"
+    },
+    "lip_shape.full": {
+      "zh": "唇形为厚唇，上下唇丰满肥厚，唇峰与唇谷起伏平缓，饱满流畅的唇线带着自信而富有魅力的张力",
+      "en": "full thick lips, plump upper and lower lips with gently undulating peaks and valleys and smooth full lip contours, conveying confident charismatic presence"
+    },
+    "lip_shape.thin": {
+      "zh": "唇形为薄唇，上下唇偏薄，较平直的唇线没有明显起伏，让神色显得冷静克制",
+      "en": "thin lips, slim upper and lower lips with a mostly straight lip line and little contour undulation, lending a calm restrained expression"
+    },
+    "lip_shape.leaf_shaped": {
+      "zh": "唇形为叶型唇，上唇几乎没有M字转折，上下唇沿圆弧舒展，叶片般的椭圆轮廓显得柔和自然",
+      "en": "leaf-shaped oval lips with almost no M-shaped turn on the upper lip, softly rounded upper and lower lip contours and an overall leaf-like oval outline, with a gentle natural appearance"
+    }
+  },
+  "appearance": {
+    "juese": {"lead_zh": "绝色出众，精致五官与清晰轮廓形成完整统一的美感", "lead_en": "exceptional beauty, with exquisite features and clear contours forming a coherent refined whole"},
+    "jingyan": {"lead_zh": "惊艳醒目，令人过目难忘", "lead_en": "striking memorable beauty, with clear contours and vivid eyes that hold attention"},
+    "beautiful": {"lead_zh": "美丽协调，均衡的五官比例具有自然吸引力", "lead_en": "harmonious beauty with balanced features and a natural appeal"},
+    "pretty": {"lead_zh": "漂亮悦目，清秀五官与轻巧轮廓显得精致可爱", "lead_en": "pleasing prettiness, with delicate features and a lightly refined outline"},
+    "handsome": {"lead_zh": "英俊端正，协调轮廓与自信神态相得益彰", "lead_en": "handsome regular features, with balanced contours and a confident expression"},
+    "junmei": {"lead_zh": "俊美秀逸，端正轮廓中兼有精致与柔美", "lead_en": "elegant handsome beauty, balancing regular contours with refined softness"},
+    "biaozhi": {"lead_zh": "标致周正，规整五官与匀称比例清爽耐看", "lead_en": "regular pleasing features and balanced proportions with a clean enduring appeal"},
+    "natural": {"lead_zh": "自然耐看，五官采用常见比例，不刻意夸张", "lead_en": "a natural unembellished appearance with average facial proportions and no exaggerated traits"},
+    "plain": {"lead_zh": "朴素自然，眉目舒展，保留未经修饰的亲切感", "lead_en": "a plain approachable appearance, with relaxed features and an unembellished warmth"},
+    "unremarkable": {"lead_zh": "外貌普通自然，比例协调，不强调鲜明记忆点", "lead_en": "an ordinary natural appearance with coherent proportions and no strongly emphasized distinguishing trait"},
+    "coarse_features": {"lead_zh": "轮廓厚重，五官略显粗糙，比例带有未经修饰的生硬感", "lead_en": "heavy contours and roughly formed features, with a slightly awkward unrefined proportion"},
+    "unattractive": {"lead_zh": "外貌缺乏协调感，五官比例与轮廓略显失衡", "lead_en": "an unattractive appearance with visibly discordant features and slightly unbalanced contours"},
+    "ugly": {"lead_zh": "外貌丑陋，五官比例明显失衡，轮廓不规则", "lead_en": "ugly, poorly balanced features, irregular proportions and a visibly discordant facial structure"},
+    "grotesque": {"lead_zh": "外貌怪诞，夸张比例、不对称与扭曲形成鲜明的非自然感", "lead_en": "a grotesque appearance shaped by exaggerated proportions, deliberate asymmetry and distorted contours"},
+    "qingxiu": {"lead_zh": "清秀不俗，眉目干净，五官细致而不过度浓艳", "lead_en": "delicate and pretty, with clean refined brows and eyes and finely drawn features without excessive glamour"},
+    "qingli": {"lead_zh": "清丽淡雅，秀美五官与安静神态显得含蓄", "lead_en": "fresh and graceful, with delicate features and a quiet understated expression", "gaze_zh": "目光安静清澈，透着含蓄的距离感", "gaze_en": "quiet and clear, with an understated sense of distance"},
+    "cold_beauty": {"lead_zh": "冷艳克制，眉目间带着安静的距离感", "lead_en": "cold and composed, with a quiet sense of distance", "gaze_zh": "目光克制，疏离感留在安静的眉眼神情里", "gaze_en": "restrained and cool, with an aloof stillness"},
+    "alluring": {"lead_zh": "妩媚精致，柔媚眼神与浅笑带着明确吸引力", "lead_en": "alluring and delicate, with expressive eyes and a subtle seductive smile", "gaze_zh": "目光柔媚，笑意浅浅地留在眉眼与嘴角之间", "gaze_en": "soft and expressive, with a subtle alluring smile"},
+    "qingchun": {"lead_zh": "清纯自然，清澈眼神与未经浓饰的五官显得干净年轻", "lead_en": "fresh and innocent-looking, with clear eyes and natural unembellished features", "gaze_zh": "眼神清澈直接，带着未经雕饰的纯真", "gaze_en": "clear and direct, with an unstudied innocence"},
+    "mingyan": {"lead_zh": "明艳夺目，鲜明五官与清晰色彩对比充满吸引力", "lead_en": "striking and vivid, with clearly defined features and rich visual contrast", "gaze_zh": "目光明亮，眉眼的清晰对比让神采更加醒目", "gaze_en": "bright and vivid, with striking definition around the eyes"},
+    "wenwan": {"lead_zh": "温婉柔和，柔软轮廓与含蓄神态显得亲近", "lead_en": "gentle and graceful, with soft contours and a restrained kind expression", "gaze_zh": "目光温暖含蓄，眉眼线条显得柔和", "gaze_en": "warm and gentle, with softly expressive eyes"},
+    "cold_handsome": {"lead_zh": "冷俊疏离，清晰轮廓与克制神情带着锋芒", "lead_en": "cold and handsome, with clear contours and a restrained striking presence", "gaze_zh": "目光冷静，眉宇间保留着明确的距离感", "gaze_en": "cool and controlled, with a distinct sense of distance"},
+    "refined_scholarly": {"lead_zh": "温和儒雅，沉静眉眼与含蓄表情带有书卷气", "lead_en": "gentle and scholarly, with calm eyes and a composed literary bearing", "gaze_zh": "目光沉静专注，带着温和的书卷气", "gaze_en": "calm and attentive, with a gentle scholarly quality"},
+    "wild": {"lead_zh": "野性不羁，自然粗犷的轮廓与直接眼神充满生命力", "lead_en": "wild and untamed, with rugged contours and a direct vital gaze", "gaze_zh": "目光强烈直接，带着不受拘束的生命力", "gaze_en": "intense and direct, with an untamed vitality"},
+    "weathered": {"lead_zh": "沧桑成熟，皮肤纹理与沉稳目光保留岁月痕迹", "lead_en": "weathered and mature, with textured skin and a steady experienced gaze", "gaze_zh": "目光沉稳，细纹与眼周质感留下真实的时间感", "gaze_en": "steady and experienced, framed by authentic texture around the eyes"},
+    "gudian": {"lead_zh": "古典端秀，协调五官与含蓄仪态具有传统审美韵味", "lead_en": "classical and refined, with harmonious features and a restrained traditional bearing"},
+    "regal": {"lead_zh": "雍容华贵，端庄五官与从容仪态带着安静权威", "lead_en": "regal and opulent, with dignified features and poised authoritative bearing", "gaze_zh": "目光从容，神态中带着端庄而自信的分量", "gaze_en": "composed and authoritative, with quiet confidence"},
+    "gaoya": {"lead_zh": "高雅克制，清爽轮廓与从容神态显得精致而不浮夸", "lead_en": "elegant and restrained, with clean contours and composed refinement", "gaze_zh": "目光从容自信，眉宇间带着克制的优雅", "gaze_en": "composed and confident, with restrained elegance"},
+    "huagui": {"lead_zh": "华贵富丽，端丽五官与从容仪态形成盛大的视觉印象", "lead_en": "opulent and magnificent, with dignified features and poised bearing", "gaze_zh": "目光稳定自信，带着华贵的分量感", "gaze_en": "steady and confident, with regal poise"},
+    "guiqi": {"lead_zh": "贵气从容，端正五官与自信神态显得娇贵而有分寸", "lead_en": "aristocratic and poised, with regular features and confident measured bearing", "gaze_zh": "眼神明亮自信，甜美中带着一点娇贵", "gaze_en": "bright and confident, with a touch of delicate privilege"},
+    "junqiao": {"lead_zh": "俊俏动人，伶俐五官与清爽轮廓充满活力", "lead_en": "lively and good-looking, with finely drawn features and fresh animated contours", "gaze_zh": "眼神伶俐明亮，带着轻快活泼的神采", "gaze_en": "quick and bright, with lively youthful energy"},
+    "qiaoli": {"lead_zh": "俏丽明快，灵巧五官与活泼眼神显得轻盈有精神", "lead_en": "pretty and sprightly, with lively delicate features and an energetic presence", "gaze_zh": "眼神活泼，眉宇间透着轻快明朗的生气", "gaze_en": "bright and animated, with sparkling energy"},
+    "jiaoyan": {"lead_zh": "娇艳鲜丽，柔美五官与健康面色形成鲜明色彩", "lead_en": "vivid and delicate, with soft features and a healthy radiant complexion", "gaze_zh": "目光柔润明亮，带着鲜活娇艳的神采", "gaze_en": "soft and luminous, with vivid delicate charm"},
+    "tianmei": {"lead_zh": "甜美亲切，柔和面颊与自然笑容显得温暖", "lead_en": "sweet and approachable, with soft cheeks and a natural pleasant smile", "gaze_zh": "眼神明亮，自然笑意让神态更显亲切", "gaze_en": "bright and friendly, with a natural warm smile"},
+    "jiaoqiao": {"lead_zh": "娇俏活泼，小巧五官与轻盈表情带着俏皮", "lead_en": "cute and lively, with petite delicate features and a playful expression", "gaze_zh": "眼神机灵，带着好奇与俏皮的生气", "gaze_en": "quick and curious, with playful lively charm"},
+    "lingdong": {"lead_zh": "灵动鲜活，眉眼富有表现力，神态轻盈", "lead_en": "lively and expressive, with bright responsive eyes and a light animated presence", "gaze_zh": "眼神明亮而灵活，带着自然好奇", "gaze_en": "bright and responsive, with natural curiosity"}
+  },
+  "hair_colors": {
+    "natural_black": {"zh": "自然黑色，带柔和平顺的深色光泽", "en": "natural black with a soft deep sheen"},
+    "blue_black": {"zh": "冷调蓝黑色，冷色光泽在深色发丝间若隐若现", "en": "cool blue-black with a subtle cool sheen through the dark strands"},
+    "natural_dark_brown": {"zh": "自然深棕色，带柔和低调的暖棕光泽", "en": "natural dark brown with a soft understated warm-brown sheen"},
+    "chestnut_brown": {"zh": "栗棕色，带温暖的木质棕光泽", "en": "chestnut brown with a warm woody sheen"},
+    "chocolate_brown": {"zh": "巧克力棕色，带浓郁柔和的丝缎光泽", "en": "chocolate brown with a rich soft satin sheen"},
+    "coffee_brown": {"zh": "咖啡棕色，带自然温暖的深棕光泽", "en": "coffee brown with a natural warm deep-brown sheen"},
+    "milk_tea_brown": {"zh": "奶茶棕色，带轻柔奶调的浅棕光泽", "en": "milk-tea brown with a delicate creamy light-brown sheen"},
+    "caramel_brown": {"zh": "焦糖棕色，带温暖通透的琥珀光泽", "en": "caramel brown with a warm translucent amber sheen"},
+    "honey_blonde": {"zh": "蜂蜜金色，带柔和温润的金色光泽", "en": "honey blonde with a soft warm golden sheen"},
+    "platinum_blonde": {"zh": "铂金白色，带清冷明亮的浅金光泽", "en": "platinum blonde with a cool luminous pale-gold sheen"}
+  },
+  "prototypes": {
+    "cat": {"lead_zh": "猫系轮廓清秀，神色清冷疏离", "lead_en": "cat-like features with a cool aloof cast", "gaze_zh": "目光清冷，带着不动声色的疏离", "gaze_en": "cool and reserved, with an understated sense of distance"},
+    "dog": {"lead_zh": "犬系容貌温暖亲和，带着年轻的无辜感", "lead_en": "puppy-like features with a warm youthful innocence", "gaze_zh": "目光温暖明亮，显得亲近而坦率", "gaze_en": "warm and bright, with an open friendly quality"},
+    "rabbit": {"lead_zh": "兔系轮廓甜美轻盈，带着清纯的幼态感", "lead_en": "bunny-like features with a sweet youthful innocence", "gaze_zh": "眼神清亮，带着轻盈的纯真", "gaze_en": "clear and bright, with a light innocent quality"},
+    "fox": {"lead_zh": "狐系轮廓带着魅惑与神秘", "lead_en": "fox-like features with an alluring mysterious cast", "gaze_zh": "目光柔媚而有锋芒", "gaze_en": "soft yet incisive, with a quietly magnetic quality"},
+    "deer": {"lead_zh": "鹿系容貌清澈灵动，带有纯净的自然气息", "lead_en": "deer-like features with a clear lively natural purity", "gaze_zh": "眼神清澈，带着直接而纯净的灵气", "gaze_en": "clear and lively, with an unguarded natural purity"},
+    "snake": {"lead_zh": "蛇系轮廓冷艳锐利，带着克制的危险感", "lead_en": "snake-like features with cold precise contours and restrained danger", "gaze_zh": "目光冷静而专注，带着克制的压迫感", "gaze_en": "cold and focused, with a restrained intimidating intensity"},
+    "wolf": {"lead_zh": "狼系轮廓冷静强势，带有收敛的力量感", "lead_en": "wolf-like features with a calm commanding strength", "gaze_zh": "目光沉稳直接，眉眼间带着自信与掌控感", "gaze_en": "steady and direct, with quiet confidence and command"},
+    "bird": {"lead_zh": "鸟系容貌轻盈机灵，神态带着敏锐警觉", "lead_en": "bird-like features with a light alert quick-witted quality", "gaze_zh": "眼神灵活，眉宇间透着轻盈的警觉", "gaze_en": "quick and alert, with a light attentive quality"},
+    "catfish": {"lead_zh": "鲶鱼系轮廓疏离而时髦，带有鲜明的编辑感", "lead_en": "catfish-like features with a detached editorial character", "gaze_zh": "眼神平静疏离，带有冷调时尚感", "gaze_en": "calm and detached, with a cool editorial quality"},
+    "pig": {"lead_zh": "猪系容貌朴实亲切，神态憨厚自然", "lead_en": "pig-like features with an unpretentious friendly warmth", "gaze_zh": "目光柔和，神态朴实而放松", "gaze_en": "soft and relaxed, with an honest approachable warmth"},
+    "frog": {"lead_zh": "蛙系五官鲜明生动，带着独特的个性", "lead_en": "frog-like features with a vivid distinctive character", "gaze_zh": "眼神鲜明而有表现力，带着独特的生动感", "gaze_en": "vivid and expressive, with a distinctive lively quality"},
+    "dragon": {"lead_zh": "龙系容貌雍容华贵，威严中有安静的力量", "lead_en": "dragon-like features with regal opulence and quiet power", "gaze_zh": "目光从容，稳定的眉眼神情里藏着威仪", "gaze_en": "composed and authoritative, with quiet power held in a steady gaze"},
+    "horse": {"lead_zh": "马系轮廓清峻修长，气质克制自律", "lead_en": "horse-like features with long clear contours and disciplined restraint", "gaze_zh": "目光克制而专注，显得清醒自律", "gaze_en": "restrained and attentive, with a disciplined clarity"},
+    "monkey": {"lead_zh": "猴系容貌机灵鲜活，带着几分叛逆", "lead_en": "monkey-like features with a lively quick-witted rebellious streak", "gaze_zh": "眼神灵活，带着活泼而叛逆的神采", "gaze_en": "quick and animated, with a playful rebellious spark"},
+    "eagle": {"lead_zh": "鹰系轮廓锐利沉稳，目光带有压迫感", "lead_en": "eagle-like features with sharp composed contours and an intimidating gaze", "gaze_zh": "目光锐利集中，眉眼间带着明确的压迫感", "gaze_en": "sharp and concentrated, with a distinctly commanding intensity"},
+    "leopard": {"lead_zh": "豹系轮廓敏捷而克制，带着神秘的力量感", "lead_en": "leopard-like features with agile controlled contours and enigmatic strength", "gaze_zh": "目光安静而敏锐，带着敏捷神秘的气质", "gaze_en": "quiet and perceptive, with agile mysterious intensity"},
+    "swan": {"lead_zh": "天鹅系容貌优雅宁静，气质高贵从容", "lead_en": "swan-like features with serene elegance and noble composure", "gaze_zh": "目光平稳柔和，神情宁静而自信", "gaze_en": "smooth and gentle, with serene quiet confidence"},
+    "rat": {"lead_zh": "鼠系容貌灵巧机敏，轮廓精致而警觉", "lead_en": "rat-like features with delicate alert contours and quick-witted charm", "gaze_zh": "眼神机敏，带着轻巧的警觉", "gaze_en": "quick and alert, with a nimble watchful quality"},
+    "ox": {"lead_zh": "牛系轮廓沉稳厚实，带有安静可靠的力量", "lead_en": "ox-like features with grounded substantial contours and quiet dependable strength", "gaze_zh": "目光沉稳，神态厚重而可靠", "gaze_en": "steady and grounded, with dependable quiet strength"},
+    "tiger": {"lead_zh": "虎系容貌明艳威仪，眉目带着锋芒", "lead_en": "tiger-like features with vivid regal contours and a sharp commanding presence", "gaze_zh": "目光明亮有力，眉目间带着威仪", "gaze_en": "bright and forceful, with natural authority"},
+    "lion": {"lead_zh": "狮系轮廓开阔威严，仪态自信从容", "lead_en": "lion-like features with broad regal contours and confident composure", "gaze_zh": "目光自信从容，带着开阔的威仪", "gaze_en": "confident and composed, with an expansive regal authority"},
+    "bear": {"lead_zh": "熊系容貌厚实温和，带着可靠的力量感", "lead_en": "bear-like features with substantial gentle contours and dependable strength", "gaze_zh": "目光温厚，力量感显得沉稳而可靠", "gaze_en": "warm and steady, with reassuring grounded strength"},
+    "sheep": {"lead_zh": "羊系轮廓柔和温润，气质安静亲切", "lead_en": "sheep-like features with soft gentle contours and quiet warmth", "gaze_zh": "目光温润，眉眼间带着安静的亲近感", "gaze_en": "gentle and warm, with a quiet approachable softness"}
+  }
+}

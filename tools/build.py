@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""校验并生成 HumanIDAtlas 网页数据。"""
+"""校验并生成 CharacterForge 网页数据。"""
 import json
 import re
 from pathlib import Path
@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "core.json"
 OUT = ROOT / "web" / "data" / "core.js"
 REPORT = ROOT / "build" / "core-validation.json"
+WARDROBE_DIR = ROOT / "data" / "wardrobe"
 
 
 def main():
@@ -27,6 +28,13 @@ def main():
     presentation_path = ROOT / "data" / "presentation.json"
     if presentation_path.exists():
         payload["presentation_spec"] = json.loads(presentation_path.read_text(encoding="utf-8"))
+    wardrobe = {}
+    for group in ("garment_types", "color_schemes", "materials", "design_details", "surface_decorations", "accessories", "outfits"):
+        path = WARDROBE_DIR / f"{group}.json"
+        wardrobe[group] = json.loads(path.read_text(encoding="utf-8"))["entries"] if path.exists() else []
+    payload["wardrobe"] = wardrobe
+    hair_block_index = next((i for i, block in enumerate(payload["blocks"]) if block["id"] == "HAIR"), len(payload["blocks"]) - 1)
+    payload["blocks"].insert(hair_block_index + 1, {"id": "WARDROBE", "name_zh": "服装"})
     face_path = ROOT / "data" / "face.json"
     if face_path.exists():
         face = json.loads(face_path.read_text(encoding="utf-8"))
@@ -130,7 +138,54 @@ def main():
                 for binding in proto.get(variant, []):
                     if binding[0] == "neck":
                         binding[1] = {"average": "medium_balanced", "strong": "medium_thick", "slender": "long_slender"}.get(binding[1], binding[1])
-    payload["blocks"].append({"id": "PRESENTATION", "name_zh": "画面设置"})
+    payload["blocks"].append({"id": "PRESENTATION", "name_zh": "画面"})
+    payload["blocks"].append({"id": "RENDER", "name_zh": "渲染"})
+    brief_path = ROOT / "data" / "brief.json"
+    brief = json.loads(brief_path.read_text(encoding="utf-8")) if brief_path.exists() else {}
+    brief_keys = set()
+
+    def apply_brief(group, key, target):
+        entry = brief.get(group, {}).get(str(key))
+        if not entry:
+            return
+        target["brief_zh"] = entry.get("zh", "")
+        target["brief_en"] = entry.get("en", "")
+        brief_keys.add(f"{group}.{key}")
+
+    for axis in payload["axes"]:
+        for value in axis["options"]:
+            apply_brief("axis_options", f"{axis['id']}.{value['id']}", value)
+    for group, source in (("hair_modern", "hair_modern"), ("hair_ancient", "hair_ancient")):
+        for style in payload.get(source, {}).get("styles", []):
+            apply_brief(group, style["id"], style)
+    for pose in payload.get("pose", {}).get("poses", []):
+        apply_brief("poses", pose["id"], pose)
+        pose["support_kind"] = brief.get("poses", {}).get(str(pose["id"]), {}).get("support", "")
+    for goal in payload.get("appearance_goals", []):
+        apply_brief("appearance", goal["id"], goal)
+    for goal in payload.get("alignment_goals", []):
+        apply_brief("alignment", goal["id"], goal)
+    for proto in payload.get("prototypes", []):
+        apply_brief("prototypes", proto["id"], proto)
+    for kind in ("brow_presets", "eye_presets"):
+        for preset in payload.get(kind, []):
+            apply_brief("feature_presets", f"{kind}.{preset['id']}", preset)
+    spec = payload.get("presentation_spec", {})
+    for field in ("shot_ranges", "angles", "lenses", "projections", "depths", "focuses", "heights", "compositions", "light_patterns", "temperatures", "visual_styles"):
+        for item in spec.get(field, []):
+            apply_brief("presentation", f"{field}.{item['id']}", item)
+    for layout in spec.get("layouts", []):
+        for variant in layout.get("variants", []):
+            apply_brief("presentation", f"layouts.{layout['id']}.{variant['aspect_ratio']}", variant)
+    for key in ("unspecified", "underwear", "nude"):
+        entry = brief.get("presentation_clothing", {}).get(key)
+        if entry:
+            payload["presentation"][f"{key}_brief_zh"] = entry.get("zh", "")
+            payload["presentation"][f"{key}_brief_en"] = entry.get("en", "")
+            brief_keys.add(f"presentation_clothing.{key}")
+    prose_path = ROOT / "data" / "prose.json"
+    prose = json.loads(prose_path.read_text(encoding="utf-8")) if prose_path.exists() else {}
+    payload["prose"] = prose
     errors = []
     axes = {a["id"]: a for a in payload["axes"]}
     values = {(a["id"], v["id"]) for a in payload["axes"] for v in a["options"]}
@@ -310,6 +365,8 @@ def main():
             errors.append(f"pose: duplicate or missing id {pid}")
             continue
         pose_ids.add(pid)
+        if pose.get("support_kind") not in {"standing", "sitting", "kneeling", "squatting", "lying", "upper"}:
+            errors.append(f"pose.{pid}: missing or invalid support_kind {pose.get('support_kind')}")
         for field in ("group", "category", "name_zh", "name_en", "prompt_zh", "prompt_en", "angles"):
             if not pose.get(field):
                 errors.append(f"pose.{pid}: missing {field}")
@@ -587,6 +644,71 @@ def main():
         color_ids.add(color["id"])
     if not spec.get("layouts") or spec["layouts"][0].get("id") != "single":
         errors.append("layouts: single must be the default first layout")
+    for group, entries in brief.items():
+        if not isinstance(entries, dict):
+            errors.append(f"brief.{group}: expected object")
+            continue
+        for key, entry in entries.items():
+            if f"{group}.{key}" not in brief_keys:
+                errors.append(f"brief.{group}.{key}: unknown target")
+            if not isinstance(entry, dict) or not entry.get("zh") or not entry.get("en"):
+                errors.append(f"brief.{group}.{key}: missing bilingual brief prompt")
+    appearance_ids = {goal["id"] for goal in payload.get("appearance_goals", [])}
+    for group, entries in prose.items():
+        if group not in {"axis_options", "appearance", "hair_colors", "prototypes"} or not isinstance(entries, dict):
+            errors.append(f"prose.{group}: expected a supported object")
+            continue
+        for key, entry in entries.items():
+            if group == "axis_options":
+                try:
+                    axis_id, value_id = key.rsplit(".", 1)
+                except ValueError:
+                    errors.append(f"prose.{group}.{key}: invalid target")
+                    continue
+                if (axis_id, value_id) not in values:
+                    errors.append(f"prose.{group}.{key}: unknown target")
+                required = ("zh", "en")
+            elif group == "hair_colors":
+                if key not in modern_color_ids:
+                    errors.append(f"prose.{group}.{key}: unknown target")
+                required = ("zh", "en")
+            else:
+                if group == "appearance" and key not in appearance_ids:
+                    errors.append(f"prose.{group}.{key}: unknown target")
+                if group == "prototypes" and key not in prototype_ids:
+                    errors.append(f"prose.{group}.{key}: unknown target")
+                required = ("lead_zh", "lead_en")
+            if not isinstance(entry, dict) or any(not entry.get(field) for field in required):
+                errors.append(f"prose.{group}.{key}: missing bilingual literary prompt")
+            if isinstance(entry, dict) and ((entry.get("gaze_zh") and not entry.get("gaze_en")) or (entry.get("gaze_en") and not entry.get("gaze_zh"))):
+                errors.append(f"prose.{group}.{key}: gaze must be bilingual")
+    for group, entries in wardrobe.items():
+        ids = set()
+        for entry in entries:
+            if not entry.get("id") or entry["id"] in ids:
+                errors.append(f"wardrobe.{group}: duplicate or missing id {entry.get('id')}")
+            ids.add(entry.get("id"))
+            required = ("name_zh", "name_en") if group == "outfits" else ("name_zh", "name_en", "prompt_zh", "prompt_en", "brief_zh", "brief_en")
+            for field in required:
+                if not entry.get(field):
+                    errors.append(f"wardrobe.{group}.{entry.get('id')}: missing {field}")
+    wardrobe_maps = {group: {entry["id"] for entry in entries} for group, entries in wardrobe.items()}
+    for outfit in wardrobe["outfits"]:
+        outfit_values = outfit.get("values", {})
+        for field in ("garment_type", "color_scheme", "material"):
+            group = {"garment_type": "garment_types", "color_scheme": "color_schemes", "material": "materials"}[field]
+            value = outfit_values.get(field)
+            if value and value not in wardrobe_maps[group]:
+                errors.append(f"wardrobe.outfits.{outfit['id']}: unknown {field} {value}")
+        for value in outfit_values.get("details", {}).values():
+            if value not in wardrobe_maps["design_details"]:
+                errors.append(f"wardrobe.outfits.{outfit['id']}: unknown design detail {value}")
+        for value in outfit_values.get("surface", {}).values():
+            if value not in wardrobe_maps["surface_decorations"]:
+                errors.append(f"wardrobe.outfits.{outfit['id']}: unknown surface value {value}")
+        for value in outfit_values.get("accessories", []):
+            if value not in wardrobe_maps["accessories"]:
+                errors.append(f"wardrobe.outfits.{outfit['id']}: unknown accessory {value}")
     report = {
         "errors": errors,
         "counts": {
@@ -607,10 +729,13 @@ def main():
             "brow_presets": len(payload.get("brow_presets", [])),
             "eye_presets": len(payload.get("eye_presets", [])),
             "eye_axes": len(payload.get("eye_axis_ids", [])),
+            "brief_entries": len(brief_keys),
+            "prose_entries": sum(len(entries) for entries in prose.values() if isinstance(entries, dict)),
+            "wardrobe_entries": sum(len(entries) for entries in wardrobe.values()),
         },
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("window.HUMAN_ID_ATLAS = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    OUT.write_text("window.CHARACTER_FORGE = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False))

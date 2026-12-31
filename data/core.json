@@ -1,6 +1,6 @@
 {
  "meta": {
-  "project": "HumanIDAtlas",
+  "project": "CharacterForge",
   "schema_version": 1,
   "purpose": "动物系驱动的长期角色身份与中性多视图文生图指令"
  },
@@ -802,8 +802,8 @@
      "id": "pouty",
      "name_zh": "嘟嘟唇（樱桃唇）",
      "summary_zh": "嘴型小巧圆润，唇珠明显",
-     "prompt_zh": "唇形为嘟嘟唇，嘴型偏小巧，上下唇圆润饱满，上唇中央有立体唇珠，下唇无明显凹沟",
-     "prompt_en": "pouty cherry lips, small and rounded with plump upper and lower lips, a prominent three-dimensional central lip bead and a smooth lower lip without a distinct groove",
+     "prompt_zh": "唇形为嘟嘟唇，嘴型偏小巧，上下唇圆润饱满，上唇中央有立体唇珠，下唇中央可有轻微凹沟",
+     "prompt_en": "pouty cherry lips, small and rounded with plump upper and lower lips, a prominent three-dimensional central lip bead and a subtly indented lower lip",
      "impression_zh": "可爱、减龄、无辜感",
      "impression_en": "cute, youthful and innocent",
      "female_impression_zh": "可爱、减龄、无辜感",
@@ -1437,11 +1437,7 @@
     ],
     [
      "lip_shape",
-     "pouty"
-    ],
-    [
-     "mouth_corners",
-     "upturned"
+     "full"
     ]
    ]
   },
@@ -1507,11 +1503,11 @@
     ],
     [
      "eye_tilt",
-     "level"
+     "downturned"
     ],
     [
      "nose_tip_definition",
-     "small_upturned"
+     "rounded"
     ],
     [
      "cheekbone_projection",
@@ -1552,7 +1548,7 @@
     ],
     [
      "lip_shape",
-     "pouty"
+     "petal"
     ]
    ]
   },
@@ -1600,6 +1596,10 @@
      "soft"
     ],
     [
+     "lip_shape",
+     "smiling"
+    ],
+    [
      "neck",
      "slender"
     ]
@@ -1634,11 +1634,11 @@
     ],
     [
      "lip_shape",
-     "thin"
+     "standard"
     ],
     [
      "mouth_width",
-     "small"
+     "average"
     ]
    ]
   },
@@ -1670,8 +1670,12 @@
      "high"
     ],
     [
-     "jaw_width",
-     "strong"
+     "jaw_angle_definition",
+     "defined"
+    ],
+    [
+     "eye_tilt",
+     "slight_upturned"
     ],
     [
      "face_volume",
@@ -1995,6 +1999,10 @@
      "angular"
     ],
     [
+     "eye_tilt",
+     "slight_upturned"
+    ],
+    [
      "face_volume",
      "thin"
     ],
@@ -2038,6 +2046,8 @@
     "prompt_en": "head-and-shoulders three-quarter portrait, eye-level camera, sharp focus on the eyes"
    }
   ],
+  "unspecified": "neutral standing pose with both arms hanging naturally at the sides, relaxed elbows and wrists, palms facing the thighs, fingers naturally slightly curled and pointing downward, neutral expression",
+  "unspecified_zh": "自然站姿，双臂自然下垂，肘部与手腕放松，掌心朝向大腿，手指自然微屈并朝向地面，中性表情",
   "underwear": "neutral standing pose with both arms hanging naturally at the sides, relaxed elbows and wrists, palms facing the thighs, fingers naturally slightly curled and pointing downward, neutral expression, wearing a simple gray bikini swimsuit",
   "underwear_zh": "自然站姿，双臂自然下垂，肘部与手腕放松，掌心朝向大腿，手指自然微屈并朝向地面，中性表情，穿着灰色比基尼泳衣",
   "nude": "neutral standing pose with both arms hanging naturally at the sides, relaxed elbows and wrists, palms facing the thighs, fingers naturally slightly curled and pointing downward, neutral expression, fully nude with the entire body uncovered, breasts including nipples and genitals fully exposed, with no clothing, underwear, swimwear, or fabric covering any part of the body",

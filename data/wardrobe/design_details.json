@@ -1,0 +1,32 @@
+{
+  "entries": [
+    {"id":"tie_halter","slot":"neckline","parent":"neckline","name_zh":"系带挂脖","name_en":"Tie halter neckline","prompt_zh":"系带挂脖","prompt_en":"a tie halter neckline","brief_zh":"系带挂脖","brief_en":"tie halter"},
+    {"id":"cross_collar","slot":"neckline","parent":"neckline","name_zh":"交领","name_en":"Cross collar","prompt_zh":"交叠衣领","prompt_en":"a cross-over collar","brief_zh":"交领","brief_en":"cross collar"},
+    {"id":"v_neck","slot":"neckline","parent":"neckline","name_zh":"V领","name_en":"V neckline","prompt_zh":"V形领口","prompt_en":"a V neckline","brief_zh":"V领","brief_en":"V neck"},
+    {"id":"round_neck","slot":"neckline","parent":"neckline","name_zh":"圆领","name_en":"Round neckline","prompt_zh":"圆领","prompt_en":"a round neckline","brief_zh":"圆领","brief_en":"round neck"},
+    {"id":"standing_collar","slot":"neckline","parent":"neckline","name_zh":"立领","name_en":"Standing collar","prompt_zh":"立领","prompt_en":"a standing collar","brief_zh":"立领","brief_en":"standing collar"},
+    {"id":"button_closure","slot":"closure","parent":"closure","name_zh":"纽扣闭合","name_en":"Button closure","prompt_zh":"纽扣闭合","prompt_en":"a button closure","brief_zh":"纽扣","brief_en":"buttons"},
+    {"id":"zipper","slot":"closure","parent":"closure","name_zh":"拉链闭合","name_en":"Zipper closure","prompt_zh":"拉链闭合","prompt_en":"a zipper closure","brief_zh":"拉链","brief_en":"zipper"},
+    {"id":"frog_buttons","slot":"closure","parent":"closure","name_zh":"盘扣","name_en":"Frog buttons","prompt_zh":"盘扣闭合","prompt_en":"traditional frog-button closures","brief_zh":"盘扣","brief_en":"frog buttons"},
+    {"id":"sleeveless","slot":"sleeve","parent":"sleeve","name_zh":"无袖","name_en":"Sleeveless","prompt_zh":"无袖设计","prompt_en":"a sleeveless design","brief_zh":"无袖","brief_en":"sleeveless"},
+    {"id":"short_sleeve","slot":"sleeve","parent":"sleeve","name_zh":"短袖","name_en":"Short sleeves","prompt_zh":"短袖","prompt_en":"short sleeves","brief_zh":"短袖","brief_en":"short sleeves"},
+    {"id":"long_sleeve","slot":"sleeve","parent":"sleeve","name_zh":"长袖","name_en":"Long sleeves","prompt_zh":"长袖","prompt_en":"long sleeves","brief_zh":"长袖","brief_en":"long sleeves"},
+    {"id":"wide_sleeve","slot":"sleeve","parent":"sleeve","name_zh":"宽袖","name_en":"Wide sleeves","prompt_zh":"宽袖自然垂落","prompt_en":"wide sleeves falling naturally","brief_zh":"宽袖","brief_en":"wide sleeves"},
+    {"id":"puff_sleeve","slot":"sleeve","parent":"sleeve","name_zh":"泡泡袖","name_en":"Puff sleeves","prompt_zh":"泡泡袖，肩部轮廓轻盈","prompt_en":"puff sleeves with a light rounded shoulder silhouette","brief_zh":"泡泡袖","brief_en":"puff sleeves"},
+    {"id":"cinched_waist","slot":"waist","parent":"waist","name_zh":"收腰","name_en":"Cinched waist","prompt_zh":"收腰设计，腰线清楚","prompt_en":"a cinched waist with a defined waistline","brief_zh":"收腰","brief_en":"cinched waist"},
+    {"id":"high_waist","slot":"waist","parent":"waist","name_zh":"高腰","name_en":"High waist","prompt_zh":"高腰设计","prompt_en":"a high-waisted design","brief_zh":"高腰","brief_en":"high waist"},
+    {"id":"natural_waist","slot":"waist","parent":"waist","name_zh":"自然腰","name_en":"Natural waist","prompt_zh":"自然腰线","prompt_en":"a natural waistline","brief_zh":"自然腰","brief_en":"natural waist"},
+    {"id":"straight_waist","slot":"waist","parent":"waist","name_zh":"直筒腰","name_en":"Straight waist","prompt_zh":"直筒轮廓，腰线放松","prompt_en":"a straight silhouette with a relaxed waist","brief_zh":"直筒腰","brief_en":"straight waist"},
+    {"id":"open_back","slot":"back","parent":"back","name_zh":"露背","name_en":"Open back","prompt_zh":"背部开放","prompt_en":"an open back","brief_zh":"露背","brief_en":"open back"},
+    {"id":"overlap_back","slot":"back","parent":"back","name_zh":"背部交叠","name_en":"Overlapping back","prompt_zh":"后背衣片交叠","prompt_en":"overlapping back panels","brief_zh":"背部交叠","brief_en":"overlapping back"},
+    {"id":"lace_back","slot":"back","parent":"back","name_zh":"背部绑带","name_en":"Lace-up back","prompt_zh":"后背绑带闭合","prompt_en":"a lace-up back closure","brief_zh":"背部绑带","brief_en":"lace-up back"},
+    {"id":"short_length","slot":"length","parent":"length","name_zh":"短款","name_en":"Short length","prompt_zh":"短款轮廓","prompt_en":"a short silhouette","brief_zh":"短款","brief_en":"short length"},
+    {"id":"knee_length","slot":"length","parent":"length","name_zh":"及膝长度","name_en":"Knee length","prompt_zh":"长度及膝","prompt_en":"knee-length hems","brief_zh":"及膝","brief_en":"knee length"},
+    {"id":"mid_calf","slot":"length","parent":"length","name_zh":"小腿中段长度","name_en":"Mid-calf length","prompt_zh":"裙摆至小腿中段","prompt_en":"a mid-calf-length skirt","brief_zh":"中长款","brief_en":"mid-calf length"},
+    {"id":"ankle_length","slot":"length","parent":"length","name_zh":"及踝长度","name_en":"Ankle length","prompt_zh":"裙摆及踝","prompt_en":"an ankle-length skirt","brief_zh":"及踝","brief_en":"ankle length"},
+    {"id":"floor_length","slot":"length","parent":"length","name_zh":"拖地长度","name_en":"Floor length","prompt_zh":"裙摆接近地面","prompt_en":"a floor-length skirt","brief_zh":"拖地","brief_en":"floor length"},
+    {"id":"layered_ruffles","slot":"decoration","parent":"decoration","name_zh":"层叠荷叶边","name_en":"Layered ruffles","prompt_zh":"层叠荷叶边","prompt_en":"layered ruffles","brief_zh":"荷叶边","brief_en":"ruffles"},
+    {"id":"pleats","slot":"decoration","parent":"decoration","name_zh":"褶裥","name_en":"Pleats","prompt_zh":"整齐褶裥","prompt_en":"structured pleats","brief_zh":"褶裥","brief_en":"pleats"},
+    {"id":"side_slit","slot":"decoration","parent":"decoration","name_zh":"侧开衩","name_en":"Side slit","prompt_zh":"裙侧开衩","prompt_en":"a side slit in the skirt","brief_zh":"侧开衩","brief_en":"side slit"}
+  ]
+}
