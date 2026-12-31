@@ -40,6 +40,7 @@ for (const file of ['web/data/core.js', 'web/app.js']) {
 const run = code => vm.runInContext(code, context);
 
 assert.strictEqual(run('D.meta.project'), 'CharacterForge');
+assert.strictEqual(run('freshState().presentation'), 'unspecified');
 assert.strictEqual(run('window.CHARACTER_FORGE === D'), true);
 assert.strictEqual(run('STORAGE'), 'human-id-atlas-v1');
 assert(fs.readFileSync(path.join(root, 'web/background-store.js'), 'utf8').includes("DB_NAME = 'human-id-atlas-assets'"));
@@ -1514,6 +1515,9 @@ run("selectGenerationRecord('history-1')");
 assert.strictEqual(run('characterCardResult.number'), 1);
 assert.strictEqual(run("characterDownloadName(characterCardResult)"), '20岁_年轻女性_狐系_001');
 assert(run("document.getElementById('generationResult').innerHTML.includes('data-current-card-delete')"));
+assert(run("document.getElementById('generationResult').innerHTML.includes('data-current-card-reuse')"));
+assert(run("document.getElementById('generationResult').innerHTML.includes('设置与当时提示词')"));
+assert(run("document.getElementById('generationResult').innerHTML.includes('服装默认设为「不指定」')"));
 run("generationManagerOpen = true; providerEditor = {}; renderPanel()");
 const providerEditorHtml = run("document.getElementById('panel').innerHTML");
 assert(providerEditorHtml.includes('id="providerApiKey" type="password"'));
@@ -1600,12 +1604,15 @@ run("state = freshState(); state.age = 18; reuseGenerationRecord('reuse-new')")
     assert.strictEqual(run('generationSettings.provider'), 'seedream-main');
     assert.strictEqual(run('generationSettings.tier'), '1K');
     assert.strictEqual(run('characterCardResult.card_id'), 'reuse-new');
+    run("state.presentation = 'nude'; state.selected.pubic_hair = 'natural'");
     return run("reuseGenerationRecord('reuse-old')");
   })
   .then(() => {
     assert.strictEqual(run('state.age'), 35);
     assert.strictEqual(run('state.selected.eye_shape'), 'round');
     assert.strictEqual(run('state.layout'), 'five_panel');
+    assert.strictEqual(run('state.presentation'), 'unspecified');
+    assert.strictEqual(run('state.selected.pubic_hair'), undefined);
     assert.strictEqual(run('state.aspectRatio'), '3:2');
     assert.strictEqual(run('generationSettings.tier'), '2K');
     console.log('PASS 历史记录完整复用与旧记录降级恢复');

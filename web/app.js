@@ -47,6 +47,7 @@ let generationDefaultProvider = 'seedream-main';
 let generationManagerOpen = false;
 let providerEditor = null;
 let generationHistory = [];
+let characterRecordDetailsOpen = false;
 let lightingNotice = '';
 const BackgroundStore = window.CharacterBackgroundStore || (() => {
   const memory = new Map();
@@ -2857,9 +2858,25 @@ function selectGenerationRecord(cardId) {
   cropEditorOpen = false;
   cropGuidesVisible = false;
   activeCropViewId = '';
+  characterRecordDetailsOpen = true;
   renderOutput();
+  loadCharacterRecordDetails(cardId);
   const panel = $('panel');
   if (panel && typeof panel.scrollTo === 'function') panel.scrollTo({top: 0, behavior: 'smooth'});
+}
+async function loadCharacterRecordDetails(cardId) {
+  if (typeof fetch !== 'function') return;
+  try {
+    const response = await fetch(`/api/character-card/detail?card_id=${encodeURIComponent(cardId)}`, {cache: 'no-store'});
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || '记录详情读取失败');
+    if (characterCardResult?.card_id === cardId) {
+      characterCardResult = normalizeCharacterCard(data.record);
+      renderOutput();
+    }
+  } catch (error) {
+    toast(error.message || '记录详情读取失败');
+  }
 }
 function restoreCharacterSnapshot(snapshot) {
   if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) return false;
@@ -2890,6 +2907,8 @@ async function reuseGenerationRecord(cardId) {
     const record = data.record;
     const hasSnapshot = restoreCharacterSnapshot(record.character_state);
     if (!hasSnapshot) {
+      state.presentation = 'unspecified';
+      clearNudeSelections();
       if (D.presentation_spec.layouts.some(layout => layout.id === record.layout_id)) state.layout = record.layout_id;
       if (D.presentation_spec.aspect_ratios.some(item => item.id === record.aspect_ratio)) state.aspectRatio = record.aspect_ratio;
     }
@@ -2899,6 +2918,7 @@ async function reuseGenerationRecord(cardId) {
     cropEditorOpen = false;
     cropGuidesVisible = false;
     activeCropViewId = '';
+    characterRecordDetailsOpen = true;
     await loadGenerationProviders();
     let providerMissing = false;
     if (record.provider_id) {
@@ -3010,6 +3030,7 @@ async function generateCharacterCard() {
   if (state.backgroundType === 'image' && !backgroundImageData) { toast('请先上传背景参考图'); return; }
   characterCardBusy = true;
   characterCardResult = null;
+  characterRecordDetailsOpen = false;
   renderOutput();
   try {
     const response = await fetch('/api/character-card/generate', {
@@ -3061,6 +3082,12 @@ async function openCharacterCardFolder(cardId = '') {
     toast(error.message || '打开目录失败');
   }
 }
+function characterRecordSettings(result) {
+  if (!characterRecordDetailsOpen) return '';
+  const hasSnapshot = result.character_state && typeof result.character_state === 'object' && !Array.isArray(result.character_state);
+  const prompt = result.prompt || '';
+  return `<section class="character-record-settings"><h3>设置与当时提示词</h3><div class="character-card-meta">布局：${esc(result.layout_name || result.layout_id || '未记录')} · 画幅：${esc(result.aspect_ratio || '未记录')} · 档位：${esc(result.image?.tier || '未记录')} · API：${esc(result.provider_name || result.provider_id || '旧记录未记录')}</div>${hasSnapshot ? '<div class="character-card-meta">人物选项快照：完整，可复用人物、发型、服装、姿势和画面设置。</div>' : '<div class="prompt-warnings">此旧记录未保存人物选项快照。复用时仅恢复布局、画幅和档位，人物保持当前选项，服装默认设为「不指定」。</div>'}<details class="character-record-prompt"><summary>查看当时最终提示词</summary><textarea rows="7" readonly>${esc(prompt || '正在读取记录详情…')}</textarea></details></section>`;
+}
 function renderCharacterCardResult() {
   if (characterCardBusy) return '<div class="character-card-meta">正在通过一次请求生成完整角色卡，请稍候…</div>';
   if (!characterCardResult) return '<div class="character-card-meta">尚未渲染。确认右侧提示词后，点击「开始渲染」。</div>';
@@ -3070,7 +3097,7 @@ function renderCharacterCardResult() {
   const directory = result.relative_path ? result.relative_path.split('/').slice(0, -1).join('/') : `images/character-cards/${result.card_id}`;
   const active = result.panels.find(panel => panel.view_id === activeCropViewId) || result.panels[0];
   activeCropViewId = active?.view_id || '';
-  return `<div class="character-card-preview"><div class="character-card-image-frame"><img src="${esc(result.original_url)}" alt="${esc(result.layout_name || '角色卡')}">${characterCropGuides(result)}</div><div class="character-card-actions"><a class="hair-download" href="${esc(result.original_url)}" download="${esc(characterDownloadName(result))}.png">下载整卡</a><button type="button" data-open-card-folder>打开所在文件夹</button><button type="button" class="danger" data-current-card-delete>删除图片</button>${result.panels.length ? `<button type="button" data-crop-toggle>${cropEditorOpen ? '收起裁切' : '面板裁切与下载 ▾'}</button>` : ''}</div><div class="character-card-meta">${esc(result.layout_name)} · ${esc(result.aspect_ratio)} · ${esc(image.width || '?')}×${esc(image.height || '?')} · ${esc(image.model || '')}${image.tier ? ` · ${esc(image.tier)}` : ''}</div><div class="character-card-meta">保存位置：${esc(directory)}/</div>${characterCropEditor(result)}</div>`;
+  return `<div class="character-card-preview"><div class="character-card-image-frame"><img src="${esc(result.original_url)}" alt="${esc(result.layout_name || '角色卡')}">${characterCropGuides(result)}</div><div class="character-card-actions"><button type="button" class="primary" data-current-card-reuse>复用此图设置</button><button type="button" data-record-details-toggle>${characterRecordDetailsOpen ? '收起设置' : '设置与当时提示词'}</button><a class="hair-download" href="${esc(result.original_url)}" download="${esc(characterDownloadName(result))}.png">下载整卡</a><button type="button" data-open-card-folder>打开所在文件夹</button><button type="button" class="danger" data-current-card-delete>删除图片</button>${result.panels.length ? `<button type="button" data-crop-toggle>${cropEditorOpen ? '收起裁切' : '面板裁切与下载 ▾'}</button>` : ''}</div><div class="character-card-meta">${esc(result.layout_name)} · ${esc(result.aspect_ratio)} · ${esc(image.width || '?')}×${esc(image.height || '?')} · ${esc(image.model || '')}${image.tier ? ` · ${esc(image.tier)}` : ''}</div><div class="character-card-meta">保存位置：${esc(directory)}/</div>${characterRecordSettings(result)}${characterCropEditor(result)}</div>`;
 }
 function syncCropGuide(viewId) {
   const panel = characterCardResult?.panels.find(item => item.view_id === viewId);
@@ -3360,6 +3387,8 @@ $('panel').addEventListener('click', event => {
   if (historyOpen) { openCharacterCardFolder(historyOpen.dataset.historyOpen); return; }
   const historyDelete = event.target.closest('[data-history-delete]');
   if (historyDelete) { deleteGenerationRecord(historyDelete.dataset.historyDelete); return; }
+  if (event.target.closest('[data-current-card-reuse]')) { reuseGenerationRecord(characterCardResult?.card_id); return; }
+  if (event.target.closest('[data-record-details-toggle]')) { characterRecordDetailsOpen = !characterRecordDetailsOpen; updateGenerationResult(); return; }
   if (event.target.closest('[data-current-card-delete]')) { deleteGenerationRecord(characterCardResult?.card_id); return; }
   if (event.target.closest('[data-crop-toggle]')) { cropEditorOpen = !cropEditorOpen; updateGenerationResult(); return; }
   const cropView = event.target.closest('[data-crop-view]');
