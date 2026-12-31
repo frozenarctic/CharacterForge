@@ -1126,6 +1126,8 @@ assert.strictEqual(run("currentLayoutVariant().panels[3].x"), 0.8);
 assert(run("renderCardPrompt().includes('约40%画面宽度为胸像中近景')"));
 assert(run("renderCardPrompt().includes('头部与头发不超过该视图高度的55%')"));
 assert(run("renderCardPrompt().includes('距画面左缘保留至少5%画面宽度的空白')"));
+assert(!run("renderCardPrompt().includes('人物在左侧区域内居中并略向右移')"));
+assert(!run("withLanguage('en', () => renderCardPrompt('en')).includes('centered slightly right within the left area')"));
 assert(run("renderCardPrompt().includes('胸像中近景头顶至锁骨下方完整入镜')"));
 assert(!run("renderCardPrompt().includes('上臂')"));
 assert(run("renderCardPrompt().includes('胸像中近景：镜头位于人物正面微微偏左约5度，人物目视镜头')"));
