@@ -1120,7 +1120,10 @@ assert(run("renderCardPrompt().includes('头部与头发不超过该视图高度
 assert(run("renderCardPrompt().includes('距画面左缘保留至少5%画面宽度的空白')"));
 assert(run("renderCardPrompt().includes('胸像中近景头顶至锁骨下方完整入镜')"));
 assert(!run("renderCardPrompt().includes('上臂')"));
-assert(run("renderCardPrompt().includes('胸像中近景：镜头位于人物正面微微偏左约5度，人物保持原姿势，目视镜头')"));
+assert(run("renderCardPrompt().includes('胸像中近景：镜头位于人物正面微微偏左约5度，人物目视镜头')"));
+assert(!run("renderCardPrompt().includes('人物保持原姿势')"));
+assert(run("withLanguage('en', () => renderCardPrompt('en')).includes(\"approximately 5 degrees, with eyes looking into the lens\")"));
+assert(!run("withLanguage('en', () => renderCardPrompt('en')).includes('the pose unchanged')"));
 run("state.aspectRatio = '9:16'; render()");
 assert.strictEqual(run('currentLayoutVariant().panels.length'), 4);
 assert(run("compileLayoutPrompt().includes('2×2网格')"));
