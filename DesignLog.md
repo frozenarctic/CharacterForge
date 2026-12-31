@@ -704,3 +704,9 @@ E:\HumanIDAtlas
 2026-12-31 四视图胸像姿势约束精简：
 
 - 胸像分视图描述由「镜头位于人物正面微微偏左约5度，人物保持原姿势，目视镜头」改为「镜头位于人物正面微微偏左约5度，人物目视镜头」。英文同步删除 `the pose unchanged`，仅保留镜头方向与视线要求。
+
+
+2026-12-31 GitHub 仓库迁移：
+
+- 创建公开仓库 `https://github.com/frozenarctic/CharacterForge`，将本地 `origin` 切换到新地址并推送 `main`。远端提交与本地 `ca0f4399954bf02089acc527e3c48c30d6e6d2ff` 一致，README 与项目内容通过 API 验证可读取。
+- 按用户明确指示删除旧 `Character-Design`（私有）、`CharaterParaAtlas`（公开）和 `HumanIDAtlas`（公开）仓库。三个删除请求均返回 HTTP 204，随后逐一查询均返回 HTTP 404；新 CharacterForge 仓库保持 HTTP 200。
