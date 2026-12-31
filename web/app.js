@@ -1141,7 +1141,7 @@ function compileCameraPrompt(lang = state.language, viewId = null) {
   const angle = D.presentation_spec.angles.find(x => x.id === angleId);
   let focusText = specText(focus, lang);
   if (isMultiLayout() && state.focus === 'eyes' && currentPanelViews().some(id => viewSpec(id)?.angle === 'back')) {
-    focusText = lang === 'zh' ? (state.promptDetail === 'brief' ? '所有视图主体清晰对焦' : '所有视图主体清晰对焦，可见面部、发丝、手足与身体结构清楚') : (state.promptDetail === 'brief' ? 'sharp focus on the subject in every view' : 'sharp focus on the subject in every view, with visible facial features, hair, hands, feet and body structure clearly rendered');
+    focusText = lang === 'zh' ? (state.promptDetail === 'brief' ? '所有视图主体清晰对焦' : '所有视图主体清晰对焦，面部特征、发丝、手足和身体结构均清晰可见') : (state.promptDetail === 'brief' ? 'sharp focus on the subject in every view' : 'sharp focus on the subject in every view, with facial features, hair strands, hands, feet and body structure clearly visible');
   }
   const cameraMode = currentVisualStyle().camera_mode;
   const lensText = cameraMode === 'photographic' ? specText(lens, lang) : (lang === 'zh' ? '平视构图，透视自然' : 'balanced eye-level composition with natural perspective');

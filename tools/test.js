@@ -1219,6 +1219,9 @@ assert(run("compileLayoutPrompt().includes('90度正侧面')"));
 assert(run("compileLayoutPrompt().includes('支撑脚底对齐同一水平线')"));
 assert(!run("renderCardPrompt().includes('眼睛清晰对焦')"));
 assert(run("renderCardPrompt().includes('所有视图主体清晰对焦')"));
+assert(run("renderCardPrompt().includes('面部特征、发丝、手足和身体结构均清晰可见')"));
+assert(!run("renderCardPrompt().includes('可见面部、发丝、手足与身体结构清楚')"));
+assert(run("withLanguage('en', () => renderCardPrompt('en')).includes('facial features, hair strands, hands, feet and body structure clearly visible')"));
 console.log('PASS 五视图自然描述、精确数量与背面主体对焦');
 
 run("selectPose('full_single_P001'); setLayout('five_panel'); renderOutput()");
