@@ -709,6 +709,9 @@ def main():
         for value in outfit_values.get("accessories", []):
             if value not in wardrobe_maps["accessories"]:
                 errors.append(f"wardrobe.outfits.{outfit['id']}: unknown accessory {value}")
+        footwear = {entry["id"] for entry in wardrobe["accessories"] if entry.get("slot") == "footwear"}
+        if not footwear.intersection(outfit_values.get("accessories", [])):
+            errors.append(f"wardrobe.outfits.{outfit['id']}: complete outfit requires footwear")
     report = {
         "errors": errors,
         "counts": {

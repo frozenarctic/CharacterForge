@@ -14,6 +14,8 @@
     {"id":"stiletto_heels","slot":"footwear","parent":"footwear","name_zh":"浅银色细高跟鞋","name_en":"Light silver stiletto heels","prompt_zh":"浅银色细高跟鞋","prompt_en":"light silver stiletto heels","brief_zh":"浅银细高跟","brief_en":"light silver stilettos"},
     {"id":"boots","slot":"footwear","parent":"footwear","name_zh":"长靴","name_en":"Boots","prompt_zh":"长靴","prompt_en":"boots","brief_zh":"长靴","brief_en":"boots"},
     {"id":"sandals","slot":"footwear","parent":"footwear","name_zh":"凉鞋","name_en":"Sandals","prompt_zh":"凉鞋","prompt_en":"sandals","brief_zh":"凉鞋","brief_en":"sandals"},
+    {"id":"embroidered_shoes","slot":"footwear","parent":"footwear","name_zh":"月白翘头绣花鞋","name_en":"Moon-white upturned-toe embroidered shoes","prompt_zh":"月白色翘头绣花鞋，完整包裹双脚","prompt_en":"moon-white upturned-toe embroidered shoes fully covering both feet","brief_zh":"月白翘头绣花鞋","brief_en":"moon-white embroidered shoes"},
+    {"id":"white_sneakers","slot":"footwear","parent":"footwear","name_zh":"白色低帮休闲鞋","name_en":"White low-top sneakers","prompt_zh":"白色低帮休闲鞋，完整包裹双脚","prompt_en":"white low-top sneakers fully covering both feet","brief_zh":"白色休闲鞋","brief_en":"white sneakers"},
     {"id":"sword","slot":"prop","parent":"accessory","name_zh":"佩剑","name_en":"Sword","prompt_zh":"腰间佩剑","prompt_en":"a sword at the waist","brief_zh":"佩剑","brief_en":"sword"},
     {"id":"fan","slot":"prop","parent":"accessory","name_zh":"折扇","name_en":"Folding fan","prompt_zh":"手持折扇","prompt_en":"a folding fan in hand","brief_zh":"折扇","brief_en":"folding fan"}
   ]

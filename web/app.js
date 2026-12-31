@@ -24,7 +24,7 @@ function freshState() {
     hairFilters: {search: '', gender: 'all', length: 'all', tags: {}}, hairStyle: '', hairAncientStyle: '', ancientFilters: {search: '', gender: 'all'}, hairColor: 'natural_dark_brown', poseId: '', poseAngle: '', poseDisplay: 'line', poseFilters: {search: '', group: 'all', category: 'all'}, headRatio: 7, legProportion: 'balanced',
     proportionMode: 'standard', shortStature: 'proportionate',
     faceIndex: '', presentation: 'unspecified', language: 'zh', outputMode: 'natural', promptDetail: 'detailed', selectedPanel: 'full_front',
-    wardrobe: {outfitId: '', garment_type: '', color_scheme: '', material: '', details: {}, surface: {}, accessories: [], custom: {zh: '', en: ''}},
+    wardrobe: {mode: 'details', outfitId: '', garment_type: '', color_scheme: '', material: '', details: {}, surface: {}, accessories: [], custom: {zh: '', en: ''}},
     shotRange: 'full_body', angle: 'front',
     lens: 'portrait', projection: 'perspective', depth: 'moderate', focus: 'eyes', cameraHeight: 'eye',
     composition: 'centered', aspectRatio: '3:4', lightPattern: 'front_soft',
@@ -63,6 +63,7 @@ state.wardrobe.details = state.wardrobe.details && typeof state.wardrobe.details
 state.wardrobe.surface = state.wardrobe.surface && typeof state.wardrobe.surface === 'object' ? state.wardrobe.surface : {};
 state.wardrobe.custom = Object.assign({zh: '', en: ''}, state.wardrobe.custom || {});
 state.wardrobe.accessories = Array.isArray(state.wardrobe.accessories) ? state.wardrobe.accessories : [];
+if (!['outfit', 'details'].includes(state.wardrobe.mode)) state.wardrobe.mode = state.wardrobe.outfitId ? 'outfit' : 'details';
 state.appearance.secondaryStyles = Array.isArray(state.appearance.secondaryStyles) ? state.appearance.secondaryStyles : [];
 state.alignments = Array.isArray(state.alignments) ? state.alignments : [];
 if (!D.presentation_spec.layouts.some(layout => layout.id === state.layout)) state.layout = 'single';
@@ -1633,8 +1634,28 @@ function applyOutfit(outfitId) {
   const outfit = wardrobeEntry('outfits', outfitId);
   if (!outfit) return;
   const values = JSON.parse(JSON.stringify(outfit.values));
-  state.wardrobe = {...state.wardrobe, ...values, outfitId, custom: state.wardrobe.custom};
+  state.wardrobe = {...state.wardrobe, ...values, mode: 'outfit', outfitId, custom: state.wardrobe.custom};
   setPresentation('outfit');
+}
+function setWardrobeMode(mode) {
+  if (!['outfit', 'details'].includes(mode)) return;
+  if (mode === 'outfit' && state.wardrobe.outfitId) {
+    applyOutfit(state.wardrobe.outfitId);
+    return;
+  }
+  state.wardrobe.mode = mode;
+  setPresentation('outfit');
+}
+function markWardrobeCustomized() {
+  state.wardrobe.mode = 'details';
+}
+function setWardrobeField(group, value) {
+  const field = {garment_types: 'garment_type', color_schemes: 'color_scheme', materials: 'material'}[group];
+  if (field) state.wardrobe[field] = value;
+  else if (['neckline', 'closure', 'sleeve', 'decoration', 'waist', 'back', 'length'].includes(group)) state.wardrobe.details[group] = value;
+  else if (['technique', 'coverage', 'density', 'color'].includes(group)) state.wardrobe.surface[group] = value;
+  else return;
+  markWardrobeCustomized();
 }
 function renderWardrobe() {
   const wardrobe = state.wardrobe;
@@ -1645,13 +1666,13 @@ function renderWardrobe() {
   $('panel').innerHTML = `<h2>服装</h2><p class="panel-intro">先选类型，再按需要添加色彩、面料、结构、表面装饰和配饰。未指定的内容交由模型发挥。</p>
     <div class="values">
       <button data-presentation="unspecified" class="${state.presentation === 'unspecified' ? 'selected' : ''}">不指定</button>
-      <button data-presentation="outfit" class="${state.presentation === 'outfit' ? 'selected' : ''}">完整套装</button>
-      <button data-wardrobe-mode="details" class="${state.presentation === 'outfit' && !wardrobe.outfitId ? 'selected' : ''}">细节组合</button>
+      <button data-wardrobe-mode="outfit" class="${state.presentation === 'outfit' && wardrobe.mode === 'outfit' ? 'selected' : ''}">完整套装</button>
+      <button data-wardrobe-mode="details" class="${state.presentation === 'outfit' && wardrobe.mode === 'details' ? 'selected' : ''}">细节组合</button>
       <button data-presentation="nude" class="${state.presentation === 'nude' ? 'selected' : ''}">裸身</button>
     </div>
     ${state.presentation === 'nude' ? '<p class="panel-intro">裸身模式使用原有裸身提示词，私处与体毛轴位于「体型」面板最下方。</p>' : ''}
     ${state.presentation === 'outfit' ? `
-      <h3>完整套装</h3><div class="values">${D.wardrobe.outfits.map(outfit => `<button data-outfit-id="${esc(outfit.id)}" class="${wardrobe.outfitId === outfit.id ? 'selected' : ''}" title="${esc((outfit.tags || []).join('、'))}">${esc(outfit.name_zh)}</button>`).join('')}</div>
+      <h3>完整套装</h3><div class="values">${D.wardrobe.outfits.map(outfit => `<button data-outfit-id="${esc(outfit.id)}" class="${wardrobe.mode === 'outfit' && wardrobe.outfitId === outfit.id ? 'selected' : ''}" title="${esc((outfit.tags || []).join('、'))}">${esc(outfit.name_zh)}</button>`).join('')}</div>
       <h3>类型与色彩</h3><div class="grid">${wardrobeSelect('garment_types', wardrobe.garment_type, '衣服类型')}${wardrobeSelect('color_schemes', wardrobe.color_scheme, '色彩搭配')}${wardrobeSelect('materials', wardrobe.material, '面料与质感')}</div>
       <h3>设计细节</h3><div class="grid">${Object.entries(detailGroups).map(([slot, entries]) => entries.length ? wardrobeSelect('design_details', wardrobe.details[slot] || '', detailLabels[slot], slot) : '').join('')}</div>
       <h3>表面装饰</h3><div class="grid">${Object.entries(surfaceGroups).map(([slot, entries]) => entries.length ? wardrobeSelect('surface_decorations', wardrobe.surface[slot] || '', surfaceLabels[slot], slot) : '').join('')}</div>
@@ -2783,7 +2804,7 @@ function characterGroupName() {
   selectedAppearanceGoals().forEach(goal => parts.push(goal.name_zh));
   D.prototypes.filter(proto => prototypeStatus(proto) === 'full').forEach(proto => parts.push(proto.name_zh));
   if (activeEyePreset()) parts.push(activeEyePreset().name_zh);
-  const outfit = wardrobeEntry('outfits', state.wardrobe?.outfitId);
+  const outfit = state.wardrobe?.mode === 'outfit' ? wardrobeEntry('outfits', state.wardrobe?.outfitId) : null;
   if (outfit) parts.push(outfit.name_zh);
   return [...new Set(parts.filter(Boolean))].join('_') || '未命名角色';
 }
@@ -2893,6 +2914,7 @@ function restoreCharacterSnapshot(snapshot) {
   state.wardrobe.surface = state.wardrobe.surface && typeof state.wardrobe.surface === 'object' ? state.wardrobe.surface : {};
   state.wardrobe.custom = Object.assign({zh: '', en: ''}, state.wardrobe.custom || {});
   state.wardrobe.accessories = Array.isArray(state.wardrobe.accessories) ? state.wardrobe.accessories : [];
+  if (!['outfit', 'details'].includes(state.wardrobe.mode)) state.wardrobe.mode = state.wardrobe.outfitId ? 'outfit' : 'details';
   state.promptPrefixes = Object.assign(freshState().promptPrefixes, state.promptPrefixes || {});
   if (!D.presentation_spec.layouts.some(layout => layout.id === state.layout)) state.layout = 'single';
   if (!D.presentation_spec.aspect_ratios.some(item => item.id === state.aspectRatio)) state.aspectRatio = currentLayout().default_aspect_ratio;
@@ -3393,7 +3415,8 @@ $('panel').addEventListener('click', event => {
   if (event.target.closest('[data-crop-toggle]')) { cropEditorOpen = !cropEditorOpen; updateGenerationResult(); return; }
   const cropView = event.target.closest('[data-crop-view]');
   if (cropView) { activeCropViewId = cropView.dataset.cropView; updateGenerationResult(); return; }
-  if (event.target.closest('[data-wardrobe-mode]')) { state.wardrobe.outfitId = ''; setPresentation('outfit'); return; }
+  const wardrobeMode = event.target.closest('[data-wardrobe-mode]');
+  if (wardrobeMode) { setWardrobeMode(wardrobeMode.dataset.wardrobeMode); return; }
   const outfit = event.target.closest('[data-outfit-id]');
   if (outfit) { applyOutfit(outfit.dataset.outfitId); return; }
   const accessory = event.target.closest('[data-wardrobe-accessory]');
@@ -3402,11 +3425,13 @@ $('panel').addEventListener('click', event => {
     state.wardrobe.accessories = state.wardrobe.accessories.includes(id)
       ? state.wardrobe.accessories.filter(item => item !== id)
       : [...state.wardrobe.accessories, id];
+    markWardrobeCustomized();
     render();
     return;
   }
   if (event.target.closest('[data-wardrobe-custom-apply]')) {
     state.wardrobe.custom = {zh: $('wardrobeCustomZh').value.trim(), en: $('wardrobeCustomEn').value.trim()};
+    markWardrobeCustomized();
     render();
     return;
   }
@@ -3473,9 +3498,7 @@ $('panel').addEventListener('change', event => {
   const id = event.target.id;
   if (id.startsWith('wardrobe-')) {
     const group = id.slice(9);
-    if (['garment_types', 'color_schemes', 'materials'].includes(group)) state.wardrobe[group] = event.target.value;
-    else if (['neckline', 'closure', 'sleeve', 'decoration', 'waist', 'back', 'length'].includes(group)) state.wardrobe.details[group] = event.target.value;
-    else if (['technique', 'coverage', 'density', 'color'].includes(group)) state.wardrobe.surface[group] = event.target.value;
+    setWardrobeField(group, event.target.value);
     render();
     return;
   }

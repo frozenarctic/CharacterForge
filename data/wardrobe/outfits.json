@@ -27,7 +27,7 @@
         "material": "gauze",
         "details": {"neckline": "cross_collar", "sleeve": "wide_sleeve", "waist": "high_waist", "back": "overlap_back", "length": "ankle_length"},
         "surface": {"technique": "lotus_embroidery", "coverage": "collar_cuffs_hem", "density": "sparse", "color": "metallic"},
-        "accessories": ["silk_sash", "jade_pendant"]
+        "accessories": ["silk_sash", "jade_pendant", "embroidered_shoes"]
       }
     },
     {
@@ -72,7 +72,7 @@
         "material": "denim",
         "details": {"closure": "button_closure", "sleeve": "long_sleeve", "waist": "natural_waist"},
         "surface": {},
-        "accessories": ["waist_belt"]
+        "accessories": ["waist_belt", "white_sneakers"]
       }
     },
     {
